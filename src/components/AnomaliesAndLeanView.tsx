@@ -1,0 +1,403 @@
+import React, { useState } from 'react';
+import { AlertTriangle, CheckCircle2, FileCode2, ShieldCheck, Terminal } from 'lucide-react';
+import type { AnomaliesAndProofsBundle } from '../types/charset';
+import { cpDisplay } from '../lib/mojibakeEngine';
+
+interface AnomaliesAndLeanViewProps {
+  data: AnomaliesAndProofsBundle | null;
+}
+
+export const AnomaliesAndLeanView: React.FC<AnomaliesAndLeanViewProps> = ({ data }) => {
+  const [subTab, setSubTab] = useState<'anomalies' | 'lean'>('anomalies');
+  const [anomalySection, setAnomalySection] = useState<
+    'c0' | 'ctrl_zero' | 'hybrid_c1' | 'self_unsafe' | 'spec_drift'
+  >('c0');
+  const [selectedFileIdx, setSelectedFileIdx] = useState(0);
+
+  if (!data) {
+    return (
+      <div className="bg-white border border-slate-200 rounded p-8 text-center text-sm text-slate-500">
+        特異ケース＆Lean 4証明データを読込中です...
+      </div>
+    );
+  }
+
+  const { anomalies, lean_proofs } = data;
+  const activeFile = lean_proofs.files[selectedFileIdx] ?? lean_proofs.files[0];
+
+  return (
+    <div className="space-y-5">
+      {/* Sub-navigation */}
+      <div className="bg-white border border-slate-200 rounded p-3 flex flex-wrap items-center justify-between gap-3">
+        <div className="flex flex-wrap gap-2">
+          <button
+            type="button"
+            onClick={() => setSubTab('anomalies')}
+            className={`px-3 py-1.5 text-sm font-medium rounded border whitespace-nowrap ${
+              subTab === 'anomalies'
+                ? 'bg-sky-700 text-white border-sky-700'
+                : 'bg-white text-slate-700 border-slate-200 hover:bg-slate-50'
+            }`}
+          >
+            特異ケース（珍種文字コード）実測一覧
+          </button>
+          <button
+            type="button"
+            onClick={() => setSubTab('lean')}
+            className={`px-3 py-1.5 text-sm font-medium rounded border whitespace-nowrap ${
+              subTab === 'lean'
+                ? 'bg-sky-700 text-white border-sky-700'
+                : 'bg-white text-slate-700 border-slate-200 hover:bg-slate-50'
+            }`}
+          >
+            Lean 4 形式証明 ({lean_proofs.theorems.length}定理 · {lean_proofs.toolchain})
+          </button>
+        </div>
+        <div className="text-xs font-mono text-emerald-700 inline-flex items-center gap-1.5">
+          <ShieldCheck className="w-4 h-4" /> sorryAx なし · 標準公理のみ検証済み
+        </div>
+      </div>
+
+      {subTab === 'anomalies' ? (
+        <div className="space-y-4">
+          {/* Anomaly Summary Cards */}
+          <div className="grid grid-cols-2 md:grid-cols-5 gap-3">
+            {[
+              {
+                key: 'c0',
+                title: 'C0 制御領域乗っ取り',
+                count: anomalies.summary_counts.c0_hijackers,
+                desc: '0x00..0x1F に図形文字',
+              },
+              {
+                key: 'ctrl_zero',
+                title: '制御文字ゼロ (Cc=0)',
+                count: anomalies.summary_counts.ctrl_zeros,
+                desc: '制御文字を一切持たない',
+              },
+              {
+                key: 'hybrid_c1',
+                title: 'ハイブリッド C1',
+                count: anomalies.summary_counts.hybrid_c1,
+                desc: 'C1領域に制御と図形が混在',
+              },
+              {
+                key: 'self_unsafe',
+                title: '自己往復非可逆',
+                count: anomalies.summary_counts.self_unsafe,
+                desc: '同一コード内で復元欠損',
+              },
+              {
+                key: 'spec_drift',
+                title: '同名規格の実装乖離',
+                count: 4,
+                desc: 'MS vs WHATWG vs ICU等',
+              },
+            ].map((card) => (
+              <button
+                key={card.key}
+                type="button"
+                onClick={() => setAnomalySection(card.key as typeof anomalySection)}
+                className={`text-left border rounded p-3 transition-colors ${
+                  anomalySection === card.key
+                    ? 'bg-sky-50 border-sky-600'
+                    : 'bg-white border-slate-200 hover:bg-slate-50'
+                }`}
+              >
+                <div className="text-xs font-medium text-slate-600">{card.title}</div>
+                <div className="mt-1 text-xl font-semibold font-mono tabular-nums text-slate-900">
+                  {card.count}
+                </div>
+                <div className="text-[11px] text-slate-500 mt-0.5">{card.desc}</div>
+              </button>
+            ))}
+          </div>
+
+          {anomalySection === 'c0' && (
+            <div className="bg-white border border-slate-200 rounded overflow-hidden">
+              <div className="p-4 border-b border-slate-200 bg-slate-50">
+                <h3 className="text-sm font-semibold text-slate-900">
+                  C0 制御領域 (0x00–0x1F, 0x7F) に図形文字を割り当てる文字コード
+                </h3>
+                <p className="text-xs text-slate-600 mt-1">
+                  ASCIIでNUL(0x00)・STX(0x02)・HT(0x09)等に相当するバイト位置へ可視文字を配置するため、他コードで解釈すると改行/区切り/文字列終端として誤動作する危険性（条件2違反）を持ちます。代表例：VISCII、ETSI GSM 03.38、8点点字 ISO_11548-1、Apple Keyboard、DOS CP437/850。
+                </p>
+              </div>
+              <div className="overflow-x-auto">
+                <table className="w-full text-left border-collapse text-xs">
+                  <thead>
+                    <tr className="bg-slate-50 border-b border-slate-200 text-slate-600">
+                      <th className="py-2 px-3">文字コード</th>
+                      <th className="py-2 px-3">情報源</th>
+                      <th className="py-2 px-3 text-right">C0内図形数</th>
+                      <th className="py-2 px-3">代表的な割り当て例 (バイト → 文字)</th>
+                    </tr>
+                  </thead>
+                  <tbody className="divide-y divide-slate-100 font-mono">
+                    {anomalies.c0_hijackers.map((item) => (
+                      <tr key={item.id} className="hover:bg-slate-50">
+                        <td className="py-2 px-3">
+                          <div className="font-semibold text-slate-900">{item.name}</div>
+                          <div className="text-[11px] text-slate-500">{item.id}</div>
+                        </td>
+                        <td className="py-2 px-3 text-slate-600">{item.source}</td>
+                        <td className="py-2 px-3 text-right font-semibold text-amber-700 tabular-nums">
+                          {item.count}
+                        </td>
+                        <td className="py-2 px-3 text-slate-800">
+                          {item.sample
+                            .slice(0, 6)
+                            .map(([b, cp]) => `0x${b.toString(16).toUpperCase().padStart(2, '0')}→${cpDisplay(cp)}`)
+                            .join(' · ')}
+                        </td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          )}
+
+          {anomalySection === 'ctrl_zero' && (
+            <div className="bg-white border border-slate-200 rounded overflow-hidden">
+              <div className="p-4 border-b border-slate-200 bg-slate-50">
+                <h3 className="text-sm font-semibold text-slate-900">
+                  制御文字を一切持たない文字コード (Cc = 0 · 101件)
+                </h3>
+                <p className="text-xs text-slate-600 mt-1">
+                  JIS X 0208、JIS X 0212、BIG5、KSC5601、ARIB STD-B24、メインフレームDBCS (FUJITSU_JEF, HITACHI_KEIS78/83, NEC_JIPS)、8点点字 ISO_11548-1 等は定義内にCc制御文字を含みません。制御文字ゼロ同士であれば条件3の「両者とも制御文字を持たない」定義を満たしえます。
+                </p>
+              </div>
+              <div className="overflow-x-auto">
+                <table className="w-full text-left border-collapse text-xs">
+                  <thead>
+                    <tr className="bg-slate-50 border-b border-slate-200 text-slate-600">
+                      <th className="py-2 px-3">文字コード</th>
+                      <th className="py-2 px-3">情報源</th>
+                      <th className="py-2 px-3">モデル</th>
+                      <th className="py-2 px-3 text-right">定義文字数</th>
+                      <th className="py-2 px-3 text-right">穴</th>
+                    </tr>
+                  </thead>
+                  <tbody className="divide-y divide-slate-100 font-mono">
+                    {anomalies.ctrl_zeros.map((item) => (
+                      <tr key={item.id} className="hover:bg-slate-50">
+                        <td className="py-2 px-3">
+                          <div className="font-semibold text-slate-900">{item.name}</div>
+                          <div className="text-[11px] text-slate-500">{item.id}</div>
+                        </td>
+                        <td className="py-2 px-3 text-slate-600">{item.source}</td>
+                        <td className="py-2 px-3 text-slate-600">{item.model_type}</td>
+                        <td className="py-2 px-3 text-right tabular-nums">{item.defined_count.toLocaleString()}</td>
+                        <td className="py-2 px-3 text-right tabular-nums text-slate-500">{item.hole_count}</td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          )}
+
+          {anomalySection === 'hybrid_c1' && (
+            <div className="bg-white border border-slate-200 rounded overflow-hidden">
+              <div className="p-4 border-b border-slate-200 bg-slate-50">
+                <h3 className="text-sm font-semibold text-slate-900">
+                  ハイブリッド C1 領域 (0x80–0x9F に図形文字とC1制御文字が混在 · 388件)
+                </h3>
+                <p className="text-xs text-slate-600 mt-1">
+                  例：ブラウザ標準 WHATWG Windows-1252 は 27個の図形文字（€, ‚, ƒ 等）と 5個のC1制御文字（0x81, 0x8D, 0x8F, 0x90, 0x9D）を混在させます。純粋なISO-8859系(C1=32)とも完全図形C1(MacRoman/KOI8-R, C1=0)とも衝突します。
+                </p>
+              </div>
+              <div className="overflow-x-auto">
+                <table className="w-full text-left border-collapse text-xs">
+                  <thead>
+                    <tr className="bg-slate-50 border-b border-slate-200 text-slate-600">
+                      <th className="py-2 px-3">文字コード</th>
+                      <th className="py-2 px-3">情報源</th>
+                      <th className="py-2 px-3 text-right">C1制御数</th>
+                      <th className="py-2 px-3 text-right">C1領域図形数</th>
+                      <th className="py-2 px-3 text-right">穴</th>
+                    </tr>
+                  </thead>
+                  <tbody className="divide-y divide-slate-100 font-mono">
+                    {anomalies.hybrid_c1.map((item) => (
+                      <tr key={item.id} className="hover:bg-slate-50">
+                        <td className="py-2 px-3">
+                          <div className="font-semibold text-slate-900">{item.name}</div>
+                          <div className="text-[11px] text-slate-500">{item.id}</div>
+                        </td>
+                        <td className="py-2 px-3 text-slate-600">{item.source}</td>
+                        <td className="py-2 px-3 text-right tabular-nums text-sky-700">{item.c1_count}</td>
+                        <td className="py-2 px-3 text-right tabular-nums text-emerald-700">
+                          {item.c1_graphic_count}
+                        </td>
+                        <td className="py-2 px-3 text-right tabular-nums text-amber-700">{item.hole_count}</td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          )}
+
+          {anomalySection === 'self_unsafe' && (
+            <div className="bg-white border border-slate-200 rounded overflow-hidden">
+              <div className="p-4 border-b border-slate-200 bg-slate-50">
+                <h3 className="text-sm font-semibold text-slate-900">
+                  単一文字コード内での自己往復欠損 (A = B でさえ元バイトに戻らない · 203件)
+                </h3>
+                <p className="text-xs text-slate-600 mt-1">
+                  .ucm の |1（エンコード時フォールバック）や |3（デコード専用重複）、あるいは半角カナの全角畳み込み（CP50220）、IBM拡張文字/NEC選定IBM拡張文字重複（CP932）、メインフレーム外字の重複定義（FUJITSU_JEF 1,770件）により、他コードへ化けさせなくても「デコード→即保存」でバイト表現が変化・欠損します。
+                </p>
+              </div>
+              <div className="overflow-x-auto">
+                <table className="w-full text-left border-collapse text-xs">
+                  <thead>
+                    <tr className="bg-slate-50 border-b border-slate-200 text-slate-600">
+                      <th className="py-2 px-3">文字コード</th>
+                      <th className="py-2 px-3">モデル</th>
+                      <th className="py-2 px-3 text-right">|1 フォールバック</th>
+                      <th className="py-2 px-3 text-right">|3 逆フォールバック</th>
+                      <th className="py-2 px-3 text-right">多対一合流</th>
+                    </tr>
+                  </thead>
+                  <tbody className="divide-y divide-slate-100 font-mono">
+                    {anomalies.self_unsafe.map((item) => (
+                      <tr key={item.id} className="hover:bg-slate-50">
+                        <td className="py-2 px-3">
+                          <div className="font-semibold text-slate-900">{item.name}</div>
+                          <div className="text-[11px] text-slate-500">{item.id}</div>
+                        </td>
+                        <td className="py-2 px-3 text-slate-600">{item.model_type}</td>
+                        <td className="py-2 px-3 text-right tabular-nums text-amber-700">{item.fallback_count}</td>
+                        <td className="py-2 px-3 text-right tabular-nums text-rose-700">{item.rev_fallback_count}</td>
+                        <td className="py-2 px-3 text-right tabular-nums text-rose-800 font-semibold">
+                          {item.many_to_one_count}
+                        </td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          )}
+
+          {anomalySection === 'spec_drift' && (
+            <div className="bg-white border border-slate-200 rounded p-5 space-y-4 text-xs leading-relaxed text-slate-700">
+              <h3 className="text-sm font-semibold text-slate-900">
+                同一名称・同一規格でありながら情報源によってテーブル実体が乖離する典型事例
+              </h3>
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div className="border border-slate-200 rounded p-3.5 space-y-1.5">
+                  <div className="font-semibold text-slate-900 font-mono">1. Windows-1252 (CP1252) の 3〜4分裂</div>
+                  <p>
+                    ・<code className="text-sky-800">unicode:VENDORS/MICSFT/WINDOWS/CP1252</code>: 厳格Microsoft版。0x81, 0x8D, 0x8F, 0x90, 0x9D の <strong>5穴</strong> があり、C1制御は0個。
+                  </p>
+                  <p>
+                    ・<code className="text-sky-800">whatwg:windows-1252</code>: ブラウザ標準。上記5穴をC1制御U+0081..U+009Dとして透過するため <strong>穴0個・ハイブリッドC1</strong>。
+                  </p>
+                  <p>
+                    ・<code className="text-sky-800">ucm:ibm-1252_P100-2000</code>: 0x80〜0x9Fに <strong>8個のC1制御文字</strong> を持つIBM独自定義。
+                  </p>
+                </div>
+                <div className="border border-slate-200 rounded p-3.5 space-y-1.5">
+                  <div className="font-semibold text-slate-900 font-mono">2. MacRoman の歴史的欠損修正</div>
+                  <p>
+                    ・<code className="text-sky-800">ucm:glibc-MACINTOSH-2.1.2</code>: 古いglibc実装では <strong>0xF6 (ˆ), 0xF7 (˜) に2つの穴</strong> が存在し完全単射ではない。
+                  </p>
+                  <p>
+                    ・<code className="text-sky-800">whatwg:macintosh</code> / <code className="text-sky-800">glibc-MACINTOSH-2.3.3</code>: 256バイト全単射に修正され、UTF-8→MacRoman 100%可逆性の基盤となった。
+                  </p>
+                </div>
+                <div className="border border-slate-200 rounded p-3.5 space-y-1.5">
+                  <div className="font-semibold text-slate-900 font-mono">3. EBCDIC 改行コード NL(0x15) ⇄ LF(0x25) の揺れ</div>
+                  <p>
+                    ・<code className="text-sky-800">unicode:VENDORS/MICSFT/EBCDIC/CP037</code> は 0x15→U+0085(NEL), 0x25→U+000A(LF) だが、AIX/OpenEdition系 (<code className="text-sky-800">IBM-1047</code> のUnix変種) では 0x15 と 0x25 をスワップするテーブルが存在し、条件3の制御意味一致判定で明確に別クラスタへ分離される。
+                  </p>
+                </div>
+                <div className="border border-slate-200 rounded p-3.5 space-y-1.5">
+                  <div className="font-semibold text-slate-900 font-mono">4. BestFit テーブルのフォールバック罠</div>
+                  <p>
+                    ・Unicode Consortium <code className="text-sky-800">WindowsBestFit/bestfit*.txt</code> は「˜→~」「ā→a」等の大量フォールバック(|1)を含むため、元の規格テーブルと名前が似ていても自己往復で文字が化ける。
+                  </p>
+                </div>
+              </div>
+            </div>
+          )}
+        </div>
+      ) : (
+        /* Lean 4 Formal Proof Viewer */
+        <div className="space-y-4">
+          {/* Theorem Inventory */}
+          <div className="bg-white border border-slate-200 rounded overflow-hidden">
+            <div className="p-3.5 bg-slate-50 border-b border-slate-200 flex flex-wrap items-center justify-between gap-2">
+              <div className="text-xs font-semibold uppercase tracking-wider text-slate-700">
+                形式証明済み定理一覧 ({lean_proofs.theorems.length}件 · Lean 4.16.0 標準カーネル検証)
+              </div>
+              <span className="text-xs font-mono text-emerald-700 inline-flex items-center gap-1">
+                <CheckCircle2 className="w-3.5 h-3.5" /> すべて `lake build` & `#print axioms` 合格
+              </span>
+            </div>
+            <div className="divide-y divide-slate-100 text-xs">
+              {lean_proofs.theorems.map((t) => (
+                <div key={t.name} className="px-4 py-2.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                  <div>
+                    <div className="font-mono font-semibold text-sky-900">{t.name}</div>
+                    <div className="text-slate-600 mt-0.5">{t.summary}</div>
+                  </div>
+                  <span className="px-2 py-0.5 border border-slate-200 bg-slate-50 rounded font-mono text-[11px] text-slate-700 self-start sm:self-center whitespace-nowrap">
+                    {t.category}
+                  </span>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          {/* Lean Source Viewer + Execution Log */}
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
+            <div className="bg-white border border-slate-200 rounded overflow-hidden flex flex-col">
+              <div className="p-3 bg-slate-50 border-b border-slate-200 flex flex-wrap items-center justify-between gap-2">
+                <span className="text-xs font-semibold text-slate-700 inline-flex items-center gap-1.5">
+                  <FileCode2 className="w-4 h-4 text-sky-700" /> Lean 4 証明コード
+                </span>
+                <select
+                  value={selectedFileIdx}
+                  onChange={(e) => setSelectedFileIdx(Number(e.target.value))}
+                  className="px-2.5 py-1 text-xs font-mono border border-slate-300 rounded bg-white"
+                >
+                  {lean_proofs.files.map((f, i) => (
+                    <option key={f.path} value={i}>
+                      {f.path} ({f.lines}行)
+                    </option>
+                  ))}
+                </select>
+              </div>
+              <pre className="p-4 bg-slate-900 text-slate-100 text-[11px] font-mono overflow-auto max-h-[540px] leading-relaxed">
+                {activeFile?.content ?? ''}
+              </pre>
+            </div>
+
+            <div className="bg-white border border-slate-200 rounded overflow-hidden flex flex-col">
+              <div className="p-3 bg-slate-50 border-b border-slate-200 flex items-center justify-between">
+                <span className="text-xs font-semibold text-slate-700 inline-flex items-center gap-1.5">
+                  <Terminal className="w-4 h-4 text-emerald-700" /> 実機コンパイル＆公理監査ログ (PROOF_LOG.txt)
+                </span>
+                <span className="text-[11px] font-mono text-slate-500">0 sorry</span>
+              </div>
+              <pre className="p-4 bg-slate-950 text-emerald-200 text-[11px] font-mono overflow-auto max-h-[540px] leading-relaxed whitespace-pre-wrap">
+                {lean_proofs.proof_log}
+              </pre>
+            </div>
+          </div>
+
+          <div className="p-3.5 bg-amber-50 border border-amber-200 rounded text-xs text-amber-950 flex items-start gap-2">
+            <AlertTriangle className="w-4 h-4 shrink-0 mt-0.5 text-amber-700" />
+            <div>
+              <strong>証明手法の特徴:</strong> <code className="font-mono">native_decide</code> によるコンパイラ信頼公理 (<code className="font-mono">Lean.ofReduceBool</code>) は一切使用せず、16×16ニブル網羅定理 (<code className="font-mono">forall_uint8_bool</code>) と構造帰納 (<code className="font-mono">sbcs_cond1_lift</code> / <code className="font-mono">universal_cond1_lift</code> / 明示DFA) の組み合わせにより、任意長のバイト列に対する定理を Lean 4 カーネルのみで検証しています。
+            </div>
+          </div>
+        </div>
+      )}
+    </div>
+  );
+};

@@ -1,0 +1,10 @@
+name = "mojibake_proofs"
+version = "0.1.0"
+defaultTargets = ["MojibakeProofs", "mojibake_verify"]
+
+[[lean_lib]]
+name = "MojibakeProofs"
+
+[[lean_exe]]
+name = "mojibake_verify"
+root = "Main"

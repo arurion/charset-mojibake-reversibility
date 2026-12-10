@@ -1,0 +1,25 @@
+import MojibakeProofs
+
+#print axioms Mojibake.sbcs_cond1_lift
+#print axioms Mojibake.universal_cond1_lift
+#print axioms Mojibake.BidirectionalGroups.iso1_iso2_bidir
+#print axioms Mojibake.BidirectionalGroups.iso1_iso15_bidir
+#print axioms Mojibake.BidirectionalGroups.mac_koi8r_bidir
+#print axioms Mojibake.BidirectionalGroups.cp037_cp500_bidir
+#print axioms Mojibake.BidirectionalGroups.cp037_ibm1047_bidir
+#print axioms Mojibake.OneWaySafe.ascii_valid_utf8
+#print axioms Mojibake.OneWaySafe.ascii_to_cp1252MS_cond1
+#print axioms Mojibake.OneWaySafe.utf8_to_macRoman_cond1
+#print axioms Mojibake.OneWaySafe.utf8_to_macRoman_nonC0_graphic
+#print axioms Mojibake.OneWaySafe.macRoman_to_utf8_fails
+#print axioms Mojibake.OneWaySafe.eucCN_to_cp1252MS_cond1
+#print axioms Mojibake.OneWaySafe.cp1252MS_to_eucCN_fails
+#print axioms Mojibake.OneWaySafe.iso1_to_viscii_cond2
+#print axioms Mojibake.FailureCounterexamples.utf16le_to_utf16be_fails
+#print axioms Mojibake.FailureCounterexamples.utf16be_to_utf16le_fails
+#print axioms Mojibake.FailureCounterexamples.iso1_to_cp1252MS_fails
+#print axioms Mojibake.FailureCounterexamples.utf8_to_cp1252MS_fails
+#print axioms Mojibake.FailureCounterexamples.viscii_to_iso1_violates_cond2
+#print axioms Mojibake.FailureCounterexamples.gsm0338_to_iso1_violates_cond2
+#print axioms Mojibake.FailureCounterexamples.cp1252MS_to_iso1_violates_cond2
+#print axioms Mojibake.FailureCounterexamples.self_roundtrip_defect_exists

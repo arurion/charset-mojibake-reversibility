@@ -1,0 +1,51 @@
+=== Lean Toolchain ===
+Lean (version 4.16.0, x86_64-unknown-linux-gnu, commit 128a1e6b0a82, Release)
+
+=== Lake Full Build ===
+✔ [5/19] Built MojibakeProofs.Model:c.o
+✔ [6/19] Built MojibakeProofs.Universal:c.o
+✔ [9/19] Built MojibakeProofs.BidirectionalGroups:c.o
+✔ [11/19] Built MojibakeProofs.OneWaySafe:c.o
+✔ [12/19] Built MojibakeProofs.FailureCounterexamples:c.o
+✔ [13/19] Built MojibakeProofs
+✔ [15/19] Built MojibakeProofs:c.o
+✔ [16/19] Built Main
+✔ [17/19] Built Main:c.o
+✔ [18/19] Built MojibakeProofs.Tables:c.o
+✔ [19/19] Built mojibake_verify
+Build completed successfully.
+
+=== Executable Verification Output ===
+=== Mojibake Formal Proof Verification (Lean 4.16.0) ===
+1. Bidirectional C0+C1 Exact Cluster: ISO-8859-1 <-> ISO-8859-2 <-> ISO-8859-15 : VERIFIED (Cond 1+2+3)
+2. Bidirectional C0+C1-Graphic Cluster: MacRoman <-> KOI8-R : VERIFIED (Cond 1+2+3)
+3. Bidirectional EBCDIC Cluster: IBM-037 <-> IBM-500 <-> IBM-1047 : VERIFIED (Cond 1+2+3)
+4. One-Way UTF-8 -> MacRoman ('日本語' UTF-8 bytes accepted=true, MacRoman resave matches=true) : VERIFIED (Cond 1+2, reverse fails at [0x80])
+5. One-Way EUC-CN -> Windows-1252 ('中文' EUC-CN bytes accepted=true, CP1252 resave matches=true) : VERIFIED (Cond 1+2, reverse fails at [0x80])
+6. Asymmetric Cond 2: ISO-8859-1 -> VISCII (Cond 1+2) vs VISCII -> ISO-8859-1 (Cond 1 only, 0x02 hijack) : VERIFIED
+7. Failure Counterexamples (UTF-16LE/BE [0xD8,0x00], CP1252 hole [0x81], VISCII 0x02, GSM0338 0x00, CP1252 0x80, ManyToOne 0xE1) : VERIFIED
+
+=== Axiom Audit (#print axioms) ===
+'Mojibake.sbcs_cond1_lift' depends on axioms: [propext]
+'Mojibake.universal_cond1_lift' depends on axioms: [propext]
+'Mojibake.BidirectionalGroups.iso1_iso2_bidir' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mojibake.BidirectionalGroups.iso1_iso15_bidir' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mojibake.BidirectionalGroups.mac_koi8r_bidir' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mojibake.BidirectionalGroups.cp037_cp500_bidir' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mojibake.BidirectionalGroups.cp037_ibm1047_bidir' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mojibake.OneWaySafe.ascii_valid_utf8' depends on axioms: [propext]
+'Mojibake.OneWaySafe.ascii_to_cp1252MS_cond1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mojibake.OneWaySafe.utf8_to_macRoman_cond1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mojibake.OneWaySafe.utf8_to_macRoman_nonC0_graphic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mojibake.OneWaySafe.macRoman_to_utf8_fails' depends on axioms: [propext]
+'Mojibake.OneWaySafe.eucCN_to_cp1252MS_cond1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mojibake.OneWaySafe.cp1252MS_to_eucCN_fails' depends on axioms: [propext]
+'Mojibake.OneWaySafe.iso1_to_viscii_cond2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mojibake.FailureCounterexamples.utf16le_to_utf16be_fails' depends on axioms: [propext]
+'Mojibake.FailureCounterexamples.utf16be_to_utf16le_fails' depends on axioms: [propext]
+'Mojibake.FailureCounterexamples.iso1_to_cp1252MS_fails' depends on axioms: [propext]
+'Mojibake.FailureCounterexamples.utf8_to_cp1252MS_fails' depends on axioms: [propext]
+'Mojibake.FailureCounterexamples.viscii_to_iso1_violates_cond2' depends on axioms: [propext]
+'Mojibake.FailureCounterexamples.gsm0338_to_iso1_violates_cond2' depends on axioms: [propext]
+'Mojibake.FailureCounterexamples.cp1252MS_to_iso1_violates_cond2' depends on axioms: [propext]
+'Mojibake.FailureCounterexamples.self_roundtrip_defect_exists' depends on axioms: [propext]

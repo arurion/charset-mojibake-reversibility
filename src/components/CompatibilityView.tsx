@@ -1,0 +1,543 @@
+import React, { useMemo, useState } from 'react';
+import { ArrowLeftRight, ArrowRight, Layers, Search, ShieldCheck } from 'lucide-react';
+import type { CanonicalCharset, ExplorerBundle } from '../types/charset';
+import { cpDisplay, isControlCp, controlName } from '../lib/mojibakeEngine';
+
+interface CompatibilityViewProps {
+  bundle: ExplorerBundle;
+  initialCharsetId?: string;
+  onSimulatePair: (aId: string, bId: string) => void;
+}
+
+const PRESETS = [
+  { label: 'UTF-8', id: 'std:utf-8' },
+  { label: 'US-ASCII', id: 'std:us-ascii' },
+  { label: 'ISO-8859-1', id: 'std:iso-8859-1' },
+  { label: 'Windows-1252 (MS)', id: 'unicode:VENDORS/MICSFT/WINDOWS/CP1252' },
+  { label: 'MacRoman', id: 'whatwg:macintosh' },
+  { label: 'KOI8-R', id: 'whatwg:koi8-r' },
+  { label: 'Shift_JIS (CP932)', id: 'unicode:VENDORS/MICSFT/WINDOWS/CP932' },
+  { label: 'EUC-JP', id: 'glibc:EUC-JP' },
+  { label: 'ISO-2022-JP', id: 'std:iso-2022-jp' },
+  { label: 'VISCII', id: 'ucm:glibc-VISCII-2.3.3' },
+  { label: 'GSM 03.38', id: 'unicode:ETSI/GSM0338' },
+  { label: 'IBM-037 (EBCDIC)', id: 'unicode:VENDORS/MICSFT/EBCDIC/CP037' },
+];
+
+function levelBadge(lv: number) {
+  if (lv === 3) return { text: '[L3] 制御含め完全一致', cls: 'text-emerald-700 bg-emerald-50 border-emerald-200' };
+  if (lv === 2) return { text: '[L2] 条件1+2安全', cls: 'text-sky-700 bg-sky-50 border-sky-200' };
+  if (lv === 1) return { text: '[L1] 条件1可逆のみ', cls: 'text-amber-700 bg-amber-50 border-amber-200' };
+  return { text: '[L0] 欠損・破綻', cls: 'text-rose-700 bg-rose-50 border-rose-200' };
+}
+
+export const CompatibilityView: React.FC<CompatibilityViewProps> = ({
+  bundle,
+  initialCharsetId,
+  onSimulatePair,
+}) => {
+  const { charsets, matrix_rows, bidir_clusters, mbcs_pair_reasons } = bundle;
+
+  const idToIdx = useMemo(() => {
+    const m = new Map<string, number>();
+    charsets.forEach((c, i) => m.set(c.id, i));
+    return m;
+  }, [charsets]);
+
+  const [subTab, setSubTab] = useState<'lookup' | 'cliques'>('lookup');
+  const [selectedId, setSelectedId] = useState<string>(() =>
+    initialCharsetId && idToIdx.has(initialCharsetId)
+      ? initialCharsetId
+      : idToIdx.has('std:iso-8859-1')
+        ? 'std:iso-8859-1'
+        : charsets[0]?.id ?? ''
+  );
+  const [charsetSearch, setCharsetSearch] = useState('');
+  const [partnerQuery, setPartnerQuery] = useState('');
+  const [filterMode, setFilterMode] = useState<'ALL_SAFE' | 'BIDIR' | 'ONEWAY_OUT' | 'ONEWAY_IN' | 'BROKEN'>('ALL_SAFE');
+  const [inspectedPartnerIdx, setInspectedPartnerIdx] = useState<number | null>(null);
+
+  const [cliqueLevel, setCliqueLevel] = useState<'level3' | 'level2' | 'level1'>('level3');
+  const [cliqueSearch, setCliqueSearch] = useState('');
+
+  const idxA = idToIdx.get(selectedId) ?? 0;
+  const charsetA = charsets[idxA];
+
+  const matchingSelectors = useMemo(() => {
+    const q = charsetSearch.trim().toLowerCase();
+    if (!q) return charsets.slice(0, 80);
+    return charsets
+      .filter(
+        (c) =>
+          c.name.toLowerCase().includes(q) ||
+          c.id.toLowerCase().includes(q) ||
+          c.aliases.some((a) => a.name.toLowerCase().includes(q))
+      )
+      .slice(0, 80);
+  }, [charsets, charsetSearch]);
+
+  const partnerStats = useMemo(() => {
+    const rowA = matrix_rows[idxA] ?? '';
+    let bidir3 = 0;
+    let bidir2 = 0;
+    let bidir1 = 0;
+    let oneWayOut = 0;
+    let oneWayIn = 0;
+    let broken = 0;
+    const rows: Array<{
+      idx: number;
+      charset: CanonicalCharset;
+      ab: number;
+      ba: number;
+      kind: 'BIDIR' | 'ONEWAY_OUT' | 'ONEWAY_IN' | 'BROKEN';
+    }> = [];
+
+    for (let j = 0; j < charsets.length; j++) {
+      if (j === idxA) continue;
+      const ab = rowA.charCodeAt(j) - 48;
+      const ba = (matrix_rows[j]?.charCodeAt(idxA) ?? 48) - 48;
+      let kind: 'BIDIR' | 'ONEWAY_OUT' | 'ONEWAY_IN' | 'BROKEN' = 'BROKEN';
+      if (ab > 0 && ba > 0) {
+        kind = 'BIDIR';
+        const minLv = Math.min(ab, ba);
+        if (minLv === 3) bidir3++;
+        else if (minLv === 2) bidir2++;
+        else bidir1++;
+      } else if (ab > 0 && ba === 0) {
+        kind = 'ONEWAY_OUT';
+        oneWayOut++;
+      } else if (ab === 0 && ba > 0) {
+        kind = 'ONEWAY_IN';
+        oneWayIn++;
+      } else {
+        broken++;
+      }
+      rows.push({ idx: j, charset: charsets[j], ab, ba, kind });
+    }
+    return { bidir3, bidir2, bidir1, oneWayOut, oneWayIn, broken, rows };
+  }, [charsets, matrix_rows, idxA]);
+
+  const filteredPartners = useMemo(() => {
+    const q = partnerQuery.trim().toLowerCase();
+    return partnerStats.rows
+      .filter((r) => {
+        if (filterMode === 'ALL_SAFE' && r.ab === 0 && r.ba === 0) return false;
+        if (filterMode === 'BIDIR' && r.kind !== 'BIDIR') return false;
+        if (filterMode === 'ONEWAY_OUT' && r.kind !== 'ONEWAY_OUT') return false;
+        if (filterMode === 'ONEWAY_IN' && r.kind !== 'ONEWAY_IN') return false;
+        if (filterMode === 'BROKEN' && r.kind !== 'BROKEN') return false;
+        if (q) {
+          return (
+            r.charset.name.toLowerCase().includes(q) ||
+            r.charset.id.toLowerCase().includes(q) ||
+            r.charset.aliases.some((a) => a.name.toLowerCase().includes(q))
+          );
+        }
+        return true;
+      })
+      .sort((x, y) => Math.min(y.ab, y.ba) - Math.min(x.ab, x.ba) || y.ab - x.ab);
+  }, [partnerStats.rows, filterMode, partnerQuery]);
+
+  const pairComparisonDetail = useMemo(() => {
+    if (inspectedPartnerIdx === null) return null;
+    const charsetB = charsets[inspectedPartnerIdx];
+    if (!charsetB) return null;
+    const ab = (matrix_rows[idxA]?.charCodeAt(inspectedPartnerIdx) ?? 48) - 48;
+    const ba = (matrix_rows[inspectedPartnerIdx]?.charCodeAt(idxA) ?? 48) - 48;
+
+    const reasonAB = mbcs_pair_reasons[`${idxA}:${inspectedPartnerIdx}`];
+    const reasonBA = mbcs_pair_reasons[`${inspectedPartnerIdx}:${idxA}`];
+
+    // If both have 256-byte SBCS slots, compute exact diffs!
+    const byteFindings: Array<{ byte: number; aCp: number; bCp: number; issue: string }> = [];
+    if (charsetA.slots && charsetB.slots) {
+      // Build reverse map for B
+      const bEncCounts = new Map<number, number>();
+      for (let i = 0; i < 256; i++) {
+        const u = charsetB.slots[i];
+        if (u >= 0) bEncCounts.set(u, (bEncCounts.get(u) ?? 0) + 1);
+      }
+      for (let b = 0; b < 256; b++) {
+        const aCp = charsetA.slots[b];
+        const bCp = charsetB.slots[b];
+        const bFlag = charsetB.slot_flags?.[b] ?? 0;
+        if (aCp < 0) continue;
+        if (bCp < 0) {
+          byteFindings.push({ byte: b, aCp, bCp, issue: 'B未定義穴(デコードエラー)' });
+        } else if (bFlag === 1 || bFlag === 3 || (bEncCounts.get(bCp) ?? 0) > 1) {
+          byteFindings.push({ byte: b, aCp, bCp, issue: 'B多対一/フォールバック合流' });
+        } else if (!isControlCp(aCp) && isControlCp(bCp)) {
+          byteFindings.push({ byte: b, aCp, bCp, issue: `非制御→制御文字(${controlName(bCp)})` });
+        } else if (isControlCp(aCp) !== isControlCp(bCp) || (isControlCp(aCp) && aCp !== bCp)) {
+          byteFindings.push({ byte: b, aCp, bCp, issue: '制御文字の位置・意味不一致' });
+        }
+      }
+    }
+
+    return { charsetB, ab, ba, reasonAB, reasonBA, byteFindings };
+  }, [inspectedPartnerIdx, charsets, matrix_rows, idxA, charsetA, mbcs_pair_reasons]);
+
+  const activeCliques = useMemo(() => {
+    const list = bidir_clusters[cliqueLevel] ?? [];
+    const q = cliqueSearch.trim().toLowerCase();
+    if (!q) return list;
+    return list.filter((grp) => grp.some((id) => id.toLowerCase().includes(q)));
+  }, [bidir_clusters, cliqueLevel, cliqueSearch]);
+
+  return (
+    <div className="space-y-5">
+      {/* Sub-navigation */}
+      <div className="flex flex-wrap items-center justify-between gap-3 bg-white border border-slate-200 rounded p-3">
+        <div className="flex items-center gap-2">
+          <button
+            type="button"
+            onClick={() => setSubTab('lookup')}
+            className={`px-3 py-1.5 text-sm font-medium rounded border whitespace-nowrap ${
+              subTab === 'lookup'
+                ? 'bg-sky-700 text-white border-sky-700'
+                : 'bg-white text-slate-700 border-slate-200 hover:bg-slate-50'
+            }`}
+          >
+            ペア相性チェッカー (A → B)
+          </button>
+          <button
+            type="button"
+            onClick={() => setSubTab('cliques')}
+            className={`px-3 py-1.5 text-sm font-medium rounded border whitespace-nowrap ${
+              subTab === 'cliques'
+                ? 'bg-sky-700 text-white border-sky-700'
+                : 'bg-white text-slate-700 border-slate-200 hover:bg-slate-50'
+            }`}
+          >
+            完全双方向同値クラスタ ({bidir_clusters.level3.length} / {bidir_clusters.level2.length} / {bidir_clusters.level1.length})
+          </button>
+        </div>
+        <div className="text-xs text-slate-500 font-mono">
+          判定基準: L3(制御一致) · L2(制御汚染なし) · L1(可逆のみ) · L0(欠損)
+        </div>
+      </div>
+
+      {subTab === 'lookup' ? (
+        <div className="space-y-4">
+          {/* Charset A Selector + Quick Presets */}
+          <div className="bg-white border border-slate-200 rounded p-4 space-y-3">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <div className="text-xs font-medium text-slate-500 uppercase tracking-wider">検証元文字コード A</div>
+                <div className="text-lg font-semibold text-slate-900">
+                  {charsetA.name} <span className="text-xs font-mono text-slate-500">({charsetA.id})</span>
+                </div>
+              </div>
+              <div className="text-xs font-mono text-slate-600 tabular-nums">
+                {charsetA.source} · {charsetA.model_type} · 定義 {charsetA.defined_count} · 穴 {charsetA.hole_count}
+              </div>
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+              <div className="relative">
+                <Search className="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
+                <input
+                  type="text"
+                  value={charsetSearch}
+                  onChange={(e) => setCharsetSearch(e.target.value)}
+                  placeholder="Aの候補を絞り込む..."
+                  className="w-full pl-9 pr-3 py-2 text-sm border border-slate-300 rounded focus:outline-none focus:border-sky-600"
+                />
+              </div>
+              <select
+                value={selectedId}
+                onChange={(e) => {
+                  setSelectedId(e.target.value);
+                  setInspectedPartnerIdx(null);
+                }}
+                className="px-3 py-2 text-sm border border-slate-300 rounded bg-white text-slate-900 font-mono focus:outline-none focus:border-sky-600"
+              >
+                {matchingSelectors.map((c) => (
+                  <option key={c.id} value={c.id}>
+                    {c.name} [{c.id}]
+                  </option>
+                ))}
+              </select>
+            </div>
+
+            <div className="flex flex-wrap items-center gap-1.5 pt-1">
+              <span className="text-xs text-slate-500 mr-1">主要プリセット:</span>
+              {PRESETS.filter((p) => idToIdx.has(p.id)).map((p) => (
+                <button
+                  key={p.id}
+                  type="button"
+                  onClick={() => {
+                    setSelectedId(p.id);
+                    setInspectedPartnerIdx(null);
+                  }}
+                  className={`px-2 py-1 text-xs font-mono rounded border whitespace-nowrap ${
+                    selectedId === p.id
+                      ? 'bg-sky-700 text-white border-sky-700'
+                      : 'bg-slate-50 text-slate-700 border-slate-200 hover:bg-slate-100'
+                  }`}
+                >
+                  {p.label}
+                </button>
+              ))}
+            </div>
+          </div>
+
+          {/* Partner Breakdown KPI */}
+          <div className="grid grid-cols-2 sm:grid-cols-5 gap-3">
+            <div className="bg-white border border-slate-200 rounded p-3">
+              <div className="text-[11px] text-slate-500">双方向 L3 (完全安全)</div>
+              <div className="text-xl font-semibold text-emerald-700 font-mono tabular-nums">
+                {partnerStats.bidir3}
+              </div>
+            </div>
+            <div className="bg-white border border-slate-200 rounded p-3">
+              <div className="text-[11px] text-slate-500">双方向 L2+L1</div>
+              <div className="text-xl font-semibold text-sky-700 font-mono tabular-nums">
+                {partnerStats.bidir2 + partnerStats.bidir1}
+              </div>
+            </div>
+            <div className="bg-white border border-slate-200 rounded p-3">
+              <div className="text-[11px] text-slate-500">片方向のみ安全 (A→B)</div>
+              <div className="text-xl font-semibold text-amber-700 font-mono tabular-nums">
+                {partnerStats.oneWayOut}
+              </div>
+            </div>
+            <div className="bg-white border border-slate-200 rounded p-3">
+              <div className="text-[11px] text-slate-500">逆片方向 (B→A安全)</div>
+              <div className="text-xl font-semibold text-slate-800 font-mono tabular-nums">
+                {partnerStats.oneWayIn}
+              </div>
+            </div>
+            <div className="bg-white border border-slate-200 rounded p-3">
+              <div className="text-[11px] text-slate-500">相互破綻 (0/0)</div>
+              <div className="text-xl font-semibold text-rose-700 font-mono tabular-nums">
+                {partnerStats.broken}
+              </div>
+            </div>
+          </div>
+
+          <div className="grid grid-cols-1 lg:grid-cols-3 gap-4 items-start">
+            {/* Partner List */}
+            <div className="lg:col-span-2 bg-white border border-slate-200 rounded overflow-hidden">
+              <div className="p-3 bg-slate-50 border-b border-slate-200 flex flex-wrap items-center justify-between gap-2">
+                <div className="flex flex-wrap gap-1.5">
+                  {[
+                    { k: 'ALL_SAFE', label: '安全ペアすべて' },
+                    { k: 'BIDIR', label: '双方向のみ' },
+                    { k: 'ONEWAY_OUT', label: '片方向 (A→B安全)' },
+                    { k: 'ONEWAY_IN', label: '片方向 (B→A安全)' },
+                    { k: 'BROKEN', label: '破綻ペア' },
+                  ].map((m) => (
+                    <button
+                      key={m.k}
+                      type="button"
+                      onClick={() => setFilterMode(m.k as typeof filterMode)}
+                      className={`px-2.5 py-1 text-xs font-medium rounded border whitespace-nowrap ${
+                        filterMode === m.k
+                          ? 'bg-sky-700 text-white border-sky-700'
+                          : 'bg-white text-slate-700 border-slate-200 hover:bg-slate-100'
+                      }`}
+                    >
+                      {m.label}
+                    </button>
+                  ))}
+                </div>
+                <input
+                  type="text"
+                  value={partnerQuery}
+                  onChange={(e) => setPartnerQuery(e.target.value)}
+                  placeholder="相手 B を検索..."
+                  className="px-2.5 py-1 text-xs border border-slate-300 rounded bg-white w-48 focus:outline-none focus:border-sky-600"
+                />
+              </div>
+
+              <div className="max-h-[520px] overflow-y-auto divide-y divide-slate-100">
+                {filteredPartners.slice(0, 150).map((row) => {
+                  const abBadge = levelBadge(row.ab);
+                  const baBadge = levelBadge(row.ba);
+                  const active = inspectedPartnerIdx === row.idx;
+                  return (
+                    <div
+                      key={row.charset.id}
+                      onClick={() => setInspectedPartnerIdx(row.idx)}
+                      className={`px-3.5 py-2.5 cursor-pointer flex flex-wrap items-center justify-between gap-2 text-xs transition-colors ${
+                        active ? 'bg-sky-50' : 'hover:bg-slate-50'
+                      }`}
+                    >
+                      <div className="min-w-0">
+                        <div className="font-medium text-slate-900 truncate">{row.charset.name}</div>
+                        <div className="font-mono text-slate-500 text-[11px] truncate">
+                          {row.charset.id} · {row.charset.model_type}
+                        </div>
+                      </div>
+                      <div className="flex items-center gap-2 font-mono shrink-0">
+                        <span className={`px-2 py-0.5 rounded border text-[11px] ${abBadge.cls}`}>
+                          A→B: L{row.ab}
+                        </span>
+                        <span className={`px-2 py-0.5 rounded border text-[11px] ${baBadge.cls}`}>
+                          B→A: L{row.ba}
+                        </span>
+                      </div>
+                    </div>
+                  );
+                })}
+                {filteredPartners.length === 0 && (
+                  <div className="p-8 text-center text-sm text-slate-500">該当するペアがありません。</div>
+                )}
+              </div>
+            </div>
+
+            {/* Pair Deep-Compare Panel */}
+            <div className="bg-white border border-slate-200 rounded p-4 space-y-4">
+              <div className="text-xs font-semibold uppercase tracking-wider text-slate-600">
+                ペア詳細検証パネル
+              </div>
+              {pairComparisonDetail ? (
+                <div className="space-y-3 text-xs">
+                  <div>
+                    <div className="font-semibold text-sm text-slate-900">
+                      {charsetA.name} ⇄ {pairComparisonDetail.charsetB.name}
+                    </div>
+                    <div className="font-mono text-slate-500 mt-0.5">
+                      {pairComparisonDetail.charsetB.id}
+                    </div>
+                  </div>
+
+                  <div className="space-y-1.5 border border-slate-200 rounded p-2.5 bg-slate-50">
+                    <div className="flex items-center justify-between">
+                      <span className="font-mono text-slate-600 inline-flex items-center gap-1">
+                        <ArrowRight className="w-3.5 h-3.5" /> A → B (誤解釈・保存)
+                      </span>
+                      <span className={`px-2 py-0.5 rounded border font-mono ${levelBadge(pairComparisonDetail.ab).cls}`}>
+                        {levelBadge(pairComparisonDetail.ab).text}
+                      </span>
+                    </div>
+                    {pairComparisonDetail.reasonAB && (
+                      <div className="text-slate-700 font-mono text-[11px]">
+                        理由: {pairComparisonDetail.reasonAB[1]} — {pairComparisonDetail.reasonAB[2]}
+                      </div>
+                    )}
+                    <div className="flex items-center justify-between pt-1.5 border-t border-slate-200">
+                      <span className="font-mono text-slate-600 inline-flex items-center gap-1">
+                        <ArrowLeftRight className="w-3.5 h-3.5" /> B → A (逆方向)
+                      </span>
+                      <span className={`px-2 py-0.5 rounded border font-mono ${levelBadge(pairComparisonDetail.ba).cls}`}>
+                        {levelBadge(pairComparisonDetail.ba).text}
+                      </span>
+                    </div>
+                    {pairComparisonDetail.reasonBA && (
+                      <div className="text-slate-700 font-mono text-[11px]">
+                        理由: {pairComparisonDetail.reasonBA[1]} — {pairComparisonDetail.reasonBA[2]}
+                      </div>
+                    )}
+                  </div>
+
+                  <button
+                    type="button"
+                    onClick={() => onSimulatePair(charsetA.id, pairComparisonDetail.charsetB.id)}
+                    className="w-full py-2 px-3 bg-sky-700 hover:bg-sky-800 text-white font-medium rounded text-xs transition-colors"
+                  >
+                    このペア (A → B) を文字化け実験室で試す
+                  </button>
+
+                  {charsetA.slots && pairComparisonDetail.charsetB.slots && (
+                    <div>
+                      <div className="font-semibold text-slate-700 mb-1.5">
+                        A → B バイト差分・衝突箇所 ({pairComparisonDetail.byteFindings.length}件)
+                      </div>
+                      {pairComparisonDetail.byteFindings.length === 0 ? (
+                        <div className="p-2.5 bg-emerald-50 border border-emerald-200 rounded text-emerald-800 inline-flex items-center gap-1.5 w-full">
+                          <ShieldCheck className="w-4 h-4 shrink-0" /> 256バイト全領域で欠損・制御汚染なし
+                        </div>
+                      ) : (
+                        <div className="max-h-64 overflow-y-auto border border-slate-200 rounded divide-y divide-slate-100 font-mono text-[11px]">
+                          {pairComparisonDetail.byteFindings.slice(0, 80).map((f) => (
+                            <div key={f.byte} className="px-2.5 py-1.5 flex items-center justify-between gap-2">
+                              <span className="font-semibold text-slate-900">
+                                0x{f.byte.toString(16).toUpperCase().padStart(2, '0')} ({cpDisplay(f.aCp)})
+                              </span>
+                              <span className="text-slate-600 truncate" title={f.issue}>
+                                → {f.bCp >= 0 ? cpDisplay(f.bCp) : '⊥'} · {f.issue}
+                              </span>
+                            </div>
+                          ))}
+                        </div>
+                      )}
+                    </div>
+                  )}
+                </div>
+              ) : (
+                <div className="py-12 text-center text-xs text-slate-500">
+                  左の一覧から相手文字コード B をクリックすると、具体的な欠損バイト位置や制御文字衝突の内訳を表示します。
+                </div>
+              )}
+            </div>
+          </div>
+        </div>
+      ) : (
+        /* Bidirectional Cliques Tab */
+        <div className="space-y-4">
+          <div className="bg-white border border-slate-200 rounded p-4 flex flex-wrap items-center justify-between gap-3">
+            <div className="flex flex-wrap gap-2">
+              {[
+                { key: 'level3', label: `Level 3: 制御文字まで完全一致 (${bidir_clusters.level3.length}組)` },
+                { key: 'level2', label: `Level 2: 非制御の制御化なし (${bidir_clusters.level2.length}組)` },
+                { key: 'level1', label: `Level 1: データ可逆のみ (${bidir_clusters.level1.length}組)` },
+              ].map((t) => (
+                <button
+                  key={t.key}
+                  type="button"
+                  onClick={() => setCliqueLevel(t.key as typeof cliqueLevel)}
+                  className={`px-3 py-1.5 text-xs font-medium rounded border whitespace-nowrap ${
+                    cliqueLevel === t.key
+                      ? 'bg-sky-700 text-white border-sky-700'
+                      : 'bg-slate-50 text-slate-700 border-slate-200 hover:bg-slate-100'
+                  }`}
+                >
+                  {t.label}
+                </button>
+              ))}
+            </div>
+            <input
+              type="text"
+              value={cliqueSearch}
+              onChange={(e) => setCliqueSearch(e.target.value)}
+              placeholder="クラスタ内ID検索 (例: iso-8859, macintosh, koi8, ibm)..."
+              className="px-3 py-1.5 text-xs border border-slate-300 rounded w-64 focus:outline-none focus:border-sky-600"
+            />
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+            {activeCliques.slice(0, 60).map((group, idx) => (
+              <div key={idx} className="bg-white border border-slate-200 rounded p-3.5 space-y-2">
+                <div className="flex items-center justify-between">
+                  <span className="text-xs font-semibold text-slate-700 inline-flex items-center gap-1.5">
+                    <Layers className="w-3.5 h-3.5 text-sky-700" /> 完全クリーク #{idx + 1}
+                  </span>
+                  <span className="text-xs font-mono text-slate-500 tabular-nums">
+                    サイズ {group.length} ({group.length * (group.length - 1)} 有向ペア安全)
+                  </span>
+                </div>
+                <div className="flex flex-wrap gap-1.5 max-h-40 overflow-y-auto pt-1">
+                  {group.map((cid) => (
+                    <button
+                      key={cid}
+                      type="button"
+                      onClick={() => {
+                        setSelectedId(cid);
+                        setSubTab('lookup');
+                      }}
+                      className="px-2 py-0.5 text-[11px] font-mono bg-slate-50 hover:bg-sky-50 border border-slate-200 hover:border-sky-300 rounded text-slate-800"
+                    >
+                      {cid}
+                    </button>
+                  ))}
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      )}
+    </div>
+  );
+};

@@ -1,0 +1,43 @@
+{
+  "raw_total": 1824,
+  "canonical_total": 1189,
+  "decode_distinct_total": 960,
+  "exact_merged_groups": 251,
+  "source_counts": {
+    "ariblib": 1,
+    "glibc": 226,
+    "icu-data": 1050,
+    "jef4j": 14,
+    "js-codepage": 145,
+    "libiconv": 112,
+    "python-encodings": 71,
+    "standard-algorithmic": 22,
+    "unicode-emoji-sources": 3,
+    "unicode-mappings": 150,
+    "whatwg": 28,
+    "x0213.org": 2
+  },
+  "model_counts": {
+    "EBCDIC_DBCS": 6,
+    "EBCDIC_SBCS": 224,
+    "EBCDIC_STATEFUL": 34,
+    "ISO2022_ARIB": 1,
+    "MBCS": 270,
+    "SBCS_7BIT": 94,
+    "SBCS_8BIT": 540,
+    "STATEFUL_7BIT": 13,
+    "UTF": 7
+  },
+  "pair_counts_directed": {
+    "0": 884064,
+    "1": 253951,
+    "2": 169584,
+    "3": 104933
+  },
+  "one_way_count": 385962,
+  "bidir_cliques": {
+    "level1": 108,
+    "level2": 120,
+    "level3": 109
+  }
+}

@@ -1,0 +1,385 @@
+import React, { useMemo, useState } from 'react';
+import { ArrowRight, CheckCircle2, RotateCcw, ShieldAlert, XCircle } from 'lucide-react';
+import type { CanonicalCharset, CjkTablesMap } from '../types/charset';
+import { formatHex, resolveDriver, runMojibakeSimulation, controlName } from '../lib/mojibakeEngine';
+
+interface SimulatorViewProps {
+  charsets: CanonicalCharset[];
+  cjkTables: CjkTablesMap | null;
+  initialAId?: string;
+  initialBId?: string;
+}
+
+interface SimPreset {
+  label: string;
+  text: string;
+  aId: string;
+  bId: string;
+  note: string;
+}
+
+const SIM_PRESETS: SimPreset[] = [
+  {
+    label: 'UTF-8 → MacRoman [片方向安全・復元可]',
+    text: '日本語の文字化け復元テスト Café € 100%',
+    aId: 'std:utf-8',
+    bId: 'whatwg:macintosh',
+    note: 'MacRomanは256バイト全単射かつ0x80..0xFFが全て図形文字のため、UTF-8の全バイト列が無欠損通過',
+  },
+  {
+    label: 'UTF-8 → CP1252(MS) [U+0081穴欠損]',
+    text: 'Control\u0081Text 日本語',
+    aId: 'std:utf-8',
+    bId: 'unicode:VENDORS/MICSFT/WINDOWS/CP1252',
+    note: 'Windows-1252厳格版は0x81, 0x8D, 0x8F, 0x90, 0x9Dが未定義穴のためU+0081(0xC2 0x81)等で欠損',
+  },
+  {
+    label: 'ISO-8859-1 ↔ ISO-8859-2 [L3完全一致]',
+    text: 'Café naïve résumé £100 ©2026',
+    aId: 'std:iso-8859-1',
+    bId: 'whatwg:iso-8859-2',
+    note: 'C0/C1制御位置・意味が完全一致し、256バイト全単射のため100%無欠損復元可能',
+  },
+  {
+    label: 'Shift_JIS(CP932) → ISO-8859-1 [C1汚染]',
+    text: '文字化け検証テスト 2026年',
+    aId: 'unicode:VENDORS/MICSFT/WINDOWS/CP932',
+    bId: 'std:iso-8859-1',
+    note: 'CP932第1バイト(0x81..0x9F)がISO-8859-1のC1制御文字領域と衝突（L1可逆だがL2違反）',
+  },
+  {
+    label: 'EUC-JP → CP1252(MS) [5穴回避]',
+    text: '漢字とひらがな EUC-JP 試験',
+    aId: 'glibc:EUC-JP',
+    bId: 'unicode:VENDORS/MICSFT/WINDOWS/CP1252',
+    note: 'JIS X 0208のEUC-JPバイト(0xA1..0xFE)は0x80..0x9Fの5穴を避けるため全文字無欠損通過',
+  },
+  {
+    label: 'VISCII → ISO-8859-1 [C0乗っ取り]',
+    text: 'Tiếng Việt Ẳ',
+    aId: 'ucm:glibc-VISCII-2.3.3',
+    bId: 'std:iso-8859-1',
+    note: 'VISCIIは0x02(Ẳ)など6箇所のC0制御位置を図形文字に割当済み。ISO-8859-1ではSTXに化ける',
+  },
+  {
+    label: 'GSM 03.38 → ISO-8859-1 ["@"がNUL化]',
+    text: 'user@example.com ç',
+    aId: 'unicode:ETSI/GSM0338',
+    bId: 'std:iso-8859-1',
+    note: 'GSM 03.38では"@"が0x00、"ç"が0x09(HT)に割り当てられるためC文字列やCSVを破壊',
+  },
+  {
+    label: 'UTF-16LE → UTF-16BE [孤立サロゲート]',
+    text: 'Ø ABC',
+    aId: 'std:utf-16le',
+    bId: 'std:utf-16be',
+    note: 'UTF-16LEの"Ø"(D8 00)をUTF-16BEで読むと孤立上位サロゲートU+D800となり即座に破綻',
+  },
+  {
+    label: 'IBM-037 ↔ IBM-1047 [EBCDIC L3]',
+    text: 'HELLO MAINFRAME [2026]',
+    aId: 'unicode:VENDORS/MICSFT/EBCDIC/CP037',
+    bId: 'ucm:ibm-1047_P100-1995',
+    note: 'EBCDIC制御体系が完全一致し、括弧類([ ])が入れ替わっても無欠損復元可能',
+  },
+];
+
+export const SimulatorView: React.FC<SimulatorViewProps> = ({
+  charsets,
+  cjkTables,
+  initialAId,
+  initialBId,
+}) => {
+  const supportedCharsets = useMemo(
+    () => charsets.filter((c) => resolveDriver(c) !== 'unsupported'),
+    [charsets]
+  );
+
+  const idSet = useMemo(() => new Set(supportedCharsets.map((c) => c.id)), [supportedCharsets]);
+
+  const [inputText, setInputText] = useState(SIM_PRESETS[0].text);
+  const [aId, setAId] = useState(() =>
+    initialAId && idSet.has(initialAId) ? initialAId : SIM_PRESETS[0].aId
+  );
+  const [bId, setBId] = useState(() =>
+    initialBId && idSet.has(initialBId) ? initialBId : SIM_PRESETS[0].bId
+  );
+  const [filterA, setFilterA] = useState('');
+  const [filterB, setFilterB] = useState('');
+
+  const charsetA = useMemo(
+    () => supportedCharsets.find((c) => c.id === aId) ?? supportedCharsets[0],
+    [supportedCharsets, aId]
+  );
+  const charsetB = useMemo(
+    () => supportedCharsets.find((c) => c.id === bId) ?? supportedCharsets[1] ?? supportedCharsets[0],
+    [supportedCharsets, bId]
+  );
+
+  const optsA = useMemo(() => {
+    const q = filterA.trim().toLowerCase();
+    const list = q
+      ? supportedCharsets.filter((c) => c.name.toLowerCase().includes(q) || c.id.toLowerCase().includes(q))
+      : supportedCharsets;
+    if (charsetA && !list.some((c) => c.id === charsetA.id)) return [charsetA, ...list.slice(0, 79)];
+    return list.slice(0, 80);
+  }, [supportedCharsets, filterA, charsetA]);
+
+  const optsB = useMemo(() => {
+    const q = filterB.trim().toLowerCase();
+    const list = q
+      ? supportedCharsets.filter((c) => c.name.toLowerCase().includes(q) || c.id.toLowerCase().includes(q))
+      : supportedCharsets;
+    if (charsetB && !list.some((c) => c.id === charsetB.id)) return [charsetB, ...list.slice(0, 79)];
+    return list.slice(0, 80);
+  }, [supportedCharsets, filterB, charsetB]);
+
+  const sim = useMemo(() => {
+    if (!charsetA || !charsetB) return null;
+    return runMojibakeSimulation(inputText, charsetA, charsetB, cjkTables);
+  }, [inputText, charsetA, charsetB, cjkTables]);
+
+  const applyPreset = (p: SimPreset) => {
+    setInputText(p.text);
+    if (idSet.has(p.aId)) setAId(p.aId);
+    if (idSet.has(p.bId)) setBId(p.bId);
+  };
+
+  return (
+    <div className="space-y-5">
+      {/* Experiment Presets */}
+      <div className="bg-white border border-slate-200 rounded p-4 space-y-2.5">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <div className="text-xs font-semibold uppercase tracking-wider text-slate-600">
+            代表実験シナリオ (ワンクリック読込)
+          </div>
+          <div className="text-xs text-slate-500 font-mono">
+            実データ変換テーブル稼働中 ({supportedCharsets.length} 規格対応)
+          </div>
+        </div>
+        <div className="flex flex-wrap gap-1.5">
+          {SIM_PRESETS.map((p) => (
+            <button
+              key={p.label}
+              type="button"
+              onClick={() => applyPreset(p)}
+              title={p.note}
+              className={`px-2.5 py-1 text-xs font-medium rounded border transition-colors ${
+                aId === p.aId && bId === p.bId && inputText === p.text
+                  ? 'bg-sky-700 text-white border-sky-700'
+                  : 'bg-slate-50 text-slate-700 border-slate-200 hover:bg-slate-100'
+              }`}
+            >
+              {p.label}
+            </button>
+          ))}
+        </div>
+      </div>
+
+      {/* Controls */}
+      <div className="bg-white border border-slate-200 rounded p-4 space-y-4">
+        <div>
+          <label className="block text-xs font-semibold uppercase tracking-wider text-slate-600 mb-1.5">
+            入力テキスト (元のデータ)
+          </label>
+          <input
+            type="text"
+            value={inputText}
+            onChange={(e) => setInputText(e.target.value)}
+            className="w-full px-3 py-2 text-sm border border-slate-300 rounded font-mono bg-white focus:outline-none focus:border-sky-600"
+            placeholder="検証したい文字列を入力してください..."
+          />
+        </div>
+
+        <div className="grid grid-cols-1 md:grid-cols-11 gap-3 items-end">
+          <div className="md:col-span-5 space-y-1.5">
+            <label className="block text-xs font-semibold text-slate-700">元文字コード A (出力側)</label>
+            <input
+              type="text"
+              value={filterA}
+              onChange={(e) => setFilterA(e.target.value)}
+              placeholder="Aの検索..."
+              className="w-full px-2.5 py-1 text-xs border border-slate-300 rounded focus:outline-none focus:border-sky-600"
+            />
+            <select
+              value={aId}
+              onChange={(e) => setAId(e.target.value)}
+              className="w-full px-2.5 py-2 text-xs font-mono border border-slate-300 rounded bg-white focus:outline-none focus:border-sky-600"
+            >
+              {optsA.map((c) => (
+                <option key={c.id} value={c.id}>
+                  {c.name} [{c.id}]
+                </option>
+              ))}
+            </select>
+          </div>
+
+          <div className="md:col-span-1 flex items-center justify-center pb-1">
+            <button
+              type="button"
+              onClick={() => {
+                setAId(bId);
+                setBId(aId);
+              }}
+              title="A と B を入れ替える"
+              className="p-2 border border-slate-300 rounded hover:bg-slate-100 text-slate-700"
+            >
+              <RotateCcw className="w-4 h-4" />
+            </button>
+          </div>
+
+          <div className="md:col-span-5 space-y-1.5">
+            <label className="block text-xs font-semibold text-slate-700">誤解釈＆上書き保存 B</label>
+            <input
+              type="text"
+              value={filterB}
+              onChange={(e) => setFilterB(e.target.value)}
+              placeholder="Bの検索..."
+              className="w-full px-2.5 py-1 text-xs border border-slate-300 rounded focus:outline-none focus:border-sky-600"
+            />
+            <select
+              value={bId}
+              onChange={(e) => setBId(e.target.value)}
+              className="w-full px-2.5 py-2 text-xs font-mono border border-slate-300 rounded bg-white focus:outline-none focus:border-sky-600"
+            >
+              {optsB.map((c) => (
+                <option key={c.id} value={c.id}>
+                  {c.name} [{c.id}]
+                </option>
+              ))}
+            </select>
+          </div>
+        </div>
+      </div>
+
+      {/* Simulation Pipeline Output */}
+      {sim && (
+        <div className="space-y-4">
+          {/* Verdict Banner */}
+          <div
+            className={`border rounded p-4 flex flex-wrap items-start justify-between gap-3 ${
+              sim.verdictLevel === 3
+                ? 'bg-emerald-50 border-emerald-200 text-emerald-950'
+                : sim.verdictLevel === 2
+                  ? 'bg-sky-50 border-sky-200 text-sky-950'
+                  : sim.verdictLevel === 1
+                    ? 'bg-amber-50 border-amber-200 text-amber-950'
+                    : 'bg-rose-50 border-rose-200 text-rose-950'
+            }`}
+          >
+            <div className="flex items-start gap-2.5">
+              {sim.verdictLevel >= 2 ? (
+                <CheckCircle2 className="w-5 h-5 shrink-0 mt-0.5" />
+              ) : sim.verdictLevel === 1 ? (
+                <ShieldAlert className="w-5 h-5 shrink-0 mt-0.5" />
+              ) : (
+                <XCircle className="w-5 h-5 shrink-0 mt-0.5" />
+              )}
+              <div>
+                <div className="font-semibold text-sm font-mono">{sim.verdictLabel}</div>
+                <div className="text-xs mt-1">{sim.verdictDetail}</div>
+                {sim.unmappedInputChars.length > 0 && (
+                  <div className="text-xs mt-1 font-mono text-amber-800">
+                    注意: 元文字コード A ({charsetA.name}) で表現できない文字はスキップされました: {sim.unmappedInputChars.join(', ')}
+                  </div>
+                )}
+              </div>
+            </div>
+            <div className="text-xs font-mono tabular-nums text-right">
+              <div>元バイト長: {sim.originalBytes.length} B</div>
+              <div>再保存後: {sim.resavedBytes.length} B</div>
+            </div>
+          </div>
+
+          {/* 4-Step Transformation Cards */}
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
+            <div className="bg-white border border-slate-200 rounded p-4 space-y-2">
+              <div className="text-xs font-semibold text-slate-600 uppercase tracking-wider">
+                Step 1 · 元バイト列 x ∈ L_out({charsetA.name})
+              </div>
+              <div className="p-2.5 bg-slate-900 text-slate-100 rounded font-mono text-xs break-all tabular-nums">
+                {sim.originalBytes.length > 0 ? formatHex(sim.originalBytes) : '(空)'}
+              </div>
+            </div>
+
+            <div className="bg-white border border-slate-200 rounded p-4 space-y-2">
+              <div className="text-xs font-semibold text-slate-600 uppercase tracking-wider">
+                Step 2 · 誤解釈テキスト dec_B(x) [文字化け表示]
+              </div>
+              <div className="p-2.5 bg-slate-50 border border-slate-200 rounded font-mono text-sm text-slate-900 break-all min-h-[42px]">
+                {sim.mojibakeText || '(空)'}
+              </div>
+            </div>
+
+            <div className="bg-white border border-slate-200 rounded p-4 space-y-2">
+              <div className="text-xs font-semibold text-slate-600 uppercase tracking-wider">
+                Step 3 · Bで上書き再保存 enc_B(dec_B(x))
+              </div>
+              <div className="p-2.5 bg-slate-900 text-slate-100 rounded font-mono text-xs break-all tabular-nums">
+                {sim.resavedBytes.length > 0 ? formatHex(sim.resavedBytes) : '(空)'}
+              </div>
+            </div>
+
+            <div className="bg-white border border-slate-200 rounded p-4 space-y-2">
+              <div className="text-xs font-semibold text-slate-600 uppercase tracking-wider flex items-center justify-between">
+                <span>Step 4 · Aで逆復元 dec_A(resave_B(x))</span>
+                <span className={`font-mono ${sim.recoveredEqual ? 'text-emerald-700' : 'text-rose-700'}`}>
+                  {sim.recoveredEqual ? '100%復元一致' : '不一致・欠損'}
+                </span>
+              </div>
+              <div className="p-2.5 bg-slate-50 border border-slate-200 rounded font-mono text-sm text-slate-900 break-all min-h-[42px]">
+                {sim.recoveredText || '(空)'}
+              </div>
+            </div>
+          </div>
+
+          {/* Byte-by-byte inspection strip */}
+          <div className="bg-white border border-slate-200 rounded p-4 space-y-3">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <div className="text-xs font-semibold uppercase tracking-wider text-slate-600">
+                バイト単位の透過・汚染トレース ({sim.byteDiffs.length} bytes)
+              </div>
+              {(sim.c0Corruptions.length > 0 || sim.c1Corruptions.length > 0) && (
+                <div className="text-xs font-mono text-amber-800">
+                  制御汚染検出:
+                  {sim.c0Corruptions
+                    .slice(0, 4)
+                    .map((c) => ` [idx=${c.index}: 0x${c.byte.toString(16).toUpperCase()}→${controlName(c.newCp)}]`)
+                    .join('')}
+                  {sim.c1Corruptions
+                    .slice(0, 4)
+                    .map((c) => ` [idx=${c.index}: 0x${c.byte.toString(16).toUpperCase()}→${controlName(c.newCp)}]`)
+                    .join('')}
+                </div>
+              )}
+            </div>
+
+            <div className="flex flex-wrap gap-1.5 font-mono text-xs tabular-nums">
+              {sim.byteDiffs.slice(0, 120).map((d) => {
+                const cls =
+                  d.status === 'match'
+                    ? 'bg-emerald-50 border-emerald-200 text-emerald-900'
+                    : d.status === 'ctrl_corrupt'
+                      ? 'bg-amber-50 border-amber-300 text-amber-900'
+                      : 'bg-rose-50 border-rose-300 text-rose-900';
+                return (
+                  <div key={d.index} className={`border rounded px-2 py-1 ${cls}`} title={d.note}>
+                    <div className="text-[10px] text-slate-500">#{d.index}</div>
+                    <div className="font-semibold inline-flex items-center gap-1">
+                      <span>{d.origByte >= 0 ? d.origByte.toString(16).toUpperCase().padStart(2, '0') : '--'}</span>
+                      <ArrowRight className="w-3 h-3 opacity-60" />
+                      <span>
+                        {d.resavedByte !== null ? d.resavedByte.toString(16).toUpperCase().padStart(2, '0') : '⊥'}
+                      </span>
+                    </div>
+                    <div className="text-[10px] truncate max-w-[110px]">{d.note}</div>
+                  </div>
+                );
+              })}
+            </div>
+          </div>
+        </div>
+      )}
+    </div>
+  );
+};

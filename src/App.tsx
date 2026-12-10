@@ -1,0 +1,233 @@
+import React, { useEffect, useState } from 'react';
+import { Database, ExternalLink, X } from 'lucide-react';
+import type { AnomaliesAndProofsBundle, CjkTablesMap, ExplorerBundle } from './types/charset';
+import { CatalogView } from './components/CatalogView';
+import { CompatibilityView } from './components/CompatibilityView';
+import { SimulatorView } from './components/SimulatorView';
+import { AnomaliesAndLeanView } from './components/AnomaliesAndLeanView';
+
+type TabKey = 'catalog' | 'compatibility' | 'simulator' | 'anomalies';
+
+const REPO_URL = 'https://github.com/arurion/charset-mojibake-reversibility';
+
+export default function App() {
+  const [activeTab, setActiveTab] = useState<TabKey>('catalog');
+  const [bundle, setBundle] = useState<ExplorerBundle | null>(null);
+  const [cjkTables, setCjkTables] = useState<CjkTablesMap | null>(null);
+  const [anomaliesBundle, setAnomaliesBundle] = useState<AnomaliesAndProofsBundle | null>(null);
+  const [loadError, setLoadError] = useState<string | null>(null);
+
+  const [checkCharsetId, setCheckCharsetId] = useState<string | undefined>(undefined);
+  const [simAId, setSimAId] = useState<string | undefined>(undefined);
+  const [simBId, setSimBId] = useState<string | undefined>(undefined);
+  const [showDataModal, setShowDataModal] = useState(false);
+
+  useEffect(() => {
+    let cancelled = false;
+    async function loadAll() {
+      try {
+        const res = await fetch('./data/explorer_bundle.json');
+        if (!res.ok) throw new Error(`explorer_bundle.json HTTP ${res.status}`);
+        const mainData: ExplorerBundle = await res.json();
+        if (!cancelled) setBundle(mainData);
+
+        // Fetch CJK tables & Anomalies+Lean4 in background
+        const [cjkRes, anomRes] = await Promise.all([
+          fetch('./data/simulator_cjk_tables.json'),
+          fetch('./data/anomalies_and_proofs.json'),
+        ]);
+        if (cjkRes.ok && !cancelled) setCjkTables(await cjkRes.json());
+        if (anomRes.ok && !cancelled) setAnomaliesBundle(await anomRes.json());
+      } catch (err) {
+        if (!cancelled) setLoadError(err instanceof Error ? err.message : 'データ読込に失敗しました');
+      }
+    }
+    loadAll();
+    return () => {
+      cancelled = true;
+    };
+  }, []);
+
+  const navItems: Array<{ key: TabKey; label: string }> = [
+    { key: 'catalog', label: 'カタログ＆検索' },
+    { key: 'compatibility', label: '相性チェッカー' },
+    { key: 'simulator', label: '文字化け実験室' },
+    { key: 'anomalies', label: '特異ケースとLean 4' },
+  ];
+
+  return (
+    <div className="min-h-screen flex flex-col bg-slate-50 text-slate-900">
+      {/* Strict 3-Zone Top Bar */}
+      <header className="sticky top-0 z-30 bg-white border-b border-slate-200">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 h-14 flex items-center justify-between gap-4">
+          {/* Zone 1: Brand Wordmark */}
+          <div className="flex items-baseline gap-2.5 shrink-0">
+            <span className="text-sm sm:text-base font-bold tracking-tight text-slate-900 whitespace-nowrap">
+              Mojibake Reversibility Lab
+            </span>
+            <span className="hidden xl:inline text-xs font-mono text-slate-500 whitespace-nowrap">
+              1,189規格 · 1,413,721ペア検証
+            </span>
+          </div>
+
+          {/* Zone 2: Primary Navigation */}
+          <nav className="flex items-center gap-1 overflow-x-auto no-scrollbar">
+            {navItems.map((item) => (
+              <button
+                key={item.key}
+                type="button"
+                onClick={() => setActiveTab(item.key)}
+                className={`px-3 py-1.5 text-xs sm:text-sm font-medium rounded whitespace-nowrap shrink-0 transition-colors ${
+                  activeTab === item.key
+                    ? 'bg-sky-700 text-white'
+                    : 'text-slate-600 hover:text-slate-900 hover:bg-slate-100'
+                }`}
+              >
+                {item.label}
+              </button>
+            ))}
+          </nav>
+
+          {/* Zone 3: Single Primary Action */}
+          <button
+            type="button"
+            onClick={() => setShowDataModal(true)}
+            className="px-3 py-1.5 text-xs font-medium border border-slate-300 bg-white hover:bg-slate-50 text-slate-800 rounded inline-flex items-center gap-1.5 whitespace-nowrap shrink-0"
+          >
+            <Database className="w-3.5 h-3.5 text-sky-700" />
+            <span className="hidden sm:inline">公開データ / GitHub</span>
+            <span className="sm:hidden">データ</span>
+          </button>
+        </div>
+      </header>
+
+      {/* Main Content */}
+      <main className="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-6">
+        {loadError ? (
+          <div className="bg-rose-50 border border-rose-200 rounded p-6 text-sm text-rose-900">
+            データ読込エラー: {loadError}
+          </div>
+        ) : !bundle ? (
+          <div className="bg-white border border-slate-200 rounded p-12 text-center space-y-2">
+            <div className="text-sm font-medium text-slate-800">
+              文字コード変換テーブル・全ペア検証データを読込中...
+            </div>
+            <div className="text-xs font-mono text-slate-500">
+              1,824規格 → 1,189正規化エンコーディング / 1,413,721ペア行列
+            </div>
+          </div>
+        ) : (
+          <>
+            {activeTab === 'catalog' && (
+              <CatalogView
+                stats={bundle.stats}
+                charsets={bundle.charsets}
+                onSelectForCheck={(cid) => {
+                  setCheckCharsetId(cid);
+                  setActiveTab('compatibility');
+                }}
+                onSelectForSim={(cid) => {
+                  setSimAId(cid);
+                  setActiveTab('simulator');
+                }}
+              />
+            )}
+            {activeTab === 'compatibility' && (
+              <CompatibilityView
+                bundle={bundle}
+                initialCharsetId={checkCharsetId}
+                onSimulatePair={(aId, bId) => {
+                  setSimAId(aId);
+                  setSimBId(bId);
+                  setActiveTab('simulator');
+                }}
+              />
+            )}
+            {activeTab === 'simulator' && (
+              <SimulatorView
+                charsets={bundle.charsets}
+                cjkTables={cjkTables}
+                initialAId={simAId}
+                initialBId={simBId}
+              />
+            )}
+            {activeTab === 'anomalies' && <AnomaliesAndLeanView data={anomaliesBundle} />}
+          </>
+        )}
+      </main>
+
+      <footer className="border-t border-slate-200 bg-white py-4 px-4 sm:px-6 text-xs text-slate-500">
+        <div className="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2 font-mono">
+          <span>Mojibake Reversibility Project · ICU / Unicode / glibc / libiconv / WHATWG / Python / js-codepage / JIS X 0213 / JEF</span>
+          <a
+            href={REPO_URL}
+            target="_blank"
+            rel="noreferrer"
+            className="text-sky-700 hover:underline inline-flex items-center gap-1"
+          >
+            GitHub Repository <ExternalLink className="w-3 h-3" />
+          </a>
+        </div>
+      </footer>
+
+      {/* Data & Repo Modal */}
+      {showDataModal && (
+        <div className="fixed inset-0 z-50 bg-slate-900/50 flex items-center justify-center p-4">
+          <div className="bg-white border border-slate-200 rounded shadow-xl max-w-xl w-full overflow-hidden">
+            <div className="px-5 py-3.5 border-b border-slate-200 bg-slate-50 flex items-center justify-between">
+              <div className="font-semibold text-sm text-slate-900">データセット ＆ リポジトリ情報</div>
+              <button
+                type="button"
+                onClick={() => setShowDataModal(false)}
+                className="p-1 rounded hover:bg-slate-200 text-slate-600"
+              >
+                <X className="w-4 h-4" />
+              </button>
+            </div>
+            <div className="p-5 space-y-4 text-xs text-slate-700 leading-relaxed">
+              <p>
+                全検証スクリプト、機械可読データセット（JSON / CSV / SQLite）、詳細な日本語分析レポート（<code className="font-mono">REPORT.md</code>）、および Lean 4 形式証明プロジェクトは下記 GitHub リポジトリにすべて格納されています。
+              </p>
+              <div className="border border-slate-200 rounded divide-y divide-slate-100 font-mono text-[11px]">
+                <div className="px-3 py-2 flex justify-between">
+                  <span>data/charsets_canonical.csv · .json</span>
+                  <span className="text-slate-500">1,189 正規化定義</span>
+                </div>
+                <div className="px-3 py-2 flex justify-between">
+                  <span>data/equivalence_groups.json</span>
+                  <span className="text-slate-500">251 実体同一統合群</span>
+                </div>
+                <div className="px-3 py-2 flex justify-between">
+                  <span>data/bidirectional_clusters.json</span>
+                  <span className="text-slate-500">L1(108) / L2(120) / L3(109)</span>
+                </div>
+                <div className="px-3 py-2 flex justify-between">
+                  <span>data/one_way_pairs.csv.gz</span>
+                  <span className="text-slate-500">385,962 片方向安全ペア</span>
+                </div>
+                <div className="px-3 py-2 flex justify-between">
+                  <span>data/charset_reversibility.sqlite</span>
+                  <span className="text-slate-500">全1,413,721ペア行列DB</span>
+                </div>
+                <div className="px-3 py-2 flex justify-between">
+                  <span>lean4/MojibakeProofs/*.lean</span>
+                  <span className="text-slate-500">Lean 4.16.0 形式証明群</span>
+                </div>
+              </div>
+              <div className="flex justify-end gap-2 pt-2">
+                <a
+                  href={REPO_URL}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="px-4 py-2 bg-sky-700 hover:bg-sky-800 text-white font-medium rounded inline-flex items-center gap-1.5"
+                >
+                  GitHub を開く <ExternalLink className="w-3.5 h-3.5" />
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
+    </div>
+  );
+}
