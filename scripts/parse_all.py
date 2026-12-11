@@ -96,9 +96,14 @@ def parse_ucm_file(path: Path) -> dict | None:
     if not mappings:
         return None
 
+    actual_min = min(len(bs) for bs, _, _ in mappings)
+    actual_max = max(len(bs) for bs, _, _ in mappings)
+    mb_cur_max = max(meta["mb_cur_max"], actual_max)
+    mb_cur_min = min(meta["mb_cur_min"], actual_min) if meta["mb_cur_min"] else actual_min
+
     uclass = meta["uconv_class"]
-    if not uclass:
-        uclass = "SBCS" if meta["mb_cur_max"] == 1 else "MBCS"
+    if not uclass or (mb_cur_max > 1 and uclass == "SBCS"):
+        uclass = "SBCS" if mb_cur_max == 1 else "MBCS"
 
     return {
         "id": f"ucm:{path.stem}",
@@ -107,8 +112,8 @@ def parse_ucm_file(path: Path) -> dict | None:
         "source_file": str(path.relative_to(ROOT)),
         "uconv_class": uclass,
         "charset_family": meta["charset_family"] or ("EBCDIC" if any(k in path.stem.lower() for k in ("ebcdic", "ibm-037", "ibm-1047", "ibm-500")) else "ASCII"),
-        "mb_cur_min": meta["mb_cur_min"],
-        "mb_cur_max": meta["mb_cur_max"],
+        "mb_cur_min": mb_cur_min,
+        "mb_cur_max": mb_cur_max,
         "subchar": meta["subchar"],
         "states": meta["states"],
         "mappings": mappings,

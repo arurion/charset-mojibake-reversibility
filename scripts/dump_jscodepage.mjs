@@ -22,21 +22,27 @@ for (const file of files) {
         const rt = slots.map((cp, b) => (cp !== null && enc[String.fromCodePoint(cp)] === b));
         result[cpId] = { type: 'SBCS', slots, roundtrip: rt, file };
       } else {
-        // DBCS: dec is sparse array/object keyed by lead byte (0 or high byte) -> string of 256 chars
+        // DBCS / sparse array: dec[codeVal] is a 1-char string (or surrogate pair length 2)
         const mappings = [];
         const enc = table.enc || {};
-        for (const leadKey of Object.keys(dec)) {
-          const lead = Number(leadKey);
-          const row = dec[leadKey];
-          if (typeof row === 'string') {
-            for (let i = 0; i < row.length; i++) {
-              const ch = row[i];
-              if (!ch) continue;
-              const cp = ch.codePointAt(0);
+        for (const key of Object.keys(dec)) {
+          const codeVal = Number(key);
+          if (!Number.isInteger(codeVal) || codeVal < 0) continue;
+          const ch = dec[key];
+          if (typeof ch === 'string' && ch.length > 0 && ch.length <= 2) {
+            const cp = ch.codePointAt(0);
+            if (cp === 0xFFFD) continue;
+            const isRt = enc[ch] === codeVal;
+            mappings.push([codeVal, cp, isRt]);
+          } else if (Array.isArray(ch)) {
+            for (let i = 0; i < ch.length; i++) {
+              const s = ch[i];
+              if (!s || typeof s !== 'string') continue;
+              const cp = s.codePointAt(0);
               if (cp === 0xFFFD) continue;
-              const codeVal = lead === 0 ? i : (lead << 8) | i;
-              const isRt = enc[ch] === codeVal;
-              mappings.push([codeVal, cp, isRt]);
+              const fullVal = codeVal === 0 ? i : (codeVal << 8) | i;
+              const isRt = enc[s] === fullVal;
+              mappings.push([fullVal, cp, isRt]);
             }
           }
         }

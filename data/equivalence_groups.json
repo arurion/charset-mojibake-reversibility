@@ -1,56 +1,5 @@
 [
   {
-    "exact_sig": "f5653e066e0f22dc",
-    "primary_id": "ucm:glibc-UHC-2.1.2",
-    "primary_name": "UHC",
-    "model_type": "SBCS_7BIT",
-    "count": 7,
-    "members": [
-      {
-        "id": "ucm:aix-CNS11643.1986_1-4.3.6",
-        "name": "CNS11643.1986_1",
-        "source": "icu-data",
-        "source_file": ".sources/icu-data/charset/data/ucm/aix-CNS11643.1986_1-4.3.6.ucm"
-      },
-      {
-        "id": "ucm:aix-CNS11643.1986_2-4.3.6",
-        "name": "CNS11643.1986_2",
-        "source": "icu-data",
-        "source_file": ".sources/icu-data/charset/data/ucm/aix-CNS11643.1986_2-4.3.6.ucm"
-      },
-      {
-        "id": "ucm:aix-IBM_udcJP_GR-4.3.6",
-        "name": "IBM_udcJP_GR",
-        "source": "icu-data",
-        "source_file": ".sources/icu-data/charset/data/ucm/aix-IBM_udcJP_GR-4.3.6.ucm"
-      },
-      {
-        "id": "ucm:aix-JISX0208.1983_0-4.3.6",
-        "name": "JISX0208.1983_0",
-        "source": "icu-data",
-        "source_file": ".sources/icu-data/charset/data/ucm/aix-JISX0208.1983_0-4.3.6.ucm"
-      },
-      {
-        "id": "ucm:aix-JISX0208.1983_GR-4.3.6",
-        "name": "JISX0208.1983_GR",
-        "source": "icu-data",
-        "source_file": ".sources/icu-data/charset/data/ucm/aix-JISX0208.1983_GR-4.3.6.ucm"
-      },
-      {
-        "id": "ucm:aix-KSC5601.1987_0-4.3.6",
-        "name": "KSC5601.1987_0",
-        "source": "icu-data",
-        "source_file": ".sources/icu-data/charset/data/ucm/aix-KSC5601.1987_0-4.3.6.ucm"
-      },
-      {
-        "id": "ucm:glibc-UHC-2.1.2",
-        "name": "UHC",
-        "source": "icu-data",
-        "source_file": ".sources/icu-data/charset/data/ucm/glibc-UHC-2.1.2.ucm"
-      }
-    ]
-  },
-  {
     "exact_sig": "edd18fb79986712e",
     "primary_id": "ucm:aix-IBM_1124-4.3.6",
     "primary_name": "IBM_1124",
@@ -168,11 +117,11 @@
     ]
   },
   {
-    "exact_sig": "a75154ecf87f9a26",
+    "exact_sig": "4679b442ad8dd7ab",
     "primary_id": "ucm:aix-IBM_eucKR-4.3.6",
     "primary_name": "IBM_eucKR",
-    "model_type": "SBCS_8BIT",
-    "count": 2,
+    "model_type": "MBCS",
+    "count": 3,
     "members": [
       {
         "id": "ucm:aix-IBM_eucKR-4.3.6",
@@ -181,10 +130,16 @@
         "source_file": ".sources/icu-data/charset/data/ucm/aix-IBM_eucKR-4.3.6.ucm"
       },
       {
-        "id": "ucm:aix-IBM_eucTW-4.3.6",
-        "name": "IBM_eucTW",
+        "id": "ucm:ibm-970_P110-1999",
+        "name": "ibm-970_P110-1999",
         "source": "icu-data",
-        "source_file": ".sources/icu-data/charset/data/ucm/aix-IBM_eucTW-4.3.6.ucm"
+        "source_file": ".sources/icu-data/charset/data/ucm/ibm-970_P110-1999.ucm"
+      },
+      {
+        "id": "ucm:java-Cp970-1.3_P",
+        "name": "java-Cp970-1.3_P",
+        "source": "icu-data",
+        "source_file": ".sources/icu-data/charset/data/ucm/java-Cp970-1.3_P.ucm"
       }
     ]
   },
@@ -1551,147 +1506,6 @@
     ]
   },
   {
-    "exact_sig": "0f45a1f6042d31f5",
-    "primary_id": "std:us-ascii",
-    "primary_name": "US-ASCII",
-    "model_type": "SBCS_7BIT",
-    "count": 22,
-    "members": [
-      {
-        "id": "glibc:ANSI_X3.4-1968",
-        "name": "ANSI_X3.4-1968",
-        "source": "glibc",
-        "source_file": "/usr/share/i18n/charmaps/ANSI_X3.4-1968.gz"
-      },
-      {
-        "id": "glibc:IBM891",
-        "name": "IBM891",
-        "source": "glibc",
-        "source_file": "/usr/share/i18n/charmaps/IBM891.gz"
-      },
-      {
-        "id": "glibc:IBM903",
-        "name": "IBM903",
-        "source": "glibc",
-        "source_file": "/usr/share/i18n/charmaps/IBM903.gz"
-      },
-      {
-        "id": "ucm:glibc-EUC_CN-2.1.2",
-        "name": "EUC_CN",
-        "source": "icu-data",
-        "source_file": ".sources/icu-data/charset/data/ucm/glibc-EUC_CN-2.1.2.ucm"
-      },
-      {
-        "id": "ucm:glibc-EUC_KR-2.1.2",
-        "name": "EUC_KR",
-        "source": "icu-data",
-        "source_file": ".sources/icu-data/charset/data/ucm/glibc-EUC_KR-2.1.2.ucm"
-      },
-      {
-        "id": "ucm:glibc-EUC_TW-2.1.2",
-        "name": "EUC_TW",
-        "source": "icu-data",
-        "source_file": ".sources/icu-data/charset/data/ucm/glibc-EUC_TW-2.1.2.ucm"
-      },
-      {
-        "id": "ucm:glibc-IBM891-2.1.2",
-        "name": "IBM891",
-        "source": "icu-data",
-        "source_file": ".sources/icu-data/charset/data/ucm/glibc-IBM891-2.1.2.ucm"
-      },
-      {
-        "id": "ucm:glibc-IBM903-2.1.2",
-        "name": "IBM903",
-        "source": "icu-data",
-        "source_file": ".sources/icu-data/charset/data/ucm/glibc-IBM903-2.1.2.ucm"
-      },
-      {
-        "id": "ucm:glibc-ISO646_US-2.1.2",
-        "name": "ISO646_US",
-        "source": "icu-data",
-        "source_file": ".sources/icu-data/charset/data/ucm/glibc-ISO646_US-2.1.2.ucm"
-      },
-      {
-        "id": "ucm:ibm-1114_P100-2001",
-        "name": "ibm-1114_P100-2001",
-        "source": "icu-data",
-        "source_file": ".sources/icu-data/charset/data/ucm/ibm-1114_P100-2001.ucm"
-      },
-      {
-        "id": "ucm:ibm-9444_P100-2001",
-        "name": "ibm-9444_P100-2001",
-        "source": "icu-data",
-        "source_file": ".sources/icu-data/charset/data/ucm/ibm-9444_P100-2001.ucm"
-      },
-      {
-        "id": "ucm:ibm-9444_P100-2005",
-        "name": "ibm-9444_P100-2005",
-        "source": "icu-data",
-        "source_file": ".sources/icu-data/charset/data/ucm/ibm-9444_P100-2005.ucm"
-      },
-      {
-        "id": "ucm:java-ASCII-1.3_P",
-        "name": "java-ASCII-1.3_P",
-        "source": "icu-data",
-        "source_file": ".sources/icu-data/charset/data/ucm/java-ASCII-1.3_P.ucm"
-      },
-      {
-        "id": "ucm:solaris-5601-2.7",
-        "name": "5601",
-        "source": "icu-data",
-        "source_file": ".sources/icu-data/charset/data/ucm/solaris-5601-2.7.ucm"
-      },
-      {
-        "id": "ucm:solaris-646-2.7",
-        "name": "646",
-        "source": "icu-data",
-        "source_file": ".sources/icu-data/charset/data/ucm/solaris-646-2.7.ucm"
-      },
-      {
-        "id": "ucm:solaris-EUC_KR-2.7",
-        "name": "EUC_KR",
-        "source": "icu-data",
-        "source_file": ".sources/icu-data/charset/data/ucm/solaris-EUC_KR-2.7.ucm"
-      },
-      {
-        "id": "ucm:solaris-eucJP-2.7",
-        "name": "eucJP",
-        "source": "icu-data",
-        "source_file": ".sources/icu-data/charset/data/ucm/solaris-eucJP-2.7.ucm"
-      },
-      {
-        "id": "ucm:solaris-zh_CN.euc-2.7",
-        "name": "zh_CN.euc",
-        "source": "icu-data",
-        "source_file": ".sources/icu-data/charset/data/ucm/solaris-zh_CN.euc-2.7.ucm"
-      },
-      {
-        "id": "ucm:solaris-zh_CN.gbk-2.7",
-        "name": "zh_CN.gbk",
-        "source": "icu-data",
-        "source_file": ".sources/icu-data/charset/data/ucm/solaris-zh_CN.gbk-2.7.ucm"
-      },
-      {
-        "id": "ucm:solaris-zh_TW_euc-2.7",
-        "name": "zh_TW_euc",
-        "source": "icu-data",
-        "source_file": ".sources/icu-data/charset/data/ucm/solaris-zh_TW_euc-2.7.ucm"
-      },
-      {
-        "id": "python:ascii",
-        "name": "python-ascii",
-        "source": "python-encodings",
-        "source_file": "python3.11/encodings/ascii.py"
-      },
-      {
-        "id": "std:us-ascii",
-        "name": "US-ASCII",
-        "source": "standard-algorithmic",
-        "source_file": "RFC 20 / ANSI X3.4"
-      }
-    ]
-  },
-  {
     "exact_sig": "12467b9d1a00405a",
     "primary_id": "ucm:java-EUC_CN-1.3_P",
     "primary_name": "java-EUC_CN-1.3_P",
@@ -1715,6 +1529,48 @@
         "name": "java-EUC_CN-1.3_P",
         "source": "icu-data",
         "source_file": ".sources/icu-data/charset/data/ucm/java-EUC_CN-1.3_P.ucm"
+      }
+    ]
+  },
+  {
+    "exact_sig": "682234c5c192a91b",
+    "primary_id": "ucm:glibc-EUC_JP-2.1.2",
+    "primary_name": "EUC_JP",
+    "model_type": "MBCS",
+    "count": 2,
+    "members": [
+      {
+        "id": "ucm:glibc-EUC_JP-2.1.2",
+        "name": "EUC_JP",
+        "source": "icu-data",
+        "source_file": ".sources/icu-data/charset/data/ucm/glibc-EUC_JP-2.1.2.ucm"
+      },
+      {
+        "id": "ucm:java-EUC_JP-1.3_P",
+        "name": "java-EUC_JP-1.3_P",
+        "source": "icu-data",
+        "source_file": ".sources/icu-data/charset/data/ucm/java-EUC_JP-1.3_P.ucm"
+      }
+    ]
+  },
+  {
+    "exact_sig": "63772e595aa1880d",
+    "primary_id": "ucm:glibc-EUC_KR-2.1.2",
+    "primary_name": "EUC_KR",
+    "model_type": "MBCS",
+    "count": 2,
+    "members": [
+      {
+        "id": "ucm:glibc-EUC_KR-2.1.2",
+        "name": "EUC_KR",
+        "source": "icu-data",
+        "source_file": ".sources/icu-data/charset/data/ucm/glibc-EUC_KR-2.1.2.ucm"
+      },
+      {
+        "id": "ucm:java-EUC_KR-1.3_P",
+        "name": "java-EUC_KR-1.3_P",
+        "source": "icu-data",
+        "source_file": ".sources/icu-data/charset/data/ucm/java-EUC_KR-1.3_P.ucm"
       }
     ]
   },
@@ -3326,6 +3182,93 @@
         "name": "IBM880",
         "source": "icu-data",
         "source_file": ".sources/icu-data/charset/data/ucm/glibc-IBM880-2.1.2.ucm"
+      }
+    ]
+  },
+  {
+    "exact_sig": "0f45a1f6042d31f5",
+    "primary_id": "std:us-ascii",
+    "primary_name": "US-ASCII",
+    "model_type": "SBCS_7BIT",
+    "count": 13,
+    "members": [
+      {
+        "id": "glibc:ANSI_X3.4-1968",
+        "name": "ANSI_X3.4-1968",
+        "source": "glibc",
+        "source_file": "/usr/share/i18n/charmaps/ANSI_X3.4-1968.gz"
+      },
+      {
+        "id": "glibc:IBM891",
+        "name": "IBM891",
+        "source": "glibc",
+        "source_file": "/usr/share/i18n/charmaps/IBM891.gz"
+      },
+      {
+        "id": "glibc:IBM903",
+        "name": "IBM903",
+        "source": "glibc",
+        "source_file": "/usr/share/i18n/charmaps/IBM903.gz"
+      },
+      {
+        "id": "ucm:glibc-IBM891-2.1.2",
+        "name": "IBM891",
+        "source": "icu-data",
+        "source_file": ".sources/icu-data/charset/data/ucm/glibc-IBM891-2.1.2.ucm"
+      },
+      {
+        "id": "ucm:glibc-IBM903-2.1.2",
+        "name": "IBM903",
+        "source": "icu-data",
+        "source_file": ".sources/icu-data/charset/data/ucm/glibc-IBM903-2.1.2.ucm"
+      },
+      {
+        "id": "ucm:glibc-ISO646_US-2.1.2",
+        "name": "ISO646_US",
+        "source": "icu-data",
+        "source_file": ".sources/icu-data/charset/data/ucm/glibc-ISO646_US-2.1.2.ucm"
+      },
+      {
+        "id": "ucm:ibm-1114_P100-2001",
+        "name": "ibm-1114_P100-2001",
+        "source": "icu-data",
+        "source_file": ".sources/icu-data/charset/data/ucm/ibm-1114_P100-2001.ucm"
+      },
+      {
+        "id": "ucm:ibm-9444_P100-2001",
+        "name": "ibm-9444_P100-2001",
+        "source": "icu-data",
+        "source_file": ".sources/icu-data/charset/data/ucm/ibm-9444_P100-2001.ucm"
+      },
+      {
+        "id": "ucm:ibm-9444_P100-2005",
+        "name": "ibm-9444_P100-2005",
+        "source": "icu-data",
+        "source_file": ".sources/icu-data/charset/data/ucm/ibm-9444_P100-2005.ucm"
+      },
+      {
+        "id": "ucm:java-ASCII-1.3_P",
+        "name": "java-ASCII-1.3_P",
+        "source": "icu-data",
+        "source_file": ".sources/icu-data/charset/data/ucm/java-ASCII-1.3_P.ucm"
+      },
+      {
+        "id": "ucm:solaris-646-2.7",
+        "name": "646",
+        "source": "icu-data",
+        "source_file": ".sources/icu-data/charset/data/ucm/solaris-646-2.7.ucm"
+      },
+      {
+        "id": "python:ascii",
+        "name": "python-ascii",
+        "source": "python-encodings",
+        "source_file": "python3.11/encodings/ascii.py"
+      },
+      {
+        "id": "std:us-ascii",
+        "name": "US-ASCII",
+        "source": "standard-algorithmic",
+        "source_file": "RFC 20 / ANSI X3.4"
       }
     ]
   },
@@ -5487,11 +5430,32 @@
     ]
   },
   {
+    "exact_sig": "625e68364dd2a89e",
+    "primary_id": "unicode:OBSOLETE/EASTASIA/KSC/KSC5601",
+    "primary_name": "KSC5601",
+    "model_type": "MBCS",
+    "count": 2,
+    "members": [
+      {
+        "id": "ucm:glibc-UHC-2.1.2",
+        "name": "UHC",
+        "source": "icu-data",
+        "source_file": ".sources/icu-data/charset/data/ucm/glibc-UHC-2.1.2.ucm"
+      },
+      {
+        "id": "unicode:OBSOLETE/EASTASIA/KSC/KSC5601",
+        "name": "KSC5601",
+        "source": "unicode-mappings",
+        "source_file": ".sources/unicode-mappings/OBSOLETE/EASTASIA/KSC/KSC5601.TXT"
+      }
+    ]
+  },
+  {
     "exact_sig": "5e927ff83e194608",
     "primary_id": "unicode:VENDORS/MICSFT/WINDOWS/CP949",
     "primary_name": "CP949",
     "model_type": "MBCS",
-    "count": 3,
+    "count": 4,
     "members": [
       {
         "id": "glibc:CP949",
@@ -5504,6 +5468,12 @@
         "name": "glibc-UHC-2.3.3",
         "source": "icu-data",
         "source_file": ".sources/icu-data/charset/data/ucm/glibc-UHC-2.3.3.ucm"
+      },
+      {
+        "id": "jscodepage:CP949",
+        "name": "CP949",
+        "source": "js-codepage",
+        "source_file": ".sources/js-codepage/bits/949.js"
       },
       {
         "id": "unicode:VENDORS/MICSFT/WINDOWS/CP949",
@@ -5933,27 +5903,6 @@
         "name": "ibm-1126_P100_P100-1997_U3",
         "source": "icu-data",
         "source_file": ".sources/icu-data/charset/data/ucm/ibm-1126_P100_P100-1997_U3.ucm"
-      }
-    ]
-  },
-  {
-    "exact_sig": "3cd11dffd3df85e4",
-    "primary_id": "ucm:ibm-1137_P100-1999",
-    "primary_name": "ibm-1137_P100-1999",
-    "model_type": "EBCDIC_SBCS",
-    "count": 2,
-    "members": [
-      {
-        "id": "ucm:ibm-1137_P100-1999",
-        "name": "ibm-1137_P100-1999",
-        "source": "icu-data",
-        "source_file": ".sources/icu-data/charset/data/ucm/ibm-1137_P100-1999.ucm"
-      },
-      {
-        "id": "ucm:ibm-1137_PMOD-1999",
-        "name": "ibm-1137_PMOD-1999",
-        "source": "icu-data",
-        "source_file": ".sources/icu-data/charset/data/ucm/ibm-1137_PMOD-1999.ucm"
       }
     ]
   },
@@ -6576,27 +6525,6 @@
     ]
   },
   {
-    "exact_sig": "4679b442ad8dd7ab",
-    "primary_id": "ucm:java-Cp970-1.3_P",
-    "primary_name": "java-Cp970-1.3_P",
-    "model_type": "MBCS",
-    "count": 2,
-    "members": [
-      {
-        "id": "ucm:ibm-970_P110-1999",
-        "name": "ibm-970_P110-1999",
-        "source": "icu-data",
-        "source_file": ".sources/icu-data/charset/data/ucm/ibm-970_P110-1999.ucm"
-      },
-      {
-        "id": "ucm:java-Cp970-1.3_P",
-        "name": "java-Cp970-1.3_P",
-        "source": "icu-data",
-        "source_file": ".sources/icu-data/charset/data/ucm/java-Cp970-1.3_P.ucm"
-      }
-    ]
-  },
-  {
     "exact_sig": "98025608956aa28d",
     "primary_id": "unicode:ISO8859/DatedVersions/8859-7-1987b",
     "primary_name": "8859-7-1987b",
@@ -6639,23 +6567,44 @@
     ]
   },
   {
-    "exact_sig": "d13a9e4c14aa71fd",
-    "primary_id": "ucm:solaris-zh_CN_cp935-2.7",
-    "primary_name": "zh_CN_cp935",
-    "model_type": "SBCS_7BIT",
+    "exact_sig": "836c541ccdb85ac1",
+    "primary_id": "ucm:solaris-zh_TW_euc-2.7",
+    "primary_name": "zh_TW_euc",
+    "model_type": "MBCS",
     "count": 2,
     "members": [
       {
-        "id": "ucm:solaris-zh_CN_cp935-2.7",
-        "name": "zh_CN_cp935",
+        "id": "ucm:java-EUC_TW-1.3_P",
+        "name": "java-EUC_TW-1.3_P",
         "source": "icu-data",
-        "source_file": ".sources/icu-data/charset/data/ucm/solaris-zh_CN_cp935-2.7.ucm"
+        "source_file": ".sources/icu-data/charset/data/ucm/java-EUC_TW-1.3_P.ucm"
       },
       {
-        "id": "ucm:solaris-zh_TW_cp937-2.7",
-        "name": "zh_TW_cp937",
+        "id": "ucm:solaris-zh_TW_euc-2.7",
+        "name": "zh_TW_euc",
         "source": "icu-data",
-        "source_file": ".sources/icu-data/charset/data/ucm/solaris-zh_TW_cp937-2.7.ucm"
+        "source_file": ".sources/icu-data/charset/data/ucm/solaris-zh_TW_euc-2.7.ucm"
+      }
+    ]
+  },
+  {
+    "exact_sig": "3a6bd0964d21c942",
+    "primary_id": "ucm:solaris-5601-2.7",
+    "primary_name": "5601",
+    "model_type": "MBCS",
+    "count": 2,
+    "members": [
+      {
+        "id": "ucm:solaris-5601-2.7",
+        "name": "5601",
+        "source": "icu-data",
+        "source_file": ".sources/icu-data/charset/data/ucm/solaris-5601-2.7.ucm"
+      },
+      {
+        "id": "ucm:solaris-EUC_KR-2.7",
+        "name": "EUC_KR",
+        "source": "icu-data",
+        "source_file": ".sources/icu-data/charset/data/ucm/solaris-EUC_KR-2.7.ucm"
       }
     ]
   },
@@ -6961,13 +6910,19 @@
     "primary_id": "unicode:VENDORS/MICSFT/WINDOWS/CP936",
     "primary_name": "CP936",
     "model_type": "MBCS",
-    "count": 2,
+    "count": 3,
     "members": [
       {
         "id": "glibc:GBK",
         "name": "GBK",
         "source": "glibc",
         "source_file": "/usr/share/i18n/charmaps/GBK.gz"
+      },
+      {
+        "id": "jscodepage:CP936",
+        "name": "CP936",
+        "source": "js-codepage",
+        "source_file": ".sources/js-codepage/bits/936.js"
       },
       {
         "id": "unicode:VENDORS/MICSFT/WINDOWS/CP936",
@@ -7332,7 +7287,7 @@
     ]
   },
   {
-    "exact_sig": "1db8f06881cc9ead",
+    "exact_sig": "f81ac46630ef64a0",
     "primary_id": "jscodepage:CP10003",
     "primary_name": "CP10003",
     "model_type": "MBCS",
@@ -7359,7 +7314,7 @@
     ]
   },
   {
-    "exact_sig": "fc3c0c2a8ab37c5a",
+    "exact_sig": "f8aa9a1750541268",
     "primary_id": "jscodepage:CP10008",
     "primary_name": "CP10008",
     "model_type": "MBCS",
@@ -7380,7 +7335,7 @@
     ]
   },
   {
-    "exact_sig": "14febc30b301128a",
+    "exact_sig": "023eca725c7f168d",
     "primary_id": "jscodepage:CP50220",
     "primary_name": "CP50220",
     "model_type": "MBCS",
@@ -7407,7 +7362,7 @@
     ]
   },
   {
-    "exact_sig": "0f1513691c1cca6f",
+    "exact_sig": "51e66f6cbd271049",
     "primary_id": "jscodepage:CP50227",
     "primary_name": "CP50227",
     "model_type": "MBCS",
@@ -7428,7 +7383,7 @@
     ]
   },
   {
-    "exact_sig": "45b0a9b811d97b53",
+    "exact_sig": "a95fa521fdc62d39",
     "primary_id": "jscodepage:CP57003",
     "primary_name": "CP57003",
     "model_type": "MBCS",
@@ -7445,48 +7400,6 @@
         "name": "CP57006",
         "source": "js-codepage",
         "source_file": ".sources/js-codepage/bits/57006.js"
-      }
-    ]
-  },
-  {
-    "exact_sig": "97efb61a3ae097d0",
-    "primary_id": "jscodepage:CP57005",
-    "primary_name": "CP57005",
-    "model_type": "MBCS",
-    "count": 2,
-    "members": [
-      {
-        "id": "jscodepage:CP57005",
-        "name": "CP57005",
-        "source": "js-codepage",
-        "source_file": ".sources/js-codepage/bits/57005.js"
-      },
-      {
-        "id": "jscodepage:CP57008",
-        "name": "CP57008",
-        "source": "js-codepage",
-        "source_file": ".sources/js-codepage/bits/57008.js"
-      }
-    ]
-  },
-  {
-    "exact_sig": "a7481cb7a662b688",
-    "primary_id": "jscodepage:CP57009",
-    "primary_name": "CP57009",
-    "model_type": "MBCS",
-    "count": 2,
-    "members": [
-      {
-        "id": "jscodepage:CP57009",
-        "name": "CP57009",
-        "source": "js-codepage",
-        "source_file": ".sources/js-codepage/bits/57009.js"
-      },
-      {
-        "id": "jscodepage:CP57011",
-        "name": "CP57011",
-        "source": "js-codepage",
-        "source_file": ".sources/js-codepage/bits/57011.js"
       }
     ]
   },

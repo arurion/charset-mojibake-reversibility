@@ -15421,9 +15421,13 @@ var AnomaliesAndLeanView = ({ data, charsets }) => {
 					children: [
 						/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 							className: "p-3.5 sm:p-4 border-b border-slate-200 bg-slate-50",
-							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("h3", {
+							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("h3", {
 								className: "text-sm font-semibold text-slate-900",
-								children: "制御文字を一切持たない文字コード (Cc = 0 · 101件)"
+								children: [
+									"制御文字を一切持たない文字コード (Cc = 0 · ",
+									anomalies.summary_counts.ctrl_zeros,
+									"件)"
+								]
 							}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
 								className: "text-xs text-slate-600 mt-1 leading-relaxed",
 								children: "JIS X 0208、JIS X 0212、BIG5、KSC5601、ARIB STD-B24、メインフレームDBCS (FUJITSU_JEF, HITACHI_KEIS78/83, NEC_JIPS)、8点点字 ISO_11548-1 等は定義内にCc制御文字を含みません。制御文字ゼロ同士であれば条件3の「両者とも制御文字を持たない」定義を満たしえます。"
@@ -15548,9 +15552,13 @@ var AnomaliesAndLeanView = ({ data, charsets }) => {
 					children: [
 						/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 							className: "p-3.5 sm:p-4 border-b border-slate-200 bg-slate-50",
-							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("h3", {
+							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("h3", {
 								className: "text-sm font-semibold text-slate-900",
-								children: "ハイブリッド C1 領域 (0x80–0x9F に図形文字とC1制御文字が混在 · 388件)"
+								children: [
+									"ハイブリッド C1 領域 (0x80–0x9F に図形文字とC1制御文字が混在 · ",
+									anomalies.summary_counts.hybrid_c1,
+									"件)"
+								]
 							}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
 								className: "text-xs text-slate-600 mt-1 leading-relaxed",
 								children: "例：ブラウザ標準 WHATWG Windows-1252 は 27個の図形文字（€, ‚, ƒ 等）と 5個のC1制御文字（0x81, 0x8D, 0x8F, 0x90, 0x9D）を混在させます。純粋なISO-8859系(C1=32)とも完全図形C1(MacRoman/KOI8-R, C1=0)とも衝突します。"
@@ -15681,9 +15689,13 @@ var AnomaliesAndLeanView = ({ data, charsets }) => {
 					children: [
 						/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 							className: "p-3.5 sm:p-4 border-b border-slate-200 bg-slate-50",
-							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("h3", {
+							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("h3", {
 								className: "text-sm font-semibold text-slate-900",
-								children: "単一文字コード内での自己往復欠損 (A = B でさえ元バイトに戻らない · 203件)"
+								children: [
+									"単一文字コード内での自己往復欠損 (A = B でさえ元バイトに戻らない · ",
+									anomalies.summary_counts.self_unsafe,
+									"件)"
+								]
 							}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
 								className: "text-xs text-slate-600 mt-1 leading-relaxed",
 								children: ".ucm の |1（エンコード時フォールバック）や |3（デコード専用重複）、あるいは半角カナの全角畳み込み（CP50220）、IBM拡張文字/NEC選定IBM拡張文字重複（CP932）、メインフレーム外字の重複定義（FUJITSU_JEF 1,770件）により、他コードへ化けさせなくても「デコード→即保存」でバイト表現が変化・欠損します。"
@@ -16041,7 +16053,7 @@ var AnomaliesAndLeanView = ({ data, charsets }) => {
 							" / 明示DFA) の組み合わせにより、任意長のバイト列に対する定理を Lean 4 カーネルのみで検証しています。"
 						] }), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { children: [
 							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("strong", { children: "適用範囲について:" }),
-							" 全1,189規格・1,413,721ペアの網羅検証は Python 解析エンジン（",
+							" 全1,201規格・1,442,401ペアの網羅検証は Python 解析エンジン（",
 							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("code", {
 								className: "font-mono",
 								children: "scripts/analyze_all.py"
@@ -16123,7 +16135,7 @@ function App() {
 								children: "Mojibake Reversibility Lab"
 							}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
 								className: "hidden xl:inline text-xs font-mono text-slate-500 whitespace-nowrap",
-								children: "1,189規格 · 1,413,721ペア検証"
+								children: "1,201規格 · 1,442,401ペア検証"
 							})]
 						}),
 						/* @__PURE__ */ (0, import_jsx_runtime.jsx)("nav", {
@@ -16174,7 +16186,7 @@ function App() {
 						children: "文字コード変換テーブル・全ペア検証データを読込中..."
 					}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
 						className: "text-xs font-mono text-slate-500",
-						children: "1,824規格 → 1,189正規化エンコーディング / 1,413,721ペア行列"
+						children: "1,824規格 → 1,201正規化エンコーディング / 1,442,401ペア行列"
 					})]
 				}) : /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [
 					activeTab === "catalog" && /* @__PURE__ */ (0, import_jsx_runtime.jsx)(CatalogView, {
@@ -16259,35 +16271,35 @@ function App() {
 										className: "px-3 py-2 flex flex-wrap justify-between gap-1",
 										children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "data/charsets_canonical.csv · .json" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
 											className: "text-slate-500",
-											children: "1,189 正規化定義"
+											children: "1,201 正規化定義"
 										})]
 									}),
 									/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 										className: "px-3 py-2 flex flex-wrap justify-between gap-1",
 										children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "data/equivalence_groups.json" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
 											className: "text-slate-500",
-											children: "251 実体同一統合群"
+											children: "250 実体同一統合群"
 										})]
 									}),
 									/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 										className: "px-3 py-2 flex flex-wrap justify-between gap-1",
 										children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "data/bidirectional_clusters.json" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
 											className: "text-slate-500",
-											children: "L1(108) / L2(120) / L3(109)"
+											children: "L1(123) / L2(135) / L3(123)"
 										})]
 									}),
 									/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 										className: "px-3 py-2 flex flex-wrap justify-between gap-1",
 										children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "data/one_way_pairs.csv.gz" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
 											className: "text-slate-500",
-											children: "385,962 片方向安全ペア"
+											children: "377,098 片方向安全ペア"
 										})]
 									}),
 									/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 										className: "px-3 py-2 flex flex-wrap justify-between gap-1",
 										children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "data/charset_reversibility.sqlite" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
 											className: "text-slate-500",
-											children: "全1,413,721ペア行列DB"
+											children: "全1,442,401ペア行列DB"
 										})]
 									}),
 									/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {

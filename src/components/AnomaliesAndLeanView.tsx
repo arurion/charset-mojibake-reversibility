@@ -208,7 +208,7 @@ export const AnomaliesAndLeanView: React.FC<AnomaliesAndLeanViewProps> = ({ data
             <div className="bg-white border border-slate-200 rounded overflow-hidden">
               <div className="p-3.5 sm:p-4 border-b border-slate-200 bg-slate-50">
                 <h3 className="text-sm font-semibold text-slate-900">
-                  制御文字を一切持たない文字コード (Cc = 0 · 101件)
+                  制御文字を一切持たない文字コード (Cc = 0 · {anomalies.summary_counts.ctrl_zeros}件)
                 </h3>
                 <p className="text-xs text-slate-600 mt-1 leading-relaxed">
                   JIS X 0208、JIS X 0212、BIG5、KSC5601、ARIB STD-B24、メインフレームDBCS (FUJITSU_JEF, HITACHI_KEIS78/83, NEC_JIPS)、8点点字 ISO_11548-1 等は定義内にCc制御文字を含みません。制御文字ゼロ同士であれば条件3の「両者とも制御文字を持たない」定義を満たしえます。
@@ -269,7 +269,7 @@ export const AnomaliesAndLeanView: React.FC<AnomaliesAndLeanViewProps> = ({ data
             <div className="bg-white border border-slate-200 rounded overflow-hidden">
               <div className="p-3.5 sm:p-4 border-b border-slate-200 bg-slate-50">
                 <h3 className="text-sm font-semibold text-slate-900">
-                  ハイブリッド C1 領域 (0x80–0x9F に図形文字とC1制御文字が混在 · 388件)
+                  ハイブリッド C1 領域 (0x80–0x9F に図形文字とC1制御文字が混在 · {anomalies.summary_counts.hybrid_c1}件)
                 </h3>
                 <p className="text-xs text-slate-600 mt-1 leading-relaxed">
                   例：ブラウザ標準 WHATWG Windows-1252 は 27個の図形文字（€, ‚, ƒ 等）と 5個のC1制御文字（0x81, 0x8D, 0x8F, 0x90, 0x9D）を混在させます。純粋なISO-8859系(C1=32)とも完全図形C1(MacRoman/KOI8-R, C1=0)とも衝突します。
@@ -334,7 +334,7 @@ export const AnomaliesAndLeanView: React.FC<AnomaliesAndLeanViewProps> = ({ data
             <div className="bg-white border border-slate-200 rounded overflow-hidden">
               <div className="p-3.5 sm:p-4 border-b border-slate-200 bg-slate-50">
                 <h3 className="text-sm font-semibold text-slate-900">
-                  単一文字コード内での自己往復欠損 (A = B でさえ元バイトに戻らない · 203件)
+                  単一文字コード内での自己往復欠損 (A = B でさえ元バイトに戻らない · {anomalies.summary_counts.self_unsafe}件)
                 </h3>
                 <p className="text-xs text-slate-600 mt-1 leading-relaxed">
                   .ucm の |1（エンコード時フォールバック）や |3（デコード専用重複）、あるいは半角カナの全角畳み込み（CP50220）、IBM拡張文字/NEC選定IBM拡張文字重複（CP932）、メインフレーム外字の重複定義（FUJITSU_JEF 1,770件）により、他コードへ化けさせなくても「デコード→即保存」でバイト表現が変化・欠損します。
@@ -510,7 +510,7 @@ export const AnomaliesAndLeanView: React.FC<AnomaliesAndLeanViewProps> = ({ data
                 <strong>証明手法の特徴:</strong> <code className="font-mono">native_decide</code> によるコンパイラ信頼公理 (<code className="font-mono">Lean.ofReduceBool</code>) は一切使用せず、16×16ニブル網羅定理 (<code className="font-mono">forall_uint8_bool</code>) と構造帰納 (<code className="font-mono">sbcs_cond1_lift</code> / <code className="font-mono">universal_cond1_lift</code> / 明示DFA) の組み合わせにより、任意長のバイト列に対する定理を Lean 4 カーネルのみで検証しています。
               </div>
               <div>
-                <strong>適用範囲について:</strong> 全1,189規格・1,413,721ペアの網羅検証は Python 解析エンジン（<code className="font-mono">scripts/analyze_all.py</code>）で全数実施し、Lean 4 ではそのうち代表的な双方向クラスタ・片方向DFA（UTF-8 / EUC-CN）・破綻反例（11種のSBCS実測表＋4種の構造モデル、計23定理）を形式証明しています。
+                <strong>適用範囲について:</strong> 全1,201規格・1,442,401ペアの網羅検証は Python 解析エンジン（<code className="font-mono">scripts/analyze_all.py</code>）で全数実施し、Lean 4 ではそのうち代表的な双方向クラスタ・片方向DFA（UTF-8 / EUC-CN）・破綻反例（11種のSBCS実測表＋4種の構造モデル、計23定理）を形式証明しています。
               </div>
             </div>
           </div>

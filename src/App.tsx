@@ -65,7 +65,7 @@ export default function App() {
               Mojibake Reversibility Lab
             </span>
             <span className="hidden xl:inline text-xs font-mono text-slate-500 whitespace-nowrap">
-              1,189規格 · 1,413,721ペア検証
+              1,201規格 · 1,442,401ペア検証
             </span>
           </div>
 
@@ -130,7 +130,7 @@ export default function App() {
               文字コード変換テーブル・全ペア検証データを読込中...
             </div>
             <div className="text-xs font-mono text-slate-500">
-              1,824規格 → 1,189正規化エンコーディング / 1,413,721ペア行列
+              1,824規格 → 1,201正規化エンコーディング / 1,442,401ペア行列
             </div>
           </div>
         ) : (
@@ -210,23 +210,23 @@ export default function App() {
               <div className="border border-slate-200 rounded divide-y divide-slate-100 font-mono text-[11px]">
                 <div className="px-3 py-2 flex flex-wrap justify-between gap-1">
                   <span>data/charsets_canonical.csv · .json</span>
-                  <span className="text-slate-500">1,189 正規化定義</span>
+                  <span className="text-slate-500">1,201 正規化定義</span>
                 </div>
                 <div className="px-3 py-2 flex flex-wrap justify-between gap-1">
                   <span>data/equivalence_groups.json</span>
-                  <span className="text-slate-500">251 実体同一統合群</span>
+                  <span className="text-slate-500">250 実体同一統合群</span>
                 </div>
                 <div className="px-3 py-2 flex flex-wrap justify-between gap-1">
                   <span>data/bidirectional_clusters.json</span>
-                  <span className="text-slate-500">L1(108) / L2(120) / L3(109)</span>
+                  <span className="text-slate-500">L1(123) / L2(135) / L3(123)</span>
                 </div>
                 <div className="px-3 py-2 flex flex-wrap justify-between gap-1">
                   <span>data/one_way_pairs.csv.gz</span>
-                  <span className="text-slate-500">385,962 片方向安全ペア</span>
+                  <span className="text-slate-500">377,098 片方向安全ペア</span>
                 </div>
                 <div className="px-3 py-2 flex flex-wrap justify-between gap-1">
                   <span>data/charset_reversibility.sqlite</span>
-                  <span className="text-slate-500">全1,413,721ペア行列DB</span>
+                  <span className="text-slate-500">全1,442,401ペア行列DB</span>
                 </div>
                 <div className="px-3 py-2 flex flex-wrap justify-between gap-1">
                   <span>lean4/MojibakeProofs/*.lean</span>

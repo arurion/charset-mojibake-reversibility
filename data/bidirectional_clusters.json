@@ -377,7 +377,6 @@
       "glibc:JUS_I.B1.003-MAC",
       "glibc:JUS_I.B1.003-SERB",
       "std:us-ascii",
-      "ucm:aix-big5-4.3.6",
       "ucm:glibc-BS_4730-2.3.3",
       "ucm:glibc-CSA_Z243.4_1985_1-2.3.3",
       "ucm:glibc-CSA_Z243.4_1985_2-2.3.3",
@@ -385,7 +384,6 @@
       "ucm:glibc-DS_2089-2.3.3",
       "ucm:glibc-ES-2.3.3",
       "ucm:glibc-ES2-2.3.3",
-      "ucm:glibc-EUC_JP-2.1.2",
       "ucm:glibc-GB_1988_80-2.3.3",
       "ucm:glibc-ISO_5427-2.1.2",
       "ucm:glibc-IT-2.3.3",
@@ -440,37 +438,6 @@
       "ucm:windows-20108-2000",
       "ucm:windows-20127-2000",
       "unicode:VENDORS/MISC/US-ASCII-QUOTES"
-    ],
-    [
-      "jscodepage:CP10001",
-      "jscodepage:CP10002",
-      "jscodepage:CP10003",
-      "jscodepage:CP10008",
-      "jscodepage:CP1361",
-      "jscodepage:CP20000",
-      "jscodepage:CP20001",
-      "jscodepage:CP20002",
-      "jscodepage:CP20003",
-      "jscodepage:CP20004",
-      "jscodepage:CP20005",
-      "jscodepage:CP20261",
-      "jscodepage:CP20932",
-      "jscodepage:CP50227",
-      "jscodepage:CP51932",
-      "jscodepage:CP52936",
-      "jscodepage:CP54936",
-      "jscodepage:CP57002",
-      "jscodepage:CP57003",
-      "jscodepage:CP57004",
-      "jscodepage:CP57005",
-      "jscodepage:CP57007",
-      "jscodepage:CP57009",
-      "jscodepage:CP57010",
-      "jscodepage:CP932",
-      "jscodepage:CP936",
-      "jscodepage:CP949",
-      "jscodepage:CP950",
-      "ucm:solaris-zh_CN_cp935-2.7"
     ],
     [
       "jscodepage:CP10004",
@@ -597,12 +564,6 @@
       "unicode:VENDORS/MICSFT/MAC/ROMAN"
     ],
     [
-      "ucm:aix-IBM_943-4.3.6",
-      "ucm:aix-JISX0201.1976_0-4.3.6",
-      "ucm:ibm-897_P100-1995",
-      "ucm:solaris-PCK-2.7"
-    ],
-    [
       "ucm:aix-ISO8859_7-4.3.6",
       "ucm:glibc-ISO_8859_7-2.1.2",
       "ucm:hpux-iso87-11.0",
@@ -613,6 +574,11 @@
       "ucm:ibm-1162_P100-1999",
       "unicode:ISO8859/8859-11",
       "whatwg:windows-874"
+    ],
+    [
+      "libiconv:ebcdic1137",
+      "ucm:ibm-1137_P100-1999",
+      "ucm:ibm-1137_PMOD-1999"
     ],
     [
       "libiconv:ebcdic423",
@@ -635,6 +601,11 @@
       "ucm:windows-20905-2000"
     ],
     [
+      "ucm:aix-IBM_eucTW-4.3.6",
+      "ucm:ibm-964_P110-1999",
+      "ucm:java-Cp964-1.3_P"
+    ],
+    [
       "ucm:aix-ISO8859_3-4.3.6",
       "ucm:macos-515-10.2",
       "whatwg:iso-8859-3"
@@ -650,6 +621,16 @@
       "ucm:solaris-eucTH-2.7"
     ],
     [
+      "ucm:aix-big5-4.3.6",
+      "ucm:ibm-950_P110-1999",
+      "ucm:java-Cp950-1.3_P"
+    ],
+    [
+      "ucm:glibc-EUC_JP-2.1.2",
+      "ucm:hpux-eucJP0201-11.11",
+      "ucm:ibm-1350_P110-1997"
+    ],
+    [
       "ucm:glibc-ISO_8859_13-2.1.2",
       "ucm:ibm-9449_P100-2002",
       "whatwg:windows-1257"
@@ -658,11 +639,6 @@
       "ucm:glibc-WIN_SAMI_2-2.3.3",
       "ucm:macos-1284-10.2",
       "unicode:VENDORS/MICSFT/WINDOWS/CP1254"
-    ],
-    [
-      "ucm:hpux-eucJP0201-11.11",
-      "ucm:ibm-1350_P110-1997",
-      "ucm:java-EUC_JP-1.3_P"
     ],
     [
       "ucm:hpux-iso87-11.11",
@@ -751,12 +727,68 @@
       "ucm:ibm-8482_P100-1999"
     ],
     [
-      "libiconv:ebcdic1132",
-      "ucm:ibm-1132_P100-1998"
+      "jscodepage:CP10001",
+      "ucm:windows-10001-2000"
     ],
     [
-      "libiconv:ebcdic1137",
-      "ucm:ibm-1137_P100-1999"
+      "jscodepage:CP10002",
+      "ucm:windows-10002-2000"
+    ],
+    [
+      "jscodepage:CP10003",
+      "ucm:windows-20949-2000"
+    ],
+    [
+      "jscodepage:CP10008",
+      "ucm:windows-10008-2000"
+    ],
+    [
+      "jscodepage:CP1361",
+      "ucm:windows-1361-2000"
+    ],
+    [
+      "jscodepage:CP20000",
+      "ucm:windows-20000-2000"
+    ],
+    [
+      "jscodepage:CP20001",
+      "ucm:windows-20001-2000"
+    ],
+    [
+      "jscodepage:CP20002",
+      "ucm:windows-20002-2000"
+    ],
+    [
+      "jscodepage:CP20003",
+      "ucm:windows-20003-2000"
+    ],
+    [
+      "jscodepage:CP20004",
+      "ucm:windows-20004-2000"
+    ],
+    [
+      "jscodepage:CP20005",
+      "ucm:windows-20005-2000"
+    ],
+    [
+      "jscodepage:CP20261",
+      "ucm:windows-20261-2000"
+    ],
+    [
+      "jscodepage:CP50227",
+      "ucm:windows-936-2000"
+    ],
+    [
+      "jscodepage:CP51932",
+      "ucm:windows-51932-2006"
+    ],
+    [
+      "jscodepage:CP54936",
+      "ucm:ibm-1386_P100-2001"
+    ],
+    [
+      "libiconv:ebcdic1132",
+      "ucm:ibm-1132_P100-1998"
     ],
     [
       "libiconv:ebcdic12712",
@@ -779,16 +811,28 @@
       "python:mac_farsi"
     ],
     [
-      "ucm:aix-IBM_eucJP-4.3.6",
-      "ucm:aix-IBM_eucKR-4.3.6"
+      "ucm:aix-CNS11643.1986_2-4.3.6",
+      "ucm:ibm-963_P100-1995"
+    ],
+    [
+      "ucm:aix-IBM_eucKR-4.3.6",
+      "ucm:ibm-970_P110_P110-2006_U2"
     ],
     [
       "ucm:aix-ISO8859_8-4.3.6",
       "ucm:hpux-iso88-11.0"
     ],
     [
+      "ucm:aix-JISX0201.1976_0-4.3.6",
+      "ucm:ibm-897_P100-1995"
+    ],
+    [
       "ucm:aix-JISX0201.1976_GR-4.3.6",
       "unicode:OBSOLETE/EASTASIA/JIS/JIS0201"
+    ],
+    [
+      "ucm:aix-KSC5601.1987_0-4.3.6",
+      "ucm:ibm-971_P100-1995"
     ],
     [
       "ucm:gb-18030-2000",
@@ -949,18 +993,6 @@
     [
       "ucm:ibm-949_P11A-1999",
       "ucm:java-Cp949C-1.3_P"
-    ],
-    [
-      "ucm:ibm-950_P110-1999",
-      "ucm:java-Cp950-1.3_P"
-    ],
-    [
-      "ucm:ibm-964_P110-1999",
-      "ucm:java-Cp964-1.3_P"
-    ],
-    [
-      "ucm:ibm-970_P110_P110-2006_U2",
-      "ucm:java-Cp970-1.3_P"
     ],
     [
       "ucm:java-Cp1256-1.3_P",
@@ -1273,7 +1305,6 @@
       "glibc:JUS_I.B1.003-MAC",
       "glibc:JUS_I.B1.003-SERB",
       "std:us-ascii",
-      "ucm:aix-big5-4.3.6",
       "ucm:glibc-BS_4730-2.3.3",
       "ucm:glibc-CSA_Z243.4_1985_1-2.3.3",
       "ucm:glibc-CSA_Z243.4_1985_2-2.3.3",
@@ -1281,7 +1312,6 @@
       "ucm:glibc-DS_2089-2.3.3",
       "ucm:glibc-ES-2.3.3",
       "ucm:glibc-ES2-2.3.3",
-      "ucm:glibc-EUC_JP-2.1.2",
       "ucm:glibc-GB_1988_80-2.3.3",
       "ucm:glibc-ISO_5427-2.1.2",
       "ucm:glibc-IT-2.3.3",
@@ -1394,37 +1424,6 @@
       "whatwg:iso-8859-2",
       "whatwg:iso-8859-4",
       "whatwg:iso-8859-5"
-    ],
-    [
-      "jscodepage:CP10001",
-      "jscodepage:CP10002",
-      "jscodepage:CP10003",
-      "jscodepage:CP10008",
-      "jscodepage:CP1361",
-      "jscodepage:CP20000",
-      "jscodepage:CP20001",
-      "jscodepage:CP20002",
-      "jscodepage:CP20003",
-      "jscodepage:CP20004",
-      "jscodepage:CP20005",
-      "jscodepage:CP20261",
-      "jscodepage:CP20932",
-      "jscodepage:CP50227",
-      "jscodepage:CP51932",
-      "jscodepage:CP52936",
-      "jscodepage:CP54936",
-      "jscodepage:CP57002",
-      "jscodepage:CP57003",
-      "jscodepage:CP57004",
-      "jscodepage:CP57005",
-      "jscodepage:CP57007",
-      "jscodepage:CP57009",
-      "jscodepage:CP57010",
-      "jscodepage:CP932",
-      "jscodepage:CP936",
-      "jscodepage:CP949",
-      "jscodepage:CP950",
-      "ucm:solaris-zh_CN_cp935-2.7"
     ],
     [
       "ucm:java-Cp037-1.3_P",
@@ -1554,12 +1553,6 @@
       "whatwg:windows-1252"
     ],
     [
-      "ucm:aix-IBM_943-4.3.6",
-      "ucm:aix-JISX0201.1976_0-4.3.6",
-      "ucm:ibm-897_P100-1995",
-      "ucm:solaris-PCK-2.7"
-    ],
-    [
       "ucm:aix-ISO8859_7-4.3.6",
       "ucm:glibc-ISO_8859_7-2.1.2",
       "ucm:hpux-iso87-11.0",
@@ -1589,6 +1582,11 @@
       "jscodepage:CP20108"
     ],
     [
+      "libiconv:ebcdic1137",
+      "ucm:ibm-1137_P100-1999",
+      "ucm:ibm-1137_PMOD-1999"
+    ],
+    [
       "libiconv:ebcdic423",
       "ucm:ibm-423_P100-1995",
       "ucm:windows-20423-2000"
@@ -1609,6 +1607,11 @@
       "ucm:windows-20905-2000"
     ],
     [
+      "ucm:aix-IBM_eucTW-4.3.6",
+      "ucm:ibm-964_P110-1999",
+      "ucm:java-Cp964-1.3_P"
+    ],
+    [
       "ucm:aix-ISO8859_3-4.3.6",
       "ucm:macos-515-10.2",
       "whatwg:iso-8859-3"
@@ -1624,14 +1627,19 @@
       "ucm:solaris-eucTH-2.7"
     ],
     [
+      "ucm:aix-big5-4.3.6",
+      "ucm:ibm-950_P110-1999",
+      "ucm:java-Cp950-1.3_P"
+    ],
+    [
+      "ucm:glibc-EUC_JP-2.1.2",
+      "ucm:hpux-eucJP0201-11.11",
+      "ucm:ibm-1350_P110-1997"
+    ],
+    [
       "ucm:glibc-WIN_SAMI_2-2.3.3",
       "ucm:macos-1284-10.2",
       "unicode:VENDORS/MICSFT/WINDOWS/CP1254"
-    ],
-    [
-      "ucm:hpux-eucJP0201-11.11",
-      "ucm:ibm-1350_P110-1997",
-      "ucm:java-EUC_JP-1.3_P"
     ],
     [
       "ucm:ibm-13156_P101-2000",
@@ -1720,6 +1728,66 @@
       "ucm:ibm-8482_P100-1999"
     ],
     [
+      "jscodepage:CP10001",
+      "ucm:windows-10001-2000"
+    ],
+    [
+      "jscodepage:CP10002",
+      "ucm:windows-10002-2000"
+    ],
+    [
+      "jscodepage:CP10003",
+      "ucm:windows-20949-2000"
+    ],
+    [
+      "jscodepage:CP10008",
+      "ucm:windows-10008-2000"
+    ],
+    [
+      "jscodepage:CP1361",
+      "ucm:windows-1361-2000"
+    ],
+    [
+      "jscodepage:CP20000",
+      "ucm:windows-20000-2000"
+    ],
+    [
+      "jscodepage:CP20001",
+      "ucm:windows-20001-2000"
+    ],
+    [
+      "jscodepage:CP20002",
+      "ucm:windows-20002-2000"
+    ],
+    [
+      "jscodepage:CP20003",
+      "ucm:windows-20003-2000"
+    ],
+    [
+      "jscodepage:CP20004",
+      "ucm:windows-20004-2000"
+    ],
+    [
+      "jscodepage:CP20005",
+      "ucm:windows-20005-2000"
+    ],
+    [
+      "jscodepage:CP20261",
+      "ucm:windows-20261-2000"
+    ],
+    [
+      "jscodepage:CP50227",
+      "ucm:windows-936-2000"
+    ],
+    [
+      "jscodepage:CP51932",
+      "ucm:windows-51932-2006"
+    ],
+    [
+      "jscodepage:CP54936",
+      "ucm:ibm-1386_P100-2001"
+    ],
+    [
       "jscodepage:CP708",
       "ucm:windows-708-2000"
     ],
@@ -1734,10 +1802,6 @@
     [
       "libiconv:ebcdic1132",
       "ucm:ibm-1132_P100-1998"
-    ],
-    [
-      "libiconv:ebcdic1137",
-      "ucm:ibm-1137_P100-1999"
     ],
     [
       "libiconv:ebcdic12712",
@@ -1760,16 +1824,28 @@
       "python:mac_farsi"
     ],
     [
-      "ucm:aix-IBM_eucJP-4.3.6",
-      "ucm:aix-IBM_eucKR-4.3.6"
+      "ucm:aix-CNS11643.1986_2-4.3.6",
+      "ucm:ibm-963_P100-1995"
+    ],
+    [
+      "ucm:aix-IBM_eucKR-4.3.6",
+      "ucm:ibm-970_P110_P110-2006_U2"
     ],
     [
       "ucm:aix-ISO8859_8-4.3.6",
       "ucm:hpux-iso88-11.0"
     ],
     [
+      "ucm:aix-JISX0201.1976_0-4.3.6",
+      "ucm:ibm-897_P100-1995"
+    ],
+    [
       "ucm:aix-JISX0201.1976_GR-4.3.6",
       "unicode:OBSOLETE/EASTASIA/JIS/JIS0201"
+    ],
+    [
+      "ucm:aix-KSC5601.1987_0-4.3.6",
+      "ucm:ibm-971_P100-1995"
     ],
     [
       "ucm:gb-18030-2000",
@@ -1926,18 +2002,6 @@
     [
       "ucm:ibm-949_P11A-1999",
       "ucm:java-Cp949C-1.3_P"
-    ],
-    [
-      "ucm:ibm-950_P110-1999",
-      "ucm:java-Cp950-1.3_P"
-    ],
-    [
-      "ucm:ibm-964_P110-1999",
-      "ucm:java-Cp964-1.3_P"
-    ],
-    [
-      "ucm:ibm-970_P110_P110-2006_U2",
-      "ucm:java-Cp970-1.3_P"
     ],
     [
       "ucm:java-Cp1256-1.3_P",
@@ -2243,7 +2307,6 @@
       "glibc:JUS_I.B1.003-MAC",
       "glibc:JUS_I.B1.003-SERB",
       "std:us-ascii",
-      "ucm:aix-big5-4.3.6",
       "ucm:glibc-BS_4730-2.3.3",
       "ucm:glibc-CSA_Z243.4_1985_1-2.3.3",
       "ucm:glibc-CSA_Z243.4_1985_2-2.3.3",
@@ -2251,7 +2314,6 @@
       "ucm:glibc-DS_2089-2.3.3",
       "ucm:glibc-ES-2.3.3",
       "ucm:glibc-ES2-2.3.3",
-      "ucm:glibc-EUC_JP-2.1.2",
       "ucm:glibc-GB_1988_80-2.3.3",
       "ucm:glibc-ISO_5427-2.1.2",
       "ucm:glibc-IT-2.3.3",
@@ -2360,37 +2422,6 @@
       "whatwg:iso-8859-2",
       "whatwg:iso-8859-4",
       "whatwg:iso-8859-5"
-    ],
-    [
-      "jscodepage:CP10001",
-      "jscodepage:CP10002",
-      "jscodepage:CP10003",
-      "jscodepage:CP10008",
-      "jscodepage:CP1361",
-      "jscodepage:CP20000",
-      "jscodepage:CP20001",
-      "jscodepage:CP20002",
-      "jscodepage:CP20003",
-      "jscodepage:CP20004",
-      "jscodepage:CP20005",
-      "jscodepage:CP20261",
-      "jscodepage:CP20932",
-      "jscodepage:CP50227",
-      "jscodepage:CP51932",
-      "jscodepage:CP52936",
-      "jscodepage:CP54936",
-      "jscodepage:CP57002",
-      "jscodepage:CP57003",
-      "jscodepage:CP57004",
-      "jscodepage:CP57005",
-      "jscodepage:CP57007",
-      "jscodepage:CP57009",
-      "jscodepage:CP57010",
-      "jscodepage:CP932",
-      "jscodepage:CP936",
-      "jscodepage:CP949",
-      "jscodepage:CP950",
-      "ucm:solaris-zh_CN_cp935-2.7"
     ],
     [
       "ucm:aix-IBM_850-4.3.6",
@@ -2575,6 +2606,11 @@
       "jscodepage:CP20108"
     ],
     [
+      "libiconv:ebcdic1137",
+      "ucm:ibm-1137_P100-1999",
+      "ucm:ibm-1137_PMOD-1999"
+    ],
+    [
       "libiconv:ebcdic423",
       "ucm:ibm-423_P100-1995",
       "ucm:windows-20423-2000"
@@ -2590,9 +2626,9 @@
       "ucm:windows-20905-2000"
     ],
     [
-      "ucm:aix-IBM_943-4.3.6",
-      "ucm:aix-JISX0201.1976_0-4.3.6",
-      "ucm:solaris-PCK-2.7"
+      "ucm:aix-IBM_eucTW-4.3.6",
+      "ucm:ibm-964_P110-1999",
+      "ucm:java-Cp964-1.3_P"
     ],
     [
       "ucm:aix-ISO8859_3-4.3.6",
@@ -2610,14 +2646,14 @@
       "ucm:solaris-eucTH-2.7"
     ],
     [
+      "ucm:glibc-EUC_JP-2.1.2",
+      "ucm:hpux-eucJP0201-11.11",
+      "ucm:ibm-1350_P110-1997"
+    ],
+    [
       "ucm:glibc-WIN_SAMI_2-2.3.3",
       "ucm:macos-1284-10.2",
       "unicode:VENDORS/MICSFT/WINDOWS/CP1254"
-    ],
-    [
-      "ucm:hpux-eucJP0201-11.11",
-      "ucm:ibm-1350_P110-1997",
-      "ucm:java-EUC_JP-1.3_P"
     ],
     [
       "ucm:ibm-1363_P110-1999",
@@ -2678,8 +2714,64 @@
       "jef4j:fujitsu_ebcdic_lower"
     ],
     [
+      "jscodepage:CP10001",
+      "ucm:windows-10001-2000"
+    ],
+    [
+      "jscodepage:CP10002",
+      "ucm:windows-10002-2000"
+    ],
+    [
+      "jscodepage:CP10003",
+      "ucm:windows-20949-2000"
+    ],
+    [
+      "jscodepage:CP10008",
+      "ucm:windows-10008-2000"
+    ],
+    [
       "jscodepage:CP1047",
       "ucm:windows-1047-2000"
+    ],
+    [
+      "jscodepage:CP1361",
+      "ucm:windows-1361-2000"
+    ],
+    [
+      "jscodepage:CP20000",
+      "ucm:windows-20000-2000"
+    ],
+    [
+      "jscodepage:CP20001",
+      "ucm:windows-20001-2000"
+    ],
+    [
+      "jscodepage:CP20002",
+      "ucm:windows-20002-2000"
+    ],
+    [
+      "jscodepage:CP20003",
+      "ucm:windows-20003-2000"
+    ],
+    [
+      "jscodepage:CP20004",
+      "ucm:windows-20004-2000"
+    ],
+    [
+      "jscodepage:CP20005",
+      "ucm:windows-20005-2000"
+    ],
+    [
+      "jscodepage:CP20261",
+      "ucm:windows-20261-2000"
+    ],
+    [
+      "jscodepage:CP50227",
+      "ucm:windows-936-2000"
+    ],
+    [
+      "jscodepage:CP51932",
+      "ucm:windows-51932-2006"
     ],
     [
       "jscodepage:CP708",
@@ -2696,10 +2788,6 @@
     [
       "libiconv:ebcdic1132",
       "ucm:ibm-1132_P100-1998"
-    ],
-    [
-      "libiconv:ebcdic1137",
-      "ucm:ibm-1137_P100-1999"
     ],
     [
       "libiconv:ebcdic12712",
@@ -2726,8 +2814,12 @@
       "python:mac_farsi"
     ],
     [
-      "ucm:aix-IBM_eucJP-4.3.6",
-      "ucm:aix-IBM_eucKR-4.3.6"
+      "ucm:aix-CNS11643.1986_2-4.3.6",
+      "ucm:ibm-963_P100-1995"
+    ],
+    [
+      "ucm:aix-IBM_eucKR-4.3.6",
+      "ucm:ibm-970_P110_P110-2006_U2"
     ],
     [
       "ucm:aix-ISO8859_8-4.3.6",
@@ -2736,6 +2828,14 @@
     [
       "ucm:aix-JISX0201.1976_GR-4.3.6",
       "unicode:OBSOLETE/EASTASIA/JIS/JIS0201"
+    ],
+    [
+      "ucm:aix-KSC5601.1987_0-4.3.6",
+      "ucm:ibm-971_P100-1995"
+    ],
+    [
+      "ucm:aix-big5-4.3.6",
+      "ucm:java-Cp950-1.3_P"
     ],
     [
       "ucm:gb-18030-2000",
@@ -2860,14 +2960,6 @@
     [
       "ucm:ibm-9449_P100-2002",
       "whatwg:windows-1257"
-    ],
-    [
-      "ucm:ibm-964_P110-1999",
-      "ucm:java-Cp964-1.3_P"
-    ],
-    [
-      "ucm:ibm-970_P110_P110-2006_U2",
-      "ucm:java-Cp970-1.3_P"
     ],
     [
       "ucm:java-Cp1256-1.3_P",
