@@ -12672,6 +12672,549 @@ function runMojibakeSimulation(inputText, charsetA, charsetB, cjk) {
 		byteDiffs
 	};
 }
+// src/lib/charsetPurpose.ts
+var EXACT_ID_PURPOSE = {
+	"std:utf-8": "Unicode 現代Web・OS標準の可変長1〜4バイト符号化",
+	"glibc:utf-8": "glibc 実装の UTF-8 符号化（Unicode全領域）",
+	"std:utf-16le": "Windows・Java/JS内部表現系 UTF-16 リトルエンディアン",
+	"std:utf-16be": "ネットワーク・Javaクラス等 UTF-16 ビッグエンディアン",
+	"std:utf-32le": "固定長4バイト Unicode 符号化（リトルエンディアン）",
+	"std:utf-32be": "固定長4バイト Unicode 符号化（ビッグエンディアン）",
+	"std:utf-7": "7ビットメール経路向け Unicode 符号化（RFC 2152 / 廃止推奨）",
+	"std:utf-7-imap": "IMAP4 メールボックス名専用 UTF-7 変種（RFC 3501）",
+	"std:cesu-8": "Oracle DB 等で使われるサロゲートペア互換 6バイトUTF-8変種",
+	"std:mutf-8": "Java JNI / Dalvik 内部用 Modified UTF-8（NULをC0 80表現）",
+	"std:us-ascii": "米国標準 7ビット基本ラテン文字・制御文字（ANSI X3.4）",
+	"std:iso-8859-1": "西欧諸語 8ビット標準（Latin-1 / HTTP・初期HTML基盤）",
+	"std:cp50220": "Windows JISメール用（半角カナを送信時に全角カナへ正規化）",
+	"std:cp50221": "Windows JISメール用（ESC ( I による半角カナ表現許可）",
+	"std:cp50222": "Windows JISメール用（SO/SI 0x0E/0x0F で半角カナ切替）",
+	"std:iso-2022-jp": "日本語インターネット電子メール標準 7ビット符号（RFC 1468）",
+	"std:iso-2022-jp-1": "JIS X 0212 補助漢字対応 ISO-2022-JP 拡張（RFC 2237）",
+	"std:iso-2022-jp-2": "多言語混合 ISO-2022-JP 拡張（RFC 1554）",
+	"std:iso-2022-jp-3": "JIS X 0213:2000 対応 7ビット符号（RFC 3743前身）",
+	"std:iso-2022-jp-2004": "JIS X 0213:2004 対応 7ビット符号",
+	"std:iso-2022-kr": "韓国語 7ビット状態遷移符号（RFC 1557）",
+	"std:iso-2022-cn": "中国語（簡体・繁体）7ビット状態遷移符号（RFC 1922）",
+	"std:hz-gb-2312": "中国語ニュースグループ用 ~{ ~} シフト7ビット符号（RFC 1843）",
+	"unicode:etsi/gsm0338": "GSM携帯電話 SMS 標準7ビット文字集合（0x00が\"@\"・0x09が\"ç\"）",
+	"ucm:glibc-viscii-2.3.3": "ベトナム語1バイト交換符号（0x02等C0領域6箇所に母音字配置）",
+	"whatwg:x-user-defined": "WHATWG バイナリ透過用（0x80–0xFFを私用領域U+F780–F7FFへ写像）",
+	"whatwg:macintosh": "クラシック Mac OS 欧文標準（MacRoman / 全256バイト図形・C0のみ）",
+	"whatwg:koi8-r": "旧ソ連・ロシア語インターネットメール/Unix標準（キリル文字）",
+	"whatwg:koi8-u": "ウクライナ語向け KOI8 拡張（キリル文字）",
+	"whatwg:x-mac-cyrillic": "クラシック Mac OS ロシア語・キリル文字環境用",
+	"glibc:iso_11548-1": "国際8点点字コード（0x00〜0xFFを点字パターンに割当・制御文字0）",
+	"jef4j:fujitsu_jef": "富士通メインフレーム（MSP/FSP）日本語拡張コード JEF",
+	"jef4j:hitachi_keis78": "日立メインフレーム（VOS3）日本語漢字コード KEIS78",
+	"jef4j:hitachi_keis83": "日立メインフレーム（VOS3）拡張日本語漢字コード KEIS83",
+	"jef4j:nec_jips": "NEC ACOSメインフレーム 日本語情報処理コード JIPS",
+	"jef4j:ibm_11684": "IBM メインフレーム向け 日本語混合DBCSテーブル (IBM-11684)",
+	"jef4j:ibm_8482": "IBM EBCDIC 日本語カタカナ1バイト（CP290互換＋拡張）",
+	"jef4j:ibm_5123": "IBM EBCDIC 日本語英小文字1バイト（CP1027互換＋拡張）",
+	"jef4j:fujitsu_ebcdic_ascii": "富士通メインフレーム EBCDIC ASCII互換1バイト",
+	"jef4j:fujitsu_ebcdic_kana": "富士通メインフレーム EBCDIK（カタカナ対応1バイト）",
+	"jef4j:fujitsu_ebcdic_lower": "富士通メインフレーム EBCDIC 英小文字対応1バイト",
+	"jef4j:hitachi_ebcdic": "日立メインフレーム VOS3 EBCDIC 1バイト",
+	"jef4j:hitachi_ebcdik": "日立メインフレーム VOS3 EBCDIK（カタカナ対応1バイト）",
+	"jef4j:nec_ebcdik": "NEC ACOSメインフレーム EBCDIK（カタカナ対応1バイト）",
+	"jef4j:nec_jis8": "NEC ACOSメインフレーム JIS8単位符号（1バイト）",
+	"jef4j:nec_jis8_ebcdik": "NEC ACOSメインフレーム JIS8/EBCDIK混合1バイト",
+	"ucm:glibc-ebcdic_ca_fr-2.1.2": "glibc EBCDIC カナダ・フランス語向け",
+	"ucm:glibc-ebcdic_is_friss-2.1.2": "glibc EBCDIC アイスランド語（FRISS規格）向け",
+	"ucm:hpux-greee-11.11": "HP-UX ギリシャ語（Greek8互換）",
+	"emoji:docomo-shift_jis": "NTTドコモ iモード絵文字拡張 Shift_JIS",
+	"emoji:kddi-shift_jis": "KDDI/au EZweb絵文字拡張 Shift_JIS",
+	"emoji:softbank-shift_jis": "SoftBank 携帯絵文字拡張 Shift_JIS",
+	"arib:std-b24": "日本のデジタルテレビ放送・字幕標準文字コード ARIB STD-B24",
+	"ariblib:arib-std-b24": "日本のデジタルテレビ放送・字幕標準文字コード ARIB STD-B24",
+	"jp:euc-jis-2004": "JIS X 0213:2004 準拠 EUC-JIS-2004（第3・第4水準漢字対応）",
+	"jp:sjis-2004": "JIS X 0213:2004 準拠 Shift_JIS-2004（第3・第4水準漢字対応）",
+	"ucm:osd-ebcdic-df03-irv": "Siemens BS2000/OSD メインフレーム EBCDIC 国際基準版 (IRV)",
+	"ucm:osd-ebcdic-df04-1": "Siemens BS2000/OSD メインフレーム EBCDIC Latin-1",
+	"ucm:osd-ebcdic-df04-15": "Siemens BS2000/OSD メインフレーム EBCDIC Latin-9 (ユーロ付)",
+	"ucm:macos-3074-10.2": "Apple Mac OS 10.2 EBCDIC関連文字コード",
+	"glibc:iso_10646": "ISO/IEC 10646 国際符号化文字集合（Unicode 汎用符号定義）",
+	"glibc:iso_6937": "ISO/IEC 6937 欧州通信・テレテキスト用結合アクセント符号",
+	"glibc:iso_6937-2-add": "ISO/IEC 6937-2 通信用拡張文字定義",
+	"glibc:t.101-g2": "ITU-T T.101 ビデオテックス G2 補助図形集合",
+	"unicode:vendors/misc/apl-iso-ir-68": "APL プログラミング言語専用記号文字集合（ISO-IR-68）",
+	"unicode:vendors/misc/datedversions/apl-iso-ir-68-2004": "APL プログラミング言語記号文字集合（2004年版）",
+	"unicode:vendors/misc/kps9566": "朝鮮民主主義人民共和国（北朝鮮）国家標準 KPS 9566",
+	"unicode:vendors/apple/chinsimp": "クラシック Mac OS 簡体字中国語 (MacChineseSimp)",
+	"unicode:vendors/apple/chintrad": "クラシック Mac OS 繁体字中国語 (MacChineseTrad)",
+	"unicode:vendors/apple/japanese": "クラシック Mac OS 日本語 (MacJapanese)",
+	"unicode:vendors/apple/korean": "クラシック Mac OS 韓国語 (MacKorean)",
+	"ucm:java-iso2022kr-1.3_p": "Java JDK 1.3 韓国語 ISO-2022-KR 変換表",
+	"glibc:tscii": "タミル語 8ビット交換標準符号（TSCII）",
+	"glibc:windows-31j": "Windows 日本語標準コードページ（Windows-31J / CP932）",
+	"glibc:t.61-8bit": "ITU-T T.61 テレテックス 8ビット符号",
+	"ucm:glibc-t.61_8bit-2.3.3": "ITU-T T.61 テレテックス 8ビット符号",
+	"ucm:glibc-ansi_x3.110-2.3.3": "NAPLPS 北米ビデオテックス文字符号（ANSI X3.110）",
+	"ucm:glibc-iso_6937-2.3.3": "ISO/IEC 6937 欧州通信用結合アクセント符号",
+	"ucm:aix-ibm_udcjp-4.3.6": "AIX 日本語外字・ユーザ定義文字変換テーブル（IBM_udcJP）",
+	"ucm:hpux-hkbig5-11.11": "HP-UX 香港繁体字中国語（HK Big5）",
+	"ucm:hpux-hp15cn-11.11": "HP-UX 簡体字中国語（hp15CN）",
+	"ucm:hpux-roc15-11.11": "HP-UX 台湾繁体字中国語（roc15）",
+	"glibc:euc-jp": "UNIX/Linux 伝統的日本語標準 EUC-JP（JIS X 0208+0201+0212）",
+	"glibc:shift_jis": "PC/レガシー日本語標準 Shift_JIS",
+	"glibc:shift_jisx0213": "JIS X 0213:2004 対応拡張 Shift_JIS",
+	"unicode:vendors/micsft/windows/cp932": "Windows 日本語標準コードページ（CP932 / NEC・IBM拡張文字含む）",
+	"unicode:vendors/micsft/windows/cp1252": "Windows 西欧諸語標準 ANSI（厳格版・0x81等5箇所が未定義穴）",
+	"whatwg:windows-1252": "ブラウザ標準 WHATWG Windows-1252（5穴をC1制御として透過）",
+	"unicode:vendors/apple/keyboard": "クラシック Mac メニュー表示用特殊キー記号フォント符号",
+	"unicode:vendors/apple/symbol": "クラシック Mac ギリシャ文字・数学記号フォント符号",
+	"unicode:vendors/apple/dingbats": "クラシック Mac ITC Zapf Dingbats 装飾記号符号",
+	"unicode:vendors/next/nextstep": "NeXTSTEP OS 標準欧文 8ビット文字コード",
+	"glibc:nextstep": "NeXTSTEP OS 標準欧文 8ビット文字コード",
+	"glibc:mik": "ブルガリア語 MS-DOS 用キリル文字コード（MIK）",
+	"glibc:tcvn5712-1": "ベトナム国家標準 TCVN 5712 (VSCII) 1バイト符号",
+	"glibc:armscii-8": "アルメニア文字 8ビット標準符号（ArmSCII-8）",
+	"glibc:georgian-ps": "ジョージア語（グルジア文字）8ビット符号（PS準拠）",
+	"glibc:georgian-academy": "ジョージア語（グルジア文字）学術版符号",
+	"unicode:vendors/misc/kz1048": "カザフスタン国家標準キリル文字コード（KZ-1048 / RK-1048）",
+	"glibc:pt154": "タジク語等中央アジア向けキリル文字コード（Paratype PT154）"
+};
+var CP_NUMBER_PURPOSE = {
+	37: "IBM EBCDIC 米国・カナダ・ポルトガル・ブラジル系（基本Latin-1）",
+	256: "IBM EBCDIC オランダ語向け",
+	273: "IBM EBCDIC ドイツ語・オーストリア語向け",
+	274: "IBM EBCDIC ベルギー語向け",
+	275: "IBM EBCDIC ブラジルポルトガル語向け",
+	277: "IBM EBCDIC デンマーク語・ノルウェー語向け",
+	278: "IBM EBCDIC フィンランド語・スウェーデン語向け",
+	280: "IBM EBCDIC イタリア語向け",
+	282: "IBM EBCDIC ポルトガル語向け",
+	284: "IBM EBCDIC スペイン語・ラテンアメリカ向け",
+	285: "IBM EBCDIC 英国英語向け",
+	290: "IBM EBCDIC 日本語半角カタカナ拡張 1バイト",
+	297: "IBM EBCDIC フランス語向け",
+	300: "IBM EBCDIC 日本語 DBCS漢字（基本2バイト漢字集合）",
+	301: "IBM PC 日本語 DBCS漢字（Shift_JIS 2バイト部）",
+	420: "IBM EBCDIC アラビア語向け",
+	423: "IBM EBCDIC ギリシャ語（旧版）向け",
+	424: "IBM EBCDIC ヘブライ語向け",
+	425: "IBM EBCDIC アラビア語（拡張）向け",
+	437: "初代IBM PC / MS-DOS 英語・罫線文字コードページ",
+	500: "IBM EBCDIC 国際公用 Latin-1（多国間交換標準）",
+	708: "MS-DOS アラビア語（ASMO 708準拠）",
+	720: "MS-DOS アラビア語（透明アラビア文字）",
+	737: "MS-DOS 現代ギリシャ語",
+	770: "バルト諸語（リトアニア・ラトビア等）PC DOS変種",
+	771: "リトアニア語・ロシア語併用 DOSコードページ",
+	772: "リトアニア語・ロシア語併用 DOSコードページ変種",
+	773: "ラトビア語・バルト諸語 DOSコードページ",
+	774: "リトアニア語 DOSコードページ",
+	775: "MS-DOS バルト諸語（リトアニア・ラトビア・エストニア）",
+	803: "IBM EBCDIC ヘブライ語（旧版）",
+	808: "IBM PC ロシア語キリル文字（ユーロ記号付）",
+	813: "IBM ギリシャ語（ISO-8859-7 互換拡張）",
+	819: "IBM Latin-1（ISO-8859-1 互換コードページ）",
+	833: "IBM EBCDIC 韓国語 1バイト部",
+	834: "IBM EBCDIC 韓国語 DBCS（2バイトハングル・漢字）",
+	835: "IBM EBCDIC 繁体字中国語 DBCS（2バイト漢字）",
+	836: "IBM EBCDIC 簡体字中国語 1バイト部",
+	837: "IBM EBCDIC 簡体字中国語 DBCS（2バイト漢字）",
+	838: "IBM EBCDIC タイ語向け（TACT準拠）",
+	848: "IBM PC ウクライナ語（ユーロ記号付）",
+	849: "IBM PC ベラルーシ語（ユーロ記号付）",
+	850: "MS-DOS 西欧諸語標準（OEM Latin-1）",
+	851: "MS-DOS ギリシャ語（旧版）",
+	852: "MS-DOS 中東欧諸語（OEM Latin-2）",
+	853: "IBM PC トルコ語・南欧向け（Latin-3 OEM）",
+	855: "MS-DOS キリル文字諸語（セルビア・ブルガリア等）",
+	856: "IBM PC ヘブライ語",
+	857: "MS-DOS トルコ語（OEM Latin-5）",
+	858: "MS-DOS 西欧諸語（CP850 + ユーロ記号 €）",
+	859: "IBM PC 西欧（ユーロ記号対応変種）",
+	860: "MS-DOS ポルトガル語",
+	861: "MS-DOS アイスランド語",
+	862: "MS-DOS ヘブライ語",
+	863: "MS-DOS カナダ・フランス語",
+	864: "IBM PC / DOS アラビア語",
+	865: "MS-DOS 北欧（デンマーク・ノルウェー）",
+	866: "MS-DOS ロシア語・キリル文字（ロシアPC標準OEM）",
+	867: "IBM PC チェコ語（Kamenický 拡張）",
+	868: "IBM PC パキスタン・ウルドゥー語",
+	869: "MS-DOS 現代ギリシャ語",
+	870: "IBM EBCDIC 中東欧（Latin-2）",
+	871: "IBM EBCDIC アイスランド語",
+	872: "IBM PC キリル文字（ユーロ記号付）",
+	874: "Windows タイ語標準（TIS-620 拡張）",
+	875: "IBM EBCDIC 現代ギリシャ語",
+	878: "IBM KOI8-R 互換ロシア語コードページ",
+	880: "IBM EBCDIC キリル文字諸語",
+	891: "IBM 韓国語 1バイト部（ASCII/ハングルシフト用）",
+	897: "IBM 日本語 1バイト部（JIS X 0201 / Shift_JIS 1バイト域）",
+	903: "IBM 簡体字中国語 1バイト部",
+	904: "IBM 繁体字中国語 1バイト部",
+	905: "IBM EBCDIC トルコ語",
+	912: "IBM ISO-8859-2 互換中東欧コードページ",
+	913: "IBM ISO-8859-3 互換南欧コードページ",
+	914: "IBM ISO-8859-4 互換北欧・バルトコードページ",
+	915: "IBM ISO-8859-5 互換キリル文字コードページ",
+	916: "IBM ISO-8859-8 互換ヘブライ語コードページ",
+	918: "IBM EBCDIC パキスタン・ウルドゥー語",
+	920: "IBM ISO-8859-9 互換トルコ語コードページ",
+	921: "IBM バルト諸語（エストニア・ラトビア・リトアニア）",
+	922: "IBM エストニア語（ISO-8859-13前身）",
+	923: "IBM ISO-8859-15 互換（西欧ユーロ記号付）",
+	924: "IBM EBCDIC Latin-9（ISO-8859-15 互換ユーロ付）",
+	926: "IBM PC 韓国語 DBCS（2バイト部）",
+	927: "IBM PC 繁体字中国語 DBCS（2バイト部）",
+	928: "IBM PC 簡体字中国語 DBCS（2バイト部）",
+	930: "IBM EBCDIC 日本語（カタカナ1バイト + DBCS漢字混合）",
+	932: "Windows 日本語 Shift_JIS 拡張（Microsoft標準）",
+	933: "IBM EBCDIC 韓国語（1バイト + DBCS混合）",
+	935: "IBM EBCDIC 簡体字中国語（1バイト + DBCS混合）",
+	936: "Windows 簡体字中国語（GBK / GB2312拡張）",
+	937: "IBM EBCDIC 繁体字中国語（1バイト + DBCS混合）",
+	939: "IBM EBCDIC 日本語（英小文字1バイト + DBCS漢字混合）",
+	941: "IBM PC 日本語 DBCS漢字拡張（CP943関連2バイト部）",
+	942: "IBM PC 日本語拡張（旧OS/2等向け Shift_JIS）",
+	943: "IBM PC 日本語標準（Open拡張 Shift_JIS）",
+	944: "IBM PC 韓国語 DBCS（統合2バイト部）",
+	949: "Windows 韓国語（統合ハングルコード UHC）",
+	950: "Windows 繁体字中国語（Big5拡張・台湾/香港）",
+	964: "IBM EUC 繁体字中国語（CNS 11643）",
+	970: "IBM EUC 韓国語（KS C 5601）",
+	1006: "IBM ウルドゥー語（8ビット符号）",
+	1025: "IBM EBCDIC キリル文字（ロシア・ブルガリア・セルビア等）",
+	1026: "IBM EBCDIC トルコ語（Latin-5）",
+	1027: "IBM EBCDIC 日本語英小文字1バイト部",
+	1040: "IBM PC 韓国語拡張 1バイト部",
+	1041: "IBM PC 日本語拡張 1バイト部",
+	1043: "IBM PC 繁体字中国語拡張 1バイト部",
+	1046: "IBM アラビア語（PC/AIX向け拡張）",
+	1047: "IBM EBCDIC OpenEdition UNIX / C言語標準（[ ] 等がASCII互換配置）",
+	1051: "HP-ROMAN8 互換（HP-UX標準欧文）",
+	1089: "IBM ISO-8859-6 互換アラビア語",
+	1097: "IBM EBCDIC ペルシャ語（ファルシ語）",
+	1098: "IBM PC ペルシャ語",
+	1112: "IBM EBCDIC バルト諸語（ラトビア・リトアニア）",
+	1114: "IBM PC 繁体字中国語（Big5 1バイト関連）",
+	1115: "IBM PC 簡体字中国語（GB 1バイト関連）",
+	1122: "IBM EBCDIC エストニア語",
+	1123: "IBM EBCDIC ウクライナ語",
+	1124: "IBM ウクライナ語（ISO-8859-5 拡張）",
+	1125: "IBM PC ウクライナ語（DOS標準 RUSCII）",
+	1126: "IBM PC 韓国語ウィンドウズ互換1バイト部",
+	1129: "IBM ベトナム語（8ビット交換符号）",
+	1130: "IBM EBCDIC ベトナム語",
+	1131: "IBM PC ベラルーシ語",
+	1132: "IBM EBCDIC ラオス語",
+	1133: "IBM ラオス語（8ビット文字コード）",
+	1137: "IBM EBCDIC デーヴァナーガリー（インド文字）",
+	1140: "IBM EBCDIC 米国・カナダ（CP037 + ユーロ記号 €）",
+	1141: "IBM EBCDIC ドイツ・オーストリア（CP273 + ユーロ記号 €）",
+	1142: "IBM EBCDIC デンマーク・ノルウェー（CP277 + ユーロ記号 €）",
+	1143: "IBM EBCDIC フィンランド・スウェーデン（CP278 + ユーロ記号 €）",
+	1144: "IBM EBCDIC イタリア（CP280 + ユーロ記号 €）",
+	1145: "IBM EBCDIC スペイン・ラテンアメリカ（CP284 + ユーロ記号 €）",
+	1146: "IBM EBCDIC 英国（CP285 + ユーロ記号 €）",
+	1147: "IBM EBCDIC フランス（CP297 + ユーロ記号 €）",
+	1148: "IBM EBCDIC 国際Latin-1（CP500 + ユーロ記号 €）",
+	1149: "IBM EBCDIC アイスランド（CP871 + ユーロ記号 €）",
+	1153: "IBM EBCDIC 中東欧（CP870 + ユーロ記号 €）",
+	1154: "IBM EBCDIC キリル文字（CP1025 + ユーロ記号 €）",
+	1155: "IBM EBCDIC トルコ語（CP1026 + ユーロ記号 €）",
+	1156: "IBM EBCDIC バルト諸語（CP1112 + ユーロ記号 €）",
+	1157: "IBM EBCDIC エストニア（CP1122 + ユーロ記号 €）",
+	1158: "IBM EBCDIC ウクライナ（CP1123 + ユーロ記号 €）",
+	1159: "IBM EBCDIC 繁体字中国語 1バイト（ユーロ記号付）",
+	1160: "IBM EBCDIC タイ語（CP838 + ユーロ記号 €）",
+	1161: "IBM タイ語 PC/AIX向け（ユーロ記号付）",
+	1162: "Windows-874 互換タイ語（ユーロ記号付）",
+	1163: "IBM ベトナム語（CP1129 + ユーロ記号 €）",
+	1164: "IBM EBCDIC ベトナム語（CP1130 + ユーロ記号 €）",
+	1165: "IBM EBCDIC OpenEdition Latin-2（CP1047の東欧版）",
+	1166: "IBM EBCDIC カザフ語キリル文字",
+	1167: "KOI8-RU（ロシア/ウクライナ/ベラルーシ拡張）",
+	1168: "KOI8-U 互換ウクライナ語",
+	1250: "Windows 中東欧諸語（チェコ・ポーランド・ハンガリー等）",
+	1251: "Windows キリル文字（ロシア・ウクライナ・ブルガリア・セルビア等）",
+	1252: "Windows 西欧諸語（英語・仏語・独語等 ANSI標準）",
+	1253: "Windows 現代ギリシャ語",
+	1254: "Windows トルコ語",
+	1255: "Windows ヘブライ語",
+	1256: "Windows アラビア語・ペルシャ語・ウルドゥー語",
+	1257: "Windows バルト諸語（エストニア・ラトビア・リトアニア）",
+	1258: "Windows ベトナム語（合成結合記号方式）",
+	1275: "Apple MacRoman 互換 IBMコードページ",
+	1277: "Adobe Standard Encoding 互換 IBMコードページ",
+	1280: "IBM MacGreek 互換コードページ",
+	1281: "IBM MacTurkish 互換コードページ",
+	1282: "IBM MacLatin2（中東欧Mac）互換コードページ",
+	1283: "IBM MacCyrillic 互換コードページ",
+	1284: "Apple MacCroatian 互換コードページ",
+	1285: "Apple MacRomanian 互換コードページ",
+	1286: "Apple MacIcelandic 互換コードページ",
+	1350: "IBM EUC 日本語（日本語EUC統合コードページ）",
+	1351: "IBM PC 日本語 DBCS漢字（JIS X 0213対応2バイト部）",
+	1361: "Windows 韓国語 Johab（組合せ型ハングルコード）",
+	1362: "IBM Windows 韓国語 Johab DBCS部",
+	1363: "IBM 韓国語 PC統合ハングル（KSC 5601拡張）",
+	1364: "IBM EBCDIC 韓国語（拡張Johab/統合漢字混合）",
+	1370: "IBM PC 繁体字中国語 Big5（ユーロ付）",
+	1371: "IBM EBCDIC 繁体字中国語（ユーロ記号付）",
+	1373: "Windows 繁体字中国語 Big5 互換 IBMコードページ",
+	1374: "IBM Big5-HKSCS DBCS（香港拡張2バイト部）",
+	1375: "IBM 繁体字中国語 Big5-HKSCS（香港拡張）",
+	1377: "IBM PC/DBCS 繁体字中国語（HKSCS 2004拡張）",
+	1380: "IBM PC 簡体字中国語 DBCS部",
+	1381: "IBM PC 簡体字中国語 GB2312",
+	1382: "IBM EUC 簡体字中国語 GB2312 DBCS部",
+	1383: "IBM EUC 簡体字中国語（GB2312）",
+	1385: "IBM PC 簡体字中国語 GBK DBCS部",
+	1386: "IBM PC 簡体字中国語（GBK互換）",
+	1388: "IBM EBCDIC 簡体字中国語（GBK拡張混合）",
+	1390: "IBM EBCDIC 日本語（JIS X 0213対応拡張混合）",
+	1399: "IBM EBCDIC 日本語（英小文字優先・JIS X 0213拡張混合）",
+	4517: "IBM EBCDIC アラビア語拡張",
+	4899: "IBM PC ヘブライ語（ユーロ記号付）",
+	4909: "IBM ギリシャ語 ISO-8859-7 ユーロ対応",
+	4930: "IBM EBCDIC 韓国語 DBCS（CP933の2バイト部）",
+	4933: "IBM EBCDIC 簡体字中国語 DBCS（CP935の2バイト部）",
+	4971: "IBM EBCDIC 現代ギリシャ語（ユーロ対応）",
+	5039: "IBM Shift_JIS 日本語（AIX/IBM拡張）",
+	5048: "IBM 日本語 JIS X 0208-1990 DBCS集合",
+	5049: "IBM 日本語 JIS X 0212 補助漢字 DBCS集合",
+	5050: "IBM EUC-JP JIS X 0212 補助漢字（SS3域）",
+	5123: "IBM EBCDIC 日本語英小文字1バイト（CP1027互換拡張）",
+	5470: "IBM 繁体字中国語 DBCS（Big5関連拡張）",
+	5471: "IBM 繁体字中国語 Big5 HKSCS 拡張",
+	5473: "IBM 香港文字拡張（HKSCS関連）",
+	5478: "IBM 簡体字中国語 GB2312/GBK拡張",
+	5487: "IBM 簡体字中国語 GB18030 2バイト拡張",
+	5488: "IBM 簡体字中国語 GB18030（Unicode全領域互換）",
+	8482: "IBM EBCDIC 日本語カタカナ1バイト（CP290互換拡張）",
+	8612: "IBM EBCDIC アラビア語（拡張）",
+	9067: "IBM PC 現代ギリシャ語（ユーロ記号付）",
+	13124: "IBM EBCDIC ペルシャ語（拡張）",
+	16684: "IBM EBCDIC 日本語 DBCS漢字（JIS X 0213拡張2バイト部）",
+	33722: "IBM 日本語 EUC-JP 標準コードページ（AIX/IBM統合版）",
+	5346: "IBM Windows-1250 互換（ユーロ記号付）",
+	5347: "IBM Windows-1251 互換（ユーロ記号付）",
+	5348: "IBM Windows-1252 互換（ユーロ記号付）",
+	5349: "IBM Windows-1253 互換（ユーロ記号付）",
+	5350: "IBM Windows-1254 互換（ユーロ記号付）",
+	5351: "IBM Windows-1255 互換（ユーロ記号付）",
+	5352: "IBM Windows-1256 互換（ユーロ記号付）",
+	5353: "IBM Windows-1257 互換（ユーロ記号付）",
+	5354: "IBM Windows-1258 互換（ユーロ記号付）",
+	1e4: "MacRoman（Windows互換コードページ番号 10000）",
+	10001: "MacJapanese（Windows互換 Shift_JIS系）",
+	10002: "MacChineseTrad（繁体字中国語 Mac）",
+	10003: "MacKorean（韓国語 Mac）",
+	10004: "MacArabic（アラビア語 Mac）",
+	10005: "MacHebrew（ヘブライ語 Mac）",
+	10006: "MacGreek（ギリシャ語 Mac）",
+	10007: "MacCyrillic（キリル文字 Mac）",
+	10008: "MacChineseSimp（簡体字中国語 Mac）",
+	10010: "MacRomania（ルーマニア語 Mac）",
+	10017: "MacUkraine（ウクライナ語 Mac）",
+	10021: "MacThai（タイ語 Mac）",
+	10029: "MacCentralEurope（中東欧 Mac Latin-2）",
+	10079: "MacIcelandic（アイスランド語 Mac）",
+	10081: "MacTurkish（トルコ語 Mac）",
+	10082: "MacCroatian（クロアチア語 Mac）",
+	12712: "IBM EBCDIC ヘブライ語（ユーロ記号付）",
+	16804: "IBM EBCDIC アラビア語（ユーロ記号付）",
+	2e4: "CNS 台湾文字セット（EUC-TW系 Windowsコードページ）",
+	20001: "TCA 台湾文字セット（Windowsコードページ）",
+	20002: "Eten 倚天中文（台湾伝統文字セット Windows互換）",
+	20003: "IBM 5550 台湾繁体字中国語（Windowsコードページ）",
+	20004: "Teletext 台湾繁体字中国語（Windowsコードページ）",
+	20005: "Wang 台湾繁体字中国語（Windowsコードページ）",
+	20127: "US-ASCII（Windowsコードページ番号）",
+	20261: "T.61 テレテックス 8ビット文字コード",
+	20269: "ISO 6937 非スペーシングアクセント符号",
+	20273: "IBM EBCDIC ドイツ・オーストリア（Windows互換番号）",
+	20277: "IBM EBCDIC デンマーク・ノルウェー（Windows互換番号）",
+	20278: "IBM EBCDIC フィンランド・スウェーデン（Windows互換番号）",
+	20280: "IBM EBCDIC イタリア（Windows互換番号）",
+	20284: "IBM EBCDIC スペイン・ラテンアメリカ（Windows互換番号）",
+	20285: "IBM EBCDIC 英国（Windows互換番号）",
+	20290: "IBM EBCDIC 日本語カタカナ拡張（Windows互換番号）",
+	20297: "IBM EBCDIC フランス（Windows互換番号）",
+	20420: "IBM EBCDIC アラビア語（Windows互換番号）",
+	20423: "IBM EBCDIC ギリシャ語（Windows互換番号）",
+	20424: "IBM EBCDIC ヘブライ語（Windows互換番号）",
+	20833: "IBM EBCDIC 韓国語拡張（Windows互換番号）",
+	20838: "IBM EBCDIC タイ語（Windows互換番号）",
+	20866: "ロシア語 KOI8-R（Windows互換コードページ番号）",
+	20871: "IBM EBCDIC アイスランド（Windows互換番号）",
+	20880: "IBM EBCDIC キリル文字（Windows互換番号）",
+	20905: "IBM EBCDIC トルコ語（Windows互換番号）",
+	20924: "IBM EBCDIC Latin-9 ユーロ対応（Windows互換番号）",
+	20932: "EUC-JP 日本語（Windows互換 JIS X 0208 + 0212）",
+	20936: "簡体字中国語 GB2312-80（Windows互換コードページ）",
+	20949: "韓国語 Wansung（Windows互換コードページ）",
+	21025: "IBM EBCDIC キリル文字 セルビア/ブルガリア（Windows互換番号）",
+	21027: "Ext Alpha Lowercase（IBM EBCDIC 日本語英小文字拡張）",
+	21866: "ウクライナ語 KOI8-U（Windows互換コードページ番号）",
+	28591: "ISO-8859-1 西欧（Windows互換コードページ番号）",
+	28592: "ISO-8859-2 中東欧（Windows互換コードページ番号）",
+	28593: "ISO-8859-3 南欧（Windows互換コードページ番号）",
+	28594: "ISO-8859-4 北欧・バルト（Windows互換コードページ番号）",
+	28595: "ISO-8859-5 キリル文字（Windows互換コードページ番号）",
+	28596: "ISO-8859-6 アラビア語（Windows互換コードページ番号）",
+	28597: "ISO-8859-7 ギリシャ語（Windows互換コードページ番号）",
+	28598: "ISO-8859-8 ヘブライ語（Windows互換コードページ番号）",
+	28599: "ISO-8859-9 トルコ語（Windows互換コードページ番号）",
+	28603: "ISO-8859-13 バルト諸語（Windows互換コードページ番号）",
+	28605: "ISO-8859-15 西欧ユーロ付（Windows互換コードページ番号）",
+	50220: "Windows ISO-2022-JP メール用（半角カナ→全角変換）",
+	50221: "Windows ISO-2022-JP メール用（半角カナESC許容）",
+	50222: "Windows ISO-2022-JP メール用（半角カナSO/SI切替）",
+	50225: "Windows ISO-2022-KR（韓国語 7ビット符号）",
+	51932: "Windows 互換 EUC-JP（JIS X 0208/0201中心）",
+	51936: "Windows 互換 EUC-CN（簡体字中国語）",
+	51949: "Windows 互換 EUC-KR（韓国語）",
+	52936: "Windows 互換 HZ-GB-2312（簡体字中国語 7ビット符号）",
+	54936: "中国国家標準 GB18030（Unicode全領域互換）",
+	57002: "Windows ISCII デーヴァナーガリー（ヒンディー語等）",
+	57003: "Windows ISCII ベンガル語",
+	57004: "Windows ISCII タミル語",
+	57005: "Windows ISCII テルグ語",
+	57006: "Windows ISCII アッサム語",
+	57007: "Windows ISCII オリヤー語",
+	57008: "Windows ISCII カンナダ語",
+	57009: "Windows ISCII マラヤーラム語",
+	57010: "Windows ISCII グジャラート語",
+	57011: "Windows ISCII パンジャーブ語（グルムキー）"
+};
+var ISO_8859_PURPOSE = {
+	1: "ISO/IEC 8859-1 西欧諸語（Latin-1：英・仏・独・西・葡・北欧等）",
+	2: "ISO/IEC 8859-2 中東欧諸語（Latin-2：ポーランド・チェコ・ハンガリー等）",
+	3: "ISO/IEC 8859-3 南欧諸語（Latin-3：マルタ語・エスペラント等）",
+	4: "ISO/IEC 8859-4 北東欧諸語（Latin-4：バルト諸語・サーミ語等）",
+	5: "ISO/IEC 8859-5 キリル文字（ロシア・ウクライナ・ブルガリア等）",
+	6: "ISO/IEC 8859-6 アラビア文字",
+	7: "ISO/IEC 8859-7 現代ギリシャ文字",
+	8: "ISO/IEC 8859-8 ヘブライ文字",
+	9: "ISO/IEC 8859-9 トルコ語（Latin-5：8859-1のアイスランド文字をトルコ文字に置換）",
+	10: "ISO/IEC 8859-10 北欧諸語（Latin-6：アイスランド・グリーンランド語等）",
+	11: "ISO/IEC 8859-11 タイ語（TIS-620ベース＋NBSP）",
+	13: "ISO/IEC 8859-13 バルト諸語（Latin-7：リトアニア・ラトビア・エストニア）",
+	14: "ISO/IEC 8859-14 ケルト諸語（Latin-8：アイルランド・ウェールズ・スコットランド等）",
+	15: "ISO/IEC 8859-15 西欧ユーロ記号対応版（Latin-9：8859-1の8箇所を€等へ置換）",
+	16: "ISO/IEC 8859-16 南東欧諸語（Latin-10：ルーマニア・クロアチア・アルバニア等）"
+};
+var MACOS_TEC_PURPOSE = {
+	0: "クラシック Mac OS 西欧標準（MacRoman）",
+	1: "クラシック Mac OS 日本語（MacJapanese / Shift_JIS独自拡張）",
+	2: "クラシック Mac OS 繁体字中国語（Big5ベース拡張）",
+	3: "クラシック Mac OS 韓国語（MacKorean）",
+	4: "クラシック Mac OS アラビア語（MacArabic）",
+	5: "クラシック Mac OS ヘブライ語（MacHebrew）",
+	6: "クラシック Mac OS ギリシャ語（MacGreek）",
+	7: "クラシック Mac OS キリル文字（MacCyrillic）",
+	9: "クラシック Mac OS デーヴァナーガリー（ヒンディー語等）",
+	10: "クラシック Mac OS グルムキー文字（パンジャーブ語）",
+	11: "クラシック Mac OS グジャラーティー文字",
+	21: "クラシック Mac OS タイ語（MacThai）",
+	25: "クラシック Mac OS 簡体字中国語（MacChineseSimp）",
+	29: "クラシック Mac OS 中東欧（MacCentralEurope）",
+	30: "クラシック Mac OS ベトナム語（MacVietnamese）",
+	33: "クラシック Mac OS シンボル図記号（MacSymbol）",
+	34: "クラシック Mac OS 装飾記号（MacDingbats）",
+	35: "クラシック Mac OS トルコ語（MacTurkish）",
+	36: "クラシック Mac OS クロアチア語（MacCroatian）",
+	37: "クラシック Mac OS アイスランド語（MacIcelandic）",
+	38: "クラシック Mac OS ルーマニア語（MacRomanian）",
+	39: "クラシック Mac OS ケルト語（MacCeltic）",
+	40: "クラシック Mac OS ゲール語（MacGaelic）"
+};
+function getCharsetPurpose(charset) {
+	const idLow = charset.id.toLowerCase();
+	if (EXACT_ID_PURPOSE[idLow]) return EXACT_ID_PURPOSE[idLow];
+	for (const al of charset.aliases ?? []) {
+		const alId = al.id.toLowerCase();
+		if (EXACT_ID_PURPOSE[alId]) return EXACT_ID_PURPOSE[alId];
+	}
+	const joined = [
+		charset.id,
+		charset.name,
+		...(charset.aliases ?? []).map((a) => a.name)
+	].join(" ");
+	if (idLow.includes("windowsbestfit/bestfit") || charset.name.toLowerCase().startsWith("bestfit")) {
+		const m = joined.match(/bestfit(\d+)/i);
+		if (m) {
+			const cp = Number(m[1]);
+			return `Microsoft Unicode→${CP_NUMBER_PURPOSE[cp] ?? `CP${cp}`} 近似フォールバック変換表（非可逆丸め含）`;
+		}
+	}
+	const macMatch = idLow.match(/macos-(\d+)(?:_\d+)?-10\./);
+	if (macMatch) {
+		const base = Number(macMatch[1]);
+		if (MACOS_TEC_PURPOSE[base]) return MACOS_TEC_PURPOSE[base];
+		if (CP_NUMBER_PURPOSE[base]) return `Mac OS TextEncodingConverter: ${CP_NUMBER_PURPOSE[base]}`;
+	}
+	if (/mac[_-]?roman\b/i.test(joined) && !/romanian/i.test(joined)) return MACOS_TEC_PURPOSE[0];
+	if (/mac[_-]?arabic/i.test(joined)) return MACOS_TEC_PURPOSE[4];
+	if (/mac[_-]?hebrew/i.test(joined)) return MACOS_TEC_PURPOSE[5];
+	if (/mac[_-]?greek/i.test(joined)) return MACOS_TEC_PURPOSE[6];
+	if (/mac[_-]?cyrillic/i.test(joined)) return MACOS_TEC_PURPOSE[7];
+	if (/mac[_-]?thai/i.test(joined)) return MACOS_TEC_PURPOSE[21];
+	if (/mac[_-]?(central|latin2)/i.test(joined)) return MACOS_TEC_PURPOSE[29];
+	if (/mac[_-]?turkish/i.test(joined)) return MACOS_TEC_PURPOSE[35];
+	if (/mac[_-]?croatian/i.test(joined)) return MACOS_TEC_PURPOSE[36];
+	if (/mac[_-]?iceland/i.test(joined)) return MACOS_TEC_PURPOSE[37];
+	if (/mac[_-]?romania/i.test(joined)) return MACOS_TEC_PURPOSE[38];
+	if (/mac[_-]?farsi/i.test(joined)) return "クラシック Mac OS ペルシャ語（ファルシ語）";
+	const isoMatch = joined.match(/(?:iso[-_]?8859[-_]|8859[-_])(\d{1,2})\b/i);
+	if (isoMatch) {
+		const num = Number(isoMatch[1]);
+		if (ISO_8859_PURPOSE[num]) return ISO_8859_PURPOSE[num];
+	}
+	const hpIso = joined.match(/iso8(\d)\b/i);
+	if (hpIso) {
+		const num = Number(hpIso[1]);
+		if (ISO_8859_PURPOSE[num]) return ISO_8859_PURPOSE[num];
+	}
+	if (/tis[-_]?620/i.test(joined)) return "タイ工業規格 8ビットタイ文字標準（TIS-620 / ISO-8859-11母体）";
+	if (/koi8[-_]?ru/i.test(joined)) return "ロシア・ウクライナ・ベラルーシ共通 KOI8拡張";
+	if (/koi8[-_]?u/i.test(joined)) return "ウクライナ語標準 KOI8-U（キリル文字）";
+	if (/koi8[-_]?r/i.test(joined)) return "ロシア語インターネット伝統符号 KOI8-R（キリル文字）";
+	if (/jis[-_ ]?x[-_ ]?0213|0213-2004/i.test(joined)) return "JIS X 0213:2004（第3・第4水準漢字含む拡張日本語規格）";
+	if (/jis[-_ ]?x[-_ ]?0212|jis0212/i.test(joined)) return "JIS X 0212（補助漢字規格・主にEUC-JPのSS3等で使用）";
+	if (/jis[-_ ]?x[-_ ]?0208|jis0208/i.test(joined)) return "JIS X 0208（第一・第二水準漢字を含む日本語基本2バイト集合）";
+	if (/jis[-_ ]?(?:c6220|x[-_ ]?0201)/i.test(joined)) return "JIS X 0201（7ビットラテン＋8ビット半角カタカナ規格）";
+	if (/euc[-_]?jp/i.test(joined)) return "UNIX/Linux向け日本語 EUC-JP（JIS漢字＋半角カナ混在）";
+	if (/shift[-_]?jis|sjis/i.test(joined)) return "パソコン・レガシー環境向け日本語 Shift_JIS";
+	if (/big5[-_]?hkscs/i.test(joined)) return "繁体字中国語 Big5 香港政府増補文字集合（HKSCS）";
+	if (/\bbig5\b/i.test(joined)) return "台湾・香港向け 繁体字中国語2バイト標準（Big5）";
+	if (/gb18030/i.test(joined)) return "中国国家強製標準 GB18030（Unicode全文字往復可逆な1/2/4バイト符号）";
+	if (/\bgbk\b/i.test(joined)) return "簡体字中国語拡張（GB2312を約2万字へ拡張したCP936互換）";
+	if (/gb[-_ ]?2312|euc[-_]?cn/i.test(joined)) return "中国本土向け 簡体字中国語基本規格（GB2312 / EUC-CN）";
+	if (/euc[-_]?tw|cns[-_ ]?11643/i.test(joined)) return "台湾国家標準 CNS 11643（多面繁体字中国語 EUC-TW）";
+	if (/euc[-_]?kr|ks[-_ ]?[cx][-_ ]?5601|ksx1001|old5601/i.test(joined)) return "韓国語 2バイト標準（KS X 1001 / 旧KS C 5601 / EUC-KR）";
+	if (/johab/i.test(joined)) return "韓国語組合せ型ハングルコード（Johab）";
+	if (/hp[-_]?roman8/i.test(joined)) return "HP-UX 標準 8ビット欧文文字コード（HP Roman-8）";
+	if (/hp[-_]?roman9/i.test(joined)) return "HP-UX ユーロ記号付 8ビット欧文文字コード（HP Roman-9）";
+	if (/dec[-_]?mcs/i.test(joined)) return "DEC VT220端末用 マルチナショナル文字セット（ISO-8859-1前身）";
+	if (/adobe[-_ ]?std|stdenc/i.test(joined)) return "Adobe PostScript 標準欧文エンコーディング";
+	if (/ansi_x3\.4|us-ascii|iso[-_]?646/i.test(joined)) return "7ビット ASCII / ISO 646 国際基準・各国変種文字コード";
+	if (/ebcdic[-_ ]?at[-_ ]?de/i.test(joined)) return "glibc EBCDIC ドイツ・オーストリア向け";
+	if (/ebcdic[-_ ]?dk[-_ ]?no/i.test(joined)) return "glibc EBCDIC デンマーク・ノルウェー向け";
+	if (/ebcdic[-_ ]?es/i.test(joined)) return "glibc EBCDIC スペイン向け";
+	if (/ebcdic[-_ ]?fi[-_ ]?se/i.test(joined)) return "glibc EBCDIC フィンランド・スウェーデン向け";
+	if (/ebcdic[-_ ]?fr/i.test(joined)) return "glibc EBCDIC フランス向け";
+	if (/ebcdic[-_ ]?it/i.test(joined)) return "glibc EBCDIC イタリア向け";
+	if (/ebcdic[-_ ]?pt/i.test(joined)) return "glibc EBCDIC ポルトガル向け";
+	if (/ebcdic[-_ ]?uk/i.test(joined)) return "glibc EBCDIC 英国英語向け";
+	if (/ebcdic[-_ ]?us/i.test(joined)) return "glibc EBCDIC 米国英語向け";
+	if (/mulelao/i.test(joined)) return "Emacs/Mule 由来のラオス語 8ビット文字コード";
+	if (/iscii/i.test(joined)) return "インド諸語共通情報交換符号（ISCII）";
+	if (/roman8/i.test(joined)) return "HP-UX 標準欧文文字コード（Roman-8）";
+	const cpMatches = [...joined.matchAll(/(?:cp|ibm[-_]?|windows[-_]?|ebcdic[-_]?|ccsid[-_]?|solaris-[a-z]*|hpux-cp)0*(\d{2,5})(?=[_\-\sA-Za-z.]|$)/gi)];
+	for (const m of cpMatches) {
+		const num = Number(m[1]);
+		if (CP_NUMBER_PURPOSE[num]) return CP_NUMBER_PURPOSE[num];
+	}
+	return null;
+}
 // node_modules/react/cjs/react-jsx-runtime.production.js
 /**
 * @license React
@@ -12728,6 +13271,11 @@ var CatalogView = ({ stats, charsets, onSelectForCheck, onSelectForSim }) => {
 	const [anomalyFilter, setAnomalyFilter] = (0, import_react.useState)("ALL");
 	const [page, setPage] = (0, import_react.useState)(0);
 	const [inspected, setInspected] = (0, import_react.useState)(null);
+	const purposeMap = (0, import_react.useMemo)(() => {
+		const m = /* @__PURE__ */ new Map();
+		for (const c of charsets) m.set(c.id, getCharsetPurpose(c));
+		return m;
+	}, [charsets]);
 	const sources = (0, import_react.useMemo)(() => Object.keys(stats.source_counts).sort(), [stats]);
 	const models = (0, import_react.useMemo)(() => Object.keys(stats.model_counts).sort(), [stats]);
 	const filtered = (0, import_react.useMemo)(() => {
@@ -12743,7 +13291,8 @@ var CatalogView = ({ stats, charsets, onSelectForCheck, onSelectForSim }) => {
 			if (anomalyFilter === "CTRL_ZERO" && !c.ctrl_zero) return false;
 			if (anomalyFilter === "SELF_UNSAFE" && c.self_roundtrip_safe) return false;
 			if (q) {
-				if (!(c.id.toLowerCase().includes(q) || c.name.toLowerCase().includes(q) || c.aliases.some((a) => a.name.toLowerCase().includes(q) || a.id.toLowerCase().includes(q)))) return false;
+				const purpose = (purposeMap.get(c.id) ?? "").toLowerCase();
+				if (!(c.id.toLowerCase().includes(q) || c.name.toLowerCase().includes(q) || purpose.includes(q) || c.aliases.some((a) => a.name.toLowerCase().includes(q) || a.id.toLowerCase().includes(q)))) return false;
 			}
 			return true;
 		});
@@ -12752,82 +13301,84 @@ var CatalogView = ({ stats, charsets, onSelectForCheck, onSelectForSim }) => {
 		query,
 		sourceFilter,
 		modelFilter,
-		anomalyFilter
+		anomalyFilter,
+		purposeMap
 	]);
 	const pageSize = 50;
 	const totalPages = Math.max(1, Math.ceil(filtered.length / pageSize));
 	const safePage = Math.min(page, totalPages - 1);
 	const pageItems = filtered.slice(safePage * pageSize, (safePage + 1) * pageSize);
+	const inspectedPurpose = inspected ? purposeMap.get(inspected.id) ?? null : null;
 	return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-		className: "space-y-6",
+		className: "space-y-4 sm:space-y-6",
 		children: [
 			/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-				className: "grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3",
+				className: "grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2.5 sm:gap-3",
 				children: [
 					/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-						className: "bg-white border border-slate-200 rounded p-3.5",
+						className: "bg-white border border-slate-200 rounded p-3 sm:p-3.5",
 						children: [
 							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
 								className: "text-[11px] font-medium text-slate-500 uppercase tracking-wider",
 								children: "収集生テーブル数"
 							}),
 							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-								className: "mt-1 text-2xl font-semibold text-slate-900 font-mono tabular-nums",
+								className: "mt-1 text-xl sm:text-2xl font-semibold text-slate-900 font-mono tabular-nums",
 								children: stats.raw_total.toLocaleString()
 							}),
 							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-								className: "mt-0.5 text-xs text-slate-500",
+								className: "mt-0.5 text-[11px] sm:text-xs text-slate-500",
 								children: "12情報源から抽出"
 							})
 						]
 					}),
 					/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-						className: "bg-white border border-slate-200 rounded p-3.5",
+						className: "bg-white border border-slate-200 rounded p-3 sm:p-3.5",
 						children: [
 							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
 								className: "text-[11px] font-medium text-slate-500 uppercase tracking-wider",
 								children: "正規化コード数"
 							}),
 							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-								className: "mt-1 text-2xl font-semibold text-sky-700 font-mono tabular-nums",
+								className: "mt-1 text-xl sm:text-2xl font-semibold text-sky-700 font-mono tabular-nums",
 								children: stats.canonical_total.toLocaleString()
 							}),
 							/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-								className: "mt-0.5 text-xs text-slate-500",
-								children: ["実体同一グループ: ", stats.exact_merged_groups]
+								className: "mt-0.5 text-[11px] sm:text-xs text-slate-500",
+								children: ["実体同一群: ", stats.exact_merged_groups]
 							})
 						]
 					}),
 					/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-						className: "bg-white border border-slate-200 rounded p-3.5",
+						className: "bg-white border border-slate-200 rounded p-3 sm:p-3.5",
 						children: [
 							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
 								className: "text-[11px] font-medium text-slate-500 uppercase tracking-wider",
 								children: "総検証ペア数"
 							}),
 							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-								className: "mt-1 text-2xl font-semibold text-slate-900 font-mono tabular-nums",
+								className: "mt-1 text-xl sm:text-2xl font-semibold text-slate-900 font-mono tabular-nums",
 								children: (stats.canonical_total * stats.canonical_total).toLocaleString()
 							}),
 							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-								className: "mt-0.5 text-xs text-slate-500",
+								className: "mt-0.5 text-[11px] sm:text-xs text-slate-500",
 								children: "A × B 有向マトリクス"
 							})
 						]
 					}),
 					/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-						className: "bg-white border border-slate-200 rounded p-3.5",
+						className: "bg-white border border-slate-200 rounded p-3 sm:p-3.5",
 						children: [
 							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
 								className: "text-[11px] font-medium text-slate-500 uppercase tracking-wider",
 								children: "L3 制御含め完全一致"
 							}),
 							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-								className: "mt-1 text-2xl font-semibold text-emerald-700 font-mono tabular-nums",
+								className: "mt-1 text-xl sm:text-2xl font-semibold text-emerald-700 font-mono tabular-nums",
 								children: (stats.pair_counts_directed["3"] ?? 0).toLocaleString()
 							}),
 							/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-								className: "mt-0.5 text-xs text-slate-500",
+								className: "mt-0.5 text-[11px] sm:text-xs text-slate-500",
 								children: [
 									"双方向クラスタ: ",
 									stats.bidir_cliques.level3,
@@ -12837,35 +13388,35 @@ var CatalogView = ({ stats, charsets, onSelectForCheck, onSelectForSim }) => {
 						]
 					}),
 					/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-						className: "bg-white border border-slate-200 rounded p-3.5",
+						className: "bg-white border border-slate-200 rounded p-3 sm:p-3.5",
 						children: [
 							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
 								className: "text-[11px] font-medium text-slate-500 uppercase tracking-wider",
 								children: "L1+L2 可逆保存合計"
 							}),
 							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-								className: "mt-1 text-2xl font-semibold text-sky-700 font-mono tabular-nums",
+								className: "mt-1 text-xl sm:text-2xl font-semibold text-sky-700 font-mono tabular-nums",
 								children: ((stats.pair_counts_directed["1"] ?? 0) + (stats.pair_counts_directed["2"] ?? 0) + (stats.pair_counts_directed["3"] ?? 0)).toLocaleString()
 							}),
 							/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-								className: "mt-0.5 text-xs text-slate-500",
+								className: "mt-0.5 text-[11px] sm:text-xs text-slate-500",
 								children: ["片方向のみ安全: ", stats.one_way_count.toLocaleString()]
 							})
 						]
 					}),
 					/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-						className: "bg-white border border-slate-200 rounded p-3.5",
+						className: "bg-white border border-slate-200 rounded p-3 sm:p-3.5",
 						children: [
 							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
 								className: "text-[11px] font-medium text-slate-500 uppercase tracking-wider",
 								children: "L0 欠損・破壊ペア"
 							}),
 							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-								className: "mt-1 text-2xl font-semibold text-rose-700 font-mono tabular-nums",
+								className: "mt-1 text-xl sm:text-2xl font-semibold text-rose-700 font-mono tabular-nums",
 								children: (stats.pair_counts_directed["0"] ?? 0).toLocaleString()
 							}),
 							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-								className: "mt-0.5 text-xs text-slate-500",
+								className: "mt-0.5 text-[11px] sm:text-xs text-slate-500",
 								children: "全体の62.5%が非可逆"
 							})
 						]
@@ -12873,9 +13424,9 @@ var CatalogView = ({ stats, charsets, onSelectForCheck, onSelectForSim }) => {
 				]
 			}),
 			/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-				className: "bg-white border border-slate-200 rounded p-4 space-y-3",
+				className: "bg-white border border-slate-200 rounded p-3 sm:p-4 space-y-3",
 				children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-					className: "grid grid-cols-1 md:grid-cols-4 gap-3",
+					className: "grid grid-cols-1 md:grid-cols-4 gap-2.5 sm:gap-3",
 					children: [
 						/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 							className: "relative md:col-span-2",
@@ -12886,7 +13437,7 @@ var CatalogView = ({ stats, charsets, onSelectForCheck, onSelectForSim }) => {
 									setQuery(e.target.value);
 									setPage(0);
 								},
-								placeholder: "文字コード名・ID・別名で検索 (例: CP1252, VISCII, macintosh, SJIS, IBM037...)",
+								placeholder: "文字コード名・ID・用途で検索 (例: CP1252, タイ語, EBCDIC, 点字...)",
 								className: "w-full pl-9 pr-3 py-2 text-sm border border-slate-300 rounded bg-white text-slate-900 focus:outline-none focus:border-sky-600"
 							})]
 						}),
@@ -12936,12 +13487,12 @@ var CatalogView = ({ stats, charsets, onSelectForCheck, onSelectForSim }) => {
 						})
 					]
 				}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-					className: "flex flex-wrap items-center justify-between gap-2 pt-1 border-t border-slate-100",
+					className: "flex flex-col sm:flex-row sm:items-center justify-between gap-2 pt-2 border-t border-slate-100",
 					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 						className: "flex flex-wrap items-center gap-1.5",
 						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
 							className: "text-xs font-medium text-slate-500 mr-1",
-							children: "特性フィルタ:"
+							children: "特性:"
 						}), [
 							{
 								key: "ALL",
@@ -12953,7 +13504,7 @@ var CatalogView = ({ stats, charsets, onSelectForCheck, onSelectForSim }) => {
 							},
 							{
 								key: "C0_HIJACK",
-								label: "C0領域乗っ取り"
+								label: "C0乗っ取り"
 							},
 							{
 								key: "HYBRID_C1",
@@ -12961,11 +13512,11 @@ var CatalogView = ({ stats, charsets, onSelectForCheck, onSelectForSim }) => {
 							},
 							{
 								key: "CTRL_ZERO",
-								label: "制御文字ゼロ"
+								label: "制御ゼロ"
 							},
 							{
 								key: "SELF_UNSAFE",
-								label: "自己往復欠損あり"
+								label: "自己往復欠損"
 							}
 						].map((item) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
 							type: "button",
@@ -12973,7 +13524,7 @@ var CatalogView = ({ stats, charsets, onSelectForCheck, onSelectForSim }) => {
 								setAnomalyFilter(item.key);
 								setPage(0);
 							},
-							className: `px-2.5 py-1 text-xs font-medium rounded border whitespace-nowrap shrink-0 transition-colors ${anomalyFilter === item.key ? "bg-sky-700 text-white border-sky-700" : "bg-slate-50 text-slate-700 border-slate-200 hover:bg-slate-100"}`,
+							className: `px-2.5 py-1.5 sm:py-1 text-xs font-medium rounded border whitespace-nowrap shrink-0 transition-colors ${anomalyFilter === item.key ? "bg-sky-700 text-white border-sky-700" : "bg-slate-50 text-slate-700 border-slate-200 hover:bg-slate-100"}`,
 							children: item.label
 						}, item.key))]
 					}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
@@ -12990,108 +13541,73 @@ var CatalogView = ({ stats, charsets, onSelectForCheck, onSelectForSim }) => {
 			}),
 			/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 				className: "bg-white border border-slate-200 rounded overflow-hidden",
-				children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-					className: "overflow-x-auto",
-					children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("table", {
-						className: "w-full text-left border-collapse",
-						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("thead", { children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("tr", {
-							className: "bg-slate-50 border-b border-slate-200 text-[11px] font-semibold uppercase tracking-wider text-slate-600",
-							children: [
-								/* @__PURE__ */ (0, import_jsx_runtime.jsx)("th", {
-									className: "py-2.5 px-3",
-									children: "代表名 / ID"
-								}),
-								/* @__PURE__ */ (0, import_jsx_runtime.jsx)("th", {
-									className: "py-2.5 px-3",
-									children: "情報源 / モデル"
-								}),
-								/* @__PURE__ */ (0, import_jsx_runtime.jsx)("th", {
-									className: "py-2.5 px-3 text-right",
-									children: "定義数"
-								}),
-								/* @__PURE__ */ (0, import_jsx_runtime.jsx)("th", {
-									className: "py-2.5 px-3 text-right",
-									children: "穴"
-								}),
-								/* @__PURE__ */ (0, import_jsx_runtime.jsx)("th", {
-									className: "py-2.5 px-3 text-right",
-									children: "C0 / C1"
-								}),
-								/* @__PURE__ */ (0, import_jsx_runtime.jsx)("th", {
-									className: "py-2.5 px-3",
-									children: "自己往復 & 特異性"
-								}),
-								/* @__PURE__ */ (0, import_jsx_runtime.jsx)("th", {
-									className: "py-2.5 px-3 text-right",
-									children: "操作"
-								})
-							]
-						}) }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("tbody", {
-							className: "divide-y divide-slate-100 text-sm",
-							children: pageItems.map((c) => /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("tr", {
-								className: "hover:bg-slate-50/80 transition-colors",
+				children: [
+					/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+						className: "md:hidden divide-y divide-slate-200",
+						children: pageItems.map((c) => {
+							const purpose = purposeMap.get(c.id);
+							return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+								className: "p-3.5 space-y-2",
 								children: [
-									/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("td", {
-										className: "py-2.5 px-3 align-top",
-										children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-											className: "font-medium text-slate-900",
-											children: c.name
-										}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-											className: "text-xs font-mono text-slate-500",
-											children: [c.id, c.alias_count > 1 && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
-												className: "ml-2 text-sky-700",
-												children: [
-													"· 同値別名 ",
-													c.alias_count,
-													"件"
-												]
-											})]
-										})]
-									}),
-									/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("td", {
-										className: "py-2.5 px-3 align-top",
-										children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-											className: "text-xs font-mono text-slate-700",
+									/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+										className: "flex items-start justify-between gap-2",
+										children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+											className: "min-w-0",
 											children: [
+												/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+													className: "font-semibold text-sm text-slate-900 break-words",
+													children: c.name
+												}),
+												/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+													className: "text-xs font-mono text-slate-500 break-all",
+													children: [c.id, c.alias_count > 1 && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
+														className: "ml-1.5 text-sky-700",
+														children: [
+															"· 別名 ",
+															c.alias_count,
+															"件"
+														]
+													})]
+												}),
+												purpose && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+													className: "mt-1 text-xs text-slate-700 leading-snug",
+													children: [
+														/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+															className: "font-semibold text-slate-500",
+															children: "用途:"
+														}),
+														" ",
+														purpose
+													]
+												})
+											]
+										})
+									}),
+									/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+										className: "flex flex-wrap items-center gap-x-3 gap-y-1 text-[11px] font-mono text-slate-600 tabular-nums pt-0.5",
+										children: [
+											/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", { children: [
 												c.source,
 												" · ",
 												MODEL_LABELS[c.model_type] ?? c.model_type
-											]
-										}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-											className: "text-[11px] text-slate-500 font-mono tabular-nums",
-											children: [
-												c.charset_family,
-												" · ",
-												c.mb_cur_min,
-												"–",
-												c.mb_cur_max,
-												"B"
-											]
-										})]
-									}),
-									/* @__PURE__ */ (0, import_jsx_runtime.jsx)("td", {
-										className: "py-2.5 px-3 text-right font-mono tabular-nums text-slate-800 align-top",
-										children: c.defined_count.toLocaleString()
-									}),
-									/* @__PURE__ */ (0, import_jsx_runtime.jsx)("td", {
-										className: "py-2.5 px-3 text-right font-mono tabular-nums align-top",
-										children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
-											className: c.hole_count > 0 ? "text-amber-700 font-semibold" : "text-slate-400",
-											children: c.hole_count
-										})
-									}),
-									/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("td", {
-										className: "py-2.5 px-3 text-right font-mono tabular-nums text-xs text-slate-700 align-top",
-										children: [
-											c.c0_count,
-											" / ",
-											c.c1_count
+											] }),
+											/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", { children: ["定義 ", c.defined_count.toLocaleString()] }),
+											/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
+												className: c.hole_count > 0 ? "text-amber-700 font-semibold" : "",
+												children: ["穴 ", c.hole_count]
+											}),
+											/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", { children: [
+												"C0/C1: ",
+												c.c0_count,
+												"/",
+												c.c1_count
+											] })
 										]
 									}),
-									/* @__PURE__ */ (0, import_jsx_runtime.jsx)("td", {
-										className: "py-2.5 px-3 align-top text-xs",
-										children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-											className: "flex flex-wrap gap-1.5 items-center font-mono",
+									/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+										className: "flex flex-wrap items-center justify-between gap-2 pt-1.5 border-t border-slate-100",
+										children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+											className: "flex flex-wrap gap-1.5 items-center text-[11px] font-mono",
 											children: [
 												c.self_roundtrip_safe ? /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
 													className: "text-emerald-700 inline-flex items-center gap-1",
@@ -13123,101 +13639,301 @@ var CatalogView = ({ stats, charsets, onSelectForCheck, onSelectForSim }) => {
 												}),
 												c.ctrl_zero && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
 													className: "text-slate-600",
-													children: "· 制御文字ゼロ"
+													children: "· 制御ゼロ"
 												})
 											]
-										})
-									}),
-									/* @__PURE__ */ (0, import_jsx_runtime.jsx)("td", {
-										className: "py-2.5 px-3 text-right align-top whitespace-nowrap",
-										children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-											className: "inline-flex items-center gap-1.5",
+										}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+											className: "flex items-center gap-1.5 shrink-0",
 											children: [
 												/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
 													type: "button",
 													onClick: () => setInspected(c),
-													className: "px-2 py-1 text-xs border border-slate-300 rounded hover:bg-slate-100 text-slate-700 inline-flex items-center gap-1",
-													title: "256バイト表と同値別名を表示",
+													className: "px-2.5 py-1.5 text-xs border border-slate-300 rounded bg-white hover:bg-slate-100 text-slate-700 inline-flex items-center gap-1",
 													children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Grid3x3, { className: "w-3.5 h-3.5" }), " 詳細"]
 												}),
 												/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
 													type: "button",
 													onClick: () => onSelectForCheck(c.id),
-													className: "px-2 py-1 text-xs border border-sky-200 bg-sky-50 hover:bg-sky-100 text-sky-800 rounded",
+													className: "px-2.5 py-1.5 text-xs border border-sky-200 bg-sky-50 hover:bg-sky-100 text-sky-800 rounded",
 													children: "相性"
 												}),
 												/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
 													type: "button",
 													onClick: () => onSelectForSim(c.id),
-													className: "px-2 py-1 text-xs border border-slate-200 bg-slate-50 hover:bg-slate-100 text-slate-800 rounded",
+													className: "px-2.5 py-1.5 text-xs border border-slate-200 bg-slate-50 hover:bg-slate-100 text-slate-800 rounded",
 													children: "実験"
 												})
 											]
-										})
+										})]
 									})
 								]
-							}, c.id))
+							}, c.id);
+						})
+					}),
+					/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+						className: "hidden md:block overflow-x-auto",
+						children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("table", {
+							className: "w-full text-left border-collapse",
+							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("thead", { children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("tr", {
+								className: "bg-slate-50 border-b border-slate-200 text-[11px] font-semibold uppercase tracking-wider text-slate-600",
+								children: [
+									/* @__PURE__ */ (0, import_jsx_runtime.jsx)("th", {
+										className: "py-2.5 px-3",
+										children: "代表名 / ID / 用途"
+									}),
+									/* @__PURE__ */ (0, import_jsx_runtime.jsx)("th", {
+										className: "py-2.5 px-3",
+										children: "情報源 / モデル"
+									}),
+									/* @__PURE__ */ (0, import_jsx_runtime.jsx)("th", {
+										className: "py-2.5 px-3 text-right",
+										children: "定義数"
+									}),
+									/* @__PURE__ */ (0, import_jsx_runtime.jsx)("th", {
+										className: "py-2.5 px-3 text-right",
+										children: "穴"
+									}),
+									/* @__PURE__ */ (0, import_jsx_runtime.jsx)("th", {
+										className: "py-2.5 px-3 text-right",
+										children: "C0 / C1"
+									}),
+									/* @__PURE__ */ (0, import_jsx_runtime.jsx)("th", {
+										className: "py-2.5 px-3",
+										children: "自己往復 & 特異性"
+									}),
+									/* @__PURE__ */ (0, import_jsx_runtime.jsx)("th", {
+										className: "py-2.5 px-3 text-right",
+										children: "操作"
+									})
+								]
+							}) }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("tbody", {
+								className: "divide-y divide-slate-100 text-sm",
+								children: pageItems.map((c) => {
+									const purpose = purposeMap.get(c.id);
+									return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("tr", {
+										className: "hover:bg-slate-50/80 transition-colors",
+										children: [
+											/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("td", {
+												className: "py-2.5 px-3 align-top max-w-md",
+												children: [
+													/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+														className: "font-medium text-slate-900",
+														children: c.name
+													}),
+													/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+														className: "text-xs font-mono text-slate-500",
+														children: [c.id, c.alias_count > 1 && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
+															className: "ml-2 text-sky-700",
+															children: [
+																"· 同値別名 ",
+																c.alias_count,
+																"件"
+															]
+														})]
+													}),
+													purpose && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+														className: "mt-0.5 text-xs text-slate-700 leading-snug",
+														children: [
+															/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+																className: "text-slate-500 font-medium",
+																children: "用途:"
+															}),
+															" ",
+															purpose
+														]
+													})
+												]
+											}),
+											/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("td", {
+												className: "py-2.5 px-3 align-top whitespace-nowrap",
+												children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+													className: "text-xs font-mono text-slate-700",
+													children: [
+														c.source,
+														" · ",
+														MODEL_LABELS[c.model_type] ?? c.model_type
+													]
+												}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+													className: "text-[11px] text-slate-500 font-mono tabular-nums",
+													children: [
+														c.charset_family,
+														" · ",
+														c.mb_cur_min,
+														"–",
+														c.mb_cur_max,
+														"B"
+													]
+												})]
+											}),
+											/* @__PURE__ */ (0, import_jsx_runtime.jsx)("td", {
+												className: "py-2.5 px-3 text-right font-mono tabular-nums text-slate-800 align-top",
+												children: c.defined_count.toLocaleString()
+											}),
+											/* @__PURE__ */ (0, import_jsx_runtime.jsx)("td", {
+												className: "py-2.5 px-3 text-right font-mono tabular-nums align-top",
+												children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+													className: c.hole_count > 0 ? "text-amber-700 font-semibold" : "text-slate-400",
+													children: c.hole_count
+												})
+											}),
+											/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("td", {
+												className: "py-2.5 px-3 text-right font-mono tabular-nums text-xs text-slate-700 align-top whitespace-nowrap",
+												children: [
+													c.c0_count,
+													" / ",
+													c.c1_count
+												]
+											}),
+											/* @__PURE__ */ (0, import_jsx_runtime.jsx)("td", {
+												className: "py-2.5 px-3 align-top text-xs",
+												children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+													className: "flex flex-wrap gap-1.5 items-center font-mono",
+													children: [
+														c.self_roundtrip_safe ? /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
+															className: "text-emerald-700 inline-flex items-center gap-1",
+															children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(CircleCheck, { className: "w-3.5 h-3.5" }), " 往復可逆"]
+														}) : /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
+															className: "text-rose-700 inline-flex items-center gap-1 font-medium",
+															children: [
+																/* @__PURE__ */ (0, import_jsx_runtime.jsx)(TriangleAlert, { className: "w-3.5 h-3.5" }),
+																" 往復欠損(",
+																c.fallback_count + c.many_to_one_count,
+																")"
+															]
+														}),
+														c.c0_hijacked.length > 0 && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
+															className: "text-amber-700",
+															children: [
+																"· C0乗っ取り(",
+																c.c0_hijacked.length,
+																")"
+															]
+														}),
+														c.c1_graphic.length > 0 && c.c1_count > 0 && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
+															className: "text-sky-700",
+															children: [
+																"· 混合C1(",
+																c.c1_graphic.length,
+																")"
+															]
+														}),
+														c.ctrl_zero && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+															className: "text-slate-600",
+															children: "· 制御ゼロ"
+														})
+													]
+												})
+											}),
+											/* @__PURE__ */ (0, import_jsx_runtime.jsx)("td", {
+												className: "py-2.5 px-3 text-right align-top whitespace-nowrap",
+												children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+													className: "inline-flex items-center gap-1.5",
+													children: [
+														/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+															type: "button",
+															onClick: () => setInspected(c),
+															className: "px-2 py-1 text-xs border border-slate-300 rounded hover:bg-slate-100 text-slate-700 inline-flex items-center gap-1",
+															title: "256バイト表と同値別名を表示",
+															children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Grid3x3, { className: "w-3.5 h-3.5" }), " 詳細"]
+														}),
+														/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+															type: "button",
+															onClick: () => onSelectForCheck(c.id),
+															className: "px-2 py-1 text-xs border border-sky-200 bg-sky-50 hover:bg-sky-100 text-sky-800 rounded",
+															children: "相性"
+														}),
+														/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+															type: "button",
+															onClick: () => onSelectForSim(c.id),
+															className: "px-2 py-1 text-xs border border-slate-200 bg-slate-50 hover:bg-slate-100 text-slate-800 rounded",
+															children: "実験"
+														})
+													]
+												})
+											})
+										]
+									}, c.id);
+								})
+							})]
+						})
+					}),
+					/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+						className: "px-3 sm:px-4 py-3 bg-slate-50 border-t border-slate-200 flex items-center justify-between text-xs text-slate-600",
+						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+							className: "font-mono tabular-nums",
+							children: [
+								"ページ ",
+								safePage + 1,
+								" / ",
+								totalPages
+							]
+						}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+							className: "flex items-center gap-1.5",
+							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+								type: "button",
+								disabled: safePage === 0,
+								onClick: () => setPage((p) => Math.max(0, p - 1)),
+								className: "px-3 py-1.5 sm:py-1 border border-slate-300 rounded bg-white disabled:opacity-40 hover:bg-slate-100",
+								children: "前へ"
+							}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+								type: "button",
+								disabled: safePage + 1 >= totalPages,
+								onClick: () => setPage((p) => Math.min(totalPages - 1, p + 1)),
+								className: "px-3 py-1.5 sm:py-1 border border-slate-300 rounded bg-white disabled:opacity-40 hover:bg-slate-100",
+								children: "次へ"
+							})]
 						})]
 					})
-				}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-					className: "px-4 py-3 bg-slate-50 border-t border-slate-200 flex items-center justify-between text-xs text-slate-600",
-					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-						className: "font-mono tabular-nums",
-						children: [
-							"ページ ",
-							safePage + 1,
-							" / ",
-							totalPages
-						]
-					}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-						className: "flex items-center gap-1.5",
-						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
-							type: "button",
-							disabled: safePage === 0,
-							onClick: () => setPage((p) => Math.max(0, p - 1)),
-							className: "px-2.5 py-1 border border-slate-300 rounded bg-white disabled:opacity-40 hover:bg-slate-100",
-							children: "前へ"
-						}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
-							type: "button",
-							disabled: safePage + 1 >= totalPages,
-							onClick: () => setPage((p) => Math.min(totalPages - 1, p + 1)),
-							className: "px-2.5 py-1 border border-slate-300 rounded bg-white disabled:opacity-40 hover:bg-slate-100",
-							children: "次へ"
-						})]
-					})]
-				})]
+				]
 			}),
 			inspected && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-				className: "fixed inset-0 z-50 bg-slate-900/50 flex items-center justify-center p-4",
+				className: "fixed inset-0 z-50 bg-slate-900/50 flex items-center justify-center p-2.5 sm:p-4",
 				children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-					className: "bg-white border border-slate-200 rounded shadow-xl max-w-4xl w-full max-h-[90vh] flex flex-col overflow-hidden",
+					className: "bg-white border border-slate-200 rounded shadow-xl max-w-4xl w-full max-h-[92vh] flex flex-col overflow-hidden",
 					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-						className: "px-5 py-3.5 border-b border-slate-200 flex items-center justify-between bg-slate-50",
-						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-							className: "text-base font-semibold text-slate-900",
-							children: inspected.name
-						}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-							className: "text-xs font-mono text-slate-500",
+						className: "px-4 sm:px-5 py-3.5 border-b border-slate-200 flex items-start justify-between gap-3 bg-slate-50",
+						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+							className: "min-w-0",
 							children: [
-								inspected.id,
-								" · ",
-								inspected.source,
-								" · ",
-								inspected.model_type,
-								" · decode_sig=",
-								inspected.decode_sig
+								/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+									className: "text-base font-semibold text-slate-900 break-words",
+									children: inspected.name
+								}),
+								/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+									className: "text-xs font-mono text-slate-500 break-all",
+									children: [
+										inspected.id,
+										" · ",
+										inspected.source,
+										" · ",
+										inspected.model_type,
+										" · sig=",
+										inspected.decode_sig
+									]
+								}),
+								inspectedPurpose && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+									className: "mt-1 text-xs text-slate-800",
+									children: [
+										/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+											className: "font-semibold text-slate-500",
+											children: "用途:"
+										}),
+										" ",
+										inspectedPurpose
+									]
+								})
 							]
-						})] }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+						}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
 							type: "button",
 							onClick: () => setInspected(null),
-							className: "p-1.5 rounded hover:bg-slate-200 text-slate-600",
+							className: "p-1.5 rounded hover:bg-slate-200 text-slate-600 shrink-0",
 							children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(X, { className: "w-4 h-4" })
 						})]
 					}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-						className: "p-5 overflow-y-auto space-y-5",
+						className: "p-4 sm:p-5 overflow-y-auto space-y-5",
 						children: [
 							/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-								className: "grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs",
+								className: "grid grid-cols-2 sm:grid-cols-4 gap-2.5 sm:gap-3 text-xs",
 								children: [
 									/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 										className: "p-2.5 border border-slate-200 rounded bg-slate-50",
@@ -13281,12 +13997,12 @@ var CatalogView = ({ stats, charsets, onSelectForCheck, onSelectForSim }) => {
 							}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
 								className: "border border-slate-200 rounded divide-y divide-slate-100 max-h-40 overflow-y-auto text-xs",
 								children: inspected.aliases.map((al) => /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-									className: "px-3 py-1.5 flex items-center justify-between gap-3",
+									className: "px-3 py-1.5 flex flex-col sm:flex-row sm:items-center justify-between gap-0.5 sm:gap-3",
 									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
 										className: "font-mono font-medium text-slate-800",
 										children: al.name
 									}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
-										className: "font-mono text-slate-500 truncate",
+										className: "font-mono text-slate-500 text-[11px] truncate",
 										children: [
 											al.source,
 											" · ",
@@ -13301,7 +14017,7 @@ var CatalogView = ({ stats, charsets, onSelectForCheck, onSelectForSim }) => {
 									className: "text-xs font-semibold uppercase tracking-wider text-slate-600",
 									children: "256バイト マッピング格子 (0x00 – 0xFF)"
 								}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-									className: "text-[11px] font-mono text-slate-600 flex flex-wrap gap-3",
+									className: "text-[11px] font-mono text-slate-600 flex flex-wrap gap-2.5",
 									children: [
 										/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "[水色] 制御文字(Cc)" }),
 										/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "[白] 図形文字" }),
@@ -13310,7 +14026,7 @@ var CatalogView = ({ stats, charsets, onSelectForCheck, onSelectForSim }) => {
 									]
 								})]
 							}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-								className: "grid grid-cols-16 gap-0.5 border border-slate-200 p-1.5 bg-slate-100 rounded text-center font-mono",
+								className: "grid grid-cols-8 sm:grid-cols-16 gap-0.5 border border-slate-200 p-1 sm:p-1.5 bg-slate-100 rounded text-center font-mono",
 								children: inspected.slots.map((cp, byteVal) => {
 									const flag = inspected.slot_flags?.[byteVal] ?? 0;
 									const isHole = cp < 0;
@@ -13425,6 +14141,11 @@ var CompatibilityView = ({ bundle, initialCharsetId, onSimulatePair }) => {
 		charsets.forEach((c, i) => m.set(c.id, i));
 		return m;
 	}, [charsets]);
+	const purposeMap = (0, import_react.useMemo)(() => {
+		const m = /* @__PURE__ */ new Map();
+		for (const c of charsets) m.set(c.id, getCharsetPurpose(c));
+		return m;
+	}, [charsets]);
 	const [subTab, setSubTab] = (0, import_react.useState)("lookup");
 	const [selectedId, setSelectedId] = (0, import_react.useState)(() => initialCharsetId && idToIdx.has(initialCharsetId) ? initialCharsetId : idToIdx.has("std:iso-8859-1") ? "std:iso-8859-1" : charsets[0]?.id ?? "");
 	const [charsetSearch, setCharsetSearch] = (0, import_react.useState)("");
@@ -13435,11 +14156,16 @@ var CompatibilityView = ({ bundle, initialCharsetId, onSimulatePair }) => {
 	const [cliqueSearch, setCliqueSearch] = (0, import_react.useState)("");
 	const idxA = idToIdx.get(selectedId) ?? 0;
 	const charsetA = charsets[idxA];
+	const purposeA = purposeMap.get(charsetA.id) ?? null;
 	const matchingSelectors = (0, import_react.useMemo)(() => {
 		const q = charsetSearch.trim().toLowerCase();
 		if (!q) return charsets.slice(0, 80);
-		return charsets.filter((c) => c.name.toLowerCase().includes(q) || c.id.toLowerCase().includes(q) || c.aliases.some((a) => a.name.toLowerCase().includes(q))).slice(0, 80);
-	}, [charsets, charsetSearch]);
+		return charsets.filter((c) => c.name.toLowerCase().includes(q) || c.id.toLowerCase().includes(q) || (purposeMap.get(c.id) ?? "").toLowerCase().includes(q) || c.aliases.some((a) => a.name.toLowerCase().includes(q))).slice(0, 80);
+	}, [
+		charsets,
+		charsetSearch,
+		purposeMap
+	]);
 	const partnerStats = (0, import_react.useMemo)(() => {
 		const rowA = matrix_rows[idxA] ?? "";
 		let bidir3 = 0;
@@ -13497,13 +14223,14 @@ var CompatibilityView = ({ bundle, initialCharsetId, onSimulatePair }) => {
 			if (filterMode === "ONEWAY_OUT" && r.kind !== "ONEWAY_OUT") return false;
 			if (filterMode === "ONEWAY_IN" && r.kind !== "ONEWAY_IN") return false;
 			if (filterMode === "BROKEN" && r.kind !== "BROKEN") return false;
-			if (q) return r.charset.name.toLowerCase().includes(q) || r.charset.id.toLowerCase().includes(q) || r.charset.aliases.some((a) => a.name.toLowerCase().includes(q));
+			if (q) return r.charset.name.toLowerCase().includes(q) || r.charset.id.toLowerCase().includes(q) || (purposeMap.get(r.charset.id) ?? "").toLowerCase().includes(q) || r.charset.aliases.some((a) => a.name.toLowerCase().includes(q));
 			return true;
 		}).sort((x, y) => Math.min(y.ab, y.ba) - Math.min(x.ab, x.ba) || y.ab - x.ab);
 	}, [
 		partnerStats.rows,
 		filterMode,
-		partnerQuery
+		partnerQuery,
+		purposeMap
 	]);
 	const pairComparisonDetail = (0, import_react.useMemo)(() => {
 		if (inspectedPartnerIdx === null) return null;
@@ -13577,21 +14304,139 @@ var CompatibilityView = ({ bundle, initialCharsetId, onSimulatePair }) => {
 		cliqueLevel,
 		cliqueSearch
 	]);
+	const renderDetailCardContent = () => {
+		if (!pairComparisonDetail) return null;
+		const bPurpose = purposeMap.get(pairComparisonDetail.charsetB.id) ?? null;
+		return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+			className: "space-y-3 text-xs",
+			children: [
+				/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { children: [
+					/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+						className: "font-semibold text-sm text-slate-900 break-words",
+						children: [
+							charsetA.name,
+							" ⇄ ",
+							pairComparisonDetail.charsetB.name
+						]
+					}),
+					/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+						className: "font-mono text-slate-500 mt-0.5 break-all",
+						children: pairComparisonDetail.charsetB.id
+					}),
+					bPurpose && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+						className: "mt-1 text-slate-700 leading-snug",
+						children: [
+							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+								className: "font-semibold text-slate-500",
+								children: "相手用途:"
+							}),
+							" ",
+							bPurpose
+						]
+					})
+				] }),
+				/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+					className: "space-y-1.5 border border-slate-200 rounded p-2.5 bg-slate-50",
+					children: [
+						/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+							className: "flex flex-wrap items-center justify-between gap-1",
+							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
+								className: "font-mono text-slate-600 inline-flex items-center gap-1",
+								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(ArrowRight, { className: "w-3.5 h-3.5" }), " A → B (誤解釈・保存)"]
+							}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+								className: `px-2 py-0.5 rounded border font-mono ${levelBadge(pairComparisonDetail.ab).cls}`,
+								children: levelBadge(pairComparisonDetail.ab).text
+							})]
+						}),
+						pairComparisonDetail.reasonAB && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+							className: "text-slate-700 font-mono text-[11px] break-words",
+							children: [
+								"理由: ",
+								pairComparisonDetail.reasonAB[1],
+								" — ",
+								pairComparisonDetail.reasonAB[2]
+							]
+						}),
+						/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+							className: "flex flex-wrap items-center justify-between gap-1 pt-1.5 border-t border-slate-200",
+							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
+								className: "font-mono text-slate-600 inline-flex items-center gap-1",
+								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(ArrowLeftRight, { className: "w-3.5 h-3.5" }), " B → A (逆方向)"]
+							}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+								className: `px-2 py-0.5 rounded border font-mono ${levelBadge(pairComparisonDetail.ba).cls}`,
+								children: levelBadge(pairComparisonDetail.ba).text
+							})]
+						}),
+						pairComparisonDetail.reasonBA && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+							className: "text-slate-700 font-mono text-[11px] break-words",
+							children: [
+								"理由: ",
+								pairComparisonDetail.reasonBA[1],
+								" — ",
+								pairComparisonDetail.reasonBA[2]
+							]
+						})
+					]
+				}),
+				/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+					type: "button",
+					onClick: () => onSimulatePair(charsetA.id, pairComparisonDetail.charsetB.id),
+					className: "w-full py-2.5 sm:py-2 px-3 bg-sky-700 hover:bg-sky-800 text-white font-medium rounded text-xs transition-colors",
+					children: "このペア (A → B) を文字化け実験室で試す"
+				}),
+				charsetA.slots && pairComparisonDetail.charsetB.slots && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+					className: "font-semibold text-slate-700 mb-1.5",
+					children: [
+						"A → B バイト差分・衝突箇所 (",
+						pairComparisonDetail.byteFindings.length,
+						"件)"
+					]
+				}), pairComparisonDetail.byteFindings.length === 0 ? /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+					className: "p-2.5 bg-emerald-50 border border-emerald-200 rounded text-emerald-800 inline-flex items-center gap-1.5 w-full",
+					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(ShieldCheck, { className: "w-4 h-4 shrink-0" }), " 256バイト全領域で欠損・制御汚染なし"]
+				}) : /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+					className: "max-h-56 overflow-y-auto border border-slate-200 rounded divide-y divide-slate-100 font-mono text-[11px] bg-white",
+					children: pairComparisonDetail.byteFindings.slice(0, 80).map((f) => /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+						className: "px-2.5 py-1.5 flex items-center justify-between gap-2",
+						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
+							className: "font-semibold text-slate-900 shrink-0",
+							children: [
+								"0x",
+								f.byte.toString(16).toUpperCase().padStart(2, "0"),
+								" (",
+								cpDisplay(f.aCp),
+								")"
+							]
+						}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
+							className: "text-slate-600 truncate",
+							title: f.issue,
+							children: [
+								"→ ",
+								f.bCp >= 0 ? cpDisplay(f.bCp) : "⊥",
+								" · ",
+								f.issue
+							]
+						})]
+					}, f.byte))
+				})] })
+			]
+		});
+	};
 	return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-		className: "space-y-5",
+		className: "space-y-4 sm:space-y-5",
 		children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-			className: "flex flex-wrap items-center justify-between gap-3 bg-white border border-slate-200 rounded p-3",
+			className: "flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 bg-white border border-slate-200 rounded p-3",
 			children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-				className: "flex items-center gap-2",
+				className: "grid grid-cols-1 sm:flex gap-2",
 				children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
 					type: "button",
 					onClick: () => setSubTab("lookup"),
-					className: `px-3 py-1.5 text-sm font-medium rounded border whitespace-nowrap ${subTab === "lookup" ? "bg-sky-700 text-white border-sky-700" : "bg-white text-slate-700 border-slate-200 hover:bg-slate-50"}`,
+					className: `px-3 py-2 sm:py-1.5 text-xs sm:text-sm font-medium rounded border whitespace-nowrap ${subTab === "lookup" ? "bg-sky-700 text-white border-sky-700" : "bg-white text-slate-700 border-slate-200 hover:bg-slate-50"}`,
 					children: "ペア相性チェッカー (A → B)"
 				}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
 					type: "button",
 					onClick: () => setSubTab("cliques"),
-					className: `px-3 py-1.5 text-sm font-medium rounded border whitespace-nowrap ${subTab === "cliques" ? "bg-sky-700 text-white border-sky-700" : "bg-white text-slate-700 border-slate-200 hover:bg-slate-50"}`,
+					className: `px-3 py-2 sm:py-1.5 text-xs sm:text-sm font-medium rounded border whitespace-nowrap ${subTab === "cliques" ? "bg-sky-700 text-white border-sky-700" : "bg-white text-slate-700 border-slate-200 hover:bg-slate-50"}`,
 					children: [
 						"完全双方向同値クラスタ (",
 						bidir_clusters.level3.length,
@@ -13603,36 +14448,53 @@ var CompatibilityView = ({ bundle, initialCharsetId, onSimulatePair }) => {
 					]
 				})]
 			}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-				className: "text-xs text-slate-500 font-mono",
-				children: "判定基準: L3(制御一致) · L2(制御汚染なし) · L1(可逆のみ) · L0(欠損)"
+				className: "text-[11px] sm:text-xs text-slate-500 font-mono",
+				children: "判定: L3(制御一致) · L2(制御安全) · L1(可逆のみ) · L0(欠損)"
 			})]
 		}), subTab === "lookup" ? /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 			className: "space-y-4",
 			children: [
 				/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-					className: "bg-white border border-slate-200 rounded p-4 space-y-3",
+					className: "bg-white border border-slate-200 rounded p-3.5 sm:p-4 space-y-3",
 					children: [
 						/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-							className: "flex flex-wrap items-center justify-between gap-2",
-							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-								className: "text-xs font-medium text-slate-500 uppercase tracking-wider",
-								children: "検証元文字コード A"
-							}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-								className: "text-lg font-semibold text-slate-900",
+							className: "flex flex-col sm:flex-row sm:items-start justify-between gap-2",
+							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+								className: "min-w-0",
 								children: [
-									charsetA.name,
-									" ",
-									/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
-										className: "text-xs font-mono text-slate-500",
+									/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+										className: "text-xs font-medium text-slate-500 uppercase tracking-wider",
+										children: "検証元文字コード A"
+									}),
+									/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+										className: "text-base sm:text-lg font-semibold text-slate-900 break-words",
 										children: [
-											"(",
-											charsetA.id,
-											")"
+											charsetA.name,
+											" ",
+											/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
+												className: "text-xs font-mono text-slate-500 break-all",
+												children: [
+													"(",
+													charsetA.id,
+													")"
+												]
+											})
+										]
+									}),
+									purposeA && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+										className: "mt-1 text-xs text-slate-700 leading-snug",
+										children: [
+											/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+												className: "font-semibold text-slate-500",
+												children: "用途:"
+											}),
+											" ",
+											purposeA
 										]
 									})
 								]
-							})] }), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-								className: "text-xs font-mono text-slate-600 tabular-nums",
+							}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+								className: "text-xs font-mono text-slate-600 tabular-nums shrink-0",
 								children: [
 									charsetA.source,
 									" · ",
@@ -13645,14 +14507,14 @@ var CompatibilityView = ({ bundle, initialCharsetId, onSimulatePair }) => {
 							})]
 						}),
 						/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-							className: "grid grid-cols-1 md:grid-cols-2 gap-3",
+							className: "grid grid-cols-1 md:grid-cols-2 gap-2.5 sm:gap-3",
 							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 								className: "relative",
 								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Search, { className: "w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("input", {
 									type: "text",
 									value: charsetSearch,
 									onChange: (e) => setCharsetSearch(e.target.value),
-									placeholder: "Aの候補を絞り込む...",
+									placeholder: "Aの候補を絞り込む (例: UTF-8, タイ語, IBM)...",
 									className: "w-full pl-9 pr-3 py-2 text-sm border border-slate-300 rounded focus:outline-none focus:border-sky-600"
 								})]
 							}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("select", {
@@ -13677,21 +14539,21 @@ var CompatibilityView = ({ bundle, initialCharsetId, onSimulatePair }) => {
 							className: "flex flex-wrap items-center gap-1.5 pt-1",
 							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
 								className: "text-xs text-slate-500 mr-1",
-								children: "主要プリセット:"
+								children: "主要:"
 							}), PRESETS.filter((p) => idToIdx.has(p.id)).map((p) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
 								type: "button",
 								onClick: () => {
 									setSelectedId(p.id);
 									setInspectedPartnerIdx(null);
 								},
-								className: `px-2 py-1 text-xs font-mono rounded border whitespace-nowrap ${selectedId === p.id ? "bg-sky-700 text-white border-sky-700" : "bg-slate-50 text-slate-700 border-slate-200 hover:bg-slate-100"}`,
+								className: `px-2.5 py-1.5 sm:py-1 text-xs font-mono rounded border whitespace-nowrap ${selectedId === p.id ? "bg-sky-700 text-white border-sky-700" : "bg-slate-50 text-slate-700 border-slate-200 hover:bg-slate-100"}`,
 								children: p.label
 							}, p.id))]
 						})
 					]
 				}),
 				/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-					className: "grid grid-cols-2 sm:grid-cols-5 gap-3",
+					className: "grid grid-cols-2 sm:grid-cols-5 gap-2.5 sm:gap-3",
 					children: [
 						/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 							className: "bg-white border border-slate-200 rounded p-3",
@@ -13717,7 +14579,7 @@ var CompatibilityView = ({ bundle, initialCharsetId, onSimulatePair }) => {
 							className: "bg-white border border-slate-200 rounded p-3",
 							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
 								className: "text-[11px] text-slate-500",
-								children: "片方向のみ安全 (A→B)"
+								children: "片方向安全 (A→B)"
 							}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
 								className: "text-xl font-semibold text-amber-700 font-mono tabular-nums",
 								children: partnerStats.oneWayOut
@@ -13727,14 +14589,14 @@ var CompatibilityView = ({ bundle, initialCharsetId, onSimulatePair }) => {
 							className: "bg-white border border-slate-200 rounded p-3",
 							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
 								className: "text-[11px] text-slate-500",
-								children: "逆片方向 (B→A安全)"
+								children: "逆片方向 (B→A)"
 							}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
 								className: "text-xl font-semibold text-slate-800 font-mono tabular-nums",
 								children: partnerStats.oneWayIn
 							})]
 						}),
 						/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-							className: "bg-white border border-slate-200 rounded p-3",
+							className: "bg-white border border-slate-200 rounded p-3 col-span-2 sm:col-span-1",
 							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
 								className: "text-[11px] text-slate-500",
 								children: "相互破綻 (0/0)"
@@ -13750,74 +14612,88 @@ var CompatibilityView = ({ bundle, initialCharsetId, onSimulatePair }) => {
 					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 						className: "lg:col-span-2 bg-white border border-slate-200 rounded overflow-hidden",
 						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-							className: "p-3 bg-slate-50 border-b border-slate-200 flex flex-wrap items-center justify-between gap-2",
+							className: "p-3 bg-slate-50 border-b border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-2",
 							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
 								className: "flex flex-wrap gap-1.5",
 								children: [
 									{
 										k: "ALL_SAFE",
-										label: "安全ペアすべて"
+										label: "安全すべて"
 									},
 									{
 										k: "BIDIR",
-										label: "双方向のみ"
+										label: "双方向"
 									},
 									{
 										k: "ONEWAY_OUT",
-										label: "片方向 (A→B安全)"
+										label: "A→B安全"
 									},
 									{
 										k: "ONEWAY_IN",
-										label: "片方向 (B→A安全)"
+										label: "B→A安全"
 									},
 									{
 										k: "BROKEN",
-										label: "破綻ペア"
+										label: "破綻"
 									}
 								].map((m) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
 									type: "button",
 									onClick: () => setFilterMode(m.k),
-									className: `px-2.5 py-1 text-xs font-medium rounded border whitespace-nowrap ${filterMode === m.k ? "bg-sky-700 text-white border-sky-700" : "bg-white text-slate-700 border-slate-200 hover:bg-slate-100"}`,
+									className: `px-2.5 py-1.5 sm:py-1 text-xs font-medium rounded border whitespace-nowrap ${filterMode === m.k ? "bg-sky-700 text-white border-sky-700" : "bg-white text-slate-700 border-slate-200 hover:bg-slate-100"}`,
 									children: m.label
 								}, m.k))
 							}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("input", {
 								type: "text",
 								value: partnerQuery,
 								onChange: (e) => setPartnerQuery(e.target.value),
-								placeholder: "相手 B を検索...",
-								className: "px-2.5 py-1 text-xs border border-slate-300 rounded bg-white w-48 focus:outline-none focus:border-sky-600"
+								placeholder: "相手 B・用途を検索...",
+								className: "px-2.5 py-1.5 text-xs border border-slate-300 rounded bg-white w-full sm:w-48 focus:outline-none focus:border-sky-600"
 							})]
 						}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-							className: "max-h-[520px] overflow-y-auto divide-y divide-slate-100",
+							className: "max-h-[560px] overflow-y-auto divide-y divide-slate-100",
 							children: [filteredPartners.slice(0, 150).map((row) => {
 								const abBadge = levelBadge(row.ab);
 								const baBadge = levelBadge(row.ba);
 								const active = inspectedPartnerIdx === row.idx;
+								const bPurpose = purposeMap.get(row.charset.id);
 								return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-									onClick: () => setInspectedPartnerIdx(row.idx),
-									className: `px-3.5 py-2.5 cursor-pointer flex flex-wrap items-center justify-between gap-2 text-xs transition-colors ${active ? "bg-sky-50" : "hover:bg-slate-50"}`,
+									className: active ? "bg-sky-50/70" : "",
 									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-										className: "min-w-0",
-										children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-											className: "font-medium text-slate-900 truncate",
-											children: row.charset.name
-										}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-											className: "font-mono text-slate-500 text-[11px] truncate",
+										onClick: () => setInspectedPartnerIdx(active ? null : row.idx),
+										className: "px-3.5 py-2.5 cursor-pointer flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs hover:bg-slate-50/80 transition-colors",
+										children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+											className: "min-w-0",
 											children: [
-												row.charset.id,
-												" · ",
-												row.charset.model_type
+												/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+													className: "font-medium text-slate-900 break-words",
+													children: row.charset.name
+												}),
+												/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+													className: "font-mono text-slate-500 text-[11px] break-all",
+													children: [
+														row.charset.id,
+														" · ",
+														row.charset.model_type
+													]
+												}),
+												bPurpose && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+													className: "mt-0.5 text-[11px] text-slate-600 leading-snug",
+													children: ["用途: ", bPurpose]
+												})
 											]
+										}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+											className: "flex items-center gap-2 font-mono shrink-0",
+											children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
+												className: `px-2 py-0.5 rounded border text-[11px] ${abBadge.cls}`,
+												children: ["A→B: L", row.ab]
+											}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
+												className: `px-2 py-0.5 rounded border text-[11px] ${baBadge.cls}`,
+												children: ["B→A: L", row.ba]
+											})]
 										})]
-									}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-										className: "flex items-center gap-2 font-mono shrink-0",
-										children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
-											className: `px-2 py-0.5 rounded border text-[11px] ${abBadge.cls}`,
-											children: ["A→B: L", row.ab]
-										}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
-											className: `px-2 py-0.5 rounded border text-[11px] ${baBadge.cls}`,
-											children: ["B→A: L", row.ba]
-										})]
+									}), active && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+										className: "lg:hidden px-3.5 pb-3.5 pt-2 border-t border-sky-200 bg-white",
+										children: renderDetailCardContent()
 									})]
 								}, row.charset.id);
 							}), filteredPartners.length === 0 && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
@@ -13826,110 +14702,11 @@ var CompatibilityView = ({ bundle, initialCharsetId, onSimulatePair }) => {
 							})]
 						})]
 					}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-						className: "bg-white border border-slate-200 rounded p-4 space-y-4",
+						className: "hidden lg:block bg-white border border-slate-200 rounded p-4 space-y-4 sticky top-20",
 						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
 							className: "text-xs font-semibold uppercase tracking-wider text-slate-600",
 							children: "ペア詳細検証パネル"
-						}), pairComparisonDetail ? /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-							className: "space-y-3 text-xs",
-							children: [
-								/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-									className: "font-semibold text-sm text-slate-900",
-									children: [
-										charsetA.name,
-										" ⇄ ",
-										pairComparisonDetail.charsetB.name
-									]
-								}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-									className: "font-mono text-slate-500 mt-0.5",
-									children: pairComparisonDetail.charsetB.id
-								})] }),
-								/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-									className: "space-y-1.5 border border-slate-200 rounded p-2.5 bg-slate-50",
-									children: [
-										/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-											className: "flex items-center justify-between",
-											children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
-												className: "font-mono text-slate-600 inline-flex items-center gap-1",
-												children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(ArrowRight, { className: "w-3.5 h-3.5" }), " A → B (誤解釈・保存)"]
-											}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
-												className: `px-2 py-0.5 rounded border font-mono ${levelBadge(pairComparisonDetail.ab).cls}`,
-												children: levelBadge(pairComparisonDetail.ab).text
-											})]
-										}),
-										pairComparisonDetail.reasonAB && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-											className: "text-slate-700 font-mono text-[11px]",
-											children: [
-												"理由: ",
-												pairComparisonDetail.reasonAB[1],
-												" — ",
-												pairComparisonDetail.reasonAB[2]
-											]
-										}),
-										/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-											className: "flex items-center justify-between pt-1.5 border-t border-slate-200",
-											children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
-												className: "font-mono text-slate-600 inline-flex items-center gap-1",
-												children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(ArrowLeftRight, { className: "w-3.5 h-3.5" }), " B → A (逆方向)"]
-											}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
-												className: `px-2 py-0.5 rounded border font-mono ${levelBadge(pairComparisonDetail.ba).cls}`,
-												children: levelBadge(pairComparisonDetail.ba).text
-											})]
-										}),
-										pairComparisonDetail.reasonBA && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-											className: "text-slate-700 font-mono text-[11px]",
-											children: [
-												"理由: ",
-												pairComparisonDetail.reasonBA[1],
-												" — ",
-												pairComparisonDetail.reasonBA[2]
-											]
-										})
-									]
-								}),
-								/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
-									type: "button",
-									onClick: () => onSimulatePair(charsetA.id, pairComparisonDetail.charsetB.id),
-									className: "w-full py-2 px-3 bg-sky-700 hover:bg-sky-800 text-white font-medium rounded text-xs transition-colors",
-									children: "このペア (A → B) を文字化け実験室で試す"
-								}),
-								charsetA.slots && pairComparisonDetail.charsetB.slots && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-									className: "font-semibold text-slate-700 mb-1.5",
-									children: [
-										"A → B バイト差分・衝突箇所 (",
-										pairComparisonDetail.byteFindings.length,
-										"件)"
-									]
-								}), pairComparisonDetail.byteFindings.length === 0 ? /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-									className: "p-2.5 bg-emerald-50 border border-emerald-200 rounded text-emerald-800 inline-flex items-center gap-1.5 w-full",
-									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(ShieldCheck, { className: "w-4 h-4 shrink-0" }), " 256バイト全領域で欠損・制御汚染なし"]
-								}) : /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-									className: "max-h-64 overflow-y-auto border border-slate-200 rounded divide-y divide-slate-100 font-mono text-[11px]",
-									children: pairComparisonDetail.byteFindings.slice(0, 80).map((f) => /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-										className: "px-2.5 py-1.5 flex items-center justify-between gap-2",
-										children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
-											className: "font-semibold text-slate-900",
-											children: [
-												"0x",
-												f.byte.toString(16).toUpperCase().padStart(2, "0"),
-												" (",
-												cpDisplay(f.aCp),
-												")"
-											]
-										}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
-											className: "text-slate-600 truncate",
-											title: f.issue,
-											children: [
-												"→ ",
-												f.bCp >= 0 ? cpDisplay(f.bCp) : "⊥",
-												" · ",
-												f.issue
-											]
-										})]
-									}, f.byte))
-								})] })
-							]
-						}) : /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+						}), pairComparisonDetail ? renderDetailCardContent() : /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
 							className: "py-12 text-center text-xs text-slate-500",
 							children: "左の一覧から相手文字コード B をクリックすると、具体的な欠損バイト位置や制御文字衝突の内訳を表示します。"
 						})]
@@ -13939,21 +14716,21 @@ var CompatibilityView = ({ bundle, initialCharsetId, onSimulatePair }) => {
 		}) : /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 			className: "space-y-4",
 			children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-				className: "bg-white border border-slate-200 rounded p-4 flex flex-wrap items-center justify-between gap-3",
+				className: "bg-white border border-slate-200 rounded p-3.5 sm:p-4 flex flex-col md:flex-row md:items-center justify-between gap-3",
 				children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-					className: "flex flex-wrap gap-2",
+					className: "flex flex-wrap gap-1.5 sm:gap-2",
 					children: [
 						{
 							key: "level3",
-							label: `Level 3: 制御文字まで完全一致 (${bidir_clusters.level3.length}組)`
+							label: `Level 3: 制御完全一致 (${bidir_clusters.level3.length}組)`
 						},
 						{
 							key: "level2",
-							label: `Level 2: 非制御の制御化なし (${bidir_clusters.level2.length}組)`
+							label: `Level 2: 制御安全 (${bidir_clusters.level2.length}組)`
 						},
 						{
 							key: "level1",
-							label: `Level 1: データ可逆のみ (${bidir_clusters.level1.length}組)`
+							label: `Level 1: 可逆のみ (${bidir_clusters.level1.length}組)`
 						}
 					].map((t) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
 						type: "button",
@@ -13965,15 +14742,15 @@ var CompatibilityView = ({ bundle, initialCharsetId, onSimulatePair }) => {
 					type: "text",
 					value: cliqueSearch,
 					onChange: (e) => setCliqueSearch(e.target.value),
-					placeholder: "クラスタ内ID検索 (例: iso-8859, macintosh, koi8, ibm)...",
-					className: "px-3 py-1.5 text-xs border border-slate-300 rounded w-64 focus:outline-none focus:border-sky-600"
+					placeholder: "クラスタ内ID検索 (例: iso-8859, macintosh, ibm)...",
+					className: "px-3 py-1.5 text-xs border border-slate-300 rounded w-full md:w-64 focus:outline-none focus:border-sky-600"
 				})]
 			}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
 				className: "grid grid-cols-1 md:grid-cols-2 gap-3",
 				children: activeCliques.slice(0, 60).map((group, idx) => /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 					className: "bg-white border border-slate-200 rounded p-3.5 space-y-2",
 					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-						className: "flex items-center justify-between",
+						className: "flex flex-wrap items-center justify-between gap-1",
 						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
 							className: "text-xs font-semibold text-slate-700 inline-flex items-center gap-1.5",
 							children: [
@@ -13992,14 +14769,15 @@ var CompatibilityView = ({ bundle, initialCharsetId, onSimulatePair }) => {
 							]
 						})]
 					}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-						className: "flex flex-wrap gap-1.5 max-h-40 overflow-y-auto pt-1",
+						className: "flex flex-wrap gap-1.5 max-h-44 overflow-y-auto pt-1",
 						children: group.map((cid) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
 							type: "button",
 							onClick: () => {
 								setSelectedId(cid);
 								setSubTab("lookup");
 							},
-							className: "px-2 py-0.5 text-[11px] font-mono bg-slate-50 hover:bg-sky-50 border border-slate-200 hover:border-sky-300 rounded text-slate-800",
+							title: purposeMap.get(cid) ?? cid,
+							className: "px-2 py-1 text-[11px] font-mono bg-slate-50 hover:bg-sky-50 border border-slate-200 hover:border-sky-300 rounded text-slate-800",
 							children: cid
 						}, cid))
 					})]
@@ -14011,63 +14789,63 @@ var CompatibilityView = ({ bundle, initialCharsetId, onSimulatePair }) => {
 // src/components/SimulatorView.tsx
 var SIM_PRESETS = [
 	{
-		label: "UTF-8 → MacRoman [片方向安全・復元可]",
+		label: "UTF-8 → MacRoman [安全復元]",
 		text: "日本語の文字化け復元テスト Café € 100%",
 		aId: "std:utf-8",
 		bId: "whatwg:macintosh",
 		note: "MacRomanは256バイト全単射かつ0x80..0xFFが全て図形文字のため、UTF-8の全バイト列が無欠損通過"
 	},
 	{
-		label: "UTF-8 → CP1252(MS) [U+0081穴欠損]",
+		label: "UTF-8 → CP1252(MS) [U+0081穴]",
 		text: "ControlText 日本語",
 		aId: "std:utf-8",
 		bId: "unicode:VENDORS/MICSFT/WINDOWS/CP1252",
 		note: "Windows-1252厳格版は0x81, 0x8D, 0x8F, 0x90, 0x9Dが未定義穴のためU+0081(0xC2 0x81)等で欠損"
 	},
 	{
-		label: "ISO-8859-1 ↔ ISO-8859-2 [L3完全一致]",
+		label: "ISO-8859-1 ↔ 8859-2 [L3]",
 		text: "Café naïve résumé £100 ©2026",
 		aId: "std:iso-8859-1",
 		bId: "whatwg:iso-8859-2",
 		note: "C0/C1制御位置・意味が完全一致し、256バイト全単射のため100%無欠損復元可能"
 	},
 	{
-		label: "Shift_JIS(CP932) → ISO-8859-1 [C1汚染]",
+		label: "CP932 → ISO-8859-1 [C1汚染]",
 		text: "文字化け検証テスト 2026年",
 		aId: "unicode:VENDORS/MICSFT/WINDOWS/CP932",
 		bId: "std:iso-8859-1",
 		note: "CP932第1バイト(0x81..0x9F)がISO-8859-1のC1制御文字領域と衝突（L1可逆だがL2違反）"
 	},
 	{
-		label: "EUC-JP → CP1252(MS) [5穴回避]",
+		label: "EUC-JP → CP1252(MS)",
 		text: "漢字とひらがな EUC-JP 試験",
 		aId: "glibc:EUC-JP",
 		bId: "unicode:VENDORS/MICSFT/WINDOWS/CP1252",
 		note: "JIS X 0208のEUC-JPバイト(0xA1..0xFE)は0x80..0x9Fの5穴を避けるため全文字無欠損通過"
 	},
 	{
-		label: "VISCII → ISO-8859-1 [C0乗っ取り]",
+		label: "VISCII → ISO-8859-1 [C0]",
 		text: "Tiếng Việt Ẳ",
 		aId: "ucm:glibc-VISCII-2.3.3",
 		bId: "std:iso-8859-1",
 		note: "VISCIIは0x02(Ẳ)など6箇所のC0制御位置を図形文字に割当済み。ISO-8859-1ではSTXに化ける"
 	},
 	{
-		label: "GSM 03.38 → ISO-8859-1 [\"@\"がNUL化]",
+		label: "GSM 03.38 → 8859-1 [\"@\"→NUL]",
 		text: "user@example.com ç",
 		aId: "unicode:ETSI/GSM0338",
 		bId: "std:iso-8859-1",
 		note: "GSM 03.38では\"@\"が0x00、\"ç\"が0x09(HT)に割り当てられるためC文字列やCSVを破壊"
 	},
 	{
-		label: "UTF-16LE → UTF-16BE [孤立サロゲート]",
+		label: "UTF-16LE → UTF-16BE [破綻]",
 		text: "Ø ABC",
 		aId: "std:utf-16le",
 		bId: "std:utf-16be",
 		note: "UTF-16LEの\"Ø\"(D8 00)をUTF-16BEで読むと孤立上位サロゲートU+D800となり即座に破綻"
 	},
 	{
-		label: "IBM-037 ↔ IBM-1047 [EBCDIC L3]",
+		label: "IBM-037 ↔ IBM-1047 [EBCDIC]",
 		text: "HELLO MAINFRAME [2026]",
 		aId: "unicode:VENDORS/MICSFT/EBCDIC/CP037",
 		bId: "ucm:ibm-1047_P100-1995",
@@ -14084,6 +14862,8 @@ var SimulatorView = ({ charsets, cjkTables, initialAId, initialBId }) => {
 	const [filterB, setFilterB] = (0, import_react.useState)("");
 	const charsetA = (0, import_react.useMemo)(() => supportedCharsets.find((c) => c.id === aId) ?? supportedCharsets[0], [supportedCharsets, aId]);
 	const charsetB = (0, import_react.useMemo)(() => supportedCharsets.find((c) => c.id === bId) ?? supportedCharsets[1] ?? supportedCharsets[0], [supportedCharsets, bId]);
+	const purposeA = charsetA ? getCharsetPurpose(charsetA) : null;
+	const purposeB = charsetB ? getCharsetPurpose(charsetB) : null;
 	const optsA = (0, import_react.useMemo)(() => {
 		const q = filterA.trim().toLowerCase();
 		const list = q ? supportedCharsets.filter((c) => c.name.toLowerCase().includes(q) || c.id.toLowerCase().includes(q)) : supportedCharsets;
@@ -14119,17 +14899,17 @@ var SimulatorView = ({ charsets, cjkTables, initialAId, initialBId }) => {
 		if (idSet.has(p.bId)) setBId(p.bId);
 	};
 	return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-		className: "space-y-5",
+		className: "space-y-4 sm:space-y-5",
 		children: [
 			/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-				className: "bg-white border border-slate-200 rounded p-4 space-y-2.5",
+				className: "bg-white border border-slate-200 rounded p-3.5 sm:p-4 space-y-2.5",
 				children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-					className: "flex flex-wrap items-center justify-between gap-2",
+					className: "flex flex-col sm:flex-row sm:items-center justify-between gap-1",
 					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
 						className: "text-xs font-semibold uppercase tracking-wider text-slate-600",
 						children: "代表実験シナリオ (ワンクリック読込)"
 					}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-						className: "text-xs text-slate-500 font-mono",
+						className: "text-[11px] sm:text-xs text-slate-500 font-mono",
 						children: [
 							"実データ変換テーブル稼働中 (",
 							supportedCharsets.length,
@@ -14142,13 +14922,13 @@ var SimulatorView = ({ charsets, cjkTables, initialAId, initialBId }) => {
 						type: "button",
 						onClick: () => applyPreset(p),
 						title: p.note,
-						className: `px-2.5 py-1 text-xs font-medium rounded border transition-colors ${aId === p.aId && bId === p.bId && inputText === p.text ? "bg-sky-700 text-white border-sky-700" : "bg-slate-50 text-slate-700 border-slate-200 hover:bg-slate-100"}`,
+						className: `px-2.5 py-1.5 sm:py-1 text-xs font-medium rounded border transition-colors ${aId === p.aId && bId === p.bId && inputText === p.text ? "bg-sky-700 text-white border-sky-700" : "bg-slate-50 text-slate-700 border-slate-200 hover:bg-slate-100"}`,
 						children: p.label
 					}, p.label))
 				})]
 			}),
 			/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-				className: "bg-white border border-slate-200 rounded p-4 space-y-4",
+				className: "bg-white border border-slate-200 rounded p-3.5 sm:p-4 space-y-4",
 				children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("label", {
 					className: "block text-xs font-semibold uppercase tracking-wider text-slate-600 mb-1.5",
 					children: "入力テキスト (元のデータ)"
@@ -14159,7 +14939,7 @@ var SimulatorView = ({ charsets, cjkTables, initialAId, initialBId }) => {
 					className: "w-full px-3 py-2 text-sm border border-slate-300 rounded font-mono bg-white focus:outline-none focus:border-sky-600",
 					placeholder: "検証したい文字列を入力してください..."
 				})] }), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-					className: "grid grid-cols-1 md:grid-cols-11 gap-3 items-end",
+					className: "grid grid-cols-1 md:grid-cols-11 gap-3 items-start",
 					children: [
 						/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 							className: "md:col-span-5 space-y-1.5",
@@ -14173,7 +14953,7 @@ var SimulatorView = ({ charsets, cjkTables, initialAId, initialBId }) => {
 									value: filterA,
 									onChange: (e) => setFilterA(e.target.value),
 									placeholder: "Aの検索...",
-									className: "w-full px-2.5 py-1 text-xs border border-slate-300 rounded focus:outline-none focus:border-sky-600"
+									className: "w-full px-2.5 py-1.5 sm:py-1 text-xs border border-slate-300 rounded focus:outline-none focus:border-sky-600"
 								}),
 								/* @__PURE__ */ (0, import_jsx_runtime.jsx)("select", {
 									value: aId,
@@ -14188,20 +14968,34 @@ var SimulatorView = ({ charsets, cjkTables, initialAId, initialBId }) => {
 											"]"
 										]
 									}, c.id))
+								}),
+								purposeA && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+									className: "text-[11px] text-slate-600 leading-snug pt-0.5",
+									children: [
+										/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+											className: "font-semibold text-slate-500",
+											children: "用途:"
+										}),
+										" ",
+										purposeA
+									]
 								})
 							]
 						}),
 						/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-							className: "md:col-span-1 flex items-center justify-center pb-1",
-							children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+							className: "md:col-span-1 flex items-center justify-center md:pt-8",
+							children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
 								type: "button",
 								onClick: () => {
 									setAId(bId);
 									setBId(aId);
 								},
 								title: "A と B を入れ替える",
-								className: "p-2 border border-slate-300 rounded hover:bg-slate-100 text-slate-700",
-								children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(RotateCcw, { className: "w-4 h-4" })
+								className: "w-full md:w-auto py-1.5 px-3 md:p-2 border border-slate-300 rounded hover:bg-slate-100 text-slate-700 inline-flex items-center justify-center gap-1.5 text-xs",
+								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(RotateCcw, { className: "w-4 h-4" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+									className: "md:hidden",
+									children: "A ⇄ B 入替"
+								})]
 							})
 						}),
 						/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
@@ -14216,7 +15010,7 @@ var SimulatorView = ({ charsets, cjkTables, initialAId, initialBId }) => {
 									value: filterB,
 									onChange: (e) => setFilterB(e.target.value),
 									placeholder: "Bの検索...",
-									className: "w-full px-2.5 py-1 text-xs border border-slate-300 rounded focus:outline-none focus:border-sky-600"
+									className: "w-full px-2.5 py-1.5 sm:py-1 text-xs border border-slate-300 rounded focus:outline-none focus:border-sky-600"
 								}),
 								/* @__PURE__ */ (0, import_jsx_runtime.jsx)("select", {
 									value: bId,
@@ -14231,6 +15025,17 @@ var SimulatorView = ({ charsets, cjkTables, initialAId, initialBId }) => {
 											"]"
 										]
 									}, c.id))
+								}),
+								purposeB && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+									className: "text-[11px] text-slate-600 leading-snug pt-0.5",
+									children: [
+										/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+											className: "font-semibold text-slate-500",
+											children: "用途:"
+										}),
+										" ",
+										purposeB
+									]
 								})
 							]
 						})
@@ -14241,7 +15046,7 @@ var SimulatorView = ({ charsets, cjkTables, initialAId, initialBId }) => {
 				className: "space-y-4",
 				children: [
 					/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-						className: `border rounded p-4 flex flex-wrap items-start justify-between gap-3 ${sim.verdictLevel === 3 ? "bg-emerald-50 border-emerald-200 text-emerald-950" : sim.verdictLevel === 2 ? "bg-sky-50 border-sky-200 text-sky-950" : sim.verdictLevel === 1 ? "bg-amber-50 border-amber-200 text-amber-950" : "bg-rose-50 border-rose-200 text-rose-950"}`,
+						className: `border rounded p-3.5 sm:p-4 flex flex-col sm:flex-row sm:items-start justify-between gap-2.5 ${sim.verdictLevel === 3 ? "bg-emerald-50 border-emerald-200 text-emerald-950" : sim.verdictLevel === 2 ? "bg-sky-50 border-sky-200 text-sky-950" : sim.verdictLevel === 1 ? "bg-amber-50 border-amber-200 text-amber-950" : "bg-rose-50 border-rose-200 text-rose-950"}`,
 						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 							className: "flex items-start gap-2.5",
 							children: [sim.verdictLevel >= 2 ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)(CircleCheck, { className: "w-5 h-5 shrink-0 mt-0.5" }) : sim.verdictLevel === 1 ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ShieldAlert, { className: "w-5 h-5 shrink-0 mt-0.5" }) : /* @__PURE__ */ (0, import_jsx_runtime.jsx)(CircleX, { className: "w-5 h-5 shrink-0 mt-0.5" }), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { children: [
@@ -14250,11 +15055,11 @@ var SimulatorView = ({ charsets, cjkTables, initialAId, initialBId }) => {
 									children: sim.verdictLabel
 								}),
 								/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-									className: "text-xs mt-1",
+									className: "text-xs mt-1 leading-relaxed",
 									children: sim.verdictDetail
 								}),
 								sim.unmappedInputChars.length > 0 && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-									className: "text-xs mt-1 font-mono text-amber-800",
+									className: "text-xs mt-1 font-mono text-amber-800 break-words",
 									children: [
 										"注意: 元文字コード A (",
 										charsetA.name,
@@ -14264,7 +15069,7 @@ var SimulatorView = ({ charsets, cjkTables, initialAId, initialBId }) => {
 								})
 							] })]
 						}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-							className: "text-xs font-mono tabular-nums text-right",
+							className: "text-xs font-mono tabular-nums sm:text-right shrink-0 flex sm:block gap-4",
 							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { children: [
 								"元バイト長: ",
 								sim.originalBytes.length,
@@ -14277,12 +15082,12 @@ var SimulatorView = ({ charsets, cjkTables, initialAId, initialBId }) => {
 						})]
 					}),
 					/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-						className: "grid grid-cols-1 lg:grid-cols-2 gap-4",
+						className: "grid grid-cols-1 lg:grid-cols-2 gap-3 sm:gap-4",
 						children: [
 							/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-								className: "bg-white border border-slate-200 rounded p-4 space-y-2",
+								className: "bg-white border border-slate-200 rounded p-3.5 sm:p-4 space-y-2",
 								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-									className: "text-xs font-semibold text-slate-600 uppercase tracking-wider",
+									className: "text-xs font-semibold text-slate-600 uppercase tracking-wider break-words",
 									children: [
 										"Step 1 · 元バイト列 x ∈ L_out(",
 										charsetA.name,
@@ -14294,7 +15099,7 @@ var SimulatorView = ({ charsets, cjkTables, initialAId, initialBId }) => {
 								})]
 							}),
 							/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-								className: "bg-white border border-slate-200 rounded p-4 space-y-2",
+								className: "bg-white border border-slate-200 rounded p-3.5 sm:p-4 space-y-2",
 								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
 									className: "text-xs font-semibold text-slate-600 uppercase tracking-wider",
 									children: "Step 2 · 誤解釈テキスト dec_B(x) [文字化け表示]"
@@ -14304,7 +15109,7 @@ var SimulatorView = ({ charsets, cjkTables, initialAId, initialBId }) => {
 								})]
 							}),
 							/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-								className: "bg-white border border-slate-200 rounded p-4 space-y-2",
+								className: "bg-white border border-slate-200 rounded p-3.5 sm:p-4 space-y-2",
 								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
 									className: "text-xs font-semibold text-slate-600 uppercase tracking-wider",
 									children: "Step 3 · Bで上書き再保存 enc_B(dec_B(x))"
@@ -14314,9 +15119,9 @@ var SimulatorView = ({ charsets, cjkTables, initialAId, initialBId }) => {
 								})]
 							}),
 							/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-								className: "bg-white border border-slate-200 rounded p-4 space-y-2",
+								className: "bg-white border border-slate-200 rounded p-3.5 sm:p-4 space-y-2",
 								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-									className: "text-xs font-semibold text-slate-600 uppercase tracking-wider flex items-center justify-between",
+									className: "text-xs font-semibold text-slate-600 uppercase tracking-wider flex flex-wrap items-center justify-between gap-1",
 									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "Step 4 · Aで逆復元 dec_A(resave_B(x))" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
 										className: `font-mono ${sim.recoveredEqual ? "text-emerald-700" : "text-rose-700"}`,
 										children: sim.recoveredEqual ? "100%復元一致" : "不一致・欠損"
@@ -14329,9 +15134,9 @@ var SimulatorView = ({ charsets, cjkTables, initialAId, initialBId }) => {
 						]
 					}),
 					/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-						className: "bg-white border border-slate-200 rounded p-4 space-y-3",
+						className: "bg-white border border-slate-200 rounded p-3.5 sm:p-4 space-y-3",
 						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-							className: "flex flex-wrap items-center justify-between gap-2",
+							className: "flex flex-col sm:flex-row sm:items-center justify-between gap-1.5",
 							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 								className: "text-xs font-semibold uppercase tracking-wider text-slate-600",
 								children: [
@@ -14340,7 +15145,7 @@ var SimulatorView = ({ charsets, cjkTables, initialAId, initialBId }) => {
 									" bytes)"
 								]
 							}), (sim.c0Corruptions.length > 0 || sim.c1Corruptions.length > 0) && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-								className: "text-xs font-mono text-amber-800",
+								className: "text-xs font-mono text-amber-800 break-words",
 								children: [
 									"制御汚染検出:",
 									sim.c0Corruptions.slice(0, 4).map((c) => ` [idx=${c.index}: 0x${c.byte.toString(16).toUpperCase()}→${controlName(c.newCp)}]`).join(""),
@@ -14348,7 +15153,7 @@ var SimulatorView = ({ charsets, cjkTables, initialAId, initialBId }) => {
 								]
 							})]
 						}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-							className: "flex flex-wrap gap-1.5 font-mono text-xs tabular-nums",
+							className: "grid grid-cols-3 sm:flex sm:flex-wrap gap-1.5 font-mono text-xs tabular-nums",
 							children: sim.byteDiffs.slice(0, 120).map((d) => {
 								const cls = d.status === "match" ? "bg-emerald-50 border-emerald-200 text-emerald-900" : d.status === "ctrl_corrupt" ? "bg-amber-50 border-amber-300 text-amber-900" : "bg-rose-50 border-rose-300 text-rose-900";
 								return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
@@ -14368,7 +15173,7 @@ var SimulatorView = ({ charsets, cjkTables, initialAId, initialBId }) => {
 											]
 										}),
 										/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-											className: "text-[10px] truncate max-w-[110px]",
+											className: "text-[10px] truncate",
 											children: d.note
 										})
 									]
@@ -14382,31 +15187,42 @@ var SimulatorView = ({ charsets, cjkTables, initialAId, initialBId }) => {
 	});
 };
 // src/components/AnomaliesAndLeanView.tsx
-var AnomaliesAndLeanView = ({ data }) => {
+var AnomaliesAndLeanView = ({ data, charsets }) => {
 	const [subTab, setSubTab] = (0, import_react.useState)("anomalies");
 	const [anomalySection, setAnomalySection] = (0, import_react.useState)("c0");
 	const [selectedFileIdx, setSelectedFileIdx] = (0, import_react.useState)(0);
+	const purposeById = (0, import_react.useMemo)(() => {
+		const m = /* @__PURE__ */ new Map();
+		for (const c of charsets) m.set(c.id, getCharsetPurpose(c));
+		return m;
+	}, [charsets]);
 	if (!data) return /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
 		className: "bg-white border border-slate-200 rounded p-8 text-center text-sm text-slate-500",
 		children: "特異ケース＆Lean 4証明データを読込中です..."
 	});
 	const { anomalies, lean_proofs } = data;
 	const activeFile = lean_proofs.files[selectedFileIdx] ?? lean_proofs.files[0];
+	const getPurpose = (id, name) => purposeById.get(id) ?? getCharsetPurpose({
+		id,
+		name,
+		source: "",
+		aliases: []
+	});
 	return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-		className: "space-y-5",
+		className: "space-y-4 sm:space-y-5",
 		children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-			className: "bg-white border border-slate-200 rounded p-3 flex flex-wrap items-center justify-between gap-3",
+			className: "bg-white border border-slate-200 rounded p-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5",
 			children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-				className: "flex flex-wrap gap-2",
+				className: "grid grid-cols-1 sm:flex gap-2",
 				children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
 					type: "button",
 					onClick: () => setSubTab("anomalies"),
-					className: `px-3 py-1.5 text-sm font-medium rounded border whitespace-nowrap ${subTab === "anomalies" ? "bg-sky-700 text-white border-sky-700" : "bg-white text-slate-700 border-slate-200 hover:bg-slate-50"}`,
+					className: `px-3 py-2 sm:py-1.5 text-xs sm:text-sm font-medium rounded border whitespace-nowrap ${subTab === "anomalies" ? "bg-sky-700 text-white border-sky-700" : "bg-white text-slate-700 border-slate-200 hover:bg-slate-50"}`,
 					children: "特異ケース（珍種文字コード）実測一覧"
 				}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
 					type: "button",
 					onClick: () => setSubTab("lean"),
-					className: `px-3 py-1.5 text-sm font-medium rounded border whitespace-nowrap ${subTab === "lean" ? "bg-sky-700 text-white border-sky-700" : "bg-white text-slate-700 border-slate-200 hover:bg-slate-50"}`,
+					className: `px-3 py-2 sm:py-1.5 text-xs sm:text-sm font-medium rounded border whitespace-nowrap ${subTab === "lean" ? "bg-sky-700 text-white border-sky-700" : "bg-white text-slate-700 border-slate-200 hover:bg-slate-50"}`,
 					children: [
 						"Lean 4 形式証明 (",
 						lean_proofs.theorems.length,
@@ -14416,14 +15232,14 @@ var AnomaliesAndLeanView = ({ data }) => {
 					]
 				})]
 			}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-				className: "text-xs font-mono text-emerald-700 inline-flex items-center gap-1.5",
-				children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(ShieldCheck, { className: "w-4 h-4" }), " sorryAx なし · 標準公理のみ検証済み"]
+				className: "text-[11px] sm:text-xs font-mono text-emerald-700 inline-flex items-center gap-1.5",
+				children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(ShieldCheck, { className: "w-4 h-4 shrink-0" }), " sorryAx なし · 標準公理のみ検証済み"]
 			})]
 		}), subTab === "anomalies" ? /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 			className: "space-y-4",
 			children: [
 				/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-					className: "grid grid-cols-2 md:grid-cols-5 gap-3",
+					className: "grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-2.5 sm:gap-3",
 					children: [
 						{
 							key: "c0",
@@ -14477,307 +15293,529 @@ var AnomaliesAndLeanView = ({ data }) => {
 				}),
 				anomalySection === "c0" && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 					className: "bg-white border border-slate-200 rounded overflow-hidden",
-					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-						className: "p-4 border-b border-slate-200 bg-slate-50",
-						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("h3", {
-							className: "text-sm font-semibold text-slate-900",
-							children: "C0 制御領域 (0x00–0x1F, 0x7F) に図形文字を割り当てる文字コード"
-						}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
-							className: "text-xs text-slate-600 mt-1",
-							children: "ASCIIでNUL(0x00)・STX(0x02)・HT(0x09)等に相当するバイト位置へ可視文字を配置するため、他コードで解釈すると改行/区切り/文字列終端として誤動作する危険性（条件2違反）を持ちます。代表例：VISCII、ETSI GSM 03.38、8点点字 ISO_11548-1、Apple Keyboard、DOS CP437/850。"
-						})]
-					}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-						className: "overflow-x-auto",
-						children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("table", {
-							className: "w-full text-left border-collapse text-xs",
-							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("thead", { children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("tr", {
-								className: "bg-slate-50 border-b border-slate-200 text-slate-600",
-								children: [
-									/* @__PURE__ */ (0, import_jsx_runtime.jsx)("th", {
-										className: "py-2 px-3",
-										children: "文字コード"
-									}),
-									/* @__PURE__ */ (0, import_jsx_runtime.jsx)("th", {
-										className: "py-2 px-3",
-										children: "情報源"
-									}),
-									/* @__PURE__ */ (0, import_jsx_runtime.jsx)("th", {
-										className: "py-2 px-3 text-right",
-										children: "C0内図形数"
-									}),
-									/* @__PURE__ */ (0, import_jsx_runtime.jsx)("th", {
-										className: "py-2 px-3",
-										children: "代表的な割り当て例 (バイト → 文字)"
-									})
-								]
-							}) }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("tbody", {
-								className: "divide-y divide-slate-100 font-mono",
-								children: anomalies.c0_hijackers.map((item) => /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("tr", {
-									className: "hover:bg-slate-50",
+					children: [
+						/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+							className: "p-3.5 sm:p-4 border-b border-slate-200 bg-slate-50",
+							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("h3", {
+								className: "text-sm font-semibold text-slate-900",
+								children: "C0 制御領域 (0x00–0x1F, 0x7F) に図形文字を割り当てる文字コード"
+							}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+								className: "text-xs text-slate-600 mt-1 leading-relaxed",
+								children: "ASCIIでNUL(0x00)・STX(0x02)・HT(0x09)等に相当するバイト位置へ可視文字を配置するため、他コードで解釈すると改行/区切り/文字列終端として誤動作する危険性（条件2違反）を持ちます。代表例：VISCII、ETSI GSM 03.38、8点点字 ISO_11548-1、Apple Keyboard、DOS CP437/850。"
+							})]
+						}),
+						/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+							className: "md:hidden divide-y divide-slate-100 text-xs",
+							children: anomalies.c0_hijackers.map((item) => {
+								const p = getPurpose(item.id, item.name);
+								return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+									className: "p-3.5 space-y-1",
 									children: [
-										/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("td", {
-											className: "py-2 px-3",
+										/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+											className: "flex items-start justify-between gap-2",
 											children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-												className: "font-semibold text-slate-900",
+												className: "font-mono font-semibold text-slate-900 break-words",
 												children: item.name
-											}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-												className: "text-[11px] text-slate-500",
-												children: item.id
+											}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
+												className: "font-mono font-semibold text-amber-700 shrink-0 tabular-nums",
+												children: [item.count, "箇所"]
 											})]
 										}),
-										/* @__PURE__ */ (0, import_jsx_runtime.jsx)("td", {
-											className: "py-2 px-3 text-slate-600",
-											children: item.source
+										/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+											className: "font-mono text-[11px] text-slate-500 break-all",
+											children: [
+												item.id,
+												" · ",
+												item.source
+											]
 										}),
-										/* @__PURE__ */ (0, import_jsx_runtime.jsx)("td", {
-											className: "py-2 px-3 text-right font-semibold text-amber-700 tabular-nums",
-											children: item.count
+										p && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+											className: "text-slate-700",
+											children: [
+												/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+													className: "font-semibold text-slate-500",
+													children: "用途:"
+												}),
+												" ",
+												p
+											]
 										}),
-										/* @__PURE__ */ (0, import_jsx_runtime.jsx)("td", {
-											className: "py-2 px-3 text-slate-800",
+										/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+											className: "font-mono text-[11px] text-slate-800 pt-1 break-all",
 											children: item.sample.slice(0, 6).map(([b, cp]) => `0x${b.toString(16).toUpperCase().padStart(2, "0")}→${cpDisplay(cp)}`).join(" · ")
 										})
 									]
-								}, item.id))
-							})]
+								}, item.id);
+							})
+						}),
+						/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+							className: "hidden md:block overflow-x-auto",
+							children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("table", {
+								className: "w-full text-left border-collapse text-xs",
+								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("thead", { children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("tr", {
+									className: "bg-slate-50 border-b border-slate-200 text-slate-600",
+									children: [
+										/* @__PURE__ */ (0, import_jsx_runtime.jsx)("th", {
+											className: "py-2 px-3",
+											children: "文字コード / ID / 用途"
+										}),
+										/* @__PURE__ */ (0, import_jsx_runtime.jsx)("th", {
+											className: "py-2 px-3",
+											children: "情報源"
+										}),
+										/* @__PURE__ */ (0, import_jsx_runtime.jsx)("th", {
+											className: "py-2 px-3 text-right",
+											children: "C0内図形数"
+										}),
+										/* @__PURE__ */ (0, import_jsx_runtime.jsx)("th", {
+											className: "py-2 px-3",
+											children: "代表的な割り当て例 (バイト → 文字)"
+										})
+									]
+								}) }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("tbody", {
+									className: "divide-y divide-slate-100 font-mono",
+									children: anomalies.c0_hijackers.map((item) => {
+										const p = getPurpose(item.id, item.name);
+										return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("tr", {
+											className: "hover:bg-slate-50",
+											children: [
+												/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("td", {
+													className: "py-2 px-3",
+													children: [
+														/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+															className: "font-semibold text-slate-900",
+															children: item.name
+														}),
+														/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+															className: "text-[11px] text-slate-500",
+															children: item.id
+														}),
+														p && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+															className: "font-sans text-slate-700 mt-0.5",
+															children: ["用途: ", p]
+														})
+													]
+												}),
+												/* @__PURE__ */ (0, import_jsx_runtime.jsx)("td", {
+													className: "py-2 px-3 text-slate-600",
+													children: item.source
+												}),
+												/* @__PURE__ */ (0, import_jsx_runtime.jsx)("td", {
+													className: "py-2 px-3 text-right font-semibold text-amber-700 tabular-nums",
+													children: item.count
+												}),
+												/* @__PURE__ */ (0, import_jsx_runtime.jsx)("td", {
+													className: "py-2 px-3 text-slate-800",
+													children: item.sample.slice(0, 6).map(([b, cp]) => `0x${b.toString(16).toUpperCase().padStart(2, "0")}→${cpDisplay(cp)}`).join(" · ")
+												})
+											]
+										}, item.id);
+									})
+								})]
+							})
 						})
-					})]
+					]
 				}),
 				anomalySection === "ctrl_zero" && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 					className: "bg-white border border-slate-200 rounded overflow-hidden",
-					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-						className: "p-4 border-b border-slate-200 bg-slate-50",
-						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("h3", {
-							className: "text-sm font-semibold text-slate-900",
-							children: "制御文字を一切持たない文字コード (Cc = 0 · 101件)"
-						}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
-							className: "text-xs text-slate-600 mt-1",
-							children: "JIS X 0208、JIS X 0212、BIG5、KSC5601、ARIB STD-B24、メインフレームDBCS (FUJITSU_JEF, HITACHI_KEIS78/83, NEC_JIPS)、8点点字 ISO_11548-1 等は定義内にCc制御文字を含みません。制御文字ゼロ同士であれば条件3の「両者とも制御文字を持たない」定義を満たしえます。"
-						})]
-					}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-						className: "overflow-x-auto",
-						children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("table", {
-							className: "w-full text-left border-collapse text-xs",
-							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("thead", { children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("tr", {
-								className: "bg-slate-50 border-b border-slate-200 text-slate-600",
-								children: [
-									/* @__PURE__ */ (0, import_jsx_runtime.jsx)("th", {
-										className: "py-2 px-3",
-										children: "文字コード"
-									}),
-									/* @__PURE__ */ (0, import_jsx_runtime.jsx)("th", {
-										className: "py-2 px-3",
-										children: "情報源"
-									}),
-									/* @__PURE__ */ (0, import_jsx_runtime.jsx)("th", {
-										className: "py-2 px-3",
-										children: "モデル"
-									}),
-									/* @__PURE__ */ (0, import_jsx_runtime.jsx)("th", {
-										className: "py-2 px-3 text-right",
-										children: "定義文字数"
-									}),
-									/* @__PURE__ */ (0, import_jsx_runtime.jsx)("th", {
-										className: "py-2 px-3 text-right",
-										children: "穴"
-									})
-								]
-							}) }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("tbody", {
-								className: "divide-y divide-slate-100 font-mono",
-								children: anomalies.ctrl_zeros.map((item) => /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("tr", {
-									className: "hover:bg-slate-50",
+					children: [
+						/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+							className: "p-3.5 sm:p-4 border-b border-slate-200 bg-slate-50",
+							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("h3", {
+								className: "text-sm font-semibold text-slate-900",
+								children: "制御文字を一切持たない文字コード (Cc = 0 · 101件)"
+							}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+								className: "text-xs text-slate-600 mt-1 leading-relaxed",
+								children: "JIS X 0208、JIS X 0212、BIG5、KSC5601、ARIB STD-B24、メインフレームDBCS (FUJITSU_JEF, HITACHI_KEIS78/83, NEC_JIPS)、8点点字 ISO_11548-1 等は定義内にCc制御文字を含みません。制御文字ゼロ同士であれば条件3の「両者とも制御文字を持たない」定義を満たしえます。"
+							})]
+						}),
+						/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+							className: "md:hidden divide-y divide-slate-100 text-xs",
+							children: anomalies.ctrl_zeros.map((item) => {
+								const p = getPurpose(item.id, item.name);
+								return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+									className: "p-3.5 space-y-1",
 									children: [
-										/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("td", {
-											className: "py-2 px-3",
-											children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-												className: "font-semibold text-slate-900",
-												children: item.name
-											}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-												className: "text-[11px] text-slate-500",
-												children: item.id
-											})]
+										/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+											className: "font-mono font-semibold text-slate-900",
+											children: item.name
 										}),
-										/* @__PURE__ */ (0, import_jsx_runtime.jsx)("td", {
-											className: "py-2 px-3 text-slate-600",
-											children: item.source
+										/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+											className: "font-mono text-[11px] text-slate-500 break-all",
+											children: [
+												item.id,
+												" · ",
+												item.source,
+												" · ",
+												item.model_type
+											]
 										}),
-										/* @__PURE__ */ (0, import_jsx_runtime.jsx)("td", {
-											className: "py-2 px-3 text-slate-600",
-											children: item.model_type
+										p && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+											className: "text-slate-700",
+											children: ["用途: ", p]
 										}),
-										/* @__PURE__ */ (0, import_jsx_runtime.jsx)("td", {
-											className: "py-2 px-3 text-right tabular-nums",
-											children: item.defined_count.toLocaleString()
-										}),
-										/* @__PURE__ */ (0, import_jsx_runtime.jsx)("td", {
-											className: "py-2 px-3 text-right tabular-nums text-slate-500",
-											children: item.hole_count
+										/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+											className: "font-mono text-[11px] text-slate-600 tabular-nums",
+											children: [
+												"定義 ",
+												item.defined_count.toLocaleString(),
+												" · 穴 ",
+												item.hole_count
+											]
 										})
 									]
-								}, item.id))
-							})]
+								}, item.id);
+							})
+						}),
+						/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+							className: "hidden md:block overflow-x-auto",
+							children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("table", {
+								className: "w-full text-left border-collapse text-xs",
+								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("thead", { children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("tr", {
+									className: "bg-slate-50 border-b border-slate-200 text-slate-600",
+									children: [
+										/* @__PURE__ */ (0, import_jsx_runtime.jsx)("th", {
+											className: "py-2 px-3",
+											children: "文字コード / ID / 用途"
+										}),
+										/* @__PURE__ */ (0, import_jsx_runtime.jsx)("th", {
+											className: "py-2 px-3",
+											children: "情報源"
+										}),
+										/* @__PURE__ */ (0, import_jsx_runtime.jsx)("th", {
+											className: "py-2 px-3",
+											children: "モデル"
+										}),
+										/* @__PURE__ */ (0, import_jsx_runtime.jsx)("th", {
+											className: "py-2 px-3 text-right",
+											children: "定義文字数"
+										}),
+										/* @__PURE__ */ (0, import_jsx_runtime.jsx)("th", {
+											className: "py-2 px-3 text-right",
+											children: "穴"
+										})
+									]
+								}) }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("tbody", {
+									className: "divide-y divide-slate-100 font-mono",
+									children: anomalies.ctrl_zeros.map((item) => {
+										const p = getPurpose(item.id, item.name);
+										return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("tr", {
+											className: "hover:bg-slate-50",
+											children: [
+												/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("td", {
+													className: "py-2 px-3",
+													children: [
+														/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+															className: "font-semibold text-slate-900",
+															children: item.name
+														}),
+														/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+															className: "text-[11px] text-slate-500",
+															children: item.id
+														}),
+														p && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+															className: "font-sans text-slate-700 mt-0.5",
+															children: ["用途: ", p]
+														})
+													]
+												}),
+												/* @__PURE__ */ (0, import_jsx_runtime.jsx)("td", {
+													className: "py-2 px-3 text-slate-600",
+													children: item.source
+												}),
+												/* @__PURE__ */ (0, import_jsx_runtime.jsx)("td", {
+													className: "py-2 px-3 text-slate-600",
+													children: item.model_type
+												}),
+												/* @__PURE__ */ (0, import_jsx_runtime.jsx)("td", {
+													className: "py-2 px-3 text-right tabular-nums",
+													children: item.defined_count.toLocaleString()
+												}),
+												/* @__PURE__ */ (0, import_jsx_runtime.jsx)("td", {
+													className: "py-2 px-3 text-right tabular-nums text-slate-500",
+													children: item.hole_count
+												})
+											]
+										}, item.id);
+									})
+								})]
+							})
 						})
-					})]
+					]
 				}),
 				anomalySection === "hybrid_c1" && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 					className: "bg-white border border-slate-200 rounded overflow-hidden",
-					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-						className: "p-4 border-b border-slate-200 bg-slate-50",
-						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("h3", {
-							className: "text-sm font-semibold text-slate-900",
-							children: "ハイブリッド C1 領域 (0x80–0x9F に図形文字とC1制御文字が混在 · 388件)"
-						}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
-							className: "text-xs text-slate-600 mt-1",
-							children: "例：ブラウザ標準 WHATWG Windows-1252 は 27個の図形文字（€, ‚, ƒ 等）と 5個のC1制御文字（0x81, 0x8D, 0x8F, 0x90, 0x9D）を混在させます。純粋なISO-8859系(C1=32)とも完全図形C1(MacRoman/KOI8-R, C1=0)とも衝突します。"
-						})]
-					}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-						className: "overflow-x-auto",
-						children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("table", {
-							className: "w-full text-left border-collapse text-xs",
-							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("thead", { children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("tr", {
-								className: "bg-slate-50 border-b border-slate-200 text-slate-600",
-								children: [
-									/* @__PURE__ */ (0, import_jsx_runtime.jsx)("th", {
-										className: "py-2 px-3",
-										children: "文字コード"
-									}),
-									/* @__PURE__ */ (0, import_jsx_runtime.jsx)("th", {
-										className: "py-2 px-3",
-										children: "情報源"
-									}),
-									/* @__PURE__ */ (0, import_jsx_runtime.jsx)("th", {
-										className: "py-2 px-3 text-right",
-										children: "C1制御数"
-									}),
-									/* @__PURE__ */ (0, import_jsx_runtime.jsx)("th", {
-										className: "py-2 px-3 text-right",
-										children: "C1領域図形数"
-									}),
-									/* @__PURE__ */ (0, import_jsx_runtime.jsx)("th", {
-										className: "py-2 px-3 text-right",
-										children: "穴"
-									})
-								]
-							}) }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("tbody", {
-								className: "divide-y divide-slate-100 font-mono",
-								children: anomalies.hybrid_c1.map((item) => /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("tr", {
-									className: "hover:bg-slate-50",
+					children: [
+						/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+							className: "p-3.5 sm:p-4 border-b border-slate-200 bg-slate-50",
+							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("h3", {
+								className: "text-sm font-semibold text-slate-900",
+								children: "ハイブリッド C1 領域 (0x80–0x9F に図形文字とC1制御文字が混在 · 388件)"
+							}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+								className: "text-xs text-slate-600 mt-1 leading-relaxed",
+								children: "例：ブラウザ標準 WHATWG Windows-1252 は 27個の図形文字（€, ‚, ƒ 等）と 5個のC1制御文字（0x81, 0x8D, 0x8F, 0x90, 0x9D）を混在させます。純粋なISO-8859系(C1=32)とも完全図形C1(MacRoman/KOI8-R, C1=0)とも衝突します。"
+							})]
+						}),
+						/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+							className: "md:hidden divide-y divide-slate-100 text-xs",
+							children: anomalies.hybrid_c1.map((item) => {
+								const p = getPurpose(item.id, item.name);
+								return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+									className: "p-3.5 space-y-1",
 									children: [
-										/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("td", {
-											className: "py-2 px-3",
-											children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-												className: "font-semibold text-slate-900",
-												children: item.name
-											}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-												className: "text-[11px] text-slate-500",
-												children: item.id
-											})]
+										/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+											className: "font-mono font-semibold text-slate-900",
+											children: item.name
 										}),
-										/* @__PURE__ */ (0, import_jsx_runtime.jsx)("td", {
-											className: "py-2 px-3 text-slate-600",
-											children: item.source
+										/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+											className: "font-mono text-[11px] text-slate-500 break-all",
+											children: [
+												item.id,
+												" · ",
+												item.source
+											]
 										}),
-										/* @__PURE__ */ (0, import_jsx_runtime.jsx)("td", {
-											className: "py-2 px-3 text-right tabular-nums text-sky-700",
-											children: item.c1_count
+										p && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+											className: "text-slate-700",
+											children: ["用途: ", p]
 										}),
-										/* @__PURE__ */ (0, import_jsx_runtime.jsx)("td", {
-											className: "py-2 px-3 text-right tabular-nums text-emerald-700",
-											children: item.c1_graphic_count
-										}),
-										/* @__PURE__ */ (0, import_jsx_runtime.jsx)("td", {
-											className: "py-2 px-3 text-right tabular-nums text-amber-700",
-											children: item.hole_count
+										/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+											className: "font-mono text-[11px] tabular-nums flex gap-3 pt-0.5",
+											children: [
+												/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
+													className: "text-sky-700",
+													children: ["C1制御 ", item.c1_count]
+												}),
+												/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
+													className: "text-emerald-700",
+													children: ["C1図形 ", item.c1_graphic_count]
+												}),
+												/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
+													className: "text-amber-700",
+													children: ["穴 ", item.hole_count]
+												})
+											]
 										})
 									]
-								}, item.id))
-							})]
+								}, item.id);
+							})
+						}),
+						/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+							className: "hidden md:block overflow-x-auto",
+							children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("table", {
+								className: "w-full text-left border-collapse text-xs",
+								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("thead", { children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("tr", {
+									className: "bg-slate-50 border-b border-slate-200 text-slate-600",
+									children: [
+										/* @__PURE__ */ (0, import_jsx_runtime.jsx)("th", {
+											className: "py-2 px-3",
+											children: "文字コード / ID / 用途"
+										}),
+										/* @__PURE__ */ (0, import_jsx_runtime.jsx)("th", {
+											className: "py-2 px-3",
+											children: "情報源"
+										}),
+										/* @__PURE__ */ (0, import_jsx_runtime.jsx)("th", {
+											className: "py-2 px-3 text-right",
+											children: "C1制御数"
+										}),
+										/* @__PURE__ */ (0, import_jsx_runtime.jsx)("th", {
+											className: "py-2 px-3 text-right",
+											children: "C1領域図形数"
+										}),
+										/* @__PURE__ */ (0, import_jsx_runtime.jsx)("th", {
+											className: "py-2 px-3 text-right",
+											children: "穴"
+										})
+									]
+								}) }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("tbody", {
+									className: "divide-y divide-slate-100 font-mono",
+									children: anomalies.hybrid_c1.map((item) => {
+										const p = getPurpose(item.id, item.name);
+										return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("tr", {
+											className: "hover:bg-slate-50",
+											children: [
+												/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("td", {
+													className: "py-2 px-3",
+													children: [
+														/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+															className: "font-semibold text-slate-900",
+															children: item.name
+														}),
+														/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+															className: "text-[11px] text-slate-500",
+															children: item.id
+														}),
+														p && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+															className: "font-sans text-slate-700 mt-0.5",
+															children: ["用途: ", p]
+														})
+													]
+												}),
+												/* @__PURE__ */ (0, import_jsx_runtime.jsx)("td", {
+													className: "py-2 px-3 text-slate-600",
+													children: item.source
+												}),
+												/* @__PURE__ */ (0, import_jsx_runtime.jsx)("td", {
+													className: "py-2 px-3 text-right tabular-nums text-sky-700",
+													children: item.c1_count
+												}),
+												/* @__PURE__ */ (0, import_jsx_runtime.jsx)("td", {
+													className: "py-2 px-3 text-right tabular-nums text-emerald-700",
+													children: item.c1_graphic_count
+												}),
+												/* @__PURE__ */ (0, import_jsx_runtime.jsx)("td", {
+													className: "py-2 px-3 text-right tabular-nums text-amber-700",
+													children: item.hole_count
+												})
+											]
+										}, item.id);
+									})
+								})]
+							})
 						})
-					})]
+					]
 				}),
 				anomalySection === "self_unsafe" && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 					className: "bg-white border border-slate-200 rounded overflow-hidden",
-					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-						className: "p-4 border-b border-slate-200 bg-slate-50",
-						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("h3", {
-							className: "text-sm font-semibold text-slate-900",
-							children: "単一文字コード内での自己往復欠損 (A = B でさえ元バイトに戻らない · 203件)"
-						}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
-							className: "text-xs text-slate-600 mt-1",
-							children: ".ucm の |1（エンコード時フォールバック）や |3（デコード専用重複）、あるいは半角カナの全角畳み込み（CP50220）、IBM拡張文字/NEC選定IBM拡張文字重複（CP932）、メインフレーム外字の重複定義（FUJITSU_JEF 1,770件）により、他コードへ化けさせなくても「デコード→即保存」でバイト表現が変化・欠損します。"
-						})]
-					}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-						className: "overflow-x-auto",
-						children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("table", {
-							className: "w-full text-left border-collapse text-xs",
-							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("thead", { children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("tr", {
-								className: "bg-slate-50 border-b border-slate-200 text-slate-600",
-								children: [
-									/* @__PURE__ */ (0, import_jsx_runtime.jsx)("th", {
-										className: "py-2 px-3",
-										children: "文字コード"
-									}),
-									/* @__PURE__ */ (0, import_jsx_runtime.jsx)("th", {
-										className: "py-2 px-3",
-										children: "モデル"
-									}),
-									/* @__PURE__ */ (0, import_jsx_runtime.jsx)("th", {
-										className: "py-2 px-3 text-right",
-										children: "|1 フォールバック"
-									}),
-									/* @__PURE__ */ (0, import_jsx_runtime.jsx)("th", {
-										className: "py-2 px-3 text-right",
-										children: "|3 逆フォールバック"
-									}),
-									/* @__PURE__ */ (0, import_jsx_runtime.jsx)("th", {
-										className: "py-2 px-3 text-right",
-										children: "多対一合流"
-									})
-								]
-							}) }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("tbody", {
-								className: "divide-y divide-slate-100 font-mono",
-								children: anomalies.self_unsafe.map((item) => /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("tr", {
-									className: "hover:bg-slate-50",
+					children: [
+						/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+							className: "p-3.5 sm:p-4 border-b border-slate-200 bg-slate-50",
+							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("h3", {
+								className: "text-sm font-semibold text-slate-900",
+								children: "単一文字コード内での自己往復欠損 (A = B でさえ元バイトに戻らない · 203件)"
+							}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+								className: "text-xs text-slate-600 mt-1 leading-relaxed",
+								children: ".ucm の |1（エンコード時フォールバック）や |3（デコード専用重複）、あるいは半角カナの全角畳み込み（CP50220）、IBM拡張文字/NEC選定IBM拡張文字重複（CP932）、メインフレーム外字の重複定義（FUJITSU_JEF 1,770件）により、他コードへ化けさせなくても「デコード→即保存」でバイト表現が変化・欠損します。"
+							})]
+						}),
+						/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+							className: "md:hidden divide-y divide-slate-100 text-xs",
+							children: anomalies.self_unsafe.map((item) => {
+								const p = getPurpose(item.id, item.name);
+								return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+									className: "p-3.5 space-y-1",
 									children: [
-										/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("td", {
-											className: "py-2 px-3",
-											children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-												className: "font-semibold text-slate-900",
-												children: item.name
-											}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-												className: "text-[11px] text-slate-500",
-												children: item.id
-											})]
+										/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+											className: "font-mono font-semibold text-slate-900",
+											children: item.name
 										}),
-										/* @__PURE__ */ (0, import_jsx_runtime.jsx)("td", {
-											className: "py-2 px-3 text-slate-600",
-											children: item.model_type
+										/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+											className: "font-mono text-[11px] text-slate-500 break-all",
+											children: [
+												item.id,
+												" · ",
+												item.model_type
+											]
 										}),
-										/* @__PURE__ */ (0, import_jsx_runtime.jsx)("td", {
-											className: "py-2 px-3 text-right tabular-nums text-amber-700",
-											children: item.fallback_count
+										p && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+											className: "text-slate-700",
+											children: ["用途: ", p]
 										}),
-										/* @__PURE__ */ (0, import_jsx_runtime.jsx)("td", {
-											className: "py-2 px-3 text-right tabular-nums text-rose-700",
-											children: item.rev_fallback_count
-										}),
-										/* @__PURE__ */ (0, import_jsx_runtime.jsx)("td", {
-											className: "py-2 px-3 text-right tabular-nums text-rose-800 font-semibold",
-											children: item.many_to_one_count
+										/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+											className: "font-mono text-[11px] tabular-nums flex gap-3 pt-0.5",
+											children: [
+												/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
+													className: "text-amber-700",
+													children: ["|1: ", item.fallback_count]
+												}),
+												/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
+													className: "text-rose-700",
+													children: ["|3: ", item.rev_fallback_count]
+												}),
+												/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
+													className: "text-rose-800 font-semibold",
+													children: ["M2O: ", item.many_to_one_count]
+												})
+											]
 										})
 									]
-								}, item.id))
-							})]
+								}, item.id);
+							})
+						}),
+						/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+							className: "hidden md:block overflow-x-auto",
+							children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("table", {
+								className: "w-full text-left border-collapse text-xs",
+								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("thead", { children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("tr", {
+									className: "bg-slate-50 border-b border-slate-200 text-slate-600",
+									children: [
+										/* @__PURE__ */ (0, import_jsx_runtime.jsx)("th", {
+											className: "py-2 px-3",
+											children: "文字コード / ID / 用途"
+										}),
+										/* @__PURE__ */ (0, import_jsx_runtime.jsx)("th", {
+											className: "py-2 px-3",
+											children: "モデル"
+										}),
+										/* @__PURE__ */ (0, import_jsx_runtime.jsx)("th", {
+											className: "py-2 px-3 text-right",
+											children: "|1 フォールバック"
+										}),
+										/* @__PURE__ */ (0, import_jsx_runtime.jsx)("th", {
+											className: "py-2 px-3 text-right",
+											children: "|3 逆フォールバック"
+										}),
+										/* @__PURE__ */ (0, import_jsx_runtime.jsx)("th", {
+											className: "py-2 px-3 text-right",
+											children: "多対一合流"
+										})
+									]
+								}) }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("tbody", {
+									className: "divide-y divide-slate-100 font-mono",
+									children: anomalies.self_unsafe.map((item) => {
+										const p = getPurpose(item.id, item.name);
+										return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("tr", {
+											className: "hover:bg-slate-50",
+											children: [
+												/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("td", {
+													className: "py-2 px-3",
+													children: [
+														/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+															className: "font-semibold text-slate-900",
+															children: item.name
+														}),
+														/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+															className: "text-[11px] text-slate-500",
+															children: item.id
+														}),
+														p && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+															className: "font-sans text-slate-700 mt-0.5",
+															children: ["用途: ", p]
+														})
+													]
+												}),
+												/* @__PURE__ */ (0, import_jsx_runtime.jsx)("td", {
+													className: "py-2 px-3 text-slate-600",
+													children: item.model_type
+												}),
+												/* @__PURE__ */ (0, import_jsx_runtime.jsx)("td", {
+													className: "py-2 px-3 text-right tabular-nums text-amber-700",
+													children: item.fallback_count
+												}),
+												/* @__PURE__ */ (0, import_jsx_runtime.jsx)("td", {
+													className: "py-2 px-3 text-right tabular-nums text-rose-700",
+													children: item.rev_fallback_count
+												}),
+												/* @__PURE__ */ (0, import_jsx_runtime.jsx)("td", {
+													className: "py-2 px-3 text-right tabular-nums text-rose-800 font-semibold",
+													children: item.many_to_one_count
+												})
+											]
+										}, item.id);
+									})
+								})]
+							})
 						})
-					})]
+					]
 				}),
 				anomalySection === "spec_drift" && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-					className: "bg-white border border-slate-200 rounded p-5 space-y-4 text-xs leading-relaxed text-slate-700",
+					className: "bg-white border border-slate-200 rounded p-4 sm:p-5 space-y-4 text-xs leading-relaxed text-slate-700",
 					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("h3", {
 						className: "text-sm font-semibold text-slate-900",
 						children: "同一名称・同一規格でありながら情報源によってテーブル実体が乖離する典型事例"
 					}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-						className: "grid grid-cols-1 md:grid-cols-2 gap-4",
+						className: "grid grid-cols-1 md:grid-cols-2 gap-3 sm:gap-4",
 						children: [
 							/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 								className: "border border-slate-200 rounded p-3.5 space-y-1.5",
@@ -14789,7 +15827,7 @@ var AnomaliesAndLeanView = ({ data }) => {
 									/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("p", { children: [
 										"・",
 										/* @__PURE__ */ (0, import_jsx_runtime.jsx)("code", {
-											className: "text-sky-800",
+											className: "text-sky-800 break-all",
 											children: "unicode:VENDORS/MICSFT/WINDOWS/CP1252"
 										}),
 										": 厳格Microsoft版。0x81, 0x8D, 0x8F, 0x90, 0x9D の ",
@@ -14799,7 +15837,7 @@ var AnomaliesAndLeanView = ({ data }) => {
 									/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("p", { children: [
 										"・",
 										/* @__PURE__ */ (0, import_jsx_runtime.jsx)("code", {
-											className: "text-sky-800",
+											className: "text-sky-800 break-all",
 											children: "whatwg:windows-1252"
 										}),
 										": ブラウザ標準。上記5穴をC1制御U+0081..U+009Dとして透過するため ",
@@ -14809,7 +15847,7 @@ var AnomaliesAndLeanView = ({ data }) => {
 									/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("p", { children: [
 										"・",
 										/* @__PURE__ */ (0, import_jsx_runtime.jsx)("code", {
-											className: "text-sky-800",
+											className: "text-sky-800 break-all",
 											children: "ucm:ibm-1252_P100-2000"
 										}),
 										": 0x80〜0x9Fに ",
@@ -14828,7 +15866,7 @@ var AnomaliesAndLeanView = ({ data }) => {
 									/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("p", { children: [
 										"・",
 										/* @__PURE__ */ (0, import_jsx_runtime.jsx)("code", {
-											className: "text-sky-800",
+											className: "text-sky-800 break-all",
 											children: "ucm:glibc-MACINTOSH-2.1.2"
 										}),
 										": 古いglibc実装では ",
@@ -14838,12 +15876,12 @@ var AnomaliesAndLeanView = ({ data }) => {
 									/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("p", { children: [
 										"・",
 										/* @__PURE__ */ (0, import_jsx_runtime.jsx)("code", {
-											className: "text-sky-800",
+											className: "text-sky-800 break-all",
 											children: "whatwg:macintosh"
 										}),
 										" / ",
 										/* @__PURE__ */ (0, import_jsx_runtime.jsx)("code", {
-											className: "text-sky-800",
+											className: "text-sky-800 break-all",
 											children: "glibc-MACINTOSH-2.3.3"
 										}),
 										": 256バイト全単射に修正され、UTF-8→MacRoman 100%可逆性の基盤となった。"
@@ -14858,7 +15896,7 @@ var AnomaliesAndLeanView = ({ data }) => {
 								}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("p", { children: [
 									"・",
 									/* @__PURE__ */ (0, import_jsx_runtime.jsx)("code", {
-										className: "text-sky-800",
+										className: "text-sky-800 break-all",
 										children: "unicode:VENDORS/MICSFT/EBCDIC/CP037"
 									}),
 									" は 0x15→U+0085(NEL), 0x25→U+000A(LF) だが、AIX/OpenEdition系 (",
@@ -14877,7 +15915,7 @@ var AnomaliesAndLeanView = ({ data }) => {
 								}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("p", { children: [
 									"・Unicode Consortium ",
 									/* @__PURE__ */ (0, import_jsx_runtime.jsx)("code", {
-										className: "text-sky-800",
+										className: "text-sky-800 break-all",
 										children: "WindowsBestFit/bestfit*.txt"
 									}),
 									" は「˜→~」「ā→a」等の大量フォールバック(|1)を含むため、元の規格テーブルと名前が似ていても自己往復で文字が化ける。"
@@ -14908,15 +15946,18 @@ var AnomaliesAndLeanView = ({ data }) => {
 					}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
 						className: "divide-y divide-slate-100 text-xs",
 						children: lean_proofs.theorems.map((t) => /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-							className: "px-4 py-2.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2",
-							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-								className: "font-mono font-semibold text-sky-900",
-								children: t.name
-							}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-								className: "text-slate-600 mt-0.5",
-								children: t.summary
-							})] }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
-								className: "px-2 py-0.5 border border-slate-200 bg-slate-50 rounded font-mono text-[11px] text-slate-700 self-start sm:self-center whitespace-nowrap",
+							className: "px-3.5 sm:px-4 py-2.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2",
+							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+								className: "min-w-0",
+								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+									className: "font-mono font-semibold text-sky-900 break-all",
+									children: t.name
+								}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+									className: "text-slate-600 mt-0.5 leading-relaxed",
+									children: t.summary
+								})]
+							}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+								className: "px-2 py-0.5 border border-slate-200 bg-slate-50 rounded font-mono text-[11px] text-slate-700 self-start sm:self-center whitespace-nowrap shrink-0",
 								children: t.category
 							})]
 						}, t.name))
@@ -14934,7 +15975,7 @@ var AnomaliesAndLeanView = ({ data }) => {
 							}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("select", {
 								value: selectedFileIdx,
 								onChange: (e) => setSelectedFileIdx(Number(e.target.value)),
-								className: "px-2.5 py-1 text-xs font-mono border border-slate-300 rounded bg-white",
+								className: "px-2.5 py-1 text-xs font-mono border border-slate-300 rounded bg-white w-full sm:w-auto",
 								children: lean_proofs.files.map((f, i) => /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("option", {
 									value: i,
 									children: [
@@ -14946,7 +15987,7 @@ var AnomaliesAndLeanView = ({ data }) => {
 								}, f.path))
 							})]
 						}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("pre", {
-							className: "p-4 bg-slate-900 text-slate-100 text-[11px] font-mono overflow-auto max-h-[540px] leading-relaxed",
+							className: "p-3.5 sm:p-4 bg-slate-900 text-slate-100 text-[11px] font-mono overflow-auto max-h-[360px] lg:max-h-[540px] leading-relaxed",
 							children: activeFile?.content ?? ""
 						})]
 					}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
@@ -14955,48 +15996,59 @@ var AnomaliesAndLeanView = ({ data }) => {
 							className: "p-3 bg-slate-50 border-b border-slate-200 flex items-center justify-between",
 							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
 								className: "text-xs font-semibold text-slate-700 inline-flex items-center gap-1.5",
-								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Terminal, { className: "w-4 h-4 text-emerald-700" }), " 実機コンパイル＆公理監査ログ (PROOF_LOG.txt)"]
+								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Terminal, { className: "w-4 h-4 text-emerald-700" }), " 実機コンパイル＆公理監査ログ"]
 							}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
 								className: "text-[11px] font-mono text-slate-500",
 								children: "0 sorry"
 							})]
 						}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("pre", {
-							className: "p-4 bg-slate-950 text-emerald-200 text-[11px] font-mono overflow-auto max-h-[540px] leading-relaxed whitespace-pre-wrap",
+							className: "p-3.5 sm:p-4 bg-slate-950 text-emerald-200 text-[11px] font-mono overflow-auto max-h-[360px] lg:max-h-[540px] leading-relaxed whitespace-pre-wrap break-words",
 							children: lean_proofs.proof_log
 						})]
 					})]
 				}),
 				/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-					className: "p-3.5 bg-amber-50 border border-amber-200 rounded text-xs text-amber-950 flex items-start gap-2",
-					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(TriangleAlert, { className: "w-4 h-4 shrink-0 mt-0.5 text-amber-700" }), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { children: [
-						/* @__PURE__ */ (0, import_jsx_runtime.jsx)("strong", { children: "証明手法の特徴:" }),
-						" ",
-						/* @__PURE__ */ (0, import_jsx_runtime.jsx)("code", {
-							className: "font-mono",
-							children: "native_decide"
-						}),
-						" によるコンパイラ信頼公理 (",
-						/* @__PURE__ */ (0, import_jsx_runtime.jsx)("code", {
-							className: "font-mono",
-							children: "Lean.ofReduceBool"
-						}),
-						") は一切使用せず、16×16ニブル網羅定理 (",
-						/* @__PURE__ */ (0, import_jsx_runtime.jsx)("code", {
-							className: "font-mono",
-							children: "forall_uint8_bool"
-						}),
-						") と構造帰納 (",
-						/* @__PURE__ */ (0, import_jsx_runtime.jsx)("code", {
-							className: "font-mono",
-							children: "sbcs_cond1_lift"
-						}),
-						" / ",
-						/* @__PURE__ */ (0, import_jsx_runtime.jsx)("code", {
-							className: "font-mono",
-							children: "universal_cond1_lift"
-						}),
-						" / 明示DFA) の組み合わせにより、任意長のバイト列に対する定理を Lean 4 カーネルのみで検証しています。"
-					] })]
+					className: "p-3.5 bg-amber-50 border border-amber-200 rounded text-xs text-amber-950 flex items-start gap-2 leading-relaxed",
+					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(TriangleAlert, { className: "w-4 h-4 shrink-0 mt-0.5 text-amber-700" }), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+						className: "space-y-1",
+						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { children: [
+							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("strong", { children: "証明手法の特徴:" }),
+							" ",
+							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("code", {
+								className: "font-mono",
+								children: "native_decide"
+							}),
+							" によるコンパイラ信頼公理 (",
+							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("code", {
+								className: "font-mono",
+								children: "Lean.ofReduceBool"
+							}),
+							") は一切使用せず、16×16ニブル網羅定理 (",
+							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("code", {
+								className: "font-mono",
+								children: "forall_uint8_bool"
+							}),
+							") と構造帰納 (",
+							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("code", {
+								className: "font-mono",
+								children: "sbcs_cond1_lift"
+							}),
+							" / ",
+							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("code", {
+								className: "font-mono",
+								children: "universal_cond1_lift"
+							}),
+							" / 明示DFA) の組み合わせにより、任意長のバイト列に対する定理を Lean 4 カーネルのみで検証しています。"
+						] }), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { children: [
+							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("strong", { children: "適用範囲について:" }),
+							" 全1,189規格・1,413,721ペアの網羅検証は Python 解析エンジン（",
+							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("code", {
+								className: "font-mono",
+								children: "scripts/analyze_all.py"
+							}),
+							"）で全数実施し、Lean 4 ではそのうち代表的な双方向クラスタ・片方向DFA（UTF-8 / EUC-CN）・破綻反例（11種のSBCS実測表＋4種の構造モデル、計23定理）を形式証明しています。"
+						] })]
+					})]
 				})
 			]
 		})]
@@ -15034,18 +16086,40 @@ function App() {
 			cancelled = true;
 		};
 	}, []);
+	const navItems = [
+		{
+			key: "catalog",
+			label: "カタログ＆検索",
+			shortLabel: "カタログ"
+		},
+		{
+			key: "compatibility",
+			label: "相性チェッカー",
+			shortLabel: "相性判定"
+		},
+		{
+			key: "simulator",
+			label: "文字化け実験室",
+			shortLabel: "実験室"
+		},
+		{
+			key: "anomalies",
+			label: "特異ケースとLean 4",
+			shortLabel: "珍種·Lean4"
+		}
+	];
 	return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 		className: "min-h-screen flex flex-col bg-slate-50 text-slate-900",
 		children: [
-			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("header", {
+			/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("header", {
 				className: "sticky top-0 z-30 bg-white border-b border-slate-200",
-				children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-					className: "max-w-7xl mx-auto px-4 sm:px-6 h-14 flex items-center justify-between gap-4",
+				children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+					className: "max-w-7xl mx-auto px-3 sm:px-6 h-12 sm:h-14 flex items-center justify-between gap-3",
 					children: [
 						/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-							className: "flex items-baseline gap-2.5 shrink-0",
+							className: "flex items-baseline gap-2.5 min-w-0",
 							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
-								className: "text-sm sm:text-base font-bold tracking-tight text-slate-900 whitespace-nowrap",
+								className: "text-sm sm:text-base font-bold tracking-tight text-slate-900 whitespace-nowrap truncate",
 								children: "Mojibake Reversibility Lab"
 							}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
 								className: "hidden xl:inline text-xs font-mono text-slate-500 whitespace-nowrap",
@@ -15053,35 +16127,18 @@ function App() {
 							})]
 						}),
 						/* @__PURE__ */ (0, import_jsx_runtime.jsx)("nav", {
-							className: "flex items-center gap-1 overflow-x-auto no-scrollbar",
-							children: [
-								{
-									key: "catalog",
-									label: "カタログ＆検索"
-								},
-								{
-									key: "compatibility",
-									label: "相性チェッカー"
-								},
-								{
-									key: "simulator",
-									label: "文字化け実験室"
-								},
-								{
-									key: "anomalies",
-									label: "特異ケースとLean 4"
-								}
-							].map((item) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+							className: "hidden md:flex items-center gap-1",
+							children: navItems.map((item) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
 								type: "button",
 								onClick: () => setActiveTab(item.key),
-								className: `px-3 py-1.5 text-xs sm:text-sm font-medium rounded whitespace-nowrap shrink-0 transition-colors ${activeTab === item.key ? "bg-sky-700 text-white" : "text-slate-600 hover:text-slate-900 hover:bg-slate-100"}`,
+								className: `px-3 py-1.5 text-sm font-medium rounded whitespace-nowrap shrink-0 transition-colors ${activeTab === item.key ? "bg-sky-700 text-white" : "text-slate-600 hover:text-slate-900 hover:bg-slate-100"}`,
 								children: item.label
 							}, item.key))
 						}),
 						/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
 							type: "button",
 							onClick: () => setShowDataModal(true),
-							className: "px-3 py-1.5 text-xs font-medium border border-slate-300 bg-white hover:bg-slate-50 text-slate-800 rounded inline-flex items-center gap-1.5 whitespace-nowrap shrink-0",
+							className: "px-2.5 sm:px-3 py-1.5 text-xs font-medium border border-slate-300 bg-white hover:bg-slate-50 text-slate-800 rounded inline-flex items-center gap-1.5 whitespace-nowrap shrink-0",
 							children: [
 								/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Database, { className: "w-3.5 h-3.5 text-sky-700" }),
 								/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
@@ -15095,15 +16152,23 @@ function App() {
 							]
 						})
 					]
-				})
+				}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("nav", {
+					className: "md:hidden border-t border-slate-100 grid grid-cols-4 bg-slate-50/90",
+					children: navItems.map((item) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+						type: "button",
+						onClick: () => setActiveTab(item.key),
+						className: `py-2.5 px-1 text-xs font-medium text-center border-b-2 whitespace-nowrap transition-colors ${activeTab === item.key ? "border-sky-700 text-sky-800 bg-white font-semibold" : "border-transparent text-slate-600 hover:text-slate-900"}`,
+						children: item.shortLabel
+					}, item.key))
+				})]
 			}),
 			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("main", {
-				className: "flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-6",
+				className: "flex-1 max-w-7xl w-full mx-auto px-3 sm:px-6 py-4 sm:py-6",
 				children: loadError ? /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-					className: "bg-rose-50 border border-rose-200 rounded p-6 text-sm text-rose-900",
+					className: "bg-rose-50 border border-rose-200 rounded p-5 text-sm text-rose-900",
 					children: ["データ読込エラー: ", loadError]
 				}) : !bundle ? /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-					className: "bg-white border border-slate-200 rounded p-12 text-center space-y-2",
+					className: "bg-white border border-slate-200 rounded p-8 sm:p-12 text-center space-y-2",
 					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
 						className: "text-sm font-medium text-slate-800",
 						children: "文字コード変換テーブル・全ペア検証データを読込中..."
@@ -15139,39 +16204,45 @@ function App() {
 						initialAId: simAId,
 						initialBId: simBId
 					}),
-					activeTab === "anomalies" && /* @__PURE__ */ (0, import_jsx_runtime.jsx)(AnomaliesAndLeanView, { data: anomaliesBundle })
+					activeTab === "anomalies" && /* @__PURE__ */ (0, import_jsx_runtime.jsx)(AnomaliesAndLeanView, {
+						data: anomaliesBundle,
+						charsets: bundle.charsets
+					})
 				] })
 			}),
 			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("footer", {
-				className: "border-t border-slate-200 bg-white py-4 px-4 sm:px-6 text-xs text-slate-500",
+				className: "border-t border-slate-200 bg-white py-4 px-3 sm:px-6 text-xs text-slate-500",
 				children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-					className: "max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2 font-mono",
-					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "Mojibake Reversibility Project · ICU / Unicode / glibc / libiconv / WHATWG / Python / js-codepage / JIS X 0213 / JEF" }), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("a", {
+					className: "max-w-7xl mx-auto flex flex-col sm:flex-row sm:items-center justify-between gap-2 font-mono",
+					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+						className: "leading-relaxed",
+						children: "Mojibake Reversibility Project · ICU / Unicode / glibc / libiconv / WHATWG / Python / js-codepage / JIS X 0213 / JEF"
+					}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("a", {
 						href: REPO_URL,
 						target: "_blank",
 						rel: "noreferrer",
-						className: "text-sky-700 hover:underline inline-flex items-center gap-1",
+						className: "text-sky-700 hover:underline inline-flex items-center gap-1 shrink-0",
 						children: ["GitHub Repository ", /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ExternalLink, { className: "w-3 h-3" })]
 					})]
 				})
 			}),
 			showDataModal && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-				className: "fixed inset-0 z-50 bg-slate-900/50 flex items-center justify-center p-4",
+				className: "fixed inset-0 z-50 bg-slate-900/50 flex items-center justify-center p-3 sm:p-4",
 				children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-					className: "bg-white border border-slate-200 rounded shadow-xl max-w-xl w-full overflow-hidden",
+					className: "bg-white border border-slate-200 rounded shadow-xl max-w-xl w-full max-h-[90vh] flex flex-col overflow-hidden",
 					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-						className: "px-5 py-3.5 border-b border-slate-200 bg-slate-50 flex items-center justify-between",
+						className: "px-4 sm:px-5 py-3.5 border-b border-slate-200 bg-slate-50 flex items-center justify-between",
 						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
 							className: "font-semibold text-sm text-slate-900",
 							children: "データセット ＆ リポジトリ情報"
 						}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
 							type: "button",
 							onClick: () => setShowDataModal(false),
-							className: "p-1 rounded hover:bg-slate-200 text-slate-600",
+							className: "p-1.5 rounded hover:bg-slate-200 text-slate-600",
 							children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(X, { className: "w-4 h-4" })
 						})]
 					}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-						className: "p-5 space-y-4 text-xs text-slate-700 leading-relaxed",
+						className: "p-4 sm:p-5 overflow-y-auto space-y-4 text-xs text-slate-700 leading-relaxed",
 						children: [
 							/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("p", { children: [
 								"全検証スクリプト、機械可読データセット（JSON / CSV / SQLite）、詳細な日本語分析レポート（",
@@ -15185,42 +16256,42 @@ function App() {
 								className: "border border-slate-200 rounded divide-y divide-slate-100 font-mono text-[11px]",
 								children: [
 									/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-										className: "px-3 py-2 flex justify-between",
+										className: "px-3 py-2 flex flex-wrap justify-between gap-1",
 										children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "data/charsets_canonical.csv · .json" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
 											className: "text-slate-500",
 											children: "1,189 正規化定義"
 										})]
 									}),
 									/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-										className: "px-3 py-2 flex justify-between",
+										className: "px-3 py-2 flex flex-wrap justify-between gap-1",
 										children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "data/equivalence_groups.json" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
 											className: "text-slate-500",
 											children: "251 実体同一統合群"
 										})]
 									}),
 									/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-										className: "px-3 py-2 flex justify-between",
+										className: "px-3 py-2 flex flex-wrap justify-between gap-1",
 										children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "data/bidirectional_clusters.json" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
 											className: "text-slate-500",
 											children: "L1(108) / L2(120) / L3(109)"
 										})]
 									}),
 									/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-										className: "px-3 py-2 flex justify-between",
+										className: "px-3 py-2 flex flex-wrap justify-between gap-1",
 										children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "data/one_way_pairs.csv.gz" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
 											className: "text-slate-500",
 											children: "385,962 片方向安全ペア"
 										})]
 									}),
 									/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-										className: "px-3 py-2 flex justify-between",
+										className: "px-3 py-2 flex flex-wrap justify-between gap-1",
 										children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "data/charset_reversibility.sqlite" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
 											className: "text-slate-500",
 											children: "全1,413,721ペア行列DB"
 										})]
 									}),
 									/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-										className: "px-3 py-2 flex justify-between",
+										className: "px-3 py-2 flex flex-wrap justify-between gap-1",
 										children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "lean4/MojibakeProofs/*.lean" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
 											className: "text-slate-500",
 											children: "Lean 4.16.0 形式証明群"

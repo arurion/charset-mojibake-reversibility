@@ -2,6 +2,7 @@ import React, { useMemo, useState } from 'react';
 import { ArrowRight, CheckCircle2, RotateCcw, ShieldAlert, XCircle } from 'lucide-react';
 import type { CanonicalCharset, CjkTablesMap } from '../types/charset';
 import { formatHex, resolveDriver, runMojibakeSimulation, controlName } from '../lib/mojibakeEngine';
+import { getCharsetPurpose } from '../lib/charsetPurpose';
 
 interface SimulatorViewProps {
   charsets: CanonicalCharset[];
@@ -20,63 +21,63 @@ interface SimPreset {
 
 const SIM_PRESETS: SimPreset[] = [
   {
-    label: 'UTF-8 → MacRoman [片方向安全・復元可]',
+    label: 'UTF-8 → MacRoman [安全復元]',
     text: '日本語の文字化け復元テスト Café € 100%',
     aId: 'std:utf-8',
     bId: 'whatwg:macintosh',
     note: 'MacRomanは256バイト全単射かつ0x80..0xFFが全て図形文字のため、UTF-8の全バイト列が無欠損通過',
   },
   {
-    label: 'UTF-8 → CP1252(MS) [U+0081穴欠損]',
+    label: 'UTF-8 → CP1252(MS) [U+0081穴]',
     text: 'Control\u0081Text 日本語',
     aId: 'std:utf-8',
     bId: 'unicode:VENDORS/MICSFT/WINDOWS/CP1252',
     note: 'Windows-1252厳格版は0x81, 0x8D, 0x8F, 0x90, 0x9Dが未定義穴のためU+0081(0xC2 0x81)等で欠損',
   },
   {
-    label: 'ISO-8859-1 ↔ ISO-8859-2 [L3完全一致]',
+    label: 'ISO-8859-1 ↔ 8859-2 [L3]',
     text: 'Café naïve résumé £100 ©2026',
     aId: 'std:iso-8859-1',
     bId: 'whatwg:iso-8859-2',
     note: 'C0/C1制御位置・意味が完全一致し、256バイト全単射のため100%無欠損復元可能',
   },
   {
-    label: 'Shift_JIS(CP932) → ISO-8859-1 [C1汚染]',
+    label: 'CP932 → ISO-8859-1 [C1汚染]',
     text: '文字化け検証テスト 2026年',
     aId: 'unicode:VENDORS/MICSFT/WINDOWS/CP932',
     bId: 'std:iso-8859-1',
     note: 'CP932第1バイト(0x81..0x9F)がISO-8859-1のC1制御文字領域と衝突（L1可逆だがL2違反）',
   },
   {
-    label: 'EUC-JP → CP1252(MS) [5穴回避]',
+    label: 'EUC-JP → CP1252(MS)',
     text: '漢字とひらがな EUC-JP 試験',
     aId: 'glibc:EUC-JP',
     bId: 'unicode:VENDORS/MICSFT/WINDOWS/CP1252',
     note: 'JIS X 0208のEUC-JPバイト(0xA1..0xFE)は0x80..0x9Fの5穴を避けるため全文字無欠損通過',
   },
   {
-    label: 'VISCII → ISO-8859-1 [C0乗っ取り]',
+    label: 'VISCII → ISO-8859-1 [C0]',
     text: 'Tiếng Việt Ẳ',
     aId: 'ucm:glibc-VISCII-2.3.3',
     bId: 'std:iso-8859-1',
     note: 'VISCIIは0x02(Ẳ)など6箇所のC0制御位置を図形文字に割当済み。ISO-8859-1ではSTXに化ける',
   },
   {
-    label: 'GSM 03.38 → ISO-8859-1 ["@"がNUL化]',
+    label: 'GSM 03.38 → 8859-1 ["@"→NUL]',
     text: 'user@example.com ç',
     aId: 'unicode:ETSI/GSM0338',
     bId: 'std:iso-8859-1',
     note: 'GSM 03.38では"@"が0x00、"ç"が0x09(HT)に割り当てられるためC文字列やCSVを破壊',
   },
   {
-    label: 'UTF-16LE → UTF-16BE [孤立サロゲート]',
+    label: 'UTF-16LE → UTF-16BE [破綻]',
     text: 'Ø ABC',
     aId: 'std:utf-16le',
     bId: 'std:utf-16be',
     note: 'UTF-16LEの"Ø"(D8 00)をUTF-16BEで読むと孤立上位サロゲートU+D800となり即座に破綻',
   },
   {
-    label: 'IBM-037 ↔ IBM-1047 [EBCDIC L3]',
+    label: 'IBM-037 ↔ IBM-1047 [EBCDIC]',
     text: 'HELLO MAINFRAME [2026]',
     aId: 'unicode:VENDORS/MICSFT/EBCDIC/CP037',
     bId: 'ucm:ibm-1047_P100-1995',
@@ -116,6 +117,9 @@ export const SimulatorView: React.FC<SimulatorViewProps> = ({
     [supportedCharsets, bId]
   );
 
+  const purposeA = charsetA ? getCharsetPurpose(charsetA) : null;
+  const purposeB = charsetB ? getCharsetPurpose(charsetB) : null;
+
   const optsA = useMemo(() => {
     const q = filterA.trim().toLowerCase();
     const list = q
@@ -146,14 +150,14 @@ export const SimulatorView: React.FC<SimulatorViewProps> = ({
   };
 
   return (
-    <div className="space-y-5">
+    <div className="space-y-4 sm:space-y-5">
       {/* Experiment Presets */}
-      <div className="bg-white border border-slate-200 rounded p-4 space-y-2.5">
-        <div className="flex flex-wrap items-center justify-between gap-2">
+      <div className="bg-white border border-slate-200 rounded p-3.5 sm:p-4 space-y-2.5">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-1">
           <div className="text-xs font-semibold uppercase tracking-wider text-slate-600">
             代表実験シナリオ (ワンクリック読込)
           </div>
-          <div className="text-xs text-slate-500 font-mono">
+          <div className="text-[11px] sm:text-xs text-slate-500 font-mono">
             実データ変換テーブル稼働中 ({supportedCharsets.length} 規格対応)
           </div>
         </div>
@@ -164,7 +168,7 @@ export const SimulatorView: React.FC<SimulatorViewProps> = ({
               type="button"
               onClick={() => applyPreset(p)}
               title={p.note}
-              className={`px-2.5 py-1 text-xs font-medium rounded border transition-colors ${
+              className={`px-2.5 py-1.5 sm:py-1 text-xs font-medium rounded border transition-colors ${
                 aId === p.aId && bId === p.bId && inputText === p.text
                   ? 'bg-sky-700 text-white border-sky-700'
                   : 'bg-slate-50 text-slate-700 border-slate-200 hover:bg-slate-100'
@@ -177,7 +181,7 @@ export const SimulatorView: React.FC<SimulatorViewProps> = ({
       </div>
 
       {/* Controls */}
-      <div className="bg-white border border-slate-200 rounded p-4 space-y-4">
+      <div className="bg-white border border-slate-200 rounded p-3.5 sm:p-4 space-y-4">
         <div>
           <label className="block text-xs font-semibold uppercase tracking-wider text-slate-600 mb-1.5">
             入力テキスト (元のデータ)
@@ -191,7 +195,7 @@ export const SimulatorView: React.FC<SimulatorViewProps> = ({
           />
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-11 gap-3 items-end">
+        <div className="grid grid-cols-1 md:grid-cols-11 gap-3 items-start">
           <div className="md:col-span-5 space-y-1.5">
             <label className="block text-xs font-semibold text-slate-700">元文字コード A (出力側)</label>
             <input
@@ -199,7 +203,7 @@ export const SimulatorView: React.FC<SimulatorViewProps> = ({
               value={filterA}
               onChange={(e) => setFilterA(e.target.value)}
               placeholder="Aの検索..."
-              className="w-full px-2.5 py-1 text-xs border border-slate-300 rounded focus:outline-none focus:border-sky-600"
+              className="w-full px-2.5 py-1.5 sm:py-1 text-xs border border-slate-300 rounded focus:outline-none focus:border-sky-600"
             />
             <select
               value={aId}
@@ -212,9 +216,14 @@ export const SimulatorView: React.FC<SimulatorViewProps> = ({
                 </option>
               ))}
             </select>
+            {purposeA && (
+              <div className="text-[11px] text-slate-600 leading-snug pt-0.5">
+                <span className="font-semibold text-slate-500">用途:</span> {purposeA}
+              </div>
+            )}
           </div>
 
-          <div className="md:col-span-1 flex items-center justify-center pb-1">
+          <div className="md:col-span-1 flex items-center justify-center md:pt-8">
             <button
               type="button"
               onClick={() => {
@@ -222,9 +231,10 @@ export const SimulatorView: React.FC<SimulatorViewProps> = ({
                 setBId(aId);
               }}
               title="A と B を入れ替える"
-              className="p-2 border border-slate-300 rounded hover:bg-slate-100 text-slate-700"
+              className="w-full md:w-auto py-1.5 px-3 md:p-2 border border-slate-300 rounded hover:bg-slate-100 text-slate-700 inline-flex items-center justify-center gap-1.5 text-xs"
             >
               <RotateCcw className="w-4 h-4" />
+              <span className="md:hidden">A ⇄ B 入替</span>
             </button>
           </div>
 
@@ -235,7 +245,7 @@ export const SimulatorView: React.FC<SimulatorViewProps> = ({
               value={filterB}
               onChange={(e) => setFilterB(e.target.value)}
               placeholder="Bの検索..."
-              className="w-full px-2.5 py-1 text-xs border border-slate-300 rounded focus:outline-none focus:border-sky-600"
+              className="w-full px-2.5 py-1.5 sm:py-1 text-xs border border-slate-300 rounded focus:outline-none focus:border-sky-600"
             />
             <select
               value={bId}
@@ -248,6 +258,11 @@ export const SimulatorView: React.FC<SimulatorViewProps> = ({
                 </option>
               ))}
             </select>
+            {purposeB && (
+              <div className="text-[11px] text-slate-600 leading-snug pt-0.5">
+                <span className="font-semibold text-slate-500">用途:</span> {purposeB}
+              </div>
+            )}
           </div>
         </div>
       </div>
@@ -257,7 +272,7 @@ export const SimulatorView: React.FC<SimulatorViewProps> = ({
         <div className="space-y-4">
           {/* Verdict Banner */}
           <div
-            className={`border rounded p-4 flex flex-wrap items-start justify-between gap-3 ${
+            className={`border rounded p-3.5 sm:p-4 flex flex-col sm:flex-row sm:items-start justify-between gap-2.5 ${
               sim.verdictLevel === 3
                 ? 'bg-emerald-50 border-emerald-200 text-emerald-950'
                 : sim.verdictLevel === 2
@@ -277,24 +292,24 @@ export const SimulatorView: React.FC<SimulatorViewProps> = ({
               )}
               <div>
                 <div className="font-semibold text-sm font-mono">{sim.verdictLabel}</div>
-                <div className="text-xs mt-1">{sim.verdictDetail}</div>
+                <div className="text-xs mt-1 leading-relaxed">{sim.verdictDetail}</div>
                 {sim.unmappedInputChars.length > 0 && (
-                  <div className="text-xs mt-1 font-mono text-amber-800">
+                  <div className="text-xs mt-1 font-mono text-amber-800 break-words">
                     注意: 元文字コード A ({charsetA.name}) で表現できない文字はスキップされました: {sim.unmappedInputChars.join(', ')}
                   </div>
                 )}
               </div>
             </div>
-            <div className="text-xs font-mono tabular-nums text-right">
+            <div className="text-xs font-mono tabular-nums sm:text-right shrink-0 flex sm:block gap-4">
               <div>元バイト長: {sim.originalBytes.length} B</div>
               <div>再保存後: {sim.resavedBytes.length} B</div>
             </div>
           </div>
 
           {/* 4-Step Transformation Cards */}
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
-            <div className="bg-white border border-slate-200 rounded p-4 space-y-2">
-              <div className="text-xs font-semibold text-slate-600 uppercase tracking-wider">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-3 sm:gap-4">
+            <div className="bg-white border border-slate-200 rounded p-3.5 sm:p-4 space-y-2">
+              <div className="text-xs font-semibold text-slate-600 uppercase tracking-wider break-words">
                 Step 1 · 元バイト列 x ∈ L_out({charsetA.name})
               </div>
               <div className="p-2.5 bg-slate-900 text-slate-100 rounded font-mono text-xs break-all tabular-nums">
@@ -302,7 +317,7 @@ export const SimulatorView: React.FC<SimulatorViewProps> = ({
               </div>
             </div>
 
-            <div className="bg-white border border-slate-200 rounded p-4 space-y-2">
+            <div className="bg-white border border-slate-200 rounded p-3.5 sm:p-4 space-y-2">
               <div className="text-xs font-semibold text-slate-600 uppercase tracking-wider">
                 Step 2 · 誤解釈テキスト dec_B(x) [文字化け表示]
               </div>
@@ -311,7 +326,7 @@ export const SimulatorView: React.FC<SimulatorViewProps> = ({
               </div>
             </div>
 
-            <div className="bg-white border border-slate-200 rounded p-4 space-y-2">
+            <div className="bg-white border border-slate-200 rounded p-3.5 sm:p-4 space-y-2">
               <div className="text-xs font-semibold text-slate-600 uppercase tracking-wider">
                 Step 3 · Bで上書き再保存 enc_B(dec_B(x))
               </div>
@@ -320,8 +335,8 @@ export const SimulatorView: React.FC<SimulatorViewProps> = ({
               </div>
             </div>
 
-            <div className="bg-white border border-slate-200 rounded p-4 space-y-2">
-              <div className="text-xs font-semibold text-slate-600 uppercase tracking-wider flex items-center justify-between">
+            <div className="bg-white border border-slate-200 rounded p-3.5 sm:p-4 space-y-2">
+              <div className="text-xs font-semibold text-slate-600 uppercase tracking-wider flex flex-wrap items-center justify-between gap-1">
                 <span>Step 4 · Aで逆復元 dec_A(resave_B(x))</span>
                 <span className={`font-mono ${sim.recoveredEqual ? 'text-emerald-700' : 'text-rose-700'}`}>
                   {sim.recoveredEqual ? '100%復元一致' : '不一致・欠損'}
@@ -334,13 +349,13 @@ export const SimulatorView: React.FC<SimulatorViewProps> = ({
           </div>
 
           {/* Byte-by-byte inspection strip */}
-          <div className="bg-white border border-slate-200 rounded p-4 space-y-3">
-            <div className="flex flex-wrap items-center justify-between gap-2">
+          <div className="bg-white border border-slate-200 rounded p-3.5 sm:p-4 space-y-3">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-1.5">
               <div className="text-xs font-semibold uppercase tracking-wider text-slate-600">
                 バイト単位の透過・汚染トレース ({sim.byteDiffs.length} bytes)
               </div>
               {(sim.c0Corruptions.length > 0 || sim.c1Corruptions.length > 0) && (
-                <div className="text-xs font-mono text-amber-800">
+                <div className="text-xs font-mono text-amber-800 break-words">
                   制御汚染検出:
                   {sim.c0Corruptions
                     .slice(0, 4)
@@ -354,7 +369,7 @@ export const SimulatorView: React.FC<SimulatorViewProps> = ({
               )}
             </div>
 
-            <div className="flex flex-wrap gap-1.5 font-mono text-xs tabular-nums">
+            <div className="grid grid-cols-3 sm:flex sm:flex-wrap gap-1.5 font-mono text-xs tabular-nums">
               {sim.byteDiffs.slice(0, 120).map((d) => {
                 const cls =
                   d.status === 'match'
@@ -372,7 +387,7 @@ export const SimulatorView: React.FC<SimulatorViewProps> = ({
                         {d.resavedByte !== null ? d.resavedByte.toString(16).toUpperCase().padStart(2, '0') : '⊥'}
                       </span>
                     </div>
-                    <div className="text-[10px] truncate max-w-[110px]">{d.note}</div>
+                    <div className="text-[10px] truncate">{d.note}</div>
                   </div>
                 );
               })}

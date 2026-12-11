@@ -2,6 +2,7 @@ import React, { useMemo, useState } from 'react';
 import { Search, Grid3X3, Layers, AlertTriangle, X, CheckCircle2 } from 'lucide-react';
 import type { AnalysisStats, CanonicalCharset, ModelType } from '../types/charset';
 import { cpDisplay, isControlCp, controlName } from '../lib/mojibakeEngine';
+import { getCharsetPurpose } from '../lib/charsetPurpose';
 
 interface CatalogViewProps {
   stats: AnalysisStats;
@@ -35,6 +36,14 @@ export const CatalogView: React.FC<CatalogViewProps> = ({
   const [page, setPage] = useState(0);
   const [inspected, setInspected] = useState<CanonicalCharset | null>(null);
 
+  const purposeMap = useMemo(() => {
+    const m = new Map<string, string | null>();
+    for (const c of charsets) {
+      m.set(c.id, getCharsetPurpose(c));
+    }
+    return m;
+  }, [charsets]);
+
   const sources = useMemo(() => Object.keys(stats.source_counts).sort(), [stats]);
   const models = useMemo(() => Object.keys(stats.model_counts).sort(), [stats]);
 
@@ -52,76 +61,80 @@ export const CatalogView: React.FC<CatalogViewProps> = ({
       if (anomalyFilter === 'CTRL_ZERO' && !c.ctrl_zero) return false;
       if (anomalyFilter === 'SELF_UNSAFE' && c.self_roundtrip_safe) return false;
       if (q) {
+        const purpose = (purposeMap.get(c.id) ?? '').toLowerCase();
         const hit =
           c.id.toLowerCase().includes(q) ||
           c.name.toLowerCase().includes(q) ||
+          purpose.includes(q) ||
           c.aliases.some((a) => a.name.toLowerCase().includes(q) || a.id.toLowerCase().includes(q));
         if (!hit) return false;
       }
       return true;
     });
-  }, [charsets, query, sourceFilter, modelFilter, anomalyFilter]);
+  }, [charsets, query, sourceFilter, modelFilter, anomalyFilter, purposeMap]);
 
   const pageSize = 50;
   const totalPages = Math.max(1, Math.ceil(filtered.length / pageSize));
   const safePage = Math.min(page, totalPages - 1);
   const pageItems = filtered.slice(safePage * pageSize, (safePage + 1) * pageSize);
 
+  const inspectedPurpose = inspected ? purposeMap.get(inspected.id) ?? null : null;
+
   return (
-    <div className="space-y-6">
+    <div className="space-y-4 sm:space-y-6">
       {/* KPI Telemetry Strip */}
-      <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
-        <div className="bg-white border border-slate-200 rounded p-3.5">
+      <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2.5 sm:gap-3">
+        <div className="bg-white border border-slate-200 rounded p-3 sm:p-3.5">
           <div className="text-[11px] font-medium text-slate-500 uppercase tracking-wider">収集生テーブル数</div>
-          <div className="mt-1 text-2xl font-semibold text-slate-900 font-mono tabular-nums">
+          <div className="mt-1 text-xl sm:text-2xl font-semibold text-slate-900 font-mono tabular-nums">
             {stats.raw_total.toLocaleString()}
           </div>
-          <div className="mt-0.5 text-xs text-slate-500">12情報源から抽出</div>
+          <div className="mt-0.5 text-[11px] sm:text-xs text-slate-500">12情報源から抽出</div>
         </div>
-        <div className="bg-white border border-slate-200 rounded p-3.5">
+        <div className="bg-white border border-slate-200 rounded p-3 sm:p-3.5">
           <div className="text-[11px] font-medium text-slate-500 uppercase tracking-wider">正規化コード数</div>
-          <div className="mt-1 text-2xl font-semibold text-sky-700 font-mono tabular-nums">
+          <div className="mt-1 text-xl sm:text-2xl font-semibold text-sky-700 font-mono tabular-nums">
             {stats.canonical_total.toLocaleString()}
           </div>
-          <div className="mt-0.5 text-xs text-slate-500">実体同一グループ: {stats.exact_merged_groups}</div>
+          <div className="mt-0.5 text-[11px] sm:text-xs text-slate-500">実体同一群: {stats.exact_merged_groups}</div>
         </div>
-        <div className="bg-white border border-slate-200 rounded p-3.5">
+        <div className="bg-white border border-slate-200 rounded p-3 sm:p-3.5">
           <div className="text-[11px] font-medium text-slate-500 uppercase tracking-wider">総検証ペア数</div>
-          <div className="mt-1 text-2xl font-semibold text-slate-900 font-mono tabular-nums">
+          <div className="mt-1 text-xl sm:text-2xl font-semibold text-slate-900 font-mono tabular-nums">
             {(stats.canonical_total * stats.canonical_total).toLocaleString()}
           </div>
-          <div className="mt-0.5 text-xs text-slate-500">A × B 有向マトリクス</div>
+          <div className="mt-0.5 text-[11px] sm:text-xs text-slate-500">A × B 有向マトリクス</div>
         </div>
-        <div className="bg-white border border-slate-200 rounded p-3.5">
+        <div className="bg-white border border-slate-200 rounded p-3 sm:p-3.5">
           <div className="text-[11px] font-medium text-slate-500 uppercase tracking-wider">L3 制御含め完全一致</div>
-          <div className="mt-1 text-2xl font-semibold text-emerald-700 font-mono tabular-nums">
+          <div className="mt-1 text-xl sm:text-2xl font-semibold text-emerald-700 font-mono tabular-nums">
             {(stats.pair_counts_directed['3'] ?? 0).toLocaleString()}
           </div>
-          <div className="mt-0.5 text-xs text-slate-500">双方向クラスタ: {stats.bidir_cliques.level3}個</div>
+          <div className="mt-0.5 text-[11px] sm:text-xs text-slate-500">双方向クラスタ: {stats.bidir_cliques.level3}個</div>
         </div>
-        <div className="bg-white border border-slate-200 rounded p-3.5">
+        <div className="bg-white border border-slate-200 rounded p-3 sm:p-3.5">
           <div className="text-[11px] font-medium text-slate-500 uppercase tracking-wider">L1+L2 可逆保存合計</div>
-          <div className="mt-1 text-2xl font-semibold text-sky-700 font-mono tabular-nums">
+          <div className="mt-1 text-xl sm:text-2xl font-semibold text-sky-700 font-mono tabular-nums">
             {(
               (stats.pair_counts_directed['1'] ?? 0) +
               (stats.pair_counts_directed['2'] ?? 0) +
               (stats.pair_counts_directed['3'] ?? 0)
             ).toLocaleString()}
           </div>
-          <div className="mt-0.5 text-xs text-slate-500">片方向のみ安全: {stats.one_way_count.toLocaleString()}</div>
+          <div className="mt-0.5 text-[11px] sm:text-xs text-slate-500">片方向のみ安全: {stats.one_way_count.toLocaleString()}</div>
         </div>
-        <div className="bg-white border border-slate-200 rounded p-3.5">
+        <div className="bg-white border border-slate-200 rounded p-3 sm:p-3.5">
           <div className="text-[11px] font-medium text-slate-500 uppercase tracking-wider">L0 欠損・破壊ペア</div>
-          <div className="mt-1 text-2xl font-semibold text-rose-700 font-mono tabular-nums">
+          <div className="mt-1 text-xl sm:text-2xl font-semibold text-rose-700 font-mono tabular-nums">
             {(stats.pair_counts_directed['0'] ?? 0).toLocaleString()}
           </div>
-          <div className="mt-0.5 text-xs text-slate-500">全体の62.5%が非可逆</div>
+          <div className="mt-0.5 text-[11px] sm:text-xs text-slate-500">全体の62.5%が非可逆</div>
         </div>
       </div>
 
       {/* Filter Bar */}
-      <div className="bg-white border border-slate-200 rounded p-4 space-y-3">
-        <div className="grid grid-cols-1 md:grid-cols-4 gap-3">
+      <div className="bg-white border border-slate-200 rounded p-3 sm:p-4 space-y-3">
+        <div className="grid grid-cols-1 md:grid-cols-4 gap-2.5 sm:gap-3">
           <div className="relative md:col-span-2">
             <Search className="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
             <input
@@ -131,7 +144,7 @@ export const CatalogView: React.FC<CatalogViewProps> = ({
                 setQuery(e.target.value);
                 setPage(0);
               }}
-              placeholder="文字コード名・ID・別名で検索 (例: CP1252, VISCII, macintosh, SJIS, IBM037...)"
+              placeholder="文字コード名・ID・用途で検索 (例: CP1252, タイ語, EBCDIC, 点字...)"
               className="w-full pl-9 pr-3 py-2 text-sm border border-slate-300 rounded bg-white text-slate-900 focus:outline-none focus:border-sky-600"
             />
           </div>
@@ -167,16 +180,16 @@ export const CatalogView: React.FC<CatalogViewProps> = ({
           </select>
         </div>
 
-        <div className="flex flex-wrap items-center justify-between gap-2 pt-1 border-t border-slate-100">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pt-2 border-t border-slate-100">
           <div className="flex flex-wrap items-center gap-1.5">
-            <span className="text-xs font-medium text-slate-500 mr-1">特性フィルタ:</span>
+            <span className="text-xs font-medium text-slate-500 mr-1">特性:</span>
             {[
               { key: 'ALL', label: 'すべて' },
               { key: 'HOLES', label: '未定義穴あり' },
-              { key: 'C0_HIJACK', label: 'C0領域乗っ取り' },
+              { key: 'C0_HIJACK', label: 'C0乗っ取り' },
               { key: 'HYBRID_C1', label: 'ハイブリッドC1' },
-              { key: 'CTRL_ZERO', label: '制御文字ゼロ' },
-              { key: 'SELF_UNSAFE', label: '自己往復欠損あり' },
+              { key: 'CTRL_ZERO', label: '制御ゼロ' },
+              { key: 'SELF_UNSAFE', label: '自己往復欠損' },
             ].map((item) => (
               <button
                 key={item.key}
@@ -185,7 +198,7 @@ export const CatalogView: React.FC<CatalogViewProps> = ({
                   setAnomalyFilter(item.key);
                   setPage(0);
                 }}
-                className={`px-2.5 py-1 text-xs font-medium rounded border whitespace-nowrap shrink-0 transition-colors ${
+                className={`px-2.5 py-1.5 sm:py-1 text-xs font-medium rounded border whitespace-nowrap shrink-0 transition-colors ${
                   anomalyFilter === item.key
                     ? 'bg-sky-700 text-white border-sky-700'
                     : 'bg-slate-50 text-slate-700 border-slate-200 hover:bg-slate-100'
@@ -201,13 +214,93 @@ export const CatalogView: React.FC<CatalogViewProps> = ({
         </div>
       </div>
 
-      {/* Main Catalog Table */}
+      {/* Responsive Catalog List: Cards on Mobile, Table on Desktop */}
       <div className="bg-white border border-slate-200 rounded overflow-hidden">
-        <div className="overflow-x-auto">
+        {/* Mobile Card Layout (< md) */}
+        <div className="md:hidden divide-y divide-slate-200">
+          {pageItems.map((c) => {
+            const purpose = purposeMap.get(c.id);
+            return (
+              <div key={c.id} className="p-3.5 space-y-2">
+                <div className="flex items-start justify-between gap-2">
+                  <div className="min-w-0">
+                    <div className="font-semibold text-sm text-slate-900 break-words">{c.name}</div>
+                    <div className="text-xs font-mono text-slate-500 break-all">
+                      {c.id}
+                      {c.alias_count > 1 && (
+                        <span className="ml-1.5 text-sky-700">· 別名 {c.alias_count}件</span>
+                      )}
+                    </div>
+                    {purpose && (
+                      <div className="mt-1 text-xs text-slate-700 leading-snug">
+                        <span className="font-semibold text-slate-500">用途:</span> {purpose}
+                      </div>
+                    )}
+                  </div>
+                </div>
+
+                <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-[11px] font-mono text-slate-600 tabular-nums pt-0.5">
+                  <span>{c.source} · {MODEL_LABELS[c.model_type] ?? c.model_type}</span>
+                  <span>定義 {c.defined_count.toLocaleString()}</span>
+                  <span className={c.hole_count > 0 ? 'text-amber-700 font-semibold' : ''}>穴 {c.hole_count}</span>
+                  <span>C0/C1: {c.c0_count}/{c.c1_count}</span>
+                </div>
+
+                <div className="flex flex-wrap items-center justify-between gap-2 pt-1.5 border-t border-slate-100">
+                  <div className="flex flex-wrap gap-1.5 items-center text-[11px] font-mono">
+                    {c.self_roundtrip_safe ? (
+                      <span className="text-emerald-700 inline-flex items-center gap-1">
+                        <CheckCircle2 className="w-3.5 h-3.5" /> 往復可逆
+                      </span>
+                    ) : (
+                      <span className="text-rose-700 inline-flex items-center gap-1 font-medium">
+                        <AlertTriangle className="w-3.5 h-3.5" /> 往復欠損({c.fallback_count + c.many_to_one_count})
+                      </span>
+                    )}
+                    {c.c0_hijacked.length > 0 && (
+                      <span className="text-amber-700">· C0乗っ取り({c.c0_hijacked.length})</span>
+                    )}
+                    {c.c1_graphic.length > 0 && c.c1_count > 0 && (
+                      <span className="text-sky-700">· 混合C1({c.c1_graphic.length})</span>
+                    )}
+                    {c.ctrl_zero && <span className="text-slate-600">· 制御ゼロ</span>}
+                  </div>
+
+                  <div className="flex items-center gap-1.5 shrink-0">
+                    <button
+                      type="button"
+                      onClick={() => setInspected(c)}
+                      className="px-2.5 py-1.5 text-xs border border-slate-300 rounded bg-white hover:bg-slate-100 text-slate-700 inline-flex items-center gap-1"
+                    >
+                      <Grid3X3 className="w-3.5 h-3.5" /> 詳細
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => onSelectForCheck(c.id)}
+                      className="px-2.5 py-1.5 text-xs border border-sky-200 bg-sky-50 hover:bg-sky-100 text-sky-800 rounded"
+                    >
+                      相性
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => onSelectForSim(c.id)}
+                      className="px-2.5 py-1.5 text-xs border border-slate-200 bg-slate-50 hover:bg-slate-100 text-slate-800 rounded"
+                    >
+                      実験
+                    </button>
+                  </div>
+                </div>
+              </div>
+            );
+          })}
+        </div>
+
+        {/* Desktop Table Layout (>= md) */}
+        <div className="hidden md:block overflow-x-auto">
           <table className="w-full text-left border-collapse">
             <thead>
               <tr className="bg-slate-50 border-b border-slate-200 text-[11px] font-semibold uppercase tracking-wider text-slate-600">
-                <th className="py-2.5 px-3">代表名 / ID</th>
+                <th className="py-2.5 px-3">代表名 / ID / 用途</th>
                 <th className="py-2.5 px-3">情報源 / モデル</th>
                 <th className="py-2.5 px-3 text-right">定義数</th>
                 <th className="py-2.5 px-3 text-right">穴</th>
@@ -217,90 +310,98 @@ export const CatalogView: React.FC<CatalogViewProps> = ({
               </tr>
             </thead>
             <tbody className="divide-y divide-slate-100 text-sm">
-              {pageItems.map((c) => (
-                <tr key={c.id} className="hover:bg-slate-50/80 transition-colors">
-                  <td className="py-2.5 px-3 align-top">
-                    <div className="font-medium text-slate-900">{c.name}</div>
-                    <div className="text-xs font-mono text-slate-500">
-                      {c.id}
-                      {c.alias_count > 1 && (
-                        <span className="ml-2 text-sky-700">· 同値別名 {c.alias_count}件</span>
+              {pageItems.map((c) => {
+                const purpose = purposeMap.get(c.id);
+                return (
+                  <tr key={c.id} className="hover:bg-slate-50/80 transition-colors">
+                    <td className="py-2.5 px-3 align-top max-w-md">
+                      <div className="font-medium text-slate-900">{c.name}</div>
+                      <div className="text-xs font-mono text-slate-500">
+                        {c.id}
+                        {c.alias_count > 1 && (
+                          <span className="ml-2 text-sky-700">· 同値別名 {c.alias_count}件</span>
+                        )}
+                      </div>
+                      {purpose && (
+                        <div className="mt-0.5 text-xs text-slate-700 leading-snug">
+                          <span className="text-slate-500 font-medium">用途:</span> {purpose}
+                        </div>
                       )}
-                    </div>
-                  </td>
-                  <td className="py-2.5 px-3 align-top">
-                    <div className="text-xs font-mono text-slate-700">
-                      {c.source} · {MODEL_LABELS[c.model_type] ?? c.model_type}
-                    </div>
-                    <div className="text-[11px] text-slate-500 font-mono tabular-nums">
-                      {c.charset_family} · {c.mb_cur_min}–{c.mb_cur_max}B
-                    </div>
-                  </td>
-                  <td className="py-2.5 px-3 text-right font-mono tabular-nums text-slate-800 align-top">
-                    {c.defined_count.toLocaleString()}
-                  </td>
-                  <td className="py-2.5 px-3 text-right font-mono tabular-nums align-top">
-                    <span className={c.hole_count > 0 ? 'text-amber-700 font-semibold' : 'text-slate-400'}>
-                      {c.hole_count}
-                    </span>
-                  </td>
-                  <td className="py-2.5 px-3 text-right font-mono tabular-nums text-xs text-slate-700 align-top">
-                    {c.c0_count} / {c.c1_count}
-                  </td>
-                  <td className="py-2.5 px-3 align-top text-xs">
-                    <div className="flex flex-wrap gap-1.5 items-center font-mono">
-                      {c.self_roundtrip_safe ? (
-                        <span className="text-emerald-700 inline-flex items-center gap-1">
-                          <CheckCircle2 className="w-3.5 h-3.5" /> 往復可逆
-                        </span>
-                      ) : (
-                        <span className="text-rose-700 inline-flex items-center gap-1 font-medium">
-                          <AlertTriangle className="w-3.5 h-3.5" /> 往復欠損({c.fallback_count + c.many_to_one_count})
-                        </span>
-                      )}
-                      {c.c0_hijacked.length > 0 && (
-                        <span className="text-amber-700">· C0乗っ取り({c.c0_hijacked.length})</span>
-                      )}
-                      {c.c1_graphic.length > 0 && c.c1_count > 0 && (
-                        <span className="text-sky-700">· 混合C1({c.c1_graphic.length})</span>
-                      )}
-                      {c.ctrl_zero && <span className="text-slate-600">· 制御文字ゼロ</span>}
-                    </div>
-                  </td>
-                  <td className="py-2.5 px-3 text-right align-top whitespace-nowrap">
-                    <div className="inline-flex items-center gap-1.5">
-                      <button
-                        type="button"
-                        onClick={() => setInspected(c)}
-                        className="px-2 py-1 text-xs border border-slate-300 rounded hover:bg-slate-100 text-slate-700 inline-flex items-center gap-1"
-                        title="256バイト表と同値別名を表示"
-                      >
-                        <Grid3X3 className="w-3.5 h-3.5" /> 詳細
-                      </button>
-                      <button
-                        type="button"
-                        onClick={() => onSelectForCheck(c.id)}
-                        className="px-2 py-1 text-xs border border-sky-200 bg-sky-50 hover:bg-sky-100 text-sky-800 rounded"
-                      >
-                        相性
-                      </button>
-                      <button
-                        type="button"
-                        onClick={() => onSelectForSim(c.id)}
-                        className="px-2 py-1 text-xs border border-slate-200 bg-slate-50 hover:bg-slate-100 text-slate-800 rounded"
-                      >
-                        実験
-                      </button>
-                    </div>
-                  </td>
-                </tr>
-              ))}
+                    </td>
+                    <td className="py-2.5 px-3 align-top whitespace-nowrap">
+                      <div className="text-xs font-mono text-slate-700">
+                        {c.source} · {MODEL_LABELS[c.model_type] ?? c.model_type}
+                      </div>
+                      <div className="text-[11px] text-slate-500 font-mono tabular-nums">
+                        {c.charset_family} · {c.mb_cur_min}–{c.mb_cur_max}B
+                      </div>
+                    </td>
+                    <td className="py-2.5 px-3 text-right font-mono tabular-nums text-slate-800 align-top">
+                      {c.defined_count.toLocaleString()}
+                    </td>
+                    <td className="py-2.5 px-3 text-right font-mono tabular-nums align-top">
+                      <span className={c.hole_count > 0 ? 'text-amber-700 font-semibold' : 'text-slate-400'}>
+                        {c.hole_count}
+                      </span>
+                    </td>
+                    <td className="py-2.5 px-3 text-right font-mono tabular-nums text-xs text-slate-700 align-top whitespace-nowrap">
+                      {c.c0_count} / {c.c1_count}
+                    </td>
+                    <td className="py-2.5 px-3 align-top text-xs">
+                      <div className="flex flex-wrap gap-1.5 items-center font-mono">
+                        {c.self_roundtrip_safe ? (
+                          <span className="text-emerald-700 inline-flex items-center gap-1">
+                            <CheckCircle2 className="w-3.5 h-3.5" /> 往復可逆
+                          </span>
+                        ) : (
+                          <span className="text-rose-700 inline-flex items-center gap-1 font-medium">
+                            <AlertTriangle className="w-3.5 h-3.5" /> 往復欠損({c.fallback_count + c.many_to_one_count})
+                          </span>
+                        )}
+                        {c.c0_hijacked.length > 0 && (
+                          <span className="text-amber-700">· C0乗っ取り({c.c0_hijacked.length})</span>
+                        )}
+                        {c.c1_graphic.length > 0 && c.c1_count > 0 && (
+                          <span className="text-sky-700">· 混合C1({c.c1_graphic.length})</span>
+                        )}
+                        {c.ctrl_zero && <span className="text-slate-600">· 制御ゼロ</span>}
+                      </div>
+                    </td>
+                    <td className="py-2.5 px-3 text-right align-top whitespace-nowrap">
+                      <div className="inline-flex items-center gap-1.5">
+                        <button
+                          type="button"
+                          onClick={() => setInspected(c)}
+                          className="px-2 py-1 text-xs border border-slate-300 rounded hover:bg-slate-100 text-slate-700 inline-flex items-center gap-1"
+                          title="256バイト表と同値別名を表示"
+                        >
+                          <Grid3X3 className="w-3.5 h-3.5" /> 詳細
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => onSelectForCheck(c.id)}
+                          className="px-2 py-1 text-xs border border-sky-200 bg-sky-50 hover:bg-sky-100 text-sky-800 rounded"
+                        >
+                          相性
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => onSelectForSim(c.id)}
+                          className="px-2 py-1 text-xs border border-slate-200 bg-slate-50 hover:bg-slate-100 text-slate-800 rounded"
+                        >
+                          実験
+                        </button>
+                      </div>
+                    </td>
+                  </tr>
+                );
+              })}
             </tbody>
           </table>
         </div>
 
         {/* Pagination */}
-        <div className="px-4 py-3 bg-slate-50 border-t border-slate-200 flex items-center justify-between text-xs text-slate-600">
+        <div className="px-3 sm:px-4 py-3 bg-slate-50 border-t border-slate-200 flex items-center justify-between text-xs text-slate-600">
           <div className="font-mono tabular-nums">
             ページ {safePage + 1} / {totalPages}
           </div>
@@ -309,7 +410,7 @@ export const CatalogView: React.FC<CatalogViewProps> = ({
               type="button"
               disabled={safePage === 0}
               onClick={() => setPage((p) => Math.max(0, p - 1))}
-              className="px-2.5 py-1 border border-slate-300 rounded bg-white disabled:opacity-40 hover:bg-slate-100"
+              className="px-3 py-1.5 sm:py-1 border border-slate-300 rounded bg-white disabled:opacity-40 hover:bg-slate-100"
             >
               前へ
             </button>
@@ -317,7 +418,7 @@ export const CatalogView: React.FC<CatalogViewProps> = ({
               type="button"
               disabled={safePage + 1 >= totalPages}
               onClick={() => setPage((p) => Math.min(totalPages - 1, p + 1))}
-              className="px-2.5 py-1 border border-slate-300 rounded bg-white disabled:opacity-40 hover:bg-slate-100"
+              className="px-3 py-1.5 sm:py-1 border border-slate-300 rounded bg-white disabled:opacity-40 hover:bg-slate-100"
             >
               次へ
             </button>
@@ -327,27 +428,32 @@ export const CatalogView: React.FC<CatalogViewProps> = ({
 
       {/* Inspector Modal for 256-byte grid & Aliases */}
       {inspected && (
-        <div className="fixed inset-0 z-50 bg-slate-900/50 flex items-center justify-center p-4">
-          <div className="bg-white border border-slate-200 rounded shadow-xl max-w-4xl w-full max-h-[90vh] flex flex-col overflow-hidden">
-            <div className="px-5 py-3.5 border-b border-slate-200 flex items-center justify-between bg-slate-50">
-              <div>
-                <div className="text-base font-semibold text-slate-900">{inspected.name}</div>
-                <div className="text-xs font-mono text-slate-500">
-                  {inspected.id} · {inspected.source} · {inspected.model_type} · decode_sig={inspected.decode_sig}
+        <div className="fixed inset-0 z-50 bg-slate-900/50 flex items-center justify-center p-2.5 sm:p-4">
+          <div className="bg-white border border-slate-200 rounded shadow-xl max-w-4xl w-full max-h-[92vh] flex flex-col overflow-hidden">
+            <div className="px-4 sm:px-5 py-3.5 border-b border-slate-200 flex items-start justify-between gap-3 bg-slate-50">
+              <div className="min-w-0">
+                <div className="text-base font-semibold text-slate-900 break-words">{inspected.name}</div>
+                <div className="text-xs font-mono text-slate-500 break-all">
+                  {inspected.id} · {inspected.source} · {inspected.model_type} · sig={inspected.decode_sig}
                 </div>
+                {inspectedPurpose && (
+                  <div className="mt-1 text-xs text-slate-800">
+                    <span className="font-semibold text-slate-500">用途:</span> {inspectedPurpose}
+                  </div>
+                )}
               </div>
               <button
                 type="button"
                 onClick={() => setInspected(null)}
-                className="p-1.5 rounded hover:bg-slate-200 text-slate-600"
+                className="p-1.5 rounded hover:bg-slate-200 text-slate-600 shrink-0"
               >
                 <X className="w-4 h-4" />
               </button>
             </div>
 
-            <div className="p-5 overflow-y-auto space-y-5">
+            <div className="p-4 sm:p-5 overflow-y-auto space-y-5">
               {/* Summary properties */}
-              <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs">
+              <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5 sm:gap-3 text-xs">
                 <div className="p-2.5 border border-slate-200 rounded bg-slate-50">
                   <div className="text-slate-500">定義文字数</div>
                   <div className="font-mono font-semibold text-slate-900 text-sm tabular-nums">
@@ -381,9 +487,9 @@ export const CatalogView: React.FC<CatalogViewProps> = ({
                 </h4>
                 <div className="border border-slate-200 rounded divide-y divide-slate-100 max-h-40 overflow-y-auto text-xs">
                   {inspected.aliases.map((al) => (
-                    <div key={al.id} className="px-3 py-1.5 flex items-center justify-between gap-3">
+                    <div key={al.id} className="px-3 py-1.5 flex flex-col sm:flex-row sm:items-center justify-between gap-0.5 sm:gap-3">
                       <span className="font-mono font-medium text-slate-800">{al.name}</span>
-                      <span className="font-mono text-slate-500 truncate">
+                      <span className="font-mono text-slate-500 text-[11px] truncate">
                         {al.source} · {al.source_file}
                       </span>
                     </div>
@@ -398,14 +504,14 @@ export const CatalogView: React.FC<CatalogViewProps> = ({
                     <h4 className="text-xs font-semibold uppercase tracking-wider text-slate-600">
                       256バイト マッピング格子 (0x00 – 0xFF)
                     </h4>
-                    <div className="text-[11px] font-mono text-slate-600 flex flex-wrap gap-3">
+                    <div className="text-[11px] font-mono text-slate-600 flex flex-wrap gap-2.5">
                       <span>[水色] 制御文字(Cc)</span>
                       <span>[白] 図形文字</span>
                       <span>[黄] 未定義穴(⊥)</span>
                       <span>[赤] 往復欠損(|1)</span>
                     </div>
                   </div>
-                  <div className="grid grid-cols-16 gap-0.5 border border-slate-200 p-1.5 bg-slate-100 rounded text-center font-mono">
+                  <div className="grid grid-cols-8 sm:grid-cols-16 gap-0.5 border border-slate-200 p-1 sm:p-1.5 bg-slate-100 rounded text-center font-mono">
                     {inspected.slots.map((cp, byteVal) => {
                       const flag = inspected.slot_flags?.[byteVal] ?? 0;
                       const isHole = cp < 0;
