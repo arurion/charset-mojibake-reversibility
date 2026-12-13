@@ -8,3 +8,7 @@ coverage/
 .sources/
 lean4/.lake/
 metadata.json
+__pycache__/
+*.pyc
+bun.lock
+

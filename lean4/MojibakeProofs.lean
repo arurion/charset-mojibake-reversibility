@@ -4,3 +4,6 @@ import MojibakeProofs.Universal
 import MojibakeProofs.BidirectionalGroups
 import MojibakeProofs.OneWaySafe
 import MojibakeProofs.FailureCounterexamples
+import MojibakeProofs.FastSBCS
+import MojibakeProofs.Algorithmic
+import MojibakeProofs.MBCSModel
