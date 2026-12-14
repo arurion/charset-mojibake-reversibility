@@ -272,7 +272,7 @@ unicode:VENDORS/MISC/DatedVersions/APL-ISO-IR-68-2004,APL-ISO-IR-68-2004,unicode
 glibc:BIG5,BIG5,glibc,MBCS,ASCII,1,2,14030,0,33,1,0,0,False,True,0,0,0,1,a72ad4fe19cea66b
 ucm:glibc-BIG5-2.1.2,BIG5,icu-data,MBCS,ASCII,1,2,13864,0,33,32,0,0,False,True,0,0,0,1,816d76ea7e08ce08
 unicode:OBSOLETE/EASTASIA/OTHER/BIG5,BIG5,unicode-mappings,MBCS,ASCII,1,2,13710,0,0,0,0,0,True,False,0,0,7,1,3a0f7c68252bb707
-glibc:BIG5-HKSCS,BIG5-HKSCS,glibc,MBCS,ASCII,1,2,18580,0,33,1,0,0,False,True,0,0,0,1,f80b2a2e84615796
+glibc:BIG5-HKSCS,BIG5-HKSCS,glibc,MBCS,ASCII,1,2,16867,0,33,1,0,0,False,True,0,0,0,1,9ed518669720b72a
 unicode:VENDORS/APPLE/CHINSIMP,CHINSIMP,unicode-mappings,MBCS,ASCII,1,2,7611,0,0,29,0,3,False,True,0,0,0,1,e34acb294f560484
 unicode:VENDORS/APPLE/CHINTRAD,CHINTRAD,unicode-mappings,MBCS,ASCII,1,2,13592,0,0,29,0,3,False,True,0,0,0,1,057bc22fcf5d98ae
 ucm:cns-11643-1992,CNS-11643-1992,icu-data,MBCS,ASCII,3,3,48235,0,0,0,0,0,True,True,2,0,0,1,5f729d063a6a7c0d
@@ -315,16 +315,16 @@ jscodepage:CP950,CP950,js-codepage,MBCS,ASCII,1,2,13631,0,33,0,0,0,False,False,0
 unicode:VENDORS/MICSFT/WINDOWS/CP950,CP950,unicode-mappings,MBCS,ASCII,1,2,13631,0,33,0,0,0,False,False,0,0,20,1,a226adeb963defc5
 emoji:docomo-shift_jis,Docomo Shift_JIS (EmojiSources),unicode-emoji-sources,MBCS,ASCII,1,2,9800,0,33,1,0,0,False,False,0,0,794,1,0a44d5241db11991
 jp:euc-jis-2004,EUC-JIS-2004,x0213.org,MBCS,ASCII,1,3,11456,0,33,32,0,0,False,True,0,0,0,1,7b7a2bb2f702036b
-glibc:EUC-JISX0213,EUC-JISX0213,glibc,MBCS,ASCII,1,3,11399,0,33,0,0,0,False,True,0,0,0,1,a9e5d048313be060
+glibc:EUC-JISX0213,EUC-JISX0213,glibc,MBCS,ASCII,1,3,11096,0,33,0,0,0,False,True,0,0,0,1,a2b6ffe69a109210
 glibc:EUC-JP,EUC-JP,glibc,MBCS,ASCII,1,3,13167,0,33,30,0,0,False,True,0,0,0,1,9974b6076e2bbf4b
 glibc:EUC-JP-MS,EUC-JP-MS,glibc,MBCS,ASCII,1,3,15212,0,33,30,0,0,False,True,0,0,0,1,3a35042927b91ea4
 glibc:EUC-KR,EUC-KR,glibc,MBCS,ASCII,1,2,8387,0,33,32,0,0,False,True,0,0,0,1,bca73b186ce71db8
-glibc:EUC-TW,EUC-TW,glibc,MBCS,ASCII,1,4,55570,0,33,0,0,0,False,False,0,0,2,1,0159c3e1268e563e
+glibc:EUC-TW,EUC-TW,glibc,MBCS,ASCII,1,4,24857,0,33,0,0,0,False,False,0,0,2,1,73d1cd0f71d249d4
 ucm:glibc-EUC_CN-2.1.2,EUC_CN,icu-data,MBCS,ASCII,1,2,7495,0,33,0,0,0,False,True,76,0,0,1,254fe9ef5d3047a3
 ucm:glibc-EUC_JP-2.1.2,EUC_JP,icu-data,MBCS,ASCII,1,3,13137,0,33,0,0,0,False,True,2,0,0,2,682234c5c192a91b
 ucm:glibc-EUC_KR-2.1.2,EUC_KR,icu-data,MBCS,ASCII,1,2,8352,0,33,0,0,0,False,True,0,0,0,2,63772e595aa1880d
 ucm:glibc-EUC_TW-2.1.2,EUC_TW,icu-data,MBCS,ASCII,1,4,5859,0,33,0,0,0,False,True,11990,0,0,1,d1256265b792207f
-glibc:GB18030,GB18030,glibc,MBCS,ASCII,1,4,245017,0,33,0,0,0,False,True,0,0,0,1,3fa9dda42c5f4ac3
+glibc:GB18030,GB18030,glibc,MBCS,ASCII,1,4,63464,0,33,0,0,0,False,True,0,0,0,1,8f768a327d134c39
 unicode:ETSI/GSM0338,GSM0338,unicode-mappings,MBCS,ASCII,1,2,138,0,2,0,31,0,False,True,0,0,0,1,f39632d48a334fe4
 ucm:aix-IBM_932-4.3.6,IBM_932,icu-data,MBCS,ASCII,1,2,9340,0,33,0,0,1,False,True,157,0,0,1,543df25211052ff4
 ucm:aix-IBM_943-4.3.6,IBM_943,icu-data,MBCS,ASCII,1,2,9398,0,33,0,0,0,False,True,160,0,0,1,d020778f63d87433
@@ -333,7 +333,6 @@ ucm:aix-IBM_eucKR-4.3.6,IBM_eucKR,icu-data,MBCS,ASCII,1,2,8570,0,33,30,0,0,False
 ucm:aix-IBM_eucTW-4.3.6,IBM_eucTW,icu-data,MBCS,ASCII,1,4,20233,0,33,30,0,0,False,True,89,0,0,1,fd3263a35caf70e2
 ucm:aix-IBM_udcJP_GR-4.3.6,IBM_udcJP_GR,icu-data,MBCS,ASCII,1,2,2336,0,0,0,0,0,True,True,1,0,0,1,697d14e9de9cce86
 glibc:ISO-IR-90,ISO-IR-90,glibc,MBCS,ASCII,1,2,408,0,33,32,0,0,False,True,0,0,0,1,baf0fb9cc7ac2d46
-glibc:ISO_10646,ISO_10646,glibc,MBCS,ASCII,1,2,9,0,0,0,0,0,True,True,0,0,0,1,dbc64e4b4bc8d407
 glibc:ISO_6937,ISO_6937,glibc,MBCS,ASCII,1,2,412,0,33,32,0,0,False,True,0,0,0,1,14c803f284a7e30a
 glibc:ISO_6937-2-ADD,ISO_6937-2-ADD,glibc,MBCS,ASCII,1,2,412,0,33,32,0,0,False,True,0,0,0,1,bec2889f54c9d1dc
 unicode:VENDORS/APPLE/JAPANESE,JAPANESE,unicode-mappings,MBCS,ASCII,1,2,7355,0,0,0,0,1,True,True,0,0,0,1,d6aa406c3ba34089
@@ -353,7 +352,7 @@ unicode:OBSOLETE/EASTASIA/KSC/OLD5601,OLD5601,unicode-mappings,MBCS,ASCII,1,2,82
 ucm:solaris-PCK-2.7,PCK,icu-data,MBCS,ASCII,1,2,9396,0,33,0,0,0,False,True,0,0,0,1,56ff222fe0e38964
 unicode:OBSOLETE/EASTASIA/JIS/SHIFTJIS,SHIFTJIS,unicode-mappings,MBCS,ASCII,1,2,7037,0,0,0,0,0,True,True,0,0,0,1,68d7e0eee53cc121
 glibc:SHIFT_JIS,SHIFT_JIS,glibc,MBCS,ASCII,1,2,7070,0,33,0,0,0,False,True,0,0,0,1,7536344fd4f08d61
-glibc:SHIFT_JISX0213,SHIFT_JISX0213,glibc,MBCS,ASCII,1,2,11399,0,33,0,0,0,False,True,0,0,0,1,eb93d4d2130f73ab
+glibc:SHIFT_JISX0213,SHIFT_JISX0213,glibc,MBCS,ASCII,1,2,11096,0,33,0,0,0,False,True,0,0,0,1,b04ceaa97b9def0f
 ucm:glibc-SJIS-2.1.2,SJIS,icu-data,MBCS,ASCII,1,2,7069,0,32,0,0,0,False,True,5,0,0,1,9cba391015d44d5f
 jp:shift_jis-2004,Shift_JIS-2004,x0213.org,MBCS,ASCII,1,2,11424,0,33,0,0,0,False,True,0,0,0,1,7e77a28e69b4fe16
 emoji:softbank-shift_jis,Softbank Shift_JIS (EmojiSources),unicode-emoji-sources,MBCS,ASCII,1,2,9800,0,33,1,0,0,False,False,0,0,534,1,675b69403ecd6c3b
@@ -361,15 +360,15 @@ glibc:T.101-G2,T.101-G2,glibc,MBCS,ASCII,1,2,416,0,33,32,0,0,False,True,0,0,0,2,
 glibc:T.61-8BIT,T.61-8BIT,glibc,MBCS,ASCII,1,2,384,0,33,32,0,0,False,True,0,0,0,1,123dc68595fe05ae
 glibc:TCVN5712-1,TCVN5712-1,glibc,MBCS,ASCII,1,2,312,0,21,0,12,32,False,True,0,0,0,1,552332097ab1fe08
 glibc:TSCII,TSCII,glibc,MBCS,ASCII,1,2,193,0,33,0,0,21,False,True,0,0,0,1,d8b5e6c72d797c5b
-glibc:UTF-8,UTF-8,glibc,MBCS,ASCII,1,6,282230,0,33,0,0,0,False,True,0,0,0,1,92f22d60768144ff
+glibc:UTF-8,UTF-8,glibc,MBCS,ASCII,1,6,62032,0,33,0,0,0,False,True,0,0,0,1,fab2da090c63a71c
 glibc:VIDEOTEX-SUPPL,VIDEOTEX-SUPPL,glibc,MBCS,ASCII,1,2,408,0,33,32,0,0,False,True,0,0,0,1,e85e195dda15465b
 glibc:WINDOWS-31J,WINDOWS-31J,glibc,MBCS,ASCII,1,2,9397,0,33,0,0,0,False,True,0,0,0,1,3fb93d06ef680935
 ucm:aix-IBM_udcJP-4.3.6,aix-IBM_udcJP-4.3.6,icu-data,MBCS,ASCII,2,2,2336,0,0,0,0,0,True,True,1,0,0,1,2f29354c45e4f457
-unicode:VENDORS/MICSFT/WindowsBestFit/bestfit1361,bestfit1361,unicode-mappings,MBCS,ASCII,1,2,1733,0,33,4,0,1,False,False,17399,0,2,1,824203c2972e4d5f
-unicode:VENDORS/MICSFT/WindowsBestFit/bestfit932,bestfit932,unicode-mappings,MBCS,ASCII,1,2,1418,0,33,2,0,0,False,False,9290,0,46,1,ac70f2f91baec6e7
-unicode:VENDORS/MICSFT/WindowsBestFit/bestfit936,bestfit936,unicode-mappings,MBCS,ASCII,1,2,321,0,33,0,0,2,False,True,24352,0,0,1,ee8cc346bbb27d15
-unicode:VENDORS/MICSFT/WindowsBestFit/bestfit949,bestfit949,unicode-mappings,MBCS,ASCII,1,2,1751,0,33,1,0,1,False,True,17630,0,0,1,3cc95907017e2011
-unicode:VENDORS/MICSFT/WindowsBestFit/bestfit950,bestfit950,unicode-mappings,MBCS,ASCII,1,2,383,0,33,1,0,1,False,True,20191,0,0,1,bc439ccb44962d8a
+unicode:VENDORS/MICSFT/WindowsBestFit/bestfit1361,bestfit1361,unicode-mappings,MBCS,ASCII,1,2,17396,0,33,4,0,0,False,False,147,0,2,1,411951e4cc48f072
+unicode:VENDORS/MICSFT/WindowsBestFit/bestfit932,bestfit932,unicode-mappings,MBCS,ASCII,1,2,9805,0,33,1,0,0,False,False,84,0,800,1,0d50cae0ee93bf13
+unicode:VENDORS/MICSFT/WindowsBestFit/bestfit936,bestfit936,unicode-mappings,MBCS,ASCII,1,2,24070,0,33,0,0,1,False,True,412,0,0,3,f887d948c87a7688
+unicode:VENDORS/MICSFT/WindowsBestFit/bestfit949,bestfit949,unicode-mappings,MBCS,ASCII,1,2,17366,0,33,1,0,0,False,True,394,0,0,2,991e52a7fcadad88
+unicode:VENDORS/MICSFT/WindowsBestFit/bestfit950,bestfit950,unicode-mappings,MBCS,ASCII,1,2,19850,0,33,1,0,0,False,False,481,0,20,1,f435adef5613b68c
 ucm:aix-big5-4.3.6,big5,icu-data,MBCS,ASCII,1,2,20203,0,33,0,0,0,False,True,142,0,0,1,13491e5639c72220
 ucm:euc-jp-2007,euc-jp-2007,icu-data,MBCS,ASCII,1,3,13648,0,33,30,0,0,False,False,22,316,312,1,1158d5c6092b377c
 ucm:euc-tw-2014,euc-tw-2014,icu-data,MBCS,ASCII,1,4,62382,0,33,30,0,0,False,False,24,6,5,1,3ab60098d83b528d
@@ -549,8 +548,6 @@ ucm:windows-20949-2000,windows-20949-2000,icu-data,MBCS,ASCII,1,2,8392,0,33,32,0
 ucm:windows-51932-2006,windows-51932-2006,icu-data,MBCS,ASCII,1,2,12296,0,33,1,0,0,False,False,1965,4776,4774,1,2f0fbe3d489f0794
 ucm:windows-51949-2000,windows-51949-2000,icu-data,MBCS,ASCII,1,2,8544,0,33,1,0,0,False,True,394,0,0,1,e69d17539883ebee
 ucm:windows-932-2000,windows-932-2000,icu-data,MBCS,ASCII,1,2,9800,0,33,1,0,0,False,False,83,398,398,1,03a7c3bf4d1c1edf
-ucm:windows-936-2000,windows-936-2000,icu-data,MBCS,ASCII,1,2,24070,0,33,0,0,1,False,True,412,0,0,2,f887d948c87a7688
-ucm:windows-949-2000,windows-949-2000,icu-data,MBCS,ASCII,1,2,17366,0,33,1,0,0,False,True,394,0,0,1,991e52a7fcadad88
 ucm:windows-950-2000,windows-950-2000,icu-data,MBCS,ASCII,1,2,19850,0,33,1,0,0,False,False,480,10,10,1,0759a20fbee0d424
 ucm:windows-950_hkscs-2001,windows-950_hkscs-2001,icu-data,MBCS,ASCII,1,2,19850,0,33,1,0,0,False,False,3545,10,10,1,99dfd13aa95ba173
 ucm:solaris-zh_CN.euc-2.7,zh_CN.euc,icu-data,MBCS,ASCII,1,2,7535,0,33,0,0,0,False,True,0,0,0,1,5855ecc3f427e658
@@ -579,11 +576,18 @@ ucm:glibc-ISO_5427_EXT-2.1.2,ISO_5427_EXT,icu-data,SBCS_7BIT,ASCII,1,1,76,180,33
 ucm:glibc-ISO_5428-2.1.2,ISO_5428,icu-data,SBCS_7BIT,ASCII,1,1,107,149,33,0,0,0,False,True,0,0,0,1,bab68a8b5f05448c
 glibc:ISO_646.BASIC,ISO_646.BASIC,glibc,SBCS_7BIT,ASCII,1,1,84,172,1,0,0,0,False,True,0,0,0,1,0a98efce5958b847
 glibc:ISO_646.IRV,ISO_646.IRV,glibc,SBCS_7BIT,ASCII,1,1,128,128,33,0,0,0,False,True,0,0,0,1,0a9b710b9cae0649
-glibc:JIS_C6220-1969-JP,JIS_C6220-1969-JP,glibc,SBCS_7BIT,ASCII,1,1,1,255,1,0,0,0,False,True,0,0,0,2,098e0b6e68c4495b
+glibc:JIS_C6220-1969-JP,JIS_C6220-1969-JP,glibc,SBCS_7BIT,ASCII,1,1,97,159,33,0,0,0,False,True,0,0,0,1,223c09f18002c377
+glibc:JIS_C6229-1984-A,JIS_C6229-1984-A,glibc,SBCS_7BIT,ASCII,1,1,95,161,33,0,0,0,False,True,0,0,0,1,f4b485934236b074
+glibc:JIS_C6229-1984-B-ADD,JIS_C6229-1984-B-ADD,glibc,SBCS_7BIT,ASCII,1,1,38,218,33,0,0,0,False,True,0,0,0,1,4abef1aad12b5640
+glibc:JIS_C6229-1984-HAND,JIS_C6229-1984-HAND,glibc,SBCS_7BIT,ASCII,1,1,98,158,33,0,0,0,False,True,0,0,0,1,7ebdf6a555ae74f5
+glibc:JIS_C6229-1984-HAND-ADD,JIS_C6229-1984-HAND-ADD,glibc,SBCS_7BIT,ASCII,1,1,35,221,33,0,0,0,False,True,0,0,0,1,cb08faa8ebe7e008
+glibc:JIS_C6229-1984-KANA,JIS_C6229-1984-KANA,glibc,SBCS_7BIT,ASCII,1,1,85,171,33,0,0,0,False,True,0,0,0,1,283d73da96908920
 glibc:JUS_I.B1.003-MAC,JUS_I.B1.003-MAC,glibc,SBCS_7BIT,ASCII,1,1,128,128,33,0,0,0,False,True,0,0,0,1,9ef914d7d8dc3b13
 glibc:JUS_I.B1.003-SERB,JUS_I.B1.003-SERB,glibc,SBCS_7BIT,ASCII,1,1,128,128,33,0,0,0,False,True,0,0,0,1,d982275fe96be75b
 ucm:glibc-LATIN_GREEK-2.1.2,LATIN_GREEK,icu-data,SBCS_7BIT,ASCII,1,1,127,129,33,0,0,0,False,True,0,0,0,2,4d23c0b3552aa89f
 ucm:glibc-LATIN_GREEK_1-2.1.2,LATIN_GREEK_1,icu-data,SBCS_7BIT,ASCII,1,1,128,128,33,0,0,0,False,True,0,0,0,2,5e4903d978523673
+glibc:NATS-DANO-ADD,NATS-DANO-ADD,glibc,SBCS_7BIT,ASCII,1,1,15,241,1,0,0,0,False,True,0,0,0,1,272ea7e17c8dc9d0
+glibc:NATS-SEFI-ADD,NATS-SEFI-ADD,glibc,SBCS_7BIT,ASCII,1,1,15,241,1,0,0,0,False,True,0,0,0,1,185aa121835e6308
 ucm:glibc-NATS_DANO-2.1.2,NATS_DANO,icu-data,SBCS_7BIT,ASCII,1,1,128,128,33,0,0,0,False,True,0,0,0,2,7c282ba8b89c3e37
 ucm:glibc-NATS_SEFI-2.1.2,NATS_SEFI,icu-data,SBCS_7BIT,ASCII,1,1,128,128,33,0,0,0,False,True,0,0,0,2,88445d286e9808c5
 glibc:T.61-7BIT,T.61-7BIT,glibc,SBCS_7BIT,ASCII,1,1,122,134,33,0,0,0,False,True,0,0,0,1,59cf6cb9ce9ef3be

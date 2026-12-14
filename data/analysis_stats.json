@@ -1,11 +1,11 @@
 {
-  "raw_total": 1824,
-  "canonical_total": 1201,
-  "decode_distinct_total": 964,
+  "raw_total": 1829,
+  "canonical_total": 1205,
+  "decode_distinct_total": 967,
   "exact_merged_groups": 250,
   "source_counts": {
     "ariblib": 1,
-    "glibc": 226,
+    "glibc": 231,
     "icu-data": 1050,
     "jef4j": 14,
     "js-codepage": 145,
@@ -22,22 +22,22 @@
     "EBCDIC_SBCS": 224,
     "EBCDIC_STATEFUL": 34,
     "ISO2022_ARIB": 1,
-    "MBCS": 293,
-    "SBCS_7BIT": 90,
+    "MBCS": 290,
+    "SBCS_7BIT": 97,
     "SBCS_8BIT": 532,
     "STATEFUL_7BIT": 13,
     "UTF": 7
   },
   "pair_counts_directed": {
-    "0": 922640,
-    "1": 262463,
-    "2": 149268,
-    "3": 106829
+    "0": 925641,
+    "1": 264274,
+    "2": 152055,
+    "3": 108850
   },
-  "one_way_count": 377098,
+  "one_way_count": 383715,
   "bidir_cliques": {
-    "level1": 123,
-    "level2": 135,
-    "level3": 123
+    "level1": 124,
+    "level2": 136,
+    "level3": 124
   }
 }

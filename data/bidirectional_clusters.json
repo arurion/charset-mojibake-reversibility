@@ -711,6 +711,10 @@
       "ucm:glibc-IBM875-2.1.2"
     ],
     [
+      "glibc:NATS-DANO-ADD",
+      "glibc:NATS-SEFI-ADD"
+    ],
+    [
       "glibc:NEXTSTEP",
       "ucm:macos-2817-10.2"
     ],
@@ -776,7 +780,7 @@
     ],
     [
       "jscodepage:CP50227",
-      "ucm:windows-936-2000"
+      "unicode:VENDORS/MICSFT/WindowsBestFit/bestfit936"
     ],
     [
       "jscodepage:CP51932",
@@ -1712,6 +1716,10 @@
       "ucm:glibc-IBM875-2.1.2"
     ],
     [
+      "glibc:NATS-DANO-ADD",
+      "glibc:NATS-SEFI-ADD"
+    ],
+    [
       "glibc:NEXTSTEP",
       "ucm:macos-2817-10.2"
     ],
@@ -1777,7 +1785,7 @@
     ],
     [
       "jscodepage:CP50227",
-      "ucm:windows-936-2000"
+      "unicode:VENDORS/MICSFT/WindowsBestFit/bestfit936"
     ],
     [
       "jscodepage:CP51932",
@@ -2706,6 +2714,10 @@
       "ucm:glibc-IBM875-2.1.2"
     ],
     [
+      "glibc:NATS-DANO-ADD",
+      "glibc:NATS-SEFI-ADD"
+    ],
+    [
       "glibc:NEXTSTEP",
       "ucm:macos-2817-10.2"
     ],
@@ -2767,7 +2779,7 @@
     ],
     [
       "jscodepage:CP50227",
-      "ucm:windows-936-2000"
+      "unicode:VENDORS/MICSFT/WindowsBestFit/bestfit936"
     ],
     [
       "jscodepage:CP51932",

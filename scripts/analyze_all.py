@@ -38,7 +38,7 @@ def add_algorithmic_and_missing_specs(specs: list[dict]) -> list[dict]:
             s = line.strip()
             if not s or s.startswith("%"):
                 continue
-            m = re.match(r'^<U([0-9A-Fa-f]+)>\s+((?:/x[0-9A-Fa-f]{2})+)', s)
+            m = re.match(r'^<U([0-9A-Fa-f]{4,6})>\s+((?:/x[0-9A-Fa-f]{2})+)', s)
             if m:
                 cp = int(m.group(1), 16)
                 bs = tuple(int(x, 16) for x in re.findall(r'/x([0-9A-Fa-f]{2})', m.group(2)))
@@ -1040,6 +1040,22 @@ def main():
     specs.extend(P.parse_japanese_and_mainframe())
     specs = add_algorithmic_and_missing_specs(specs)
     print(f"Total raw specs collected: {len(specs)}")
+    data_dir = ROOT / "data"
+    data_dir.mkdir(exist_ok=True)
+    raw_summary = [
+        {
+            "id": s["id"],
+            "name": s["name"],
+            "source": s["source"],
+            "uconv_class": s["uconv_class"],
+            "charset_family": s["charset_family"],
+            "mb_cur_min": s["mb_cur_min"],
+            "mb_cur_max": s["mb_cur_max"],
+            "mapping_count": len(s["mappings"]),
+        }
+        for s in specs
+    ]
+    (data_dir / "raw_parse_summary.json").write_text(json.dumps(raw_summary, ensure_ascii=False, indent=2), encoding="utf-8")
 
     print("Step 2: Building profiles & deduplicating identical tables...")
     profiles = [build_profile(s) for s in specs]

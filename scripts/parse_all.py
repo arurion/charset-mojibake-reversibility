@@ -131,6 +131,7 @@ def parse_glibc_charmap(path: Path) -> dict | None:
     mappings = []
     escape_char = "/"
 
+    seen_pairs = set()
     for line in text.splitlines():
         s = line.strip()
         if not s or s.startswith("%"):
@@ -147,15 +148,17 @@ def parse_glibc_charmap(path: Path) -> dict | None:
             in_charmap = True
         elif s == "END CHARMAP":
             break
-        elif in_charmap or s.startswith("<U"):
+        elif in_charmap or re.match(r'^<U[0-9A-Fa-f]{4,6}>', s):
             esc = re.escape(escape_char)
-            m = re.match(rf'^<U([0-9A-Fa-f]+)>\s+((?:{esc}x[0-9A-Fa-f]{{2}})+)', s)
+            m = re.match(rf'^<U([0-9A-Fa-f]{{4,6}})>\s+((?:{esc}x[0-9A-Fa-f]{{2}})+)', s)
             if m:
                 cp = int(m.group(1), 16)
                 bs = tuple(int(x, 16) for x in re.findall(rf'{esc}x([0-9A-Fa-f]{{2}})', m.group(2)))
-                mappings.append((bs, (cp,), 0))
+                if (bs, (cp,)) not in seen_pairs:
+                    seen_pairs.add((bs, (cp,)))
+                    mappings.append((bs, (cp,), 0))
             else:
-                mr = re.match(rf'^<U([0-9A-Fa-f]+)>\.\.<U([0-9A-Fa-f]+)>\s+((?:{esc}x[0-9A-Fa-f]{{2}})+)', s)
+                mr = re.match(rf'^<U([0-9A-Fa-f]{{4,6}})>\.\.<U([0-9A-Fa-f]{{4,6}})>\s+((?:{esc}x[0-9A-Fa-f]{{2}})+)', s)
                 if mr:
                     cp1, cp2 = int(mr.group(1), 16), int(mr.group(2), 16)
                     bs_start = [int(x, 16) for x in re.findall(rf'{esc}x([0-9A-Fa-f]{{2}})', mr.group(3))]
@@ -165,7 +168,21 @@ def parse_glibc_charmap(path: Path) -> dict | None:
                         blen = len(bs_start)
                         for i in range(count):
                             b_cur = tuple((val + i).to_bytes(blen, "big"))
-                            mappings.append((b_cur, (cp1 + i,), 0))
+                            if (b_cur, (cp1 + i,)) not in seen_pairs:
+                                seen_pairs.add((b_cur, (cp1 + i,)))
+                                mappings.append((b_cur, (cp1 + i,), 0))
+                else:
+                    # POSIX mnemonic format: <symname>  /xXX  <UXXXX> COMMENT (used in JIS_C6220-1969-JP, JIS_C6229-1984-*, NATS-*)
+                    ms = re.match(rf'^<\S+>\s+((?:{esc}x[0-9A-Fa-f]{{2}})+)\s+<U([0-9A-Fa-f]{{4,6}})>', s)
+                    if ms:
+                        bs = tuple(int(x, 16) for x in re.findall(rf'{esc}x([0-9A-Fa-f]{{2}})', ms.group(1)))
+                        cp = int(ms.group(2), 16)
+                        # Ignore POSIX /x00 placeholder entries for unencoded non-NUL characters
+                        if bs == (0,) and cp != 0:
+                            continue
+                        if (bs, (cp,)) not in seen_pairs:
+                            seen_pairs.add((bs, (cp,)))
+                            mappings.append((bs, (cp,), 0))
 
     if not mappings:
         return None
@@ -208,13 +225,18 @@ def parse_unicode_mappings_file(path: Path) -> dict | None:
                 mode = "MB"
                 lead = None
                 continue
-            elif parts[0] == "DBCSLEAD":
-                mode = "DBCSLEAD"
+            elif parts[0] in ("DBCSLEAD", "DBCSRANGE"):
+                mode = "DBCSRANGE"
                 continue
             elif parts[0] == "DBCSTABLE":
                 mode = "DBCSTABLE"
-                if len(parts) >= 2:
+                m_lead = re.search(r';\s*LeadByte\s*=\s*0x([0-9A-Fa-f]+)', line, re.I)
+                if m_lead:
+                    lead = int(m_lead.group(1), 16)
+                elif len(parts) >= 2 and int(parts[1], 16) <= 0xFF:
                     lead = int(parts[1], 16)
+                else:
+                    lead = None
                 continue
             elif parts[0] == "WCTABLE":
                 mode = "WC"
@@ -227,10 +249,11 @@ def parse_unicode_mappings_file(path: Path) -> dict | None:
                 cp = int(parts[1], 16)
                 if b <= 0xFF:
                     mappings.append(((b,), (cp,), 0))
-            elif mode == "DBCSTABLE" and lead is not None and len(parts) >= 2 and parts[0].startswith("0x") and parts[1].startswith("0x"):
+            elif mode == "DBCSTABLE" and lead is not None and 0 <= lead <= 0xFF and len(parts) >= 2 and parts[0].startswith("0x") and parts[1].startswith("0x"):
                 b2 = int(parts[0], 16)
                 cp = int(parts[1], 16)
-                mappings.append(((lead, b2), (cp,), 0))
+                if b2 <= 0xFF:
+                    mappings.append(((lead, b2), (cp,), 0))
             elif mode == "WC" and len(parts) >= 2 and parts[0].startswith("0x") and parts[1].startswith("0x"):
                 cp = int(parts[0], 16)
                 bval = int(parts[1], 16)

@@ -11,4 +11,5 @@ metadata.json
 __pycache__/
 *.pyc
 bun.lock
+data/one_way_pairs.csv
 

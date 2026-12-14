@@ -6724,10 +6724,10 @@
   },
   {
     "exact_sig": "f887d948c87a7688",
-    "primary_id": "ucm:windows-936-2000",
-    "primary_name": "windows-936-2000",
+    "primary_id": "unicode:VENDORS/MICSFT/WindowsBestFit/bestfit936",
+    "primary_name": "bestfit936",
     "model_type": "MBCS",
-    "count": 2,
+    "count": 3,
     "members": [
       {
         "id": "ucm:windows-51936-2000",
@@ -6740,6 +6740,33 @@
         "name": "windows-936-2000",
         "source": "icu-data",
         "source_file": ".sources/icu-data/charset/data/ucm/windows-936-2000.ucm"
+      },
+      {
+        "id": "unicode:VENDORS/MICSFT/WindowsBestFit/bestfit936",
+        "name": "bestfit936",
+        "source": "unicode-mappings",
+        "source_file": ".sources/unicode-mappings/VENDORS/MICSFT/WindowsBestFit/bestfit936.txt"
+      }
+    ]
+  },
+  {
+    "exact_sig": "991e52a7fcadad88",
+    "primary_id": "unicode:VENDORS/MICSFT/WindowsBestFit/bestfit949",
+    "primary_name": "bestfit949",
+    "model_type": "MBCS",
+    "count": 2,
+    "members": [
+      {
+        "id": "ucm:windows-949-2000",
+        "name": "windows-949-2000",
+        "source": "icu-data",
+        "source_file": ".sources/icu-data/charset/data/ucm/windows-949-2000.ucm"
+      },
+      {
+        "id": "unicode:VENDORS/MICSFT/WindowsBestFit/bestfit949",
+        "name": "bestfit949",
+        "source": "unicode-mappings",
+        "source_file": ".sources/unicode-mappings/VENDORS/MICSFT/WindowsBestFit/bestfit949.txt"
       }
     ]
   },
@@ -7199,27 +7226,6 @@
         "name": "python-cp858",
         "source": "python-encodings",
         "source_file": "python3.11/encodings/cp858.py"
-      }
-    ]
-  },
-  {
-    "exact_sig": "098e0b6e68c4495b",
-    "primary_id": "glibc:JIS_C6220-1969-JP",
-    "primary_name": "JIS_C6220-1969-JP",
-    "model_type": "SBCS_7BIT",
-    "count": 2,
-    "members": [
-      {
-        "id": "glibc:JIS_C6220-1969-JP",
-        "name": "JIS_C6220-1969-JP",
-        "source": "glibc",
-        "source_file": "/usr/share/i18n/charmaps/JIS_C6220-1969-JP.gz"
-      },
-      {
-        "id": "glibc:JIS_C6229-1984-KANA",
-        "name": "JIS_C6229-1984-KANA",
-        "source": "glibc",
-        "source_file": "/usr/share/i18n/charmaps/JIS_C6229-1984-KANA.gz"
       }
     ]
   },

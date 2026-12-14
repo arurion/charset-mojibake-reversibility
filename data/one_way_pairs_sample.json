@@ -11640,16 +11640,6 @@
     "reverse_fail_detail": "Byte 0x80 used by ibm-1137_PMOD-1999 never appears in GSM0338"
   },
   {
-    "from_id": "glibc:ISO_10646",
-    "from_name": "ISO_10646",
-    "to_id": "ucm:ibm-1137_PMOD-1999",
-    "to_name": "ibm-1137_PMOD-1999",
-    "level": 2,
-    "pass_code": "CTRL_MISMATCH",
-    "reverse_fail_code": "UNMAPPED_BYTE",
-    "reverse_fail_detail": "Byte 0x00 used by ibm-1137_PMOD-1999 never appears in ISO_10646"
-  },
-  {
     "from_id": "unicode:OBSOLETE/EASTASIA/JIS/JIS0212",
     "from_name": "JIS0212",
     "to_id": "ucm:ibm-1137_PMOD-1999",
@@ -11994,10 +11984,60 @@
     "from_name": "JIS_C6220-1969-JP",
     "to_id": "ucm:ibm-1137_PMOD-1999",
     "to_name": "ibm-1137_PMOD-1999",
-    "level": 2,
-    "pass_code": "CTRL_MISMATCH",
+    "level": 1,
+    "pass_code": "NONCTRL_TO_CTRL",
     "reverse_fail_code": "HOLE_IN_B",
-    "reverse_fail_detail": "Byte 0x00 is unmapped hole in JIS_C6220-1969-JP"
+    "reverse_fail_detail": "Byte 0x60 is unmapped hole in JIS_C6220-1969-JP"
+  },
+  {
+    "from_id": "glibc:JIS_C6229-1984-A",
+    "from_name": "JIS_C6229-1984-A",
+    "to_id": "ucm:ibm-1137_PMOD-1999",
+    "to_name": "ibm-1137_PMOD-1999",
+    "level": 1,
+    "pass_code": "NONCTRL_TO_CTRL",
+    "reverse_fail_code": "HOLE_IN_B",
+    "reverse_fail_detail": "Byte 0x21 is unmapped hole in JIS_C6229-1984-A"
+  },
+  {
+    "from_id": "glibc:JIS_C6229-1984-B-ADD",
+    "from_name": "JIS_C6229-1984-B-ADD",
+    "to_id": "ucm:ibm-1137_PMOD-1999",
+    "to_name": "ibm-1137_PMOD-1999",
+    "level": 1,
+    "pass_code": "NONCTRL_TO_CTRL",
+    "reverse_fail_code": "HOLE_IN_B",
+    "reverse_fail_detail": "Byte 0x21 is unmapped hole in JIS_C6229-1984-B-ADD"
+  },
+  {
+    "from_id": "glibc:JIS_C6229-1984-HAND",
+    "from_name": "JIS_C6229-1984-HAND",
+    "to_id": "ucm:ibm-1137_PMOD-1999",
+    "to_name": "ibm-1137_PMOD-1999",
+    "level": 1,
+    "pass_code": "NONCTRL_TO_CTRL",
+    "reverse_fail_code": "HOLE_IN_B",
+    "reverse_fail_detail": "Byte 0x60 is unmapped hole in JIS_C6229-1984-HAND"
+  },
+  {
+    "from_id": "glibc:JIS_C6229-1984-HAND-ADD",
+    "from_name": "JIS_C6229-1984-HAND-ADD",
+    "to_id": "ucm:ibm-1137_PMOD-1999",
+    "to_name": "ibm-1137_PMOD-1999",
+    "level": 1,
+    "pass_code": "NONCTRL_TO_CTRL",
+    "reverse_fail_code": "HOLE_IN_B",
+    "reverse_fail_detail": "Byte 0x21 is unmapped hole in JIS_C6229-1984-HAND-ADD"
+  },
+  {
+    "from_id": "glibc:JIS_C6229-1984-KANA",
+    "from_name": "JIS_C6229-1984-KANA",
+    "to_id": "ucm:ibm-1137_PMOD-1999",
+    "to_name": "ibm-1137_PMOD-1999",
+    "level": 1,
+    "pass_code": "NONCTRL_TO_CTRL",
+    "reverse_fail_code": "HOLE_IN_B",
+    "reverse_fail_detail": "Byte 0x21 is unmapped hole in JIS_C6229-1984-KANA"
   },
   {
     "from_id": "glibc:JUS_I.B1.003-MAC",
@@ -12038,6 +12078,26 @@
     "pass_code": "NONCTRL_TO_CTRL",
     "reverse_fail_code": "HOLE_IN_B",
     "reverse_fail_detail": "Byte 0x80 is unmapped hole in LATIN_GREEK_1"
+  },
+  {
+    "from_id": "glibc:NATS-DANO-ADD",
+    "from_name": "NATS-DANO-ADD",
+    "to_id": "ucm:ibm-1137_PMOD-1999",
+    "to_name": "ibm-1137_PMOD-1999",
+    "level": 2,
+    "pass_code": "CTRL_MISMATCH",
+    "reverse_fail_code": "HOLE_IN_B",
+    "reverse_fail_detail": "Byte 0x01 is unmapped hole in NATS-DANO-ADD"
+  },
+  {
+    "from_id": "glibc:NATS-SEFI-ADD",
+    "from_name": "NATS-SEFI-ADD",
+    "to_id": "ucm:ibm-1137_PMOD-1999",
+    "to_name": "ibm-1137_PMOD-1999",
+    "level": 2,
+    "pass_code": "CTRL_MISMATCH",
+    "reverse_fail_code": "HOLE_IN_B",
+    "reverse_fail_detail": "Byte 0x01 is unmapped hole in NATS-SEFI-ADD"
   },
   {
     "from_id": "ucm:glibc-NATS_DANO-2.1.2",
@@ -14934,66 +14994,6 @@
     "from_name": "ibm-1137_PMOD-1999",
     "to_id": "ucm:hpux-roma8-11.0",
     "to_name": "roma8",
-    "level": 1,
-    "pass_code": "NONCTRL_TO_CTRL",
-    "reverse_fail_code": "INVALID_OR_HOLE_IN_B",
-    "reverse_fail_detail": "Byte 0xCE is not a standalone 1-byte char in ibm-1137_PMOD-1999"
-  },
-  {
-    "from_id": "ucm:ibm-1137_PMOD-1999",
-    "from_name": "ibm-1137_PMOD-1999",
-    "to_id": "ucm:windows-10000-2000",
-    "to_name": "windows-10000-2000",
-    "level": 1,
-    "pass_code": "NONCTRL_TO_CTRL",
-    "reverse_fail_code": "INVALID_OR_HOLE_IN_B",
-    "reverse_fail_detail": "Byte 0xCE is not a standalone 1-byte char in ibm-1137_PMOD-1999"
-  },
-  {
-    "from_id": "ucm:ibm-1137_PMOD-1999",
-    "from_name": "ibm-1137_PMOD-1999",
-    "to_id": "ucm:windows-10004-2000",
-    "to_name": "windows-10004-2000",
-    "level": 1,
-    "pass_code": "NONCTRL_TO_CTRL",
-    "reverse_fail_code": "INVALID_OR_HOLE_IN_B",
-    "reverse_fail_detail": "Byte 0xCE is not a standalone 1-byte char in ibm-1137_PMOD-1999"
-  },
-  {
-    "from_id": "ucm:ibm-1137_PMOD-1999",
-    "from_name": "ibm-1137_PMOD-1999",
-    "to_id": "ucm:windows-10006-2000",
-    "to_name": "windows-10006-2000",
-    "level": 1,
-    "pass_code": "NONCTRL_TO_CTRL",
-    "reverse_fail_code": "INVALID_OR_HOLE_IN_B",
-    "reverse_fail_detail": "Byte 0xCE is not a standalone 1-byte char in ibm-1137_PMOD-1999"
-  },
-  {
-    "from_id": "ucm:ibm-1137_PMOD-1999",
-    "from_name": "ibm-1137_PMOD-1999",
-    "to_id": "ucm:windows-10010-2000",
-    "to_name": "windows-10010-2000",
-    "level": 1,
-    "pass_code": "NONCTRL_TO_CTRL",
-    "reverse_fail_code": "INVALID_OR_HOLE_IN_B",
-    "reverse_fail_detail": "Byte 0xCE is not a standalone 1-byte char in ibm-1137_PMOD-1999"
-  },
-  {
-    "from_id": "ucm:ibm-1137_PMOD-1999",
-    "from_name": "ibm-1137_PMOD-1999",
-    "to_id": "ucm:windows-10079-2000",
-    "to_name": "windows-10079-2000",
-    "level": 1,
-    "pass_code": "NONCTRL_TO_CTRL",
-    "reverse_fail_code": "INVALID_OR_HOLE_IN_B",
-    "reverse_fail_detail": "Byte 0xCE is not a standalone 1-byte char in ibm-1137_PMOD-1999"
-  },
-  {
-    "from_id": "ucm:ibm-1137_PMOD-1999",
-    "from_name": "ibm-1137_PMOD-1999",
-    "to_id": "ucm:windows-10081-2000",
-    "to_name": "windows-10081-2000",
     "level": 1,
     "pass_code": "NONCTRL_TO_CTRL",
     "reverse_fail_code": "INVALID_OR_HOLE_IN_B",

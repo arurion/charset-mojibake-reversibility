@@ -510,7 +510,7 @@ export const AnomaliesAndLeanView: React.FC<AnomaliesAndLeanViewProps> = ({ data
                 <strong>証明手法の特徴:</strong> <code className="font-mono">native_decide</code> によるコンパイラ信頼公理 (<code className="font-mono">Lean.ofReduceBool</code>) は一切使用せず、16×16ニブル網羅定理 (<code className="font-mono">forall_uint8_bool</code>) と構造帰納 (<code className="font-mono">sbcs_cond1_lift</code> / <code className="font-mono">universal_cond1_lift</code> / 明示DFA) の組み合わせにより、任意長のバイト列に対する定理を Lean 4 カーネルのみで検証しています。
               </div>
               <div>
-                <strong>適用範囲について:</strong> 全1,201規格・1,442,401ペアの網羅検証は Python 解析エンジン（<code className="font-mono">scripts/analyze_all.py</code>）で全数実施し、Lean 4 ではそのうち代表的な双方向クラスタ・片方向DFA（UTF-8 / EUC-CN）・破綻反例（11種のSBCS実測表＋4種の構造モデル、計23定理）を形式証明しています。
+                <strong>適用範囲について:</strong> 全1,205規格・1,452,025ペアの網羅検証は Python 解析エンジン（<code className="font-mono">scripts/analyze_all.py</code>）で全数実施し、Lean 4 ではそのうち代表的な双方向クラスタ・片方向DFA（UTF-8 / EUC-CN）・破綻反例（11種のSBCS実測表＋4種の構造モデル、計23定理）を形式証明しています。
               </div>
             </div>
           </div>

@@ -156,11 +156,9 @@ def fetch_jis_and_japanese():
     for url, fname in x0213_urls:
         download_file(url, out_dir / fname)
 
-    # ARIB STD-B24 mapping (arib-std-b24-code-table from public GitHub / ariblib)
+    # ARIB STD-B24 mapping (aribgaiji.py from youzaka/ariblib)
     arib_urls = [
-        ("https://raw.githubusercontent.com/youz/ariblib/master/ariblib/aribstr.py", "ariblib_aribstr.py"),
-        ("https://raw.githubusercontent.com/monazilla/arib25/master/src/arib_std_b25.c", "arib_std_b25.c"),
-        ("https://raw.githubusercontent.com/murakamiy/arib-b24/master/arib_b24.py", "arib_b24.py"),
+        ("https://raw.githubusercontent.com/youzaka/ariblib/master/ariblib/aribgaiji.py", "aribgaiji.py"),
     ]
     for url, fname in arib_urls:
         download_file(url, out_dir / fname)
