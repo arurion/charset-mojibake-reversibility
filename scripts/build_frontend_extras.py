@@ -221,21 +221,26 @@ def build_anomalies_and_proofs():
         "MojibakeProofs/OneWaySafe.lean",
         "MojibakeProofs/FailureCounterexamples.lean",
         "MojibakeProofs/AxiomAudit.lean",
+        "MojibakeProofs/FastSBCS.lean",
+        "MojibakeProofs/Algorithmic.lean",
+        "MojibakeProofs/MBCSModel.lean",
+        "MojibakeComplete/CompleteAudit.lean",
         "Main.lean",
     ]:
         p = LEAN / fname
         if p.exists():
+            txt = p.read_text(encoding="utf-8")
             lean_files.append({
                 "path": fname,
-                "content": p.read_text(encoding="utf-8"),
-                "lines": len(p.read_text(encoding="utf-8").splitlines()),
+                "content": txt,
+                "lines": len(txt.splitlines()),
             })
     # Tables.lean is 2351 lines - include header excerpt
     tables_p = LEAN / "MojibakeProofs/Tables.lean"
     if tables_p.exists():
         tlines = tables_p.read_text(encoding="utf-8").splitlines()
         lean_files.append({
-            "path": "MojibakeProofs/Tables.lean (excerpt: first 120 lines + GSM0338)",
+            "path": "MojibakeProofs/Tables.lean (excerpt: first 100 lines + GSM0338)",
             "content": "\n".join(tlines[:100] + ["", "-- ... (2,200+ lines of 16x16 nibble-dispatched encoding tables) ...", ""] + tlines[-30:]),
             "lines": len(tlines),
         })
@@ -243,6 +248,15 @@ def build_anomalies_and_proofs():
     proof_log = (LEAN / "PROOF_LOG.txt").read_text(encoding="utf-8") if (LEAN / "PROOF_LOG.txt").exists() else ""
 
     theorems = [
+        {"name": "MojibakeComplete.CompleteAudit.total_canonical_encodings", "category": "Full Census (1,205)", "summary": "全1,205正規化エンコーディング（SBCS 853＋アルゴリズム型 20＋多バイト表 332）の網羅登録をカーネル検証"},
+        {"name": "MojibakeComplete.SBCSVerified.all_sbcs_shards_verified", "category": "Full SBCS (853)", "summary": "全853 SBCS（853×256バイト行列 Mat256）の単射性・自己往復安全性（791安全 / 62自己欠損）を純粋カーネル rfl で全数検証"},
+        {"name": "MojibakeComplete.CompleteAudit.sbcs_off_totals_ok", "category": "Full SBCS Pairs (727,609)", "summary": "全SBCS非対角 853×852 = 726,756 ペアの L0/L1/L2/L3 厳密集計 (375,366 / 181,313 / 85,315 / 84,762) をカーネル証明"},
+        {"name": "MojibakeComplete.AlgoAll.algo_to_sbcs_all", "category": "Algo ↔ SBCS (34,120)", "summary": "全20アルゴリズム型（UTF/ISO-2022/UTF-7/HZ）と全853 SBCS間の双方向 34,120 ペアを厳密評価証明"},
+        {"name": "MojibakeComplete.CompleteAudit.m2s_totals_ok", "category": "MBCS → SBCS (283,196)", "summary": "全332多バイト表から全853 SBCSへの 283,196 ペア集計 (147,291 / 72,075 / 49,393 / 14,437) を証明（重複|0の9テーブル精密補正含む）"},
+        {"name": "MojibakeComplete.CompleteAudit.s2m_totals_ok", "category": "SBCS → MBCS (283,196)", "summary": "全853 SBCSから全332多バイト表への 283,196 ペア集計 (264,687 / 701 / 10,861 / 6,947) を証明（MUTF-8 NUL除外含む）"},
+        {"name": "MojibakeComplete.CompleteAudit.m2a_totals_ok", "category": "MBCS ↔ Algo (13,280)", "summary": "全332多バイト表と全20アルゴリズム型間の 13,280 ペアをカーネル証明（STATEFUL_7BITのESC/SO/SI境界精密化含む）"},
+        {"name": "MojibakeComplete.CompleteAudit.m2m_refute_totals_ok", "category": "MBCS ↔ MBCS (110,224)", "summary": "全332×332多バイト組の自己往復(207安全/125欠損)・1バイト反例(88,487件)・語彙水準分類(21,405件)＋33小規模完全表12,992語を検証"},
+        {"name": "MojibakeComplete.MBCSCounterexamples.all_mbcs_utf8_witnesses_fail", "category": "MBCS Counterexamples", "summary": "多バイトUTF-8反例131件およびCJK/メインフレーム主要反例27件のデコード・再保存破綻を純粋カーネルで証明"},
         {"name": "Mojibake.sbcs_cond1_lift", "category": "Lifting", "summary": "単一バイト往復可逆性を任意長の正当バイト列全体の文字化け上書き不変性(Cond 1)へ帰納リフト"},
         {"name": "Mojibake.universal_cond1_lift", "category": "Lifting", "summary": "256バイト全単射エンコーディングBは任意の文字コードAからの任意入力列を100%無欠損保存"},
         {"name": "Mojibake.BidirectionalGroups.iso1_iso2_bidir", "category": "Bidirectional (Cond 1+2+3)", "summary": "ISO-8859-1 ↔ ISO-8859-2 の双方向完全保存＋C0/C1位置・意味完全一致を256バイト網羅検証"},
@@ -315,6 +329,9 @@ def export_one_way_csv_gz():
 
 
 if __name__ == "__main__":
-    build_cjk_tables()
+    if (SRC / "unicode-mappings").exists():
+        build_cjk_tables()
+    else:
+        print("Skipping build_cjk_tables() because .sources/ is not present (keeping existing simulator_cjk_tables.json)")
     build_anomalies_and_proofs()
     export_one_way_csv_gz()

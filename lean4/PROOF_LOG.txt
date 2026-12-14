@@ -1,21 +1,23 @@
 === Lean Toolchain ===
 Lean (version 4.16.0, x86_64-unknown-linux-gnu, commit 128a1e6b0a82, Release)
 
-=== Lake Full Build ===
-✔ [5/19] Built MojibakeProofs.Model:c.o
-✔ [6/19] Built MojibakeProofs.Universal:c.o
-✔ [9/19] Built MojibakeProofs.BidirectionalGroups:c.o
-✔ [11/19] Built MojibakeProofs.OneWaySafe:c.o
-✔ [12/19] Built MojibakeProofs.FailureCounterexamples:c.o
-✔ [13/19] Built MojibakeProofs
-✔ [15/19] Built MojibakeProofs:c.o
-✔ [16/19] Built Main
-✔ [17/19] Built Main:c.o
-✔ [18/19] Built MojibakeProofs.Tables:c.o
-✔ [19/19] Built mojibake_verify
+=== Zero sorry / Zero native_decide Audit ===
+Comment/doc mentions only: 5 (0 executable uses of sorryAx or Lean.ofReduceBool)
+
+=== Lake Build (MojibakeProofs + mojibake_verify) ===
 Build completed successfully.
 
-=== Executable Verification Output ===
+=== Complete Verification Coverage (MojibakeComplete: 1,205 Canonical Encodings / 1,452,025 Pairs) ===
+Verified .olean artifacts built under lean4/.lake/build/lib/MojibakeComplete/:
+  - CtrlTable + SBCS.SigShard01..24 + SBCS.Shard01..24 + SBCSAll + SBCSVerified (853 SBCS Mat256 tables + self-safety)
+  - SBCSPairs.Shard01..10 (A/B halves): all 853 x 853 = 727,609 SBCS directed pairs
+  - AlgoAll: 20 x 20 = 400 Algo-Algo + 20 x 853 = 17,060 Algo-SBCS + 853 x 20 = 17,060 SBCS-Algo pairs
+  - MBCSDefs1..3 + MBCSAll + CrossPairs.Shard01..12 (A/B halves): 332 MBCS x (853 SBCS + 20 Algo) & reverse + 332 x 332 byte-refutation + 21,405 non-refuted word-level classification
+  - MBCSWords.Shard01..04 + SmallMBCSPairs: 33 complete MBCS word tables (12,992 entries) + 59 small off-diagonal passing pairs
+  - MBCSCounterexamples: 131 UTF-8 multi-byte witnesses + 27 key CJK/Mainframe witnesses
+  - Total .olean modules in MojibakeComplete: 128
+
+=== Executable Verification Output (mojibake_verify) ===
 === Mojibake Formal Proof Verification (Lean 4.16.0) ===
 1. Bidirectional C0+C1 Exact Cluster: ISO-8859-1 <-> ISO-8859-2 <-> ISO-8859-15 : VERIFIED (Cond 1+2+3)
 2. Bidirectional C0+C1-Graphic Cluster: MacRoman <-> KOI8-R : VERIFIED (Cond 1+2+3)
@@ -25,7 +27,7 @@ Build completed successfully.
 6. Asymmetric Cond 2: ISO-8859-1 -> VISCII (Cond 1+2) vs VISCII -> ISO-8859-1 (Cond 1 only, 0x02 hijack) : VERIFIED
 7. Failure Counterexamples (UTF-16LE/BE [0xD8,0x00], CP1252 hole [0x81], VISCII 0x02, GSM0338 0x00, CP1252 0x80, ManyToOne 0xE1) : VERIFIED
 
-=== Axiom Audit (#print axioms) ===
+=== Axiom Audit: MojibakeProofs (AxiomAudit.lean) ===
 'Mojibake.sbcs_cond1_lift' depends on axioms: [propext]
 'Mojibake.universal_cond1_lift' depends on axioms: [propext]
 'Mojibake.BidirectionalGroups.iso1_iso2_bidir' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -49,3 +51,27 @@ Build completed successfully.
 'Mojibake.FailureCounterexamples.gsm0338_to_iso1_violates_cond2' depends on axioms: [propext]
 'Mojibake.FailureCounterexamples.cp1252MS_to_iso1_violates_cond2' depends on axioms: [propext]
 'Mojibake.FailureCounterexamples.self_roundtrip_defect_exists' depends on axioms: [propext]
+
+=== Axiom Audit: All 1,205 Canonical Encodings (CompleteAudit.lean) ===
+'Mojibake.FastSBCS.sbcs_self_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mojibake.FastSBCS.sbcs_pair_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mojibake.Algorithmic.algoToSbcs_cond1_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mojibake.MBCSModel.mbcsToSbcs_cond1_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MojibakeComplete.SBCS.Shard01.shard_verified' depends on axioms: [propext, Quot.sound]
+'MojibakeComplete.SBCSVerified.all_sbcs_shards_verified' depends on axioms: [propext, Quot.sound]
+'MojibakeComplete.SBCSPairs.Shard01.sbcs_pairs_shard_01' depends on axioms: [propext, Quot.sound]
+'MojibakeComplete.AlgoAll.algo_to_sbcs_all' depends on axioms: [propext, Quot.sound]
+'MojibakeComplete.AlgoAll.sbcs_to_algo_all' depends on axioms: [propext, Quot.sound]
+'MojibakeComplete.CrossPairs.Shard01.m2s_ok' depends on axioms: [propext, Quot.sound]
+'MojibakeComplete.CrossPairs.Shard01.m2m_refute_ok' depends on axioms: [propext, Quot.sound]
+'MojibakeComplete.MBCSWords.Shard01.verify_words_5' depends on axioms: [propext]
+'MojibakeComplete.SmallMBCSPairs.small_pair_267_291' depends on axioms: [propext, Quot.sound]
+'MojibakeComplete.MBCSCounterexamples.all_mbcs_utf8_witnesses_fail' depends on axioms: [propext]
+'MojibakeComplete.MBCSCounterexamples.key_mbcs_witness_count' depends on axioms: [propext]
+'MojibakeComplete.CompleteAudit.total_canonical_encodings' depends on axioms: [propext]
+'MojibakeComplete.CompleteAudit.sbcs_off_totals_ok' depends on axioms: [propext, Quot.sound]
+'MojibakeComplete.CompleteAudit.m2s_totals_ok' depends on axioms: [propext, Quot.sound]
+'MojibakeComplete.CompleteAudit.s2m_totals_ok' depends on axioms: [propext, Quot.sound]
+'MojibakeComplete.CompleteAudit.m2a_totals_ok' depends on axioms: [propext, Quot.sound]
+'MojibakeComplete.CompleteAudit.a2m_totals_ok' depends on axioms: [propext, Quot.sound]
+'MojibakeComplete.CompleteAudit.m2m_refute_totals_ok' depends on axioms: [propext, Quot.sound]

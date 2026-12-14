@@ -1,4 +1,4 @@
-/- MBCSSig definitions part 3. -/
+/- MBCSSig definitions part 3 (110 encodings). -/
 import MojibakeProofs.MBCSModel
 
 open Mojibake.FastSBCS
@@ -6,15 +6,176 @@ open Mojibake.MBCSModel
 
 namespace MojibakeComplete.MBCSDefs3
 
-def mbcsSig_454 : MBCSSig where
-  idx := 454
+def mbcsSig_446 : MBCSSig where
+  idx := 446
+  id := "ucm:ibm-5039_P110-1996"
+  family := .mbcs
+  mbCurMax := 2
+  is7Bit := false
+  selfRT := true
+  ctrlZero := false
+  ctrlId := 31
+  definedCount := 8015
+  validOut := ⟨0xFFFFFFFFFFFFFFFF, 0xFFFFFFFFFFFFFFFF, 0xFFFFFFFFFFFFFFFF, 0xFFFFFFFFFFFFFFFF⟩
+  nonctrlUsed := ⟨0xFFFFFFFF00000000, 0x7FFFFFFFFFFFFFFF, 0xFFFFFFFFFFFFFFFF, 0xFFFFFFFFFFFFFFFF⟩
+  ctrlUsed := ⟨0x00000000FFFFFFFF, 0x8000000000000000, 0x0000000000000000, 0x0000000000000000⟩
+  standalone1Out := ⟨0xFFFFFFFFFFFFFFFF, 0xFFFFFFFFFFFFFFFF, 0xFFFFFFFF00000001, 0xE0000000FFFFFFFF⟩
+  standalone1 := ⟨0xFFFFFFFFFFFFFFFF, 0xFFFFFFFFFFFFFFFF, 0xFFFFFFFF00000001, 0xE0000000FFFFFFFF⟩
+  leadBytes := ⟨0x0000000000000000, 0x0000000000000000, 0x00000000FFFFFF1E, 0x0000FFFF00000000⟩
+  allWordsBytes := ⟨0xFFFFFFFFFFFFFFFF, 0xFFFFFFFFFFFFFFFF, 0xFFFFFFFFFFFFFFFF, 0xFFFFFFFFFFFFFFFF⟩
+  ctrl1Mask := ⟨0x00000000FFFFFFFF, 0x8000000000000000, 0x0000000000000000, 0x0000000000000000⟩
+  hasC280 := false
+  hasC281 := false
+  hasNonUtf8Out := true
+  hasNulOut := true
+
+def mbcsSig_447 : MBCSSig where
+  idx := 447
+  id := "ucm:ibm-5039_P11A-1998"
+  family := .mbcs
+  mbCurMax := 2
+  is7Bit := false
+  selfRT := false
+  ctrlZero := false
+  ctrlId := 31
+  definedCount := 8015
+  validOut := ⟨0xFFFFFFFFFFFFFFFF, 0xFFFFFFFFFFFFFFFF, 0xFFFFFFFFFFFFFFFF, 0x3FFFFFFFFFFFFFFF⟩
+  nonctrlUsed := ⟨0xFFFFFFFF00000000, 0x7FFFFFFFFFFFFFFF, 0xFFFFFFFFFFFFFFFF, 0x3FFFFFFFFFFFFFFF⟩
+  ctrlUsed := ⟨0x00000000FFFFFFFF, 0x8000000000000000, 0x0000000000000000, 0x0000000000000000⟩
+  standalone1Out := ⟨0xFFFFFFFFFFFFFFFF, 0xFFFFFFFFFFFFFFFF, 0xFFFFFFFF00000001, 0x20000000FFFFFFFF⟩
+  standalone1 := ⟨0xFFFFFFFFFFFFFFFF, 0xFFFFFFFFFFFFFFFF, 0xFFFFFFFF00000001, 0x20000000FFFFFFFF⟩
+  leadBytes := ⟨0x0000000000000000, 0x0000000000000000, 0x00000000FFFFFF1E, 0x0000FFFF00000000⟩
+  allWordsBytes := ⟨0xFFFFFFFFFFFFFFFF, 0xFFFFFFFFFFFFFFFF, 0xFFFFFFFFFFFFFFFF, 0xFFFFFFFFFFFFFFFF⟩
+  ctrl1Mask := ⟨0x00000000FFFFFFFF, 0x8000000000000000, 0x0000000000000000, 0x0000000000000000⟩
+  hasC280 := false
+  hasC281 := false
+  hasNonUtf8Out := true
+  hasNulOut := true
+
+def mbcsSig_448 : MBCSSig where
+  idx := 448
+  id := "ucm:ibm-5048_P100-1995"
+  family := .mbcs
+  mbCurMax := 2
+  is7Bit := false
+  selfRT := true
+  ctrlZero := true
+  ctrlId := 0
+  definedCount := 6879
+  validOut := ⟨0x0000000000000000, 0x0000000000000000, 0xFFFFFFFE00000000, 0x7FFFFFFFFFFFFFFF⟩
+  nonctrlUsed := ⟨0x0000000000000000, 0x0000000000000000, 0xFFFFFFFE00000000, 0x7FFFFFFFFFFFFFFF⟩
+  ctrlUsed := ⟨0x0000000000000000, 0x0000000000000000, 0x0000000000000000, 0x0000000000000000⟩
+  standalone1Out := ⟨0x0000000000000000, 0x0000000000000000, 0x0000000000000000, 0x0000000000000000⟩
+  standalone1 := ⟨0x0000000000000000, 0x0000000000000000, 0x0000000000000000, 0x0000000000000000⟩
+  leadBytes := ⟨0x0000000000000000, 0x0000000000000000, 0xFFFF01FE00000000, 0x001FFFFFFFFFFFFF⟩
+  allWordsBytes := ⟨0x0000000000000000, 0x0000000000000000, 0xFFFFFFFE00000000, 0x7FFFFFFFFFFFFFFF⟩
+  ctrl1Mask := ⟨0x0000000000000000, 0x0000000000000000, 0x0000000000000000, 0x0000000000000000⟩
+  hasC280 := false
+  hasC281 := false
+  hasNonUtf8Out := true
+  hasNulOut := false
+
+def mbcsSig_449 : MBCSSig where
+  idx := 449
+  id := "ucm:ibm-5049_P100-1995"
+  family := .mbcs
+  mbCurMax := 2
+  is7Bit := false
+  selfRT := true
+  ctrlZero := true
+  ctrlId := 0
+  definedCount := 6067
+  validOut := ⟨0x0000000000000000, 0x0000000000000000, 0xFFFFFFFE00000000, 0x7FFFFFFFFFFFFFFF⟩
+  nonctrlUsed := ⟨0x0000000000000000, 0x0000000000000000, 0xFFFFFFFE00000000, 0x7FFFFFFFFFFFFFFF⟩
+  ctrlUsed := ⟨0x0000000000000000, 0x0000000000000000, 0x0000000000000000, 0x0000000000000000⟩
+  standalone1Out := ⟨0x0000000000000000, 0x0000000000000000, 0x0000000000000000, 0x0000000000000000⟩
+  standalone1 := ⟨0x0000000000000000, 0x0000000000000000, 0x0000000000000000, 0x0000000000000000⟩
+  leadBytes := ⟨0x0000000000000000, 0x0000000000000000, 0xFFFF0EC400000000, 0x00003FFFFFFFFFFF⟩
+  allWordsBytes := ⟨0x0000000000000000, 0x0000000000000000, 0xFFFFFFFE00000000, 0x7FFFFFFFFFFFFFFF⟩
+  ctrl1Mask := ⟨0x0000000000000000, 0x0000000000000000, 0x0000000000000000, 0x0000000000000000⟩
+  hasC280 := false
+  hasC281 := false
+  hasNonUtf8Out := true
+  hasNulOut := false
+
+def mbcsSig_450 : MBCSSig where
+  idx := 450
+  id := "ucm:ibm-5050_P120-1999"
+  family := .mbcs
+  mbCurMax := 3
+  is7Bit := false
+  selfRT := true
+  ctrlZero := false
+  ctrlId := 25
+  definedCount := 9371
+  validOut := ⟨0xFFFFFFFFFFFFFFFF, 0xFFFFFFFFFFFFFFFF, 0xFFFFFFFEFFFFFFFF, 0x7FFFFFFFFFFFFFFF⟩
+  nonctrlUsed := ⟨0xFFFFFFFF00000000, 0x7FFFFFFFFFFFFFFF, 0xFFFFFFFE0000C000, 0x7FFFFFFFFFFFFFFF⟩
+  ctrlUsed := ⟨0x00000000FFFFFFFF, 0x8000000000000000, 0x00000000FFFF3FFF, 0x0000000000000000⟩
+  standalone1Out := ⟨0xFFFFFFFFFFFFFFFF, 0xFFFFFFFFFFFFFFFF, 0x00000000FFFF3FFF, 0x0000000000000000⟩
+  standalone1 := ⟨0xFFFFFFFFFFFFFFFF, 0xFFFFFFFFFFFFFFFF, 0x00000000FFFF3FFF, 0x0000000000000000⟩
+  leadBytes := ⟨0x0000000000000000, 0x0000000000000000, 0xFFFF01FE0000C000, 0x7FFFFFFFFFFFFFFF⟩
+  allWordsBytes := ⟨0xFFFFFFFFFFFFFFFF, 0xFFFFFFFFFFFFFFFF, 0xFFFFFFFEFFFFFFFF, 0x7FFFFFFFFFFFFFFF⟩
+  ctrl1Mask := ⟨0x00000000FFFFFFFF, 0x8000000000000000, 0x00000000FFFF3FFF, 0x0000000000000000⟩
+  hasC280 := false
+  hasC281 := false
+  hasNonUtf8Out := true
+  hasNulOut := true
+
+def mbcsSig_451 : MBCSSig where
+  idx := 451
+  id := "ucm:ibm-5050_P12A-1999"
+  family := .mbcs
+  mbCurMax := 3
+  is7Bit := false
+  selfRT := false
+  ctrlZero := false
+  ctrlId := 25
+  definedCount := 9371
+  validOut := ⟨0xFFFFFFFFFFFFFFFF, 0xFFFFFFFFFFFFFFFF, 0xFFFFFFFEFFFFFFFF, 0x7FFFFFFFFFFFFFFF⟩
+  nonctrlUsed := ⟨0xFFFFFFFF00000000, 0x7FFFFFFFFFFFFFFF, 0xFFFFFFFE0000C000, 0x7FFFFFFFFFFFFFFF⟩
+  ctrlUsed := ⟨0x00000000FFFFFFFF, 0x8000000000000000, 0x00000000FFFF3FFF, 0x0000000000000000⟩
+  standalone1Out := ⟨0xFFFFFFFFFFFFFFFF, 0xFFFFFFFFFFFFFFFF, 0x00000000FFFF3FFF, 0x0000000000000000⟩
+  standalone1 := ⟨0xFFFFFFFFFFFFFFFF, 0xFFFFFFFFFFFFFFFF, 0x00000000FFFF3FFF, 0x0000000000000000⟩
+  leadBytes := ⟨0x0000000000000000, 0x0000000000000000, 0xFFFF01FE0000C000, 0x7FFFFFFFFFFFFFFF⟩
+  allWordsBytes := ⟨0xFFFFFFFFFFFFFFFF, 0xFFFFFFFFFFFFFFFF, 0xFFFFFFFEFFFFFFFF, 0x7FFFFFFFFFFFFFFF⟩
+  ctrl1Mask := ⟨0x00000000FFFFFFFF, 0x8000000000000000, 0x00000000FFFF3FFF, 0x0000000000000000⟩
+  hasC280 := false
+  hasC281 := false
+  hasNonUtf8Out := true
+  hasNulOut := true
+
+def mbcsSig_452 : MBCSSig where
+  idx := 452
+  id := "ucm:ibm-5067_P100-1995"
+  family := .mbcs
+  mbCurMax := 2
+  is7Bit := true
+  selfRT := true
+  ctrlZero := true
+  ctrlId := 0
+  definedCount := 8412
+  validOut := ⟨0xFFFFFFFE00000000, 0x7FFFFFFFFFFFFFFF, 0x0000000000000000, 0x0000000000000000⟩
+  nonctrlUsed := ⟨0xFFFFFFFE00000000, 0x7FFFFFFFFFFFFFFF, 0x0000000000000000, 0x0000000000000000⟩
+  ctrlUsed := ⟨0x0000000000000000, 0x0000000000000000, 0x0000000000000000, 0x0000000000000000⟩
+  standalone1Out := ⟨0x0000000000000000, 0x0000000000000000, 0x0000000000000000, 0x0000000000000000⟩
+  standalone1 := ⟨0x0000000000000000, 0x0000000000000000, 0x0000000000000000, 0x0000000000000000⟩
+  leadBytes := ⟨0xFFFF1FFE00000000, 0x7FFFFFFFFFFFFFFF, 0x0000000000000000, 0x0000000000000000⟩
+  allWordsBytes := ⟨0xFFFFFFFE00000000, 0x7FFFFFFFFFFFFFFF, 0x0000000000000000, 0x0000000000000000⟩
+  ctrl1Mask := ⟨0x0000000000000000, 0x0000000000000000, 0x0000000000000000, 0x0000000000000000⟩
+  hasC280 := false
+  hasC281 := false
+  hasNonUtf8Out := false
+  hasNulOut := false
+
+def mbcsSig_453 : MBCSSig where
+  idx := 453
   id := "ucm:ibm-54191_P100-2006"
   family := .mbcs
   mbCurMax := 2
   is7Bit := false
   selfRT := false
   ctrlZero := false
-  ctrlId := 32
+  ctrlId := 31
   definedCount := 9800
   validOut := ⟨0xFFFFFFFFFFFFFFFF, 0xFFFFFFFFFFFFFFFF, 0xFFFFFFFFFFFFFFFF, 0xFFFFFFFFFFFFFFFF⟩
   nonctrlUsed := ⟨0xFFFFFFFF00000000, 0x7FFFFFFFFFFFFFFF, 0xFFFFFFFFFFFFFFFF, 0xFFFFFFFFFFFFFFFF⟩
@@ -29,8 +190,8 @@ def mbcsSig_454 : MBCSSig where
   hasNonUtf8Out := true
   hasNulOut := true
 
-def mbcsSig_455 : MBCSSig where
-  idx := 455
+def mbcsSig_454 : MBCSSig where
+  idx := 454
   id := "ucm:ibm-5470_P100-2005"
   family := .mbcs
   mbCurMax := 2
@@ -52,8 +213,8 @@ def mbcsSig_455 : MBCSSig where
   hasNonUtf8Out := true
   hasNulOut := false
 
-def mbcsSig_456 : MBCSSig where
-  idx := 456
+def mbcsSig_455 : MBCSSig where
+  idx := 455
   id := "ucm:ibm-5470_P100_P100-2005_MS"
   family := .mbcs
   mbCurMax := 2
@@ -75,9 +236,32 @@ def mbcsSig_456 : MBCSSig where
   hasNonUtf8Out := true
   hasNulOut := false
 
+def mbcsSig_456 : MBCSSig where
+  idx := 456
+  id := "ucm:ibm-5471_P100-2006"
+  family := .mbcs
+  mbCurMax := 2
+  is7Bit := false
+  selfRT := false
+  ctrlZero := false
+  ctrlId := 16
+  definedCount := 19036
+  validOut := ⟨0xFFFFFFFFFFFFFFFF, 0xFFFFFFFFFFFFFFFF, 0xFFFFFFFFFFFFFF1E, 0x7FFFFFFFFFFFFFFF⟩
+  nonctrlUsed := ⟨0xFFFFFFFF00000000, 0x7FFFFFFFFFFFFFFF, 0xFFFFFFFFFFFFFF1E, 0x7FFFFFFFFFFFFFFF⟩
+  ctrlUsed := ⟨0x00000000FFFFFFFF, 0x8000000000000000, 0x0000000000000000, 0x0000000000000000⟩
+  standalone1Out := ⟨0xFFFFFFFFFFFFFFFF, 0xFFFFFFFFFFFFFFFF, 0x0000000000000000, 0x0000000000000000⟩
+  standalone1 := ⟨0xFFFFFFFFFFFFFFFF, 0xFFFFFFFFFFFFFFFF, 0x0000000000000000, 0x0000000000000000⟩
+  leadBytes := ⟨0x0000000000000000, 0x0000000000000000, 0xFFFFFFFFFFFFFF1E, 0x7FFFFFFFFFFFFFFF⟩
+  allWordsBytes := ⟨0xFFFFFFFFFFFFFFFF, 0xFFFFFFFFFFFFFFFF, 0xFFFFFFFFFFFFFF1E, 0x7FFFFFFFFFFFFFFF⟩
+  ctrl1Mask := ⟨0x00000000FFFFFFFF, 0x8000000000000000, 0x0000000000000000, 0x0000000000000000⟩
+  hasC280 := false
+  hasC281 := false
+  hasNonUtf8Out := true
+  hasNulOut := true
+
 def mbcsSig_457 : MBCSSig where
   idx := 457
-  id := "ucm:ibm-5471_P100-2006"
+  id := "ucm:ibm-5471_P100-2007"
   family := .mbcs
   mbCurMax := 2
   is7Bit := false
@@ -100,29 +284,6 @@ def mbcsSig_457 : MBCSSig where
 
 def mbcsSig_458 : MBCSSig where
   idx := 458
-  id := "ucm:ibm-5471_P100-2007"
-  family := .mbcs
-  mbCurMax := 2
-  is7Bit := false
-  selfRT := false
-  ctrlZero := false
-  ctrlId := 16
-  definedCount := 19036
-  validOut := ⟨0xFFFFFFFFFFFFFFFF, 0xFFFFFFFFFFFFFFFF, 0xFFFFFFFFFFFFFF1E, 0x7FFFFFFFFFFFFFFF⟩
-  nonctrlUsed := ⟨0xFFFFFFFF00000000, 0x7FFFFFFFFFFFFFFF, 0xFFFFFFFFFFFFFF1E, 0x7FFFFFFFFFFFFFFF⟩
-  ctrlUsed := ⟨0x00000000FFFFFFFF, 0x8000000000000000, 0x0000000000000000, 0x0000000000000000⟩
-  standalone1Out := ⟨0xFFFFFFFFFFFFFFFF, 0xFFFFFFFFFFFFFFFF, 0x0000000000000000, 0x0000000000000000⟩
-  standalone1 := ⟨0xFFFFFFFFFFFFFFFF, 0xFFFFFFFFFFFFFFFF, 0x0000000000000000, 0x0000000000000000⟩
-  leadBytes := ⟨0x0000000000000000, 0x0000000000000000, 0xFFFFFFFFFFFFFF1E, 0x7FFFFFFFFFFFFFFF⟩
-  allWordsBytes := ⟨0xFFFFFFFFFFFFFFFF, 0xFFFFFFFFFFFFFFFF, 0xFFFFFFFFFFFFFF1E, 0x7FFFFFFFFFFFFFFF⟩
-  ctrl1Mask := ⟨0x00000000FFFFFFFF, 0x8000000000000000, 0x0000000000000000, 0x0000000000000000⟩
-  hasC280 := false
-  hasC281 := false
-  hasNonUtf8Out := true
-  hasNulOut := true
-
-def mbcsSig_459 : MBCSSig where
-  idx := 459
   id := "ucm:ibm-5478_P100-1995"
   family := .mbcs
   mbCurMax := 2
@@ -144,8 +305,8 @@ def mbcsSig_459 : MBCSSig where
   hasNonUtf8Out := false
   hasNulOut := false
 
-def mbcsSig_460 : MBCSSig where
-  idx := 460
+def mbcsSig_459 : MBCSSig where
+  idx := 459
   id := "ucm:ibm-5487_P100-2001"
   family := .mbcs
   mbCurMax := 4
@@ -167,8 +328,8 @@ def mbcsSig_460 : MBCSSig where
   hasNonUtf8Out := true
   hasNulOut := false
 
-def mbcsSig_461 : MBCSSig where
-  idx := 461
+def mbcsSig_460 : MBCSSig where
+  idx := 460
   id := "ucm:ibm-5488_P100-2001"
   family := .mbcs
   mbCurMax := 4
@@ -190,8 +351,8 @@ def mbcsSig_461 : MBCSSig where
   hasNonUtf8Out := true
   hasNulOut := true
 
-def mbcsSig_462 : MBCSSig where
-  idx := 462
+def mbcsSig_461 : MBCSSig where
+  idx := 461
   id := "ucm:ibm-834_P100-1995"
   family := .mbcs
   mbCurMax := 2
@@ -213,8 +374,8 @@ def mbcsSig_462 : MBCSSig where
   hasNonUtf8Out := true
   hasNulOut := false
 
-def mbcsSig_463 : MBCSSig where
-  idx := 463
+def mbcsSig_462 : MBCSSig where
+  idx := 462
   id := "ucm:ibm-834_X100-1995"
   family := .mbcs
   mbCurMax := 2
@@ -236,9 +397,32 @@ def mbcsSig_463 : MBCSSig where
   hasNonUtf8Out := true
   hasNulOut := false
 
+def mbcsSig_463 : MBCSSig where
+  idx := 463
+  id := "ucm:ibm-835_P100-1995"
+  family := .mbcs
+  mbCurMax := 2
+  is7Bit := false
+  selfRT := false
+  ctrlZero := true
+  ctrlId := 0
+  definedCount := 20264
+  validOut := ⟨0x0000000000000000, 0xFFFFFFFFFFFFFFFF, 0xFFFFFFFFFFFFFFFF, 0x3FFFFFFFFFFFFFFF⟩
+  nonctrlUsed := ⟨0x0000000000000000, 0xFFFFFFFFFFFFFFFF, 0xFFFFFFFFFFFFFFFF, 0x3FFFFFFFFFFFFFFF⟩
+  ctrlUsed := ⟨0x0000000000000000, 0x0000000000000000, 0x0000000000000000, 0x0000000000000000⟩
+  standalone1Out := ⟨0x0000000000000000, 0x0000000000000000, 0x0000000000000000, 0x0000000000000000⟩
+  standalone1 := ⟨0x0000000000000000, 0x0000000000000000, 0x0000000000000000, 0x0000000000000000⟩
+  leadBytes := ⟨0x0000000000000000, 0xFFFFFFFFFFFFF1FF, 0x000000000003FFFF, 0x00000007FFFFFFFC⟩
+  allWordsBytes := ⟨0x0000000000000000, 0xFFFFFFFFFFFFFFFF, 0xFFFFFFFFFFFFFFFF, 0x3FFFFFFFFFFFFFFF⟩
+  ctrl1Mask := ⟨0x0000000000000000, 0x0000000000000000, 0x0000000000000000, 0x0000000000000000⟩
+  hasC280 := false
+  hasC281 := true
+  hasNonUtf8Out := true
+  hasNulOut := false
+
 def mbcsSig_464 : MBCSSig where
   idx := 464
-  id := "ucm:ibm-835_P100-1995"
+  id := "ucm:ibm-835_X100-1995"
   family := .mbcs
   mbCurMax := 2
   is7Bit := false
@@ -261,29 +445,6 @@ def mbcsSig_464 : MBCSSig where
 
 def mbcsSig_465 : MBCSSig where
   idx := 465
-  id := "ucm:ibm-835_X100-1995"
-  family := .mbcs
-  mbCurMax := 2
-  is7Bit := false
-  selfRT := false
-  ctrlZero := true
-  ctrlId := 0
-  definedCount := 20264
-  validOut := ⟨0x0000000000000000, 0xFFFFFFFFFFFFFFFF, 0xFFFFFFFFFFFFFFFF, 0x3FFFFFFFFFFFFFFF⟩
-  nonctrlUsed := ⟨0x0000000000000000, 0xFFFFFFFFFFFFFFFF, 0xFFFFFFFFFFFFFFFF, 0x3FFFFFFFFFFFFFFF⟩
-  ctrlUsed := ⟨0x0000000000000000, 0x0000000000000000, 0x0000000000000000, 0x0000000000000000⟩
-  standalone1Out := ⟨0x0000000000000000, 0x0000000000000000, 0x0000000000000000, 0x0000000000000000⟩
-  standalone1 := ⟨0x0000000000000000, 0x0000000000000000, 0x0000000000000000, 0x0000000000000000⟩
-  leadBytes := ⟨0x0000000000000000, 0xFFFFFFFFFFFFF1FF, 0x000000000003FFFF, 0x00000007FFFFFFFC⟩
-  allWordsBytes := ⟨0x0000000000000000, 0xFFFFFFFFFFFFFFFF, 0xFFFFFFFFFFFFFFFF, 0x3FFFFFFFFFFFFFFF⟩
-  ctrl1Mask := ⟨0x0000000000000000, 0x0000000000000000, 0x0000000000000000, 0x0000000000000000⟩
-  hasC280 := false
-  hasC281 := true
-  hasNonUtf8Out := true
-  hasNulOut := false
-
-def mbcsSig_466 : MBCSSig where
-  idx := 466
   id := "ucm:ibm-837_P100-1995"
   family := .mbcs
   mbCurMax := 2
@@ -305,8 +466,8 @@ def mbcsSig_466 : MBCSSig where
   hasNonUtf8Out := true
   hasNulOut := false
 
-def mbcsSig_467 : MBCSSig where
-  idx := 467
+def mbcsSig_466 : MBCSSig where
+  idx := 466
   id := "ucm:ibm-837_P100-2011"
   family := .mbcs
   mbCurMax := 2
@@ -328,8 +489,8 @@ def mbcsSig_467 : MBCSSig where
   hasNonUtf8Out := true
   hasNulOut := false
 
-def mbcsSig_468 : MBCSSig where
-  idx := 468
+def mbcsSig_467 : MBCSSig where
+  idx := 467
   id := "ucm:ibm-837_X100-1995"
   family := .mbcs
   mbCurMax := 2
@@ -351,9 +512,32 @@ def mbcsSig_468 : MBCSSig where
   hasNonUtf8Out := true
   hasNulOut := false
 
+def mbcsSig_468 : MBCSSig where
+  idx := 468
+  id := "ucm:ibm-9027_P100-1999"
+  family := .mbcs
+  mbCurMax := 2
+  is7Bit := false
+  selfRT := false
+  ctrlZero := true
+  ctrlId := 0
+  definedCount := 20265
+  validOut := ⟨0x0000000000000000, 0xFFFFFFFFFFFFFFFF, 0xFFFFFFFFFFFFFFFF, 0x3FFFFFFFFFFFFFFF⟩
+  nonctrlUsed := ⟨0x0000000000000000, 0xFFFFFFFFFFFFFFFF, 0xFFFFFFFFFFFFFFFF, 0x3FFFFFFFFFFFFFFF⟩
+  ctrlUsed := ⟨0x0000000000000000, 0x0000000000000000, 0x0000000000000000, 0x0000000000000000⟩
+  standalone1Out := ⟨0x0000000000000000, 0x0000000000000000, 0x0000000000000000, 0x0000000000000000⟩
+  standalone1 := ⟨0x0000000000000000, 0x0000000000000000, 0x0000000000000000, 0x0000000000000000⟩
+  leadBytes := ⟨0x0000000000000000, 0xFFFFFFFFFFFFF1FF, 0x000000000003FFFF, 0x00000007FFFFFFFC⟩
+  allWordsBytes := ⟨0x0000000000000000, 0xFFFFFFFFFFFFFFFF, 0xFFFFFFFFFFFFFFFF, 0x3FFFFFFFFFFFFFFF⟩
+  ctrl1Mask := ⟨0x0000000000000000, 0x0000000000000000, 0x0000000000000000, 0x0000000000000000⟩
+  hasC280 := false
+  hasC281 := true
+  hasNonUtf8Out := true
+  hasNulOut := false
+
 def mbcsSig_469 : MBCSSig where
   idx := 469
-  id := "ucm:ibm-9027_P100-1999"
+  id := "ucm:ibm-9027_X100-1999"
   family := .mbcs
   mbCurMax := 2
   is7Bit := false
@@ -376,30 +560,30 @@ def mbcsSig_469 : MBCSSig where
 
 def mbcsSig_470 : MBCSSig where
   idx := 470
-  id := "ucm:ibm-9027_X100-1999"
+  id := "ucm:ibm-9145_P110-1997"
   family := .mbcs
   mbCurMax := 2
   is7Bit := false
-  selfRT := false
+  selfRT := true
   ctrlZero := true
   ctrlId := 0
-  definedCount := 20265
-  validOut := ⟨0x0000000000000000, 0xFFFFFFFFFFFFFFFF, 0xFFFFFFFFFFFFFFFF, 0x3FFFFFFFFFFFFFFF⟩
-  nonctrlUsed := ⟨0x0000000000000000, 0xFFFFFFFFFFFFFFFF, 0xFFFFFFFFFFFFFFFF, 0x3FFFFFFFFFFFFFFF⟩
+  definedCount := 1326
+  validOut := ⟨0x0000000000000000, 0x0000000000000000, 0xFFFFFFFE00000000, 0x7FFFFFFFFFFFFFFF⟩
+  nonctrlUsed := ⟨0x0000000000000000, 0x0000000000000000, 0xFFFFFFFE00000000, 0x7FFFFFFFFFFFFFFF⟩
   ctrlUsed := ⟨0x0000000000000000, 0x0000000000000000, 0x0000000000000000, 0x0000000000000000⟩
   standalone1Out := ⟨0x0000000000000000, 0x0000000000000000, 0x0000000000000000, 0x0000000000000000⟩
   standalone1 := ⟨0x0000000000000000, 0x0000000000000000, 0x0000000000000000, 0x0000000000000000⟩
-  leadBytes := ⟨0x0000000000000000, 0xFFFFFFFFFFFFF1FF, 0x000000000003FFFF, 0x00000007FFFFFFFC⟩
-  allWordsBytes := ⟨0x0000000000000000, 0xFFFFFFFFFFFFFFFF, 0xFFFFFFFFFFFFFFFF, 0x3FFFFFFFFFFFFFFF⟩
+  leadBytes := ⟨0x0000000000000000, 0x0000000000000000, 0xFFBF000400000000, 0x7FF81FFFF3BFFFFF⟩
+  allWordsBytes := ⟨0x0000000000000000, 0x0000000000000000, 0xFFFFFFFE00000000, 0x7FFFFFFFFFFFFFFF⟩
   ctrl1Mask := ⟨0x0000000000000000, 0x0000000000000000, 0x0000000000000000, 0x0000000000000000⟩
   hasC280 := false
-  hasC281 := true
+  hasC281 := false
   hasNonUtf8Out := true
   hasNulOut := false
 
 def mbcsSig_471 : MBCSSig where
   idx := 471
-  id := "ucm:ibm-9145_P110-1997"
+  id := "ucm:ibm-9145_X110-1997"
   family := .mbcs
   mbCurMax := 2
   is7Bit := false
@@ -422,29 +606,6 @@ def mbcsSig_471 : MBCSSig where
 
 def mbcsSig_472 : MBCSSig where
   idx := 472
-  id := "ucm:ibm-9145_X110-1997"
-  family := .mbcs
-  mbCurMax := 2
-  is7Bit := false
-  selfRT := true
-  ctrlZero := true
-  ctrlId := 0
-  definedCount := 1326
-  validOut := ⟨0x0000000000000000, 0x0000000000000000, 0xFFFFFFFE00000000, 0x7FFFFFFFFFFFFFFF⟩
-  nonctrlUsed := ⟨0x0000000000000000, 0x0000000000000000, 0xFFFFFFFE00000000, 0x7FFFFFFFFFFFFFFF⟩
-  ctrlUsed := ⟨0x0000000000000000, 0x0000000000000000, 0x0000000000000000, 0x0000000000000000⟩
-  standalone1Out := ⟨0x0000000000000000, 0x0000000000000000, 0x0000000000000000, 0x0000000000000000⟩
-  standalone1 := ⟨0x0000000000000000, 0x0000000000000000, 0x0000000000000000, 0x0000000000000000⟩
-  leadBytes := ⟨0x0000000000000000, 0x0000000000000000, 0xFFBF000400000000, 0x7FF81FFFF3BFFFFF⟩
-  allWordsBytes := ⟨0x0000000000000000, 0x0000000000000000, 0xFFFFFFFE00000000, 0x7FFFFFFFFFFFFFFF⟩
-  ctrl1Mask := ⟨0x0000000000000000, 0x0000000000000000, 0x0000000000000000, 0x0000000000000000⟩
-  hasC280 := false
-  hasC281 := false
-  hasNonUtf8Out := true
-  hasNulOut := false
-
-def mbcsSig_473 : MBCSSig where
-  idx := 473
   id := "ucm:ibm-926_P100-2000"
   family := .mbcs
   mbCurMax := 2
@@ -466,9 +627,32 @@ def mbcsSig_473 : MBCSSig where
   hasNonUtf8Out := true
   hasNulOut := false
 
+def mbcsSig_473 : MBCSSig where
+  idx := 473
+  id := "ucm:ibm-927_P100-1995"
+  family := .mbcs
+  mbCurMax := 2
+  is7Bit := false
+  selfRT := false
+  ctrlZero := true
+  ctrlId := 0
+  definedCount := 20264
+  validOut := ⟨0x0000000000000000, 0x7FFFFFFFFFFFFFFF, 0xFFFFFFFFFFFFFFFF, 0x1FFFFFFFFFFFFFFF⟩
+  nonctrlUsed := ⟨0x0000000000000000, 0x7FFFFFFFFFFFFFFF, 0xFFFFFFFFFFFFFFFF, 0x1FFFFFFFFFFFFFFF⟩
+  ctrlUsed := ⟨0x0000000000000000, 0x0000000000000000, 0x0000000000000000, 0x0000000000000000⟩
+  standalone1Out := ⟨0x0000000000000000, 0x0000000000000000, 0x0000000000000000, 0x0000000000000000⟩
+  standalone1 := ⟨0x0000000000000000, 0x0000000000000000, 0x0000000000000000, 0x0000000000000000⟩
+  leadBytes := ⟨0x0000000000000000, 0x0000000000000000, 0xFFFFFFFFFFFFFEDE, 0x0FFFFFFFF803FFFF⟩
+  allWordsBytes := ⟨0x0000000000000000, 0x7FFFFFFFFFFFFFFF, 0xFFFFFFFFFFFFFFFF, 0x1FFFFFFFFFFFFFFF⟩
+  ctrl1Mask := ⟨0x0000000000000000, 0x0000000000000000, 0x0000000000000000, 0x0000000000000000⟩
+  hasC280 := true
+  hasC281 := true
+  hasNonUtf8Out := true
+  hasNulOut := false
+
 def mbcsSig_474 : MBCSSig where
   idx := 474
-  id := "ucm:ibm-927_P100-1995"
+  id := "ucm:ibm-927_X100-1995"
   family := .mbcs
   mbCurMax := 2
   is7Bit := false
@@ -491,29 +675,6 @@ def mbcsSig_474 : MBCSSig where
 
 def mbcsSig_475 : MBCSSig where
   idx := 475
-  id := "ucm:ibm-927_X100-1995"
-  family := .mbcs
-  mbCurMax := 2
-  is7Bit := false
-  selfRT := false
-  ctrlZero := true
-  ctrlId := 0
-  definedCount := 20264
-  validOut := ⟨0x0000000000000000, 0x7FFFFFFFFFFFFFFF, 0xFFFFFFFFFFFFFFFF, 0x1FFFFFFFFFFFFFFF⟩
-  nonctrlUsed := ⟨0x0000000000000000, 0x7FFFFFFFFFFFFFFF, 0xFFFFFFFFFFFFFFFF, 0x1FFFFFFFFFFFFFFF⟩
-  ctrlUsed := ⟨0x0000000000000000, 0x0000000000000000, 0x0000000000000000, 0x0000000000000000⟩
-  standalone1Out := ⟨0x0000000000000000, 0x0000000000000000, 0x0000000000000000, 0x0000000000000000⟩
-  standalone1 := ⟨0x0000000000000000, 0x0000000000000000, 0x0000000000000000, 0x0000000000000000⟩
-  leadBytes := ⟨0x0000000000000000, 0x0000000000000000, 0xFFFFFFFFFFFFFEDE, 0x0FFFFFFFF803FFFF⟩
-  allWordsBytes := ⟨0x0000000000000000, 0x7FFFFFFFFFFFFFFF, 0xFFFFFFFFFFFFFFFF, 0x1FFFFFFFFFFFFFFF⟩
-  ctrl1Mask := ⟨0x0000000000000000, 0x0000000000000000, 0x0000000000000000, 0x0000000000000000⟩
-  hasC280 := true
-  hasC281 := true
-  hasNonUtf8Out := true
-  hasNulOut := false
-
-def mbcsSig_476 : MBCSSig where
-  idx := 476
   id := "ucm:ibm-928_P100-1995"
   family := .mbcs
   mbCurMax := 2
@@ -535,15 +696,38 @@ def mbcsSig_476 : MBCSSig where
   hasNonUtf8Out := true
   hasNulOut := false
 
-def mbcsSig_477 : MBCSSig where
-  idx := 477
+def mbcsSig_476 : MBCSSig where
+  idx := 476
   id := "ucm:ibm-932_P12A-1999"
   family := .mbcs
   mbCurMax := 2
   is7Bit := false
   selfRT := false
   ctrlZero := false
-  ctrlId := 32
+  ctrlId := 31
+  definedCount := 9341
+  validOut := ⟨0xFFFFFFFFFFFFFFFF, 0xFFFFFFFFFFFFFFFF, 0xFFFFFFFFFFFFFFFF, 0x3FFFFFFFFFFFFFFF⟩
+  nonctrlUsed := ⟨0xFFFFFFFF00000000, 0x7FFFFFFFFFFFFFFF, 0xFFFFFFFFFFFFFFFF, 0x3FFFFFFFFFFFFFFF⟩
+  ctrlUsed := ⟨0x00000000FFFFFFFF, 0x8000000000000000, 0x0000000000000000, 0x0000000000000000⟩
+  standalone1Out := ⟨0xFFFFFFFFFFFFFFFF, 0xFFFFFFFFFFFFFFFF, 0xFFFFFFFF00000001, 0x20000000FFFFFFFF⟩
+  standalone1 := ⟨0xFFFFFFFFFFFFFFFF, 0xFFFFFFFFFFFFFFFF, 0xFFFFFFFF00000001, 0x20000000FFFFFFFF⟩
+  leadBytes := ⟨0x0000000000000000, 0x0000000000000000, 0x00000000FFFFFF1E, 0x1FFF07FF00000000⟩
+  allWordsBytes := ⟨0xFFFFFFFFFFFFFFFF, 0xFFFFFFFFFFFFFFFF, 0xFFFFFFFFFFFFFFFF, 0xFFFFFFFFFFFFFFFF⟩
+  ctrl1Mask := ⟨0x00000000FFFFFFFF, 0x8000000000000000, 0x0000000000000000, 0x0000000000000000⟩
+  hasC280 := false
+  hasC281 := false
+  hasNonUtf8Out := true
+  hasNulOut := true
+
+def mbcsSig_477 : MBCSSig where
+  idx := 477
+  id := "ucm:ibm-932_P12A_P12A-2000_U2"
+  family := .mbcs
+  mbCurMax := 2
+  is7Bit := false
+  selfRT := false
+  ctrlZero := false
+  ctrlId := 31
   definedCount := 9341
   validOut := ⟨0xFFFFFFFFFFFFFFFF, 0xFFFFFFFFFFFFFFFF, 0xFFFFFFFFFFFFFFFF, 0x3FFFFFFFFFFFFFFF⟩
   nonctrlUsed := ⟨0xFFFFFFFF00000000, 0x7FFFFFFFFFFFFFFF, 0xFFFFFFFFFFFFFFFF, 0x3FFFFFFFFFFFFFFF⟩
@@ -560,29 +744,6 @@ def mbcsSig_477 : MBCSSig where
 
 def mbcsSig_478 : MBCSSig where
   idx := 478
-  id := "ucm:ibm-932_P12A_P12A-2000_U2"
-  family := .mbcs
-  mbCurMax := 2
-  is7Bit := false
-  selfRT := false
-  ctrlZero := false
-  ctrlId := 32
-  definedCount := 9341
-  validOut := ⟨0xFFFFFFFFFFFFFFFF, 0xFFFFFFFFFFFFFFFF, 0xFFFFFFFFFFFFFFFF, 0x3FFFFFFFFFFFFFFF⟩
-  nonctrlUsed := ⟨0xFFFFFFFF00000000, 0x7FFFFFFFFFFFFFFF, 0xFFFFFFFFFFFFFFFF, 0x3FFFFFFFFFFFFFFF⟩
-  ctrlUsed := ⟨0x00000000FFFFFFFF, 0x8000000000000000, 0x0000000000000000, 0x0000000000000000⟩
-  standalone1Out := ⟨0xFFFFFFFFFFFFFFFF, 0xFFFFFFFFFFFFFFFF, 0xFFFFFFFF00000001, 0x20000000FFFFFFFF⟩
-  standalone1 := ⟨0xFFFFFFFFFFFFFFFF, 0xFFFFFFFFFFFFFFFF, 0xFFFFFFFF00000001, 0x20000000FFFFFFFF⟩
-  leadBytes := ⟨0x0000000000000000, 0x0000000000000000, 0x00000000FFFFFF1E, 0x1FFF07FF00000000⟩
-  allWordsBytes := ⟨0xFFFFFFFFFFFFFFFF, 0xFFFFFFFFFFFFFFFF, 0xFFFFFFFFFFFFFFFF, 0xFFFFFFFFFFFFFFFF⟩
-  ctrl1Mask := ⟨0x00000000FFFFFFFF, 0x8000000000000000, 0x0000000000000000, 0x0000000000000000⟩
-  hasC280 := false
-  hasC281 := false
-  hasNonUtf8Out := true
-  hasNulOut := true
-
-def mbcsSig_479 : MBCSSig where
-  idx := 479
   id := "ucm:ibm-941_P120-1996"
   family := .mbcs
   mbCurMax := 2
@@ -604,15 +765,38 @@ def mbcsSig_479 : MBCSSig where
   hasNonUtf8Out := true
   hasNulOut := false
 
-def mbcsSig_480 : MBCSSig where
-  idx := 480
+def mbcsSig_479 : MBCSSig where
+  idx := 479
   id := "ucm:ibm-943_P130-1999"
   family := .mbcs
   mbCurMax := 2
   is7Bit := false
   selfRT := false
   ctrlZero := false
-  ctrlId := 32
+  ctrlId := 31
+  definedCount := 9795
+  validOut := ⟨0xFFFFFFFFFFFFFFFF, 0xFFFFFFFFFFFFFFFF, 0xFFFFFFFFFFFFFFFF, 0x1FFFFFFFFFFFFFFF⟩
+  nonctrlUsed := ⟨0xFFFFFFFF00000000, 0x7FFFFFFFFFFFFFFF, 0xFFFFFFFFFFFFFFFF, 0x1FFFFFFFFFFFFFFF⟩
+  ctrlUsed := ⟨0x00000000FFFFFFFF, 0x8000000000000000, 0x0000000000000000, 0x0000000000000000⟩
+  standalone1Out := ⟨0xFFFFFFFFFFFFFFFF, 0xFFFFFFFFFFFFFFFF, 0xFFFFFFFE00000000, 0x00000000FFFFFFFF⟩
+  standalone1 := ⟨0xFFFFFFFFFFFFFFFF, 0xFFFFFFFFFFFFFFFF, 0xFFFFFFFE00000000, 0x00000000FFFFFFFF⟩
+  leadBytes := ⟨0x0000000000000000, 0x0000000000000000, 0x00000000FFFFFF9E, 0x1FFF07FF00000000⟩
+  allWordsBytes := ⟨0xFFFFFFFFFFFFFFFF, 0xFFFFFFFFFFFFFFFF, 0xFFFFFFFFFFFFFFFF, 0x1FFFFFFFFFFFFFFF⟩
+  ctrl1Mask := ⟨0x00000000FFFFFFFF, 0x8000000000000000, 0x0000000000000000, 0x0000000000000000⟩
+  hasC280 := false
+  hasC281 := false
+  hasNonUtf8Out := true
+  hasNulOut := true
+
+def mbcsSig_480 : MBCSSig where
+  idx := 480
+  id := "ucm:ibm-943_P14A-1999"
+  family := .mbcs
+  mbCurMax := 2
+  is7Bit := false
+  selfRT := false
+  ctrlZero := false
+  ctrlId := 31
   definedCount := 9795
   validOut := ⟨0xFFFFFFFFFFFFFFFF, 0xFFFFFFFFFFFFFFFF, 0xFFFFFFFFFFFFFFFF, 0x1FFFFFFFFFFFFFFF⟩
   nonctrlUsed := ⟨0xFFFFFFFF00000000, 0x7FFFFFFFFFFFFFFF, 0xFFFFFFFFFFFFFFFF, 0x1FFFFFFFFFFFFFFF⟩
@@ -629,13 +813,13 @@ def mbcsSig_480 : MBCSSig where
 
 def mbcsSig_481 : MBCSSig where
   idx := 481
-  id := "ucm:ibm-943_P14A-1999"
+  id := "ucm:ibm-943_P15A-2003"
   family := .mbcs
   mbCurMax := 2
   is7Bit := false
   selfRT := false
   ctrlZero := false
-  ctrlId := 32
+  ctrlId := 31
   definedCount := 9795
   validOut := ⟨0xFFFFFFFFFFFFFFFF, 0xFFFFFFFFFFFFFFFF, 0xFFFFFFFFFFFFFFFF, 0x1FFFFFFFFFFFFFFF⟩
   nonctrlUsed := ⟨0xFFFFFFFF00000000, 0x7FFFFFFFFFFFFFFF, 0xFFFFFFFFFFFFFFFF, 0x1FFFFFFFFFFFFFFF⟩
@@ -652,21 +836,21 @@ def mbcsSig_481 : MBCSSig where
 
 def mbcsSig_482 : MBCSSig where
   idx := 482
-  id := "ucm:ibm-943_P15A-2003"
+  id := "ucm:ibm-944_P100-1995"
   family := .mbcs
   mbCurMax := 2
   is7Bit := false
-  selfRT := false
+  selfRT := true
   ctrlZero := false
-  ctrlId := 32
-  definedCount := 9795
-  validOut := ⟨0xFFFFFFFFFFFFFFFF, 0xFFFFFFFFFFFFFFFF, 0xFFFFFFFFFFFFFFFF, 0x1FFFFFFFFFFFFFFF⟩
-  nonctrlUsed := ⟨0xFFFFFFFF00000000, 0x7FFFFFFFFFFFFFFF, 0xFFFFFFFFFFFFFFFF, 0x1FFFFFFFFFFFFFFF⟩
+  ctrlId := 31
+  definedCount := 10942
+  validOut := ⟨0xFFFFFFFFFFFFFFFF, 0xFFFFFFFFFFFFFFFF, 0xFFFFFFFFFFFFFFFF, 0xFFFFFFFFFFFFFFFF⟩
+  nonctrlUsed := ⟨0xFFFFFFFF00000000, 0x7FFFFFFFFFFFFFFF, 0xFFFFFFFFFFFFFFFF, 0xFFFFFFFFFFFFFFFF⟩
   ctrlUsed := ⟨0x00000000FFFFFFFF, 0x8000000000000000, 0x0000000000000000, 0x0000000000000000⟩
-  standalone1Out := ⟨0xFFFFFFFFFFFFFFFF, 0xFFFFFFFFFFFFFFFF, 0xFFFFFFFE00000000, 0x00000000FFFFFFFF⟩
-  standalone1 := ⟨0xFFFFFFFFFFFFFFFF, 0xFFFFFFFFFFFFFFFF, 0xFFFFFFFE00000000, 0x00000000FFFFFFFF⟩
-  leadBytes := ⟨0x0000000000000000, 0x0000000000000000, 0x00000000FFFFFF9E, 0x1FFF07FF00000000⟩
-  allWordsBytes := ⟨0xFFFFFFFFFFFFFFFF, 0xFFFFFFFFFFFFFFFF, 0xFFFFFFFFFFFFFFFF, 0x1FFFFFFFFFFFFFFF⟩
+  standalone1Out := ⟨0xFFFFFFFFFFFFFFFF, 0xFFFFFFFFFFFFFFFF, 0x0000000000000001, 0xFCFCFCFCFFFFFFFF⟩
+  standalone1 := ⟨0xFFFFFFFFFFFFFFFF, 0xFFFFFFFFFFFFFFFF, 0x0000000000000001, 0xFCFCFCFCFFFFFFFF⟩
+  leadBytes := ⟨0x0000000000000000, 0x0000000000000000, 0x7FFF9FFFFFFFFFFE, 0x0000000000000000⟩
+  allWordsBytes := ⟨0xFFFFFFFFFFFFFFFF, 0xFFFFFFFFFFFFFFFF, 0xFFFFFFFFFFFFFFFF, 0xFFFFFFFFFFFFFFFF⟩
   ctrl1Mask := ⟨0x00000000FFFFFFFF, 0x8000000000000000, 0x0000000000000000, 0x0000000000000000⟩
   hasC280 := false
   hasC281 := false
@@ -675,13 +859,13 @@ def mbcsSig_482 : MBCSSig where
 
 def mbcsSig_483 : MBCSSig where
   idx := 483
-  id := "ucm:ibm-944_P100-1995"
+  id := "ucm:ibm-944_X100-1995"
   family := .mbcs
   mbCurMax := 2
   is7Bit := false
-  selfRT := true
+  selfRT := false
   ctrlZero := false
-  ctrlId := 32
+  ctrlId := 31
   definedCount := 10942
   validOut := ⟨0xFFFFFFFFFFFFFFFF, 0xFFFFFFFFFFFFFFFF, 0xFFFFFFFFFFFFFFFF, 0xFFFFFFFFFFFFFFFF⟩
   nonctrlUsed := ⟨0xFFFFFFFF00000000, 0x7FFFFFFFFFFFFFFF, 0xFFFFFFFFFFFFFFFF, 0xFFFFFFFFFFFFFFFF⟩
@@ -698,36 +882,13 @@ def mbcsSig_483 : MBCSSig where
 
 def mbcsSig_484 : MBCSSig where
   idx := 484
-  id := "ucm:ibm-944_X100-1995"
-  family := .mbcs
-  mbCurMax := 2
-  is7Bit := false
-  selfRT := false
-  ctrlZero := false
-  ctrlId := 32
-  definedCount := 10942
-  validOut := ⟨0xFFFFFFFFFFFFFFFF, 0xFFFFFFFFFFFFFFFF, 0xFFFFFFFFFFFFFFFF, 0xFFFFFFFFFFFFFFFF⟩
-  nonctrlUsed := ⟨0xFFFFFFFF00000000, 0x7FFFFFFFFFFFFFFF, 0xFFFFFFFFFFFFFFFF, 0xFFFFFFFFFFFFFFFF⟩
-  ctrlUsed := ⟨0x00000000FFFFFFFF, 0x8000000000000000, 0x0000000000000000, 0x0000000000000000⟩
-  standalone1Out := ⟨0xFFFFFFFFFFFFFFFF, 0xFFFFFFFFFFFFFFFF, 0x0000000000000001, 0xFCFCFCFCFFFFFFFF⟩
-  standalone1 := ⟨0xFFFFFFFFFFFFFFFF, 0xFFFFFFFFFFFFFFFF, 0x0000000000000001, 0xFCFCFCFCFFFFFFFF⟩
-  leadBytes := ⟨0x0000000000000000, 0x0000000000000000, 0x7FFF9FFFFFFFFFFE, 0x0000000000000000⟩
-  allWordsBytes := ⟨0xFFFFFFFFFFFFFFFF, 0xFFFFFFFFFFFFFFFF, 0xFFFFFFFFFFFFFFFF, 0xFFFFFFFFFFFFFFFF⟩
-  ctrl1Mask := ⟨0x00000000FFFFFFFF, 0x8000000000000000, 0x0000000000000000, 0x0000000000000000⟩
-  hasC280 := false
-  hasC281 := false
-  hasNonUtf8Out := true
-  hasNulOut := true
-
-def mbcsSig_485 : MBCSSig where
-  idx := 485
   id := "ucm:ibm-946_P100-1995"
   family := .mbcs
   mbCurMax := 2
   is7Bit := false
   selfRT := true
   ctrlZero := false
-  ctrlId := 32
+  ctrlId := 31
   definedCount := 9488
   validOut := ⟨0xFFFFFFFFFFFFFFFF, 0xFFFFFFFFFFFFFFFF, 0xFFFFFFFFFFFFFFFF, 0xFFFFFFFFFFFFFFFF⟩
   nonctrlUsed := ⟨0xFFFFFFFF00000000, 0x7FFFFFFFFFFFFFFF, 0xFFFFFFFFFFFFFFFF, 0xFFFFFFFFFFFFFFFF⟩
@@ -742,9 +903,32 @@ def mbcsSig_485 : MBCSSig where
   hasNonUtf8Out := true
   hasNulOut := true
 
+def mbcsSig_485 : MBCSSig where
+  idx := 485
+  id := "ucm:ibm-947_P100-1995"
+  family := .mbcs
+  mbCurMax := 2
+  is7Bit := false
+  selfRT := false
+  ctrlZero := true
+  ctrlId := 0
+  definedCount := 20264
+  validOut := ⟨0x0000000000000000, 0x7FFFFFFFFFFFFFFF, 0xFFFFFFFFFFFFFFFE, 0x7FFFFFFFFFFFFFFF⟩
+  nonctrlUsed := ⟨0x0000000000000000, 0x7FFFFFFFFFFFFFFF, 0xFFFFFFFFFFFFFFFE, 0x7FFFFFFFFFFFFFFF⟩
+  ctrlUsed := ⟨0x0000000000000000, 0x0000000000000000, 0x0000000000000000, 0x0000000000000000⟩
+  standalone1Out := ⟨0x0000000000000000, 0x0000000000000000, 0x0000000000000000, 0x0000000000000000⟩
+  standalone1 := ⟨0x0000000000000000, 0x0000000000000000, 0x0000000000000000, 0x0000000000000000⟩
+  leadBytes := ⟨0x0000000000000000, 0x0000000000000000, 0xFFFFFFFFFFFFFFFE, 0x7FFFFFFFFFFFFFFF⟩
+  allWordsBytes := ⟨0x0000000000000000, 0x7FFFFFFFFFFFFFFF, 0xFFFFFFFFFFFFFFFE, 0x7FFFFFFFFFFFFFFF⟩
+  ctrl1Mask := ⟨0x0000000000000000, 0x0000000000000000, 0x0000000000000000, 0x0000000000000000⟩
+  hasC280 := false
+  hasC281 := false
+  hasNonUtf8Out := true
+  hasNulOut := false
+
 def mbcsSig_486 : MBCSSig where
   idx := 486
-  id := "ucm:ibm-947_P100-1995"
+  id := "ucm:ibm-947_X100-1995"
   family := .mbcs
   mbCurMax := 2
   is7Bit := false
@@ -767,36 +951,36 @@ def mbcsSig_486 : MBCSSig where
 
 def mbcsSig_487 : MBCSSig where
   idx := 487
-  id := "ucm:ibm-947_X100-1995"
-  family := .mbcs
-  mbCurMax := 2
-  is7Bit := false
-  selfRT := false
-  ctrlZero := true
-  ctrlId := 0
-  definedCount := 20264
-  validOut := ⟨0x0000000000000000, 0x7FFFFFFFFFFFFFFF, 0xFFFFFFFFFFFFFFFE, 0x7FFFFFFFFFFFFFFF⟩
-  nonctrlUsed := ⟨0x0000000000000000, 0x7FFFFFFFFFFFFFFF, 0xFFFFFFFFFFFFFFFE, 0x7FFFFFFFFFFFFFFF⟩
-  ctrlUsed := ⟨0x0000000000000000, 0x0000000000000000, 0x0000000000000000, 0x0000000000000000⟩
-  standalone1Out := ⟨0x0000000000000000, 0x0000000000000000, 0x0000000000000000, 0x0000000000000000⟩
-  standalone1 := ⟨0x0000000000000000, 0x0000000000000000, 0x0000000000000000, 0x0000000000000000⟩
-  leadBytes := ⟨0x0000000000000000, 0x0000000000000000, 0xFFFFFFFFFFFFFFFE, 0x7FFFFFFFFFFFFFFF⟩
-  allWordsBytes := ⟨0x0000000000000000, 0x7FFFFFFFFFFFFFFF, 0xFFFFFFFFFFFFFFFE, 0x7FFFFFFFFFFFFFFF⟩
-  ctrl1Mask := ⟨0x0000000000000000, 0x0000000000000000, 0x0000000000000000, 0x0000000000000000⟩
-  hasC280 := false
-  hasC281 := false
-  hasNonUtf8Out := true
-  hasNulOut := false
-
-def mbcsSig_488 : MBCSSig where
-  idx := 488
   id := "ucm:ibm-948_P110-1999"
   family := .mbcs
   mbCurMax := 2
   is7Bit := false
   selfRT := false
   ctrlZero := false
-  ctrlId := 32
+  ctrlId := 31
+  definedCount := 20395
+  validOut := ⟨0xFFFFFFFFFFFFFFFF, 0xFFFFFFFFFFFFFFFF, 0xFFFFFFFFFFFFFFFF, 0x7FFFFFFFFFFFFFFF⟩
+  nonctrlUsed := ⟨0xFFFFFFFF00000000, 0x7FFFFFFFFFFFFFFF, 0xFFFFFFFFFFFFFFFF, 0x7FFFFFFFFFFFFFFF⟩
+  ctrlUsed := ⟨0x00000000FFFFFFFF, 0x8000000000000000, 0x0000000000000000, 0x0000000000000000⟩
+  standalone1Out := ⟨0xFFFFFFFFFFFFFFFF, 0xFFFFFFFFFFFFFFFF, 0x0000000000000001, 0x6000000000000000⟩
+  standalone1 := ⟨0xFFFFFFFFFFFFFFFF, 0xFFFFFFFFFFFFFFFF, 0x0000000000000001, 0x6000000000000000⟩
+  leadBytes := ⟨0x0000000000000000, 0x0000000000000000, 0xFFFFFFFFFFFFFEDE, 0x0FFFFFFFF803FFFF⟩
+  allWordsBytes := ⟨0xFFFFFFFFFFFFFFFF, 0xFFFFFFFFFFFFFFFF, 0xFFFFFFFFFFFFFFFF, 0x7FFFFFFFFFFFFFFF⟩
+  ctrl1Mask := ⟨0x00000000FFFFFFFF, 0x8000000000000000, 0x0000000000000000, 0x0000000000000000⟩
+  hasC280 := true
+  hasC281 := true
+  hasNonUtf8Out := true
+  hasNulOut := true
+
+def mbcsSig_488 : MBCSSig where
+  idx := 488
+  id := "ucm:ibm-948_X110-1999"
+  family := .mbcs
+  mbCurMax := 2
+  is7Bit := false
+  selfRT := false
+  ctrlZero := false
+  ctrlId := 31
   definedCount := 20395
   validOut := ⟨0xFFFFFFFFFFFFFFFF, 0xFFFFFFFFFFFFFFFF, 0xFFFFFFFFFFFFFFFF, 0x7FFFFFFFFFFFFFFF⟩
   nonctrlUsed := ⟨0xFFFFFFFF00000000, 0x7FFFFFFFFFFFFFFF, 0xFFFFFFFFFFFFFFFF, 0x7FFFFFFFFFFFFFFF⟩
@@ -813,36 +997,13 @@ def mbcsSig_488 : MBCSSig where
 
 def mbcsSig_489 : MBCSSig where
   idx := 489
-  id := "ucm:ibm-948_X110-1999"
-  family := .mbcs
-  mbCurMax := 2
-  is7Bit := false
-  selfRT := false
-  ctrlZero := false
-  ctrlId := 32
-  definedCount := 20395
-  validOut := ⟨0xFFFFFFFFFFFFFFFF, 0xFFFFFFFFFFFFFFFF, 0xFFFFFFFFFFFFFFFF, 0x7FFFFFFFFFFFFFFF⟩
-  nonctrlUsed := ⟨0xFFFFFFFF00000000, 0x7FFFFFFFFFFFFFFF, 0xFFFFFFFFFFFFFFFF, 0x7FFFFFFFFFFFFFFF⟩
-  ctrlUsed := ⟨0x00000000FFFFFFFF, 0x8000000000000000, 0x0000000000000000, 0x0000000000000000⟩
-  standalone1Out := ⟨0xFFFFFFFFFFFFFFFF, 0xFFFFFFFFFFFFFFFF, 0x0000000000000001, 0x6000000000000000⟩
-  standalone1 := ⟨0xFFFFFFFFFFFFFFFF, 0xFFFFFFFFFFFFFFFF, 0x0000000000000001, 0x6000000000000000⟩
-  leadBytes := ⟨0x0000000000000000, 0x0000000000000000, 0xFFFFFFFFFFFFFEDE, 0x0FFFFFFFF803FFFF⟩
-  allWordsBytes := ⟨0xFFFFFFFFFFFFFFFF, 0xFFFFFFFFFFFFFFFF, 0xFFFFFFFFFFFFFFFF, 0x7FFFFFFFFFFFFFFF⟩
-  ctrl1Mask := ⟨0x00000000FFFFFFFF, 0x8000000000000000, 0x0000000000000000, 0x0000000000000000⟩
-  hasC280 := true
-  hasC281 := true
-  hasNonUtf8Out := true
-  hasNulOut := true
-
-def mbcsSig_490 : MBCSSig where
-  idx := 490
   id := "ucm:ibm-949_P110-1999"
   family := .mbcs
   mbCurMax := 2
   is7Bit := false
   selfRT := true
   ctrlZero := false
-  ctrlId := 32
+  ctrlId := 31
   definedCount := 10237
   validOut := ⟨0xFFFFFFFFFFFFFFFF, 0xFFFFFFFFFFFFFFFF, 0xFFFFFFFFFFFF801F, 0x7FFFFFFFFFFFFFFF⟩
   nonctrlUsed := ⟨0xFFFFFFFF00000000, 0x7FFFFFFFFFFFFFFF, 0xFFFFFFFFFFFF801F, 0x7FFFFFFFFFFFFFFF⟩
@@ -857,15 +1018,15 @@ def mbcsSig_490 : MBCSSig where
   hasNonUtf8Out := true
   hasNulOut := true
 
-def mbcsSig_491 : MBCSSig where
-  idx := 491
+def mbcsSig_490 : MBCSSig where
+  idx := 490
   id := "ucm:ibm-949_P11A-1999"
   family := .mbcs
   mbCurMax := 2
   is7Bit := false
   selfRT := false
   ctrlZero := false
-  ctrlId := 32
+  ctrlId := 31
   definedCount := 10237
   validOut := ⟨0xFFFFFFFFFFFFFFFF, 0xFFFFFFFFFFFFFFFF, 0xFFFFFFFFFFFF801B, 0x7FFFFFFFFFFFFFFF⟩
   nonctrlUsed := ⟨0xFFFFFFFF00000000, 0x7FFFFFFFFFFFFFFF, 0xFFFFFFFFFFFF801B, 0x7FFFFFFFFFFFFFFF⟩
@@ -880,15 +1041,15 @@ def mbcsSig_491 : MBCSSig where
   hasNonUtf8Out := true
   hasNulOut := true
 
-def mbcsSig_492 : MBCSSig where
-  idx := 492
+def mbcsSig_491 : MBCSSig where
+  idx := 491
   id := "ucm:ibm-949_X110-1999"
   family := .mbcs
   mbCurMax := 2
   is7Bit := false
   selfRT := false
   ctrlZero := false
-  ctrlId := 32
+  ctrlId := 31
   definedCount := 10237
   validOut := ⟨0xFFFFFFFFFFFFFFFF, 0xFFFFFFFFFFFFFFFF, 0xFFFFFFFFFFFF801F, 0x7FFFFFFFFFFFFFFF⟩
   nonctrlUsed := ⟨0xFFFFFFFF00000000, 0x7FFFFFFFFFFFFFFF, 0xFFFFFFFFFFFF801F, 0x7FFFFFFFFFFFFFFF⟩
@@ -903,15 +1064,38 @@ def mbcsSig_492 : MBCSSig where
   hasNonUtf8Out := true
   hasNulOut := true
 
-def mbcsSig_493 : MBCSSig where
-  idx := 493
+def mbcsSig_492 : MBCSSig where
+  idx := 492
   id := "ucm:ibm-950_P110-1999"
   family := .mbcs
   mbCurMax := 2
   is7Bit := false
   selfRT := false
   ctrlZero := false
-  ctrlId := 32
+  ctrlId := 31
+  definedCount := 20392
+  validOut := ⟨0xFFFFFFFFFFFFFFFF, 0xFFFFFFFFFFFFFFFF, 0xFFFFFFFFFFFFFFFE, 0x7FFFFFFFFFFFFFFF⟩
+  nonctrlUsed := ⟨0xFFFFFFFF00000000, 0x7FFFFFFFFFFFFFFF, 0xFFFFFFFFFFFFFFFE, 0x7FFFFFFFFFFFFFFF⟩
+  ctrlUsed := ⟨0x00000000FFFFFFFF, 0x8000000000000000, 0x0000000000000000, 0x0000000000000000⟩
+  standalone1Out := ⟨0xFFFFFFFFFFFFFFFF, 0xFFFFFFFFFFFFFFFF, 0x0000000000000000, 0x0000000000000000⟩
+  standalone1 := ⟨0xFFFFFFFFFFFFFFFF, 0xFFFFFFFFFFFFFFFF, 0x0000000000000000, 0x0000000000000000⟩
+  leadBytes := ⟨0x0000000000000000, 0x0000000000000000, 0xFFFFFFFFFFFFFFFE, 0x7FFFFFFFFFFFFFFF⟩
+  allWordsBytes := ⟨0xFFFFFFFFFFFFFFFF, 0xFFFFFFFFFFFFFFFF, 0xFFFFFFFFFFFFFFFE, 0x7FFFFFFFFFFFFFFF⟩
+  ctrl1Mask := ⟨0x00000000FFFFFFFF, 0x8000000000000000, 0x0000000000000000, 0x0000000000000000⟩
+  hasC280 := false
+  hasC281 := false
+  hasNonUtf8Out := true
+  hasNulOut := true
+
+def mbcsSig_493 : MBCSSig where
+  idx := 493
+  id := "ucm:ibm-950_X110-1999"
+  family := .mbcs
+  mbCurMax := 2
+  is7Bit := false
+  selfRT := false
+  ctrlZero := false
+  ctrlId := 31
   definedCount := 20392
   validOut := ⟨0xFFFFFFFFFFFFFFFF, 0xFFFFFFFFFFFFFFFF, 0xFFFFFFFFFFFFFFFE, 0x7FFFFFFFFFFFFFFF⟩
   nonctrlUsed := ⟨0xFFFFFFFF00000000, 0x7FFFFFFFFFFFFFFF, 0xFFFFFFFFFFFFFFFE, 0x7FFFFFFFFFFFFFFF⟩
@@ -928,29 +1112,6 @@ def mbcsSig_493 : MBCSSig where
 
 def mbcsSig_494 : MBCSSig where
   idx := 494
-  id := "ucm:ibm-950_X110-1999"
-  family := .mbcs
-  mbCurMax := 2
-  is7Bit := false
-  selfRT := false
-  ctrlZero := false
-  ctrlId := 32
-  definedCount := 20392
-  validOut := ⟨0xFFFFFFFFFFFFFFFF, 0xFFFFFFFFFFFFFFFF, 0xFFFFFFFFFFFFFFFE, 0x7FFFFFFFFFFFFFFF⟩
-  nonctrlUsed := ⟨0xFFFFFFFF00000000, 0x7FFFFFFFFFFFFFFF, 0xFFFFFFFFFFFFFFFE, 0x7FFFFFFFFFFFFFFF⟩
-  ctrlUsed := ⟨0x00000000FFFFFFFF, 0x8000000000000000, 0x0000000000000000, 0x0000000000000000⟩
-  standalone1Out := ⟨0xFFFFFFFFFFFFFFFF, 0xFFFFFFFFFFFFFFFF, 0x0000000000000000, 0x0000000000000000⟩
-  standalone1 := ⟨0xFFFFFFFFFFFFFFFF, 0xFFFFFFFFFFFFFFFF, 0x0000000000000000, 0x0000000000000000⟩
-  leadBytes := ⟨0x0000000000000000, 0x0000000000000000, 0xFFFFFFFFFFFFFFFE, 0x7FFFFFFFFFFFFFFF⟩
-  allWordsBytes := ⟨0xFFFFFFFFFFFFFFFF, 0xFFFFFFFFFFFFFFFF, 0xFFFFFFFFFFFFFFFE, 0x7FFFFFFFFFFFFFFF⟩
-  ctrl1Mask := ⟨0x00000000FFFFFFFF, 0x8000000000000000, 0x0000000000000000, 0x0000000000000000⟩
-  hasC280 := false
-  hasC281 := false
-  hasNonUtf8Out := true
-  hasNulOut := true
-
-def mbcsSig_495 : MBCSSig where
-  idx := 495
   id := "ucm:ibm-951_P100-1995"
   family := .mbcs
   mbCurMax := 2
@@ -972,8 +1133,8 @@ def mbcsSig_495 : MBCSSig where
   hasNonUtf8Out := true
   hasNulOut := false
 
-def mbcsSig_496 : MBCSSig where
-  idx := 496
+def mbcsSig_495 : MBCSSig where
+  idx := 495
   id := "ucm:ibm-951_X100-1995"
   family := .mbcs
   mbCurMax := 2
@@ -995,8 +1156,8 @@ def mbcsSig_496 : MBCSSig where
   hasNonUtf8Out := true
   hasNulOut := false
 
-def mbcsSig_497 : MBCSSig where
-  idx := 497
+def mbcsSig_496 : MBCSSig where
+  idx := 496
   id := "ucm:ibm-952_P110-1997"
   family := .mbcs
   mbCurMax := 2
@@ -1018,8 +1179,8 @@ def mbcsSig_497 : MBCSSig where
   hasNonUtf8Out := true
   hasNulOut := false
 
-def mbcsSig_498 : MBCSSig where
-  idx := 498
+def mbcsSig_497 : MBCSSig where
+  idx := 497
   id := "ucm:ibm-953_P100-2000"
   family := .mbcs
   mbCurMax := 2
@@ -1041,8 +1202,8 @@ def mbcsSig_498 : MBCSSig where
   hasNonUtf8Out := true
   hasNulOut := false
 
-def mbcsSig_499 : MBCSSig where
-  idx := 499
+def mbcsSig_498 : MBCSSig where
+  idx := 498
   id := "ucm:ibm-954_P101-2007"
   family := .mbcs
   mbCurMax := 3
@@ -1064,8 +1225,8 @@ def mbcsSig_499 : MBCSSig where
   hasNonUtf8Out := true
   hasNulOut := true
 
-def mbcsSig_500 : MBCSSig where
-  idx := 500
+def mbcsSig_499 : MBCSSig where
+  idx := 499
   id := "ucm:ibm-955_P110-1997"
   family := .mbcs
   mbCurMax := 2
@@ -1087,8 +1248,8 @@ def mbcsSig_500 : MBCSSig where
   hasNonUtf8Out := false
   hasNulOut := false
 
-def mbcsSig_501 : MBCSSig where
-  idx := 501
+def mbcsSig_500 : MBCSSig where
+  idx := 500
   id := "ucm:ibm-960_P100-2000"
   family := .mbcs
   mbCurMax := 2
@@ -1110,8 +1271,8 @@ def mbcsSig_501 : MBCSSig where
   hasNonUtf8Out := true
   hasNulOut := false
 
-def mbcsSig_502 : MBCSSig where
-  idx := 502
+def mbcsSig_501 : MBCSSig where
+  idx := 501
   id := "ucm:ibm-963_P100-1995"
   family := .mbcs
   mbCurMax := 2
@@ -1133,9 +1294,32 @@ def mbcsSig_502 : MBCSSig where
   hasNonUtf8Out := false
   hasNulOut := false
 
+def mbcsSig_502 : MBCSSig where
+  idx := 502
+  id := "ucm:ibm-964_P110-1999"
+  family := .mbcs
+  mbCurMax := 4
+  is7Bit := false
+  selfRT := false
+  ctrlZero := false
+  ctrlId := 25
+  definedCount := 20422
+  validOut := ⟨0xFFFFFFFFFFFFFFFF, 0xFFFFFFFFFFFFFFFF, 0xFFFFFFFEFFFF7FFF, 0x7FFFFFFFFFFFFFFF⟩
+  nonctrlUsed := ⟨0xFFFFFFFF00000000, 0x7FFFFFFFFFFFFFFF, 0xFFFFFFFE00004000, 0x7FFFFFFFFFFFFFFF⟩
+  ctrlUsed := ⟨0x00000000FFFFFFFF, 0x8000000000000000, 0x00000000FFFF3FFF, 0x0000000000000000⟩
+  standalone1Out := ⟨0xFFFFFFFFFFFFFFFF, 0xFFFFFFFFFFFFFFFF, 0x00000000FFFF3FFF, 0x0000000000000000⟩
+  standalone1 := ⟨0xFFFFFFFFFFFFFFFF, 0xFFFFFFFFFFFFFFFF, 0x00000000FFFF3FFF, 0x0000000000000000⟩
+  leadBytes := ⟨0x0000000000000000, 0x0000000000000000, 0x000001FE00004000, 0x3FFFFFFFFFFFFFF4⟩
+  allWordsBytes := ⟨0xFFFFFFFFFFFFFFFF, 0xFFFFFFFFFFFFFFFF, 0xFFFFFFFEFFFF7FFF, 0x7FFFFFFFFFFFFFFF⟩
+  ctrl1Mask := ⟨0x00000000FFFFFFFF, 0x8000000000000000, 0x00000000FFFF3FFF, 0x0000000000000000⟩
+  hasC280 := false
+  hasC281 := false
+  hasNonUtf8Out := true
+  hasNulOut := true
+
 def mbcsSig_503 : MBCSSig where
   idx := 503
-  id := "ucm:ibm-964_P110-1999"
+  id := "ucm:ibm-964_X110-1999"
   family := .mbcs
   mbCurMax := 4
   is7Bit := false
@@ -1158,29 +1342,6 @@ def mbcsSig_503 : MBCSSig where
 
 def mbcsSig_504 : MBCSSig where
   idx := 504
-  id := "ucm:ibm-964_X110-1999"
-  family := .mbcs
-  mbCurMax := 4
-  is7Bit := false
-  selfRT := false
-  ctrlZero := false
-  ctrlId := 25
-  definedCount := 20422
-  validOut := ⟨0xFFFFFFFFFFFFFFFF, 0xFFFFFFFFFFFFFFFF, 0xFFFFFFFEFFFF7FFF, 0x7FFFFFFFFFFFFFFF⟩
-  nonctrlUsed := ⟨0xFFFFFFFF00000000, 0x7FFFFFFFFFFFFFFF, 0xFFFFFFFE00004000, 0x7FFFFFFFFFFFFFFF⟩
-  ctrlUsed := ⟨0x00000000FFFFFFFF, 0x8000000000000000, 0x00000000FFFF3FFF, 0x0000000000000000⟩
-  standalone1Out := ⟨0xFFFFFFFFFFFFFFFF, 0xFFFFFFFFFFFFFFFF, 0x00000000FFFF3FFF, 0x0000000000000000⟩
-  standalone1 := ⟨0xFFFFFFFFFFFFFFFF, 0xFFFFFFFFFFFFFFFF, 0x00000000FFFF3FFF, 0x0000000000000000⟩
-  leadBytes := ⟨0x0000000000000000, 0x0000000000000000, 0x000001FE00004000, 0x3FFFFFFFFFFFFFF4⟩
-  allWordsBytes := ⟨0xFFFFFFFFFFFFFFFF, 0xFFFFFFFFFFFFFFFF, 0xFFFFFFFEFFFF7FFF, 0x7FFFFFFFFFFFFFFF⟩
-  ctrl1Mask := ⟨0x00000000FFFFFFFF, 0x8000000000000000, 0x00000000FFFF3FFF, 0x0000000000000000⟩
-  hasC280 := false
-  hasC281 := false
-  hasNonUtf8Out := true
-  hasNulOut := true
-
-def mbcsSig_505 : MBCSSig where
-  idx := 505
   id := "ucm:ibm-970_P110_P110-2006_U2"
   family := .mbcs
   mbCurMax := 2
@@ -1202,8 +1363,8 @@ def mbcsSig_505 : MBCSSig where
   hasNonUtf8Out := true
   hasNulOut := true
 
-def mbcsSig_506 : MBCSSig where
-  idx := 506
+def mbcsSig_505 : MBCSSig where
+  idx := 505
   id := "ucm:ibm-971_P100-1995"
   family := .mbcs
   mbCurMax := 2
@@ -1225,8 +1386,8 @@ def mbcsSig_506 : MBCSSig where
   hasNonUtf8Out := true
   hasNulOut := false
 
-def mbcsSig_507 : MBCSSig where
-  idx := 507
+def mbcsSig_506 : MBCSSig where
+  idx := 506
   id := "ucm:java-Big5-1.3_P"
   family := .mbcs
   mbCurMax := 2
@@ -1248,8 +1409,8 @@ def mbcsSig_507 : MBCSSig where
   hasNonUtf8Out := true
   hasNulOut := true
 
-def mbcsSig_508 : MBCSSig where
-  idx := 508
+def mbcsSig_507 : MBCSSig where
+  idx := 507
   id := "ucm:java-Cp1381-1.3_P"
   family := .mbcs
   mbCurMax := 2
@@ -1271,15 +1432,15 @@ def mbcsSig_508 : MBCSSig where
   hasNonUtf8Out := true
   hasNulOut := true
 
-def mbcsSig_509 : MBCSSig where
-  idx := 509
+def mbcsSig_508 : MBCSSig where
+  idx := 508
   id := "ucm:java-Cp1383-1.3_P"
   family := .mbcs
   mbCurMax := 2
   is7Bit := false
   selfRT := true
   ctrlZero := false
-  ctrlId := 34
+  ctrlId := 33
   definedCount := 8992
   validOut := ⟨0xFFFFFFFFFFFFFFFF, 0xFFFFFFFFFFFFFFFF, 0xFFFFFFFEFFFF3FFF, 0x7FFFFFFFFFFFFFFF⟩
   nonctrlUsed := ⟨0xFFFFFFFF04000000, 0x7FFFFFFFFFFFFFFF, 0xFFFFFFFE00000000, 0x7FFFFFFFFFFFFFFF⟩
@@ -1294,15 +1455,15 @@ def mbcsSig_509 : MBCSSig where
   hasNonUtf8Out := true
   hasNulOut := true
 
-def mbcsSig_510 : MBCSSig where
-  idx := 510
+def mbcsSig_509 : MBCSSig where
+  idx := 509
   id := "ucm:java-Cp942-1.3_P"
   family := .mbcs
   mbCurMax := 2
   is7Bit := false
   selfRT := true
   ctrlZero := false
-  ctrlId := 32
+  ctrlId := 31
   definedCount := 9341
   validOut := ⟨0xFFFFFFFFFFFFFFFF, 0xFFFFFFFFFFFFFFFF, 0xFFFFFFFFFFFFFFFF, 0xFFFFFFFFFFFFFFFF⟩
   nonctrlUsed := ⟨0xFFFFFFFF00000000, 0x7FFFFFFFFFFFFFFF, 0xFFFFFFFFFFFFFFFF, 0xFFFFFFFFFFFFFFFF⟩
@@ -1317,8 +1478,8 @@ def mbcsSig_510 : MBCSSig where
   hasNonUtf8Out := true
   hasNulOut := true
 
-def mbcsSig_511 : MBCSSig where
-  idx := 511
+def mbcsSig_510 : MBCSSig where
+  idx := 510
   id := "ucm:java-Cp942C-1.3_P"
   family := .mbcs
   mbCurMax := 2
@@ -1340,8 +1501,8 @@ def mbcsSig_511 : MBCSSig where
   hasNonUtf8Out := true
   hasNulOut := true
 
-def mbcsSig_512 : MBCSSig where
-  idx := 512
+def mbcsSig_511 : MBCSSig where
+  idx := 511
   id := "ucm:java-Cp943-1.2.2"
   family := .mbcs
   mbCurMax := 2
@@ -1363,8 +1524,8 @@ def mbcsSig_512 : MBCSSig where
   hasNonUtf8Out := true
   hasNulOut := true
 
-def mbcsSig_513 : MBCSSig where
-  idx := 513
+def mbcsSig_512 : MBCSSig where
+  idx := 512
   id := "ucm:java-Cp943C-1.3_P"
   family := .mbcs
   mbCurMax := 2
@@ -1386,8 +1547,8 @@ def mbcsSig_513 : MBCSSig where
   hasNonUtf8Out := true
   hasNulOut := true
 
-def mbcsSig_514 : MBCSSig where
-  idx := 514
+def mbcsSig_513 : MBCSSig where
+  idx := 513
   id := "ucm:java-Cp948-1.3_P"
   family := .mbcs
   mbCurMax := 2
@@ -1409,8 +1570,8 @@ def mbcsSig_514 : MBCSSig where
   hasNonUtf8Out := true
   hasNulOut := true
 
-def mbcsSig_515 : MBCSSig where
-  idx := 515
+def mbcsSig_514 : MBCSSig where
+  idx := 514
   id := "ucm:java-Cp949-1.3_P"
   family := .mbcs
   mbCurMax := 2
@@ -1432,8 +1593,8 @@ def mbcsSig_515 : MBCSSig where
   hasNonUtf8Out := true
   hasNulOut := true
 
-def mbcsSig_516 : MBCSSig where
-  idx := 516
+def mbcsSig_515 : MBCSSig where
+  idx := 515
   id := "ucm:java-Cp949C-1.3_P"
   family := .mbcs
   mbCurMax := 2
@@ -1455,8 +1616,8 @@ def mbcsSig_516 : MBCSSig where
   hasNonUtf8Out := true
   hasNulOut := true
 
-def mbcsSig_517 : MBCSSig where
-  idx := 517
+def mbcsSig_516 : MBCSSig where
+  idx := 516
   id := "ucm:java-Cp950-1.3_P"
   family := .mbcs
   mbCurMax := 2
@@ -1478,8 +1639,8 @@ def mbcsSig_517 : MBCSSig where
   hasNonUtf8Out := true
   hasNulOut := true
 
-def mbcsSig_518 : MBCSSig where
-  idx := 518
+def mbcsSig_517 : MBCSSig where
+  idx := 517
   id := "ucm:java-Cp964-1.3_P"
   family := .mbcs
   mbCurMax := 4
@@ -1501,8 +1662,8 @@ def mbcsSig_518 : MBCSSig where
   hasNonUtf8Out := true
   hasNulOut := true
 
-def mbcsSig_519 : MBCSSig where
-  idx := 519
+def mbcsSig_518 : MBCSSig where
+  idx := 518
   id := "ucm:java-EUC_CN-1.3_P"
   family := .mbcs
   mbCurMax := 2
@@ -1524,8 +1685,8 @@ def mbcsSig_519 : MBCSSig where
   hasNonUtf8Out := true
   hasNulOut := true
 
-def mbcsSig_520 : MBCSSig where
-  idx := 520
+def mbcsSig_519 : MBCSSig where
+  idx := 519
   id := "ucm:java-ISO2022JP-1.3_P"
   family := .mbcs
   mbCurMax := 8
@@ -1547,8 +1708,8 @@ def mbcsSig_520 : MBCSSig where
   hasNonUtf8Out := false
   hasNulOut := true
 
-def mbcsSig_521 : MBCSSig where
-  idx := 521
+def mbcsSig_520 : MBCSSig where
+  idx := 520
   id := "ucm:java-Johab-1.3_P"
   family := .mbcs
   mbCurMax := 2
@@ -1570,8 +1731,8 @@ def mbcsSig_521 : MBCSSig where
   hasNonUtf8Out := true
   hasNulOut := true
 
-def mbcsSig_522 : MBCSSig where
-  idx := 522
+def mbcsSig_521 : MBCSSig where
+  idx := 521
   id := "ucm:java-MS932-1.3_P"
   family := .mbcs
   mbCurMax := 2
@@ -1593,8 +1754,8 @@ def mbcsSig_522 : MBCSSig where
   hasNonUtf8Out := true
   hasNulOut := true
 
-def mbcsSig_523 : MBCSSig where
-  idx := 523
+def mbcsSig_522 : MBCSSig where
+  idx := 522
   id := "ucm:java-MS949-1.3_P"
   family := .mbcs
   mbCurMax := 2
@@ -1616,8 +1777,8 @@ def mbcsSig_523 : MBCSSig where
   hasNonUtf8Out := true
   hasNulOut := true
 
-def mbcsSig_524 : MBCSSig where
-  idx := 524
+def mbcsSig_523 : MBCSSig where
+  idx := 523
   id := "ucm:java-SJIS-1.3_P"
   family := .mbcs
   mbCurMax := 2
@@ -1639,8 +1800,8 @@ def mbcsSig_524 : MBCSSig where
   hasNonUtf8Out := true
   hasNulOut := true
 
-def mbcsSig_525 : MBCSSig where
-  idx := 525
+def mbcsSig_524 : MBCSSig where
+  idx := 524
   id := "ucm:java-euc_jp_linux-1.6_P"
   family := .mbcs
   mbCurMax := 3
@@ -1662,8 +1823,8 @@ def mbcsSig_525 : MBCSSig where
   hasNonUtf8Out := true
   hasNulOut := true
 
-def mbcsSig_526 : MBCSSig where
-  idx := 526
+def mbcsSig_525 : MBCSSig where
+  idx := 525
   id := "ucm:java-sjis_0213-1.6_P"
   family := .mbcs
   mbCurMax := 2
@@ -1685,8 +1846,8 @@ def mbcsSig_526 : MBCSSig where
   hasNonUtf8Out := true
   hasNulOut := true
 
-def mbcsSig_527 : MBCSSig where
-  idx := 527
+def mbcsSig_526 : MBCSSig where
+  idx := 526
   id := "ucm:macos-1057-10.2"
   family := .mbcs
   mbCurMax := 2
@@ -1708,8 +1869,8 @@ def mbcsSig_527 : MBCSSig where
   hasNonUtf8Out := true
   hasNulOut := true
 
-def mbcsSig_528 : MBCSSig where
-  idx := 528
+def mbcsSig_527 : MBCSSig where
+  idx := 527
   id := "ucm:macos-1059-10.2"
   family := .mbcs
   mbCurMax := 2
@@ -1731,8 +1892,8 @@ def mbcsSig_528 : MBCSSig where
   hasNonUtf8Out := true
   hasNulOut := true
 
-def mbcsSig_529 : MBCSSig where
-  idx := 529
+def mbcsSig_528 : MBCSSig where
+  idx := 528
   id := "ucm:macos-2563-10.2"
   family := .mbcs
   mbCurMax := 2
@@ -1754,8 +1915,8 @@ def mbcsSig_529 : MBCSSig where
   hasNonUtf8Out := true
   hasNulOut := true
 
-def mbcsSig_530 : MBCSSig where
-  idx := 530
+def mbcsSig_529 : MBCSSig where
+  idx := 529
   id := "ucm:macos-2566-10.2"
   family := .mbcs
   mbCurMax := 2
@@ -1777,8 +1938,8 @@ def mbcsSig_530 : MBCSSig where
   hasNonUtf8Out := true
   hasNulOut := true
 
-def mbcsSig_531 : MBCSSig where
-  idx := 531
+def mbcsSig_530 : MBCSSig where
+  idx := 530
   id := "ucm:solaris-zh_HK.hkscs-5.9"
   family := .mbcs
   mbCurMax := 2
@@ -1800,8 +1961,8 @@ def mbcsSig_531 : MBCSSig where
   hasNonUtf8Out := true
   hasNulOut := true
 
-def mbcsSig_532 : MBCSSig where
-  idx := 532
+def mbcsSig_531 : MBCSSig where
+  idx := 531
   id := "ucm:windows-10001-2000"
   family := .mbcs
   mbCurMax := 2
@@ -1823,8 +1984,8 @@ def mbcsSig_532 : MBCSSig where
   hasNonUtf8Out := true
   hasNulOut := true
 
-def mbcsSig_533 : MBCSSig where
-  idx := 533
+def mbcsSig_532 : MBCSSig where
+  idx := 532
   id := "ucm:windows-10002-2000"
   family := .mbcs
   mbCurMax := 2
@@ -1846,8 +2007,8 @@ def mbcsSig_533 : MBCSSig where
   hasNonUtf8Out := true
   hasNulOut := true
 
-def mbcsSig_534 : MBCSSig where
-  idx := 534
+def mbcsSig_533 : MBCSSig where
+  idx := 533
   id := "ucm:windows-10003-2000"
   family := .mbcs
   mbCurMax := 2
@@ -1869,8 +2030,8 @@ def mbcsSig_534 : MBCSSig where
   hasNonUtf8Out := true
   hasNulOut := true
 
-def mbcsSig_535 : MBCSSig where
-  idx := 535
+def mbcsSig_534 : MBCSSig where
+  idx := 534
   id := "ucm:windows-10008-2000"
   family := .mbcs
   mbCurMax := 2
@@ -1892,8 +2053,8 @@ def mbcsSig_535 : MBCSSig where
   hasNonUtf8Out := true
   hasNulOut := true
 
-def mbcsSig_536 : MBCSSig where
-  idx := 536
+def mbcsSig_535 : MBCSSig where
+  idx := 535
   id := "ucm:windows-1258_db-2013"
   family := .mbcs
   mbCurMax := 2
@@ -1915,8 +2076,8 @@ def mbcsSig_536 : MBCSSig where
   hasNonUtf8Out := true
   hasNulOut := false
 
-def mbcsSig_537 : MBCSSig where
-  idx := 537
+def mbcsSig_536 : MBCSSig where
+  idx := 536
   id := "ucm:windows-1361-2000"
   family := .mbcs
   mbCurMax := 2
@@ -1938,8 +2099,8 @@ def mbcsSig_537 : MBCSSig where
   hasNonUtf8Out := true
   hasNulOut := true
 
-def mbcsSig_538 : MBCSSig where
-  idx := 538
+def mbcsSig_537 : MBCSSig where
+  idx := 537
   id := "ucm:windows-20000-2000"
   family := .mbcs
   mbCurMax := 2
@@ -1961,8 +2122,8 @@ def mbcsSig_538 : MBCSSig where
   hasNonUtf8Out := true
   hasNulOut := true
 
-def mbcsSig_539 : MBCSSig where
-  idx := 539
+def mbcsSig_538 : MBCSSig where
+  idx := 538
   id := "ucm:windows-20001-2000"
   family := .mbcs
   mbCurMax := 2
@@ -1984,8 +2145,8 @@ def mbcsSig_539 : MBCSSig where
   hasNonUtf8Out := true
   hasNulOut := true
 
-def mbcsSig_540 : MBCSSig where
-  idx := 540
+def mbcsSig_539 : MBCSSig where
+  idx := 539
   id := "ucm:windows-20002-2000"
   family := .mbcs
   mbCurMax := 2
@@ -2007,8 +2168,8 @@ def mbcsSig_540 : MBCSSig where
   hasNonUtf8Out := true
   hasNulOut := true
 
-def mbcsSig_541 : MBCSSig where
-  idx := 541
+def mbcsSig_540 : MBCSSig where
+  idx := 540
   id := "ucm:windows-20003-2000"
   family := .mbcs
   mbCurMax := 2
@@ -2030,8 +2191,8 @@ def mbcsSig_541 : MBCSSig where
   hasNonUtf8Out := true
   hasNulOut := true
 
-def mbcsSig_542 : MBCSSig where
-  idx := 542
+def mbcsSig_541 : MBCSSig where
+  idx := 541
   id := "ucm:windows-20004-2000"
   family := .mbcs
   mbCurMax := 2
@@ -2053,8 +2214,8 @@ def mbcsSig_542 : MBCSSig where
   hasNonUtf8Out := true
   hasNulOut := true
 
-def mbcsSig_543 : MBCSSig where
-  idx := 543
+def mbcsSig_542 : MBCSSig where
+  idx := 542
   id := "ucm:windows-20005-2000"
   family := .mbcs
   mbCurMax := 2
@@ -2076,8 +2237,8 @@ def mbcsSig_543 : MBCSSig where
   hasNonUtf8Out := true
   hasNulOut := true
 
-def mbcsSig_544 : MBCSSig where
-  idx := 544
+def mbcsSig_543 : MBCSSig where
+  idx := 543
   id := "ucm:windows-20261-2000"
   family := .mbcs
   mbCurMax := 2
@@ -2099,8 +2260,8 @@ def mbcsSig_544 : MBCSSig where
   hasNonUtf8Out := true
   hasNulOut := true
 
-def mbcsSig_545 : MBCSSig where
-  idx := 545
+def mbcsSig_544 : MBCSSig where
+  idx := 544
   id := "ucm:windows-20932-2000"
   family := .mbcs
   mbCurMax := 2
@@ -2122,8 +2283,8 @@ def mbcsSig_545 : MBCSSig where
   hasNonUtf8Out := true
   hasNulOut := true
 
-def mbcsSig_546 : MBCSSig where
-  idx := 546
+def mbcsSig_545 : MBCSSig where
+  idx := 545
   id := "ucm:windows-20949-2000"
   family := .mbcs
   mbCurMax := 2
@@ -2145,8 +2306,8 @@ def mbcsSig_546 : MBCSSig where
   hasNonUtf8Out := true
   hasNulOut := true
 
-def mbcsSig_547 : MBCSSig where
-  idx := 547
+def mbcsSig_546 : MBCSSig where
+  idx := 546
   id := "ucm:windows-51932-2006"
   family := .mbcs
   mbCurMax := 2
@@ -2168,8 +2329,8 @@ def mbcsSig_547 : MBCSSig where
   hasNonUtf8Out := true
   hasNulOut := true
 
-def mbcsSig_548 : MBCSSig where
-  idx := 548
+def mbcsSig_547 : MBCSSig where
+  idx := 547
   id := "ucm:windows-51949-2000"
   family := .mbcs
   mbCurMax := 2
@@ -2191,8 +2352,8 @@ def mbcsSig_548 : MBCSSig where
   hasNonUtf8Out := true
   hasNulOut := true
 
-def mbcsSig_549 : MBCSSig where
-  idx := 549
+def mbcsSig_548 : MBCSSig where
+  idx := 548
   id := "ucm:windows-932-2000"
   family := .mbcs
   mbCurMax := 2
@@ -2214,54 +2375,8 @@ def mbcsSig_549 : MBCSSig where
   hasNonUtf8Out := true
   hasNulOut := true
 
-def mbcsSig_550 : MBCSSig where
-  idx := 550
-  id := "ucm:windows-936-2000"
-  family := .mbcs
-  mbCurMax := 2
-  is7Bit := false
-  selfRT := true
-  ctrlZero := false
-  ctrlId := 16
-  definedCount := 24070
-  validOut := ⟨0xFFFFFFFFFFFFFFFF, 0xFFFFFFFFFFFFFFFF, 0xFFFFFFFFFFFFFFFF, 0xFFFFFFFFFFFFFFFF⟩
-  nonctrlUsed := ⟨0xFFFFFFFF00000000, 0x7FFFFFFFFFFFFFFF, 0xFFFFFFFFFFFFFFFF, 0xFFFFFFFFFFFFFFFF⟩
-  ctrlUsed := ⟨0x00000000FFFFFFFF, 0x8000000000000000, 0x0000000000000000, 0x0000000000000000⟩
-  standalone1Out := ⟨0xFFFFFFFFFFFFFFFF, 0xFFFFFFFFFFFFFFFF, 0x0000000000000001, 0x8000000000000000⟩
-  standalone1 := ⟨0xFFFFFFFFFFFFFFFF, 0xFFFFFFFFFFFFFFFF, 0x0000000000000001, 0x8000000000000000⟩
-  leadBytes := ⟨0x0000000000000000, 0x0000000000000000, 0xFFFFFFFFFFFFFFFE, 0x7FFFFFFFFFFFFFFF⟩
-  allWordsBytes := ⟨0xFFFFFFFFFFFFFFFF, 0xFFFFFFFFFFFFFFFF, 0xFFFFFFFFFFFFFFFF, 0xFFFFFFFFFFFFFFFF⟩
-  ctrl1Mask := ⟨0x00000000FFFFFFFF, 0x8000000000000000, 0x0000000000000000, 0x0000000000000000⟩
-  hasC280 := true
-  hasC281 := true
-  hasNonUtf8Out := true
-  hasNulOut := true
-
-def mbcsSig_551 : MBCSSig where
-  idx := 551
-  id := "ucm:windows-949-2000"
-  family := .mbcs
-  mbCurMax := 2
-  is7Bit := false
-  selfRT := true
-  ctrlZero := false
-  ctrlId := 18
-  definedCount := 17366
-  validOut := ⟨0xFFFFFFFFFFFFFFFF, 0xFFFFFFFFFFFFFFFF, 0xFFFFFFFFFFFFFFFF, 0xFFFFFFFFFFFFFFFF⟩
-  nonctrlUsed := ⟨0xFFFFFFFF00000000, 0x7FFFFFFFFFFFFFFF, 0xFFFFFFFFFFFFFFFE, 0xFFFFFFFFFFFFFFFF⟩
-  ctrlUsed := ⟨0x00000000FFFFFFFF, 0x8000000000000000, 0x0000000000000001, 0x0000000000000000⟩
-  standalone1Out := ⟨0xFFFFFFFFFFFFFFFF, 0xFFFFFFFFFFFFFFFF, 0x0000000000000001, 0x8000000000000000⟩
-  standalone1 := ⟨0xFFFFFFFFFFFFFFFF, 0xFFFFFFFFFFFFFFFF, 0x0000000000000001, 0x8000000000000000⟩
-  leadBytes := ⟨0x0000000000000000, 0x0000000000000000, 0xFFFFFFFFFFFFFFFE, 0x7FFFFFFFFFFFFFFF⟩
-  allWordsBytes := ⟨0xFFFFFFFFFFFFFFFF, 0xFFFFFFFFFFFFFFFF, 0xFFFFFFFFFFFFFFFF, 0xFFFFFFFFFFFFFFFF⟩
-  ctrl1Mask := ⟨0x00000000FFFFFFFF, 0x8000000000000000, 0x0000000000000001, 0x0000000000000000⟩
-  hasC280 := false
-  hasC281 := true
-  hasNonUtf8Out := true
-  hasNulOut := true
-
-def mbcsSig_552 : MBCSSig where
-  idx := 552
+def mbcsSig_549 : MBCSSig where
+  idx := 549
   id := "ucm:windows-950-2000"
   family := .mbcs
   mbCurMax := 2
@@ -2283,8 +2398,8 @@ def mbcsSig_552 : MBCSSig where
   hasNonUtf8Out := true
   hasNulOut := true
 
-def mbcsSig_553 : MBCSSig where
-  idx := 553
+def mbcsSig_550 : MBCSSig where
+  idx := 550
   id := "ucm:windows-950_hkscs-2001"
   family := .mbcs
   mbCurMax := 2
@@ -2306,8 +2421,8 @@ def mbcsSig_553 : MBCSSig where
   hasNonUtf8Out := true
   hasNulOut := true
 
-def mbcsSig_554 : MBCSSig where
-  idx := 554
+def mbcsSig_551 : MBCSSig where
+  idx := 551
   id := "ucm:solaris-zh_CN.euc-2.7"
   family := .mbcs
   mbCurMax := 2
@@ -2329,8 +2444,8 @@ def mbcsSig_554 : MBCSSig where
   hasNonUtf8Out := true
   hasNulOut := true
 
-def mbcsSig_555 : MBCSSig where
-  idx := 555
+def mbcsSig_552 : MBCSSig where
+  idx := 552
   id := "ucm:solaris-zh_CN.gbk-2.7"
   family := .mbcs
   mbCurMax := 2
@@ -2352,15 +2467,15 @@ def mbcsSig_555 : MBCSSig where
   hasNonUtf8Out := true
   hasNulOut := true
 
-def mbcsSig_556 : MBCSSig where
-  idx := 556
+def mbcsSig_553 : MBCSSig where
+  idx := 553
   id := "ucm:solaris-zh_CN_cp935-2.7"
   family := .mbcs
   mbCurMax := 2
   is7Bit := false
   selfRT := true
   ctrlZero := false
-  ctrlId := 35
+  ctrlId := 34
   definedCount := 9395
   validOut := ⟨0xCF7B1F1F0CB00751, 0xFFFFFFFFFFFFFFFF, 0xFFFFFFFFFFFFFFFF, 0xBFFFFFFFFFFFFFFF⟩
   nonctrlUsed := ⟨0x8000000000000001, 0xFFFFFFFFFFFFFFFF, 0xFFFFFFFFFFFFFFFF, 0x3FFFFFFFFFFFFFFF⟩
@@ -2375,15 +2490,15 @@ def mbcsSig_556 : MBCSSig where
   hasNonUtf8Out := true
   hasNulOut := true
 
-def mbcsSig_557 : MBCSSig where
-  idx := 557
+def mbcsSig_554 : MBCSSig where
+  idx := 554
   id := "ucm:solaris-zh_TW_cp937-2.7"
   family := .mbcs
   mbCurMax := 2
   is7Bit := false
   selfRT := true
   ctrlZero := false
-  ctrlId := 35
+  ctrlId := 34
   definedCount := 20080
   validOut := ⟨0x8000000000000001, 0xFFFFFFFFFFFFFFFF, 0xFFFFFFFFFFFFFFFF, 0x3FFFFFFFFFFFFFFF⟩
   nonctrlUsed := ⟨0x8000000000000001, 0xFFFFFFFFFFFFFFFF, 0xFFFFFFFFFFFFFFFF, 0x3FFFFFFFFFFFFFFF⟩
@@ -2398,8 +2513,8 @@ def mbcsSig_557 : MBCSSig where
   hasNonUtf8Out := true
   hasNulOut := true
 
-def mbcsSig_558 : MBCSSig where
-  idx := 558
+def mbcsSig_555 : MBCSSig where
+  idx := 555
   id := "ucm:solaris-zh_TW_euc-2.7"
   family := .mbcs
   mbCurMax := 4
@@ -2421,6 +2536,6 @@ def mbcsSig_558 : MBCSSig where
   hasNonUtf8Out := true
   hasNulOut := true
 
-def partSigs : List MBCSSig := [mbcsSig_454, mbcsSig_455, mbcsSig_456, mbcsSig_457, mbcsSig_458, mbcsSig_459, mbcsSig_460, mbcsSig_461, mbcsSig_462, mbcsSig_463, mbcsSig_464, mbcsSig_465, mbcsSig_466, mbcsSig_467, mbcsSig_468, mbcsSig_469, mbcsSig_470, mbcsSig_471, mbcsSig_472, mbcsSig_473, mbcsSig_474, mbcsSig_475, mbcsSig_476, mbcsSig_477, mbcsSig_478, mbcsSig_479, mbcsSig_480, mbcsSig_481, mbcsSig_482, mbcsSig_483, mbcsSig_484, mbcsSig_485, mbcsSig_486, mbcsSig_487, mbcsSig_488, mbcsSig_489, mbcsSig_490, mbcsSig_491, mbcsSig_492, mbcsSig_493, mbcsSig_494, mbcsSig_495, mbcsSig_496, mbcsSig_497, mbcsSig_498, mbcsSig_499, mbcsSig_500, mbcsSig_501, mbcsSig_502, mbcsSig_503, mbcsSig_504, mbcsSig_505, mbcsSig_506, mbcsSig_507, mbcsSig_508, mbcsSig_509, mbcsSig_510, mbcsSig_511, mbcsSig_512, mbcsSig_513, mbcsSig_514, mbcsSig_515, mbcsSig_516, mbcsSig_517, mbcsSig_518, mbcsSig_519, mbcsSig_520, mbcsSig_521, mbcsSig_522, mbcsSig_523, mbcsSig_524, mbcsSig_525, mbcsSig_526, mbcsSig_527, mbcsSig_528, mbcsSig_529, mbcsSig_530, mbcsSig_531, mbcsSig_532, mbcsSig_533, mbcsSig_534, mbcsSig_535, mbcsSig_536, mbcsSig_537, mbcsSig_538, mbcsSig_539, mbcsSig_540, mbcsSig_541, mbcsSig_542, mbcsSig_543, mbcsSig_544, mbcsSig_545, mbcsSig_546, mbcsSig_547, mbcsSig_548, mbcsSig_549, mbcsSig_550, mbcsSig_551, mbcsSig_552, mbcsSig_553, mbcsSig_554, mbcsSig_555, mbcsSig_556, mbcsSig_557, mbcsSig_558]
+def partSigs : List MBCSSig := [mbcsSig_446, mbcsSig_447, mbcsSig_448, mbcsSig_449, mbcsSig_450, mbcsSig_451, mbcsSig_452, mbcsSig_453, mbcsSig_454, mbcsSig_455, mbcsSig_456, mbcsSig_457, mbcsSig_458, mbcsSig_459, mbcsSig_460, mbcsSig_461, mbcsSig_462, mbcsSig_463, mbcsSig_464, mbcsSig_465, mbcsSig_466, mbcsSig_467, mbcsSig_468, mbcsSig_469, mbcsSig_470, mbcsSig_471, mbcsSig_472, mbcsSig_473, mbcsSig_474, mbcsSig_475, mbcsSig_476, mbcsSig_477, mbcsSig_478, mbcsSig_479, mbcsSig_480, mbcsSig_481, mbcsSig_482, mbcsSig_483, mbcsSig_484, mbcsSig_485, mbcsSig_486, mbcsSig_487, mbcsSig_488, mbcsSig_489, mbcsSig_490, mbcsSig_491, mbcsSig_492, mbcsSig_493, mbcsSig_494, mbcsSig_495, mbcsSig_496, mbcsSig_497, mbcsSig_498, mbcsSig_499, mbcsSig_500, mbcsSig_501, mbcsSig_502, mbcsSig_503, mbcsSig_504, mbcsSig_505, mbcsSig_506, mbcsSig_507, mbcsSig_508, mbcsSig_509, mbcsSig_510, mbcsSig_511, mbcsSig_512, mbcsSig_513, mbcsSig_514, mbcsSig_515, mbcsSig_516, mbcsSig_517, mbcsSig_518, mbcsSig_519, mbcsSig_520, mbcsSig_521, mbcsSig_522, mbcsSig_523, mbcsSig_524, mbcsSig_525, mbcsSig_526, mbcsSig_527, mbcsSig_528, mbcsSig_529, mbcsSig_530, mbcsSig_531, mbcsSig_532, mbcsSig_533, mbcsSig_534, mbcsSig_535, mbcsSig_536, mbcsSig_537, mbcsSig_538, mbcsSig_539, mbcsSig_540, mbcsSig_541, mbcsSig_542, mbcsSig_543, mbcsSig_544, mbcsSig_545, mbcsSig_546, mbcsSig_547, mbcsSig_548, mbcsSig_549, mbcsSig_550, mbcsSig_551, mbcsSig_552, mbcsSig_553, mbcsSig_554, mbcsSig_555]
 
 end MojibakeComplete.MBCSDefs3

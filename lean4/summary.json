@@ -1,0 +1,84 @@
+{
+  "total_canonical": 1205,
+  "sbcs_count": 853,
+  "algo_count": 20,
+  "mbcs_count": 332,
+  "mbcs_small_tables_full": 33,
+  "mbcs_small_total_words": 12992,
+  "mbcs_small_pass_pairs": 59,
+  "mbcs_bad_byte_tables": 0,
+  "sbcs_self": {
+    "broken": 62,
+    "safe": 791
+  },
+  "sbcs_off_diag": [
+    375366,
+    181313,
+    85315,
+    84762
+  ],
+  "algo_to_algo_diag": [
+    1,
+    0,
+    0,
+    19
+  ],
+  "algo_to_algo_off": [
+    354,
+    20,
+    6,
+    0
+  ],
+  "algo_to_sbcs": [
+    6008,
+    9061,
+    1211,
+    780
+  ],
+  "sbcs_to_algo": [
+    16794,
+    5,
+    232,
+    29
+  ],
+  "mbcs_to_sbcs": [
+    147291,
+    72075,
+    49393,
+    14437
+  ],
+  "sbcs_to_mbcs": [
+    264687,
+    701,
+    10861,
+    6947
+  ],
+  "mbcs_to_algo": [
+    6583,
+    16,
+    41,
+    0
+  ],
+  "algo_to_mbcs": [
+    4274,
+    1820,
+    306,
+    240
+  ],
+  "mbcs_to_mbcs_byte_refute": {
+    "self0": 125,
+    "self3": 207,
+    "refuted0": 88487,
+    "remaining_word_level": 21405,
+    "nonrefuted_word_fail": 15904,
+    "m2m_pass": [
+      0,
+      1061,
+      3611,
+      829
+    ],
+    "m2m_fail": 104391
+  },
+  "utf8_multibyte_witnesses": 131,
+  "key_mbcs_witnesses": 27
+}

@@ -1,4 +1,4 @@
-/- MBCSSig definitions part 1. -/
+/- MBCSSig definitions part 1 (111 encodings). -/
 import MojibakeProofs.MBCSModel
 
 open Mojibake.FastSBCS
@@ -1142,7 +1142,7 @@ def mbcsSig_273 : MBCSSig where
   selfRT := true
   ctrlZero := false
   ctrlId := 18
-  definedCount := 18580
+  definedCount := 16867
   validOut := ⟨0xFFFFFFFFFFFFFFFF, 0xFFFFFFFFFFFFFFFF, 0xFFFFFFFFFFFFFF81, 0x7FFFFFFFFFFFFFFF⟩
   nonctrlUsed := ⟨0xFFFFFFFF00000000, 0x7FFFFFFFFFFFFFFF, 0xFFFFFFFFFFFFFF80, 0x7FFFFFFFFFFFFFFF⟩
   ctrlUsed := ⟨0x00000000FFFFFFFF, 0x8000000000000000, 0x0000000000000001, 0x0000000000000000⟩
@@ -2131,7 +2131,7 @@ def mbcsSig_316 : MBCSSig where
   selfRT := true
   ctrlZero := false
   ctrlId := 16
-  definedCount := 11399
+  definedCount := 11096
   validOut := ⟨0xFFFFFFFFFFFFFFFF, 0xFFFFFFFFFFFFFFFF, 0xFFFFFFFE0000C000, 0x7FFFFFFFFFFFFFFF⟩
   nonctrlUsed := ⟨0xFFFFFFFF00000000, 0x7FFFFFFFFFFFFFFF, 0xFFFFFFFE0000C000, 0x7FFFFFFFFFFFFFFF⟩
   ctrlUsed := ⟨0x00000000FFFFFFFF, 0x8000000000000000, 0x0000000000000000, 0x0000000000000000⟩
@@ -2223,7 +2223,7 @@ def mbcsSig_320 : MBCSSig where
   selfRT := false
   ctrlZero := false
   ctrlId := 16
-  definedCount := 55570
+  definedCount := 24857
   validOut := ⟨0xFFFFFFFFFFFFFFFF, 0xFFFFFFFFFFFFFFFF, 0xFFFFFFFE00004000, 0x7FFFFFFFFFFFFFFF⟩
   nonctrlUsed := ⟨0xFFFFFFFF00000000, 0x7FFFFFFFFFFFFFFF, 0xFFFFFFFE00004000, 0x7FFFFFFFFFFFFFFF⟩
   ctrlUsed := ⟨0x00000000FFFFFFFF, 0x8000000000000000, 0x0000000000000000, 0x0000000000000000⟩
@@ -2338,7 +2338,7 @@ def mbcsSig_325 : MBCSSig where
   selfRT := true
   ctrlZero := false
   ctrlId := 16
-  definedCount := 245017
+  definedCount := 63464
   validOut := ⟨0xFFFFFFFFFFFFFFFF, 0xFFFFFFFFFFFFFFFF, 0xFFFFFFFFFFFFFFFF, 0x7FFFFFFFFFFFFFFF⟩
   nonctrlUsed := ⟨0xFFFFFFFF00000000, 0x7FFFFFFFFFFFFFFF, 0xFFFFFFFFFFFFFFFF, 0x7FFFFFFFFFFFFFFF⟩
   ctrlUsed := ⟨0x03FF0000FFFFFFFF, 0x8000000000000000, 0x000000000000001E, 0x0000000000000000⟩
@@ -2538,29 +2538,6 @@ def mbcsSig_333 : MBCSSig where
 
 def mbcsSig_334 : MBCSSig where
   idx := 334
-  id := "glibc:ISO_10646"
-  family := .mbcs
-  mbCurMax := 2
-  is7Bit := false
-  selfRT := true
-  ctrlZero := true
-  ctrlId := 0
-  definedCount := 9
-  validOut := ⟨0x0001000243000002, 0x0000400000000020, 0x0000804000200000, 0x0000104100000000⟩
-  nonctrlUsed := ⟨0x0000000000000000, 0x0000000000000000, 0x0000000000000000, 0x0000000000000000⟩
-  ctrlUsed := ⟨0x0001000243000002, 0x0000400000000020, 0x0000804000200000, 0x0000104100000000⟩
-  standalone1Out := ⟨0x0000000000000000, 0x0000000000000000, 0x0000000000000000, 0x0000000000000000⟩
-  standalone1 := ⟨0x0000000000000000, 0x0000000000000000, 0x0000000000000000, 0x0000000000000000⟩
-  leadBytes := ⟨0x0001000240000002, 0x0000000000000000, 0x0000000000000000, 0x0000000100000000⟩
-  allWordsBytes := ⟨0x0001000243000002, 0x0000400000000020, 0x0000804000200000, 0x0000104100000000⟩
-  ctrl1Mask := ⟨0x0000000000000000, 0x0000000000000000, 0x0000000000000000, 0x0000000000000000⟩
-  hasC280 := false
-  hasC281 := false
-  hasNonUtf8Out := true
-  hasNulOut := false
-
-def mbcsSig_335 : MBCSSig where
-  idx := 335
   id := "glibc:ISO_6937"
   family := .mbcs
   mbCurMax := 2
@@ -2582,75 +2559,6 @@ def mbcsSig_335 : MBCSSig where
   hasNonUtf8Out := true
   hasNulOut := true
 
-def mbcsSig_336 : MBCSSig where
-  idx := 336
-  id := "glibc:ISO_6937-2-ADD"
-  family := .mbcs
-  mbCurMax := 2
-  is7Bit := false
-  selfRT := true
-  ctrlZero := false
-  ctrlId := 17
-  definedCount := 412
-  validOut := ⟨0xFFFFFFFFFFFFFFFF, 0xFFFFFFFFFFFFFFFF, 0xFFFFFEBFFFFFFFFF, 0xFFFFFFDFF0FFFDFE⟩
-  nonctrlUsed := ⟨0xFFFFFFFF00000000, 0x7FFFFFFFFFFFFFFF, 0xFFFFFEBF00000000, 0xFFFFFFDFF0FFFDFE⟩
-  ctrlUsed := ⟨0x00000000FFFFFFFF, 0x8000000000000000, 0x00000000FFFFFFFF, 0x0000000000000000⟩
-  standalone1Out := ⟨0xFFFFFFFFFFFFFFFF, 0xFFFFFFFFFFFFFFFF, 0xFFFFFEBFFFFFFFFF, 0xFFFFFFDFF0FFFDFE⟩
-  standalone1 := ⟨0xFFFFFFFFFFFFFFFF, 0xFFFFFFFFFFFFFFFF, 0xFFFFFEBFFFFFFFFF, 0xFFFFFFDFF0FF1000⟩
-  leadBytes := ⟨0x0000000000000000, 0x0000000000000000, 0x0000000000000000, 0x000000000000EDFE⟩
-  allWordsBytes := ⟨0xFFFFFFFFFFFFFFFF, 0xFFFFFFFFFFFFFFFF, 0xFFFFFEBFFFFFFFFF, 0xFFFFFFDFF0FFFDFE⟩
-  ctrl1Mask := ⟨0x00000000FFFFFFFF, 0x8000000000000000, 0x00000000FFFFFFFF, 0x0000000000000000⟩
-  hasC280 := false
-  hasC281 := false
-  hasNonUtf8Out := true
-  hasNulOut := true
-
-def mbcsSig_337 : MBCSSig where
-  idx := 337
-  id := "unicode:VENDORS/APPLE/JAPANESE"
-  family := .mbcs
-  mbCurMax := 2
-  is7Bit := false
-  selfRT := true
-  ctrlZero := true
-  ctrlId := 0
-  definedCount := 7355
-  validOut := ⟨0xFFFFFFFF00000000, 0x7FFFFFFFFFFFFFFF, 0xFFFFFFFFFFFFFFFF, 0xFFFFFFFFFFFFFFFF⟩
-  nonctrlUsed := ⟨0xFFFFFFFF00000000, 0x7FFFFFFFFFFFFFFF, 0xFFFFFFFFFFFFFFFF, 0xFFFFFFFFFFFFFFFF⟩
-  ctrlUsed := ⟨0x0000000000000000, 0x0000000000000000, 0x0000000000000000, 0x0000000000000000⟩
-  standalone1Out := ⟨0xFFFFFFFF00000000, 0x7FFFFFFFFFFFFFFF, 0xFFFFFFFF00000001, 0xE0000000FFFFFFFF⟩
-  standalone1 := ⟨0xFFFFFFFF00000000, 0x7FFFFFFFFFFFFFFF, 0xFFFFFFFF00000001, 0xE0000000FFFFFFFF⟩
-  leadBytes := ⟨0x0000000000000000, 0x0000000000000000, 0x00000000FFFFFFFE, 0x00003FFF00000000⟩
-  allWordsBytes := ⟨0xFFFFFFFF00000000, 0x7FFFFFFFFFFFFFFF, 0xFFFFFFFFFFFFFFFF, 0xFFFFFFFFFFFFFFFF⟩
-  ctrl1Mask := ⟨0x0000000000000000, 0x0000000000000000, 0x0000000000000000, 0x0000000000000000⟩
-  hasC280 := false
-  hasC281 := false
-  hasNonUtf8Out := true
-  hasNulOut := false
-
-def mbcsSig_338 : MBCSSig where
-  idx := 338
-  id := "unicode:OBSOLETE/EASTASIA/JIS/JIS0208"
-  family := .mbcs
-  mbCurMax := 2
-  is7Bit := false
-  selfRT := true
-  ctrlZero := true
-  ctrlId := 0
-  definedCount := 6879
-  validOut := ⟨0x0000000000000000, 0x7FFFFFFFFFFFFFFF, 0xFFFFFFFFFFFFFFFF, 0x1FFFFFFFFFFFFFFF⟩
-  nonctrlUsed := ⟨0x0000000000000000, 0x7FFFFFFFFFFFFFFF, 0xFFFFFFFFFFFFFFFF, 0x1FFFFFFFFFFFFFFF⟩
-  ctrlUsed := ⟨0x0000000000000000, 0x0000000000000000, 0x0000000000000000, 0x0000000000000000⟩
-  standalone1Out := ⟨0x0000000000000000, 0x0000000000000000, 0x0000000000000000, 0x0000000000000000⟩
-  standalone1 := ⟨0x0000000000000000, 0x0000000000000000, 0x0000000000000000, 0x0000000000000000⟩
-  leadBytes := ⟨0x0000000000000000, 0x0000000000000000, 0x00000000FFFFFF1E, 0x000007FF00000000⟩
-  allWordsBytes := ⟨0x0000000000000000, 0x7FFFFFFFFFFFFFFF, 0xFFFFFFFFFFFFFFFF, 0x1FFFFFFFFFFFFFFF⟩
-  ctrl1Mask := ⟨0x0000000000000000, 0x0000000000000000, 0x0000000000000000, 0x0000000000000000⟩
-  hasC280 := false
-  hasC281 := false
-  hasNonUtf8Out := true
-  hasNulOut := false
-
-def partSigs : List MBCSSig := [mbcsSig_0, mbcsSig_1, mbcsSig_2, mbcsSig_3, mbcsSig_4, mbcsSig_5, mbcsSig_6, mbcsSig_231, mbcsSig_232, mbcsSig_233, mbcsSig_234, mbcsSig_235, mbcsSig_236, mbcsSig_237, mbcsSig_238, mbcsSig_239, mbcsSig_240, mbcsSig_241, mbcsSig_242, mbcsSig_243, mbcsSig_244, mbcsSig_245, mbcsSig_246, mbcsSig_247, mbcsSig_248, mbcsSig_249, mbcsSig_250, mbcsSig_251, mbcsSig_252, mbcsSig_253, mbcsSig_254, mbcsSig_255, mbcsSig_256, mbcsSig_257, mbcsSig_258, mbcsSig_259, mbcsSig_260, mbcsSig_261, mbcsSig_262, mbcsSig_263, mbcsSig_264, mbcsSig_265, mbcsSig_266, mbcsSig_267, mbcsSig_268, mbcsSig_269, mbcsSig_270, mbcsSig_271, mbcsSig_272, mbcsSig_273, mbcsSig_274, mbcsSig_275, mbcsSig_276, mbcsSig_277, mbcsSig_278, mbcsSig_279, mbcsSig_280, mbcsSig_281, mbcsSig_282, mbcsSig_283, mbcsSig_284, mbcsSig_285, mbcsSig_286, mbcsSig_287, mbcsSig_288, mbcsSig_289, mbcsSig_290, mbcsSig_291, mbcsSig_292, mbcsSig_293, mbcsSig_294, mbcsSig_295, mbcsSig_296, mbcsSig_297, mbcsSig_298, mbcsSig_299, mbcsSig_300, mbcsSig_301, mbcsSig_302, mbcsSig_303, mbcsSig_304, mbcsSig_305, mbcsSig_306, mbcsSig_307, mbcsSig_308, mbcsSig_309, mbcsSig_310, mbcsSig_311, mbcsSig_312, mbcsSig_313, mbcsSig_314, mbcsSig_315, mbcsSig_316, mbcsSig_317, mbcsSig_318, mbcsSig_319, mbcsSig_320, mbcsSig_321, mbcsSig_322, mbcsSig_323, mbcsSig_324, mbcsSig_325, mbcsSig_326, mbcsSig_327, mbcsSig_328, mbcsSig_329, mbcsSig_330, mbcsSig_331, mbcsSig_332, mbcsSig_333, mbcsSig_334, mbcsSig_335, mbcsSig_336, mbcsSig_337, mbcsSig_338]
+def partSigs : List MBCSSig := [mbcsSig_0, mbcsSig_1, mbcsSig_2, mbcsSig_3, mbcsSig_4, mbcsSig_5, mbcsSig_6, mbcsSig_231, mbcsSig_232, mbcsSig_233, mbcsSig_234, mbcsSig_235, mbcsSig_236, mbcsSig_237, mbcsSig_238, mbcsSig_239, mbcsSig_240, mbcsSig_241, mbcsSig_242, mbcsSig_243, mbcsSig_244, mbcsSig_245, mbcsSig_246, mbcsSig_247, mbcsSig_248, mbcsSig_249, mbcsSig_250, mbcsSig_251, mbcsSig_252, mbcsSig_253, mbcsSig_254, mbcsSig_255, mbcsSig_256, mbcsSig_257, mbcsSig_258, mbcsSig_259, mbcsSig_260, mbcsSig_261, mbcsSig_262, mbcsSig_263, mbcsSig_264, mbcsSig_265, mbcsSig_266, mbcsSig_267, mbcsSig_268, mbcsSig_269, mbcsSig_270, mbcsSig_271, mbcsSig_272, mbcsSig_273, mbcsSig_274, mbcsSig_275, mbcsSig_276, mbcsSig_277, mbcsSig_278, mbcsSig_279, mbcsSig_280, mbcsSig_281, mbcsSig_282, mbcsSig_283, mbcsSig_284, mbcsSig_285, mbcsSig_286, mbcsSig_287, mbcsSig_288, mbcsSig_289, mbcsSig_290, mbcsSig_291, mbcsSig_292, mbcsSig_293, mbcsSig_294, mbcsSig_295, mbcsSig_296, mbcsSig_297, mbcsSig_298, mbcsSig_299, mbcsSig_300, mbcsSig_301, mbcsSig_302, mbcsSig_303, mbcsSig_304, mbcsSig_305, mbcsSig_306, mbcsSig_307, mbcsSig_308, mbcsSig_309, mbcsSig_310, mbcsSig_311, mbcsSig_312, mbcsSig_313, mbcsSig_314, mbcsSig_315, mbcsSig_316, mbcsSig_317, mbcsSig_318, mbcsSig_319, mbcsSig_320, mbcsSig_321, mbcsSig_322, mbcsSig_323, mbcsSig_324, mbcsSig_325, mbcsSig_326, mbcsSig_327, mbcsSig_328, mbcsSig_329, mbcsSig_330, mbcsSig_331, mbcsSig_332, mbcsSig_333, mbcsSig_334]
 
 end MojibakeComplete.MBCSDefs1

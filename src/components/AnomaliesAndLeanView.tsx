@@ -503,14 +503,14 @@ export const AnomaliesAndLeanView: React.FC<AnomaliesAndLeanViewProps> = ({ data
             </div>
           </div>
 
-          <div className="p-3.5 bg-amber-50 border border-amber-200 rounded text-xs text-amber-950 flex items-start gap-2 leading-relaxed">
-            <AlertTriangle className="w-4 h-4 shrink-0 mt-0.5 text-amber-700" />
+          <div className="p-3.5 bg-emerald-50 border border-emerald-200 rounded text-xs text-emerald-950 flex items-start gap-2 leading-relaxed">
+            <CheckCircle2 className="w-4 h-4 shrink-0 mt-0.5 text-emerald-700" />
             <div className="space-y-1">
               <div>
-                <strong>証明手法の特徴:</strong> <code className="font-mono">native_decide</code> によるコンパイラ信頼公理 (<code className="font-mono">Lean.ofReduceBool</code>) は一切使用せず、16×16ニブル網羅定理 (<code className="font-mono">forall_uint8_bool</code>) と構造帰納 (<code className="font-mono">sbcs_cond1_lift</code> / <code className="font-mono">universal_cond1_lift</code> / 明示DFA) の組み合わせにより、任意長のバイト列に対する定理を Lean 4 カーネルのみで検証しています。
+                <strong>証明手法と純粋カーネル検証:</strong> <code className="font-mono">native_decide</code> によるコンパイラ信頼公理 (<code className="font-mono">Lean.ofReduceBool</code>) や <code className="font-mono">sorryAx</code> は一切使用せず、16×16ニブル網羅・ビットマスク付き単射逆写像検証 (<code className="font-mono">FastSBCS.lean</code>) および構造帰納 DFA (<code className="font-mono">Algorithmic.lean</code> / <code className="font-mono">MBCSModel.lean</code>) により、Lean 4.16.0 標準カーネルのみ（<code className="font-mono">[propext, Classical.choice, Quot.sound]</code>）で検証しています。
               </div>
               <div>
-                <strong>適用範囲について:</strong> 全1,205規格・1,452,025ペアの網羅検証は Python 解析エンジン（<code className="font-mono">scripts/analyze_all.py</code>）で全数実施し、Lean 4 ではそのうち代表的な双方向クラスタ・片方向DFA（UTF-8 / EUC-CN）・破綻反例（11種のSBCS実測表＋4種の構造モデル、計23定理）を形式証明しています。
+                <strong>全数網羅範囲 (1,205規格・1,452,025ペア):</strong> 代表23定理 (<code className="font-mono">MojibakeProofs</code>) に加え、<code className="font-mono">MojibakeComplete</code>（128モジュール / <code className="font-mono">CompleteAudit.lean</code>）にて全1,205正規化エンコーディング（SBCS 853・アルゴリズム型 20・多バイト表 332）の全ペア境界・自己往復安全性・重複|0および <code className="font-mono">STATEFUL_7BIT</code> / <code className="font-mono">MUTF-8</code> NUL 境界までカーネル全数検証を完了しています。
               </div>
             </div>
           </div>

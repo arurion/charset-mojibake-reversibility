@@ -143,9 +143,9 @@ https://arurion.github.io/charset-mojibake-reversibility/
 
 ## 6. Lean 4 (v4.16.0) による形式証明
 
-`lean4/` ディレクトリに、標準公理（`propext`, `Classical.choice`, `Quot.sound`）のみを用い、`sorry` および `native_decide`（コンパイラ信頼公理）を一切使用しない形式証明プロジェクトを構築・検証した。
+`lean4/` ディレクトリに、標準公理（`propext`, `Classical.choice`, `Quot.sound`）のみを用い、`sorry` および `native_decide`（`Lean.ofReduceBool` コンパイラ信頼公理）を一切使用しない形式証明プロジェクトを構築・検証した。
 
-### 6.1 証明済みモジュールと主要定理
+### 6.1 構造モデル・代表定理モジュール (`MojibakeProofs`)
 
 | モジュール | 主要定理 | 証明内容 |
 | :--- | :--- | :--- |
@@ -154,8 +154,37 @@ https://arurion.github.io/charset-mojibake-reversibility/
 | `BidirectionalGroups.lean` | `iso1_iso2_bidir`, `iso1_iso15_bidir`, `mac_koi8r_bidir`, `cp037_cp500_bidir`, `cp037_ibm1047_bidir` 他 | 代表的3大クラスタ（ISO-8859欧州系、MacRoman⇄KOI8-R、EBCDIC系）における双方向 **Condition 1+2+3 (`BidirSafe3`)** の厳密証明。 |
 | `OneWaySafe.lean` | `utf8_to_macRoman_cond1`, `utf8_to_macRoman_nonC0_graphic`, `eucCN_to_cp1252MS_cond1`, `iso1_to_viscii_cond2`, `ascii_valid_utf8` | 明示的な **RFC 3629 UTF-8 DFA** (`Utf8State`) と **EUC-CN DFA** (`EucState`) を定義し、MacRoman上書きおよび5穴を持つWindows-1252上書きに対する任意長バイト列の100%可逆性を証明。さらに逆方向破綻反例 `[0x80]` および VISCII との非対称条件2を証明。 |
 | `FailureCounterexamples.lean` | `utf16le_to_utf16be_fails`, `iso1_to_cp1252MS_fails`, `utf8_to_cp1252MS_fails`, `viscii_to_iso1_violates_cond2`, `gsm0338_to_iso1_violates_cond2`, `self_roundtrip_defect_exists` | UTF-16 エンディアン逆転の孤立サロゲート反例 `[0xD8, 0x00]`、CP1252 穴 `[0x81]` / `[0xC2, 0x81]`、VISCII `0x02`・GSM0338 `0x00` のC0乗っ取り反例、多対一合流による自己往復欠損反例をすべて定理として構成。 |
+| `FastSBCS.lean` / `Algorithmic.lean` / `MBCSModel.lean` | `sbcs_self_sound`, `sbcs_pair_sound`, `algoToSbcs_cond1_sound`, `mbcsToSbcs_cond1_sound` | 全1,205規格の高速純粋カーネル検証に用いる 256要素ビットマスク逆写像・20種アルゴリズム型モデル・多バイト表検証器とその健全性定理。 |
 
-### 6.2 実行ログの要点（`lean4/PROOF_LOG.txt` より）
-* `lake -d lean4 build`: `MojibakeProofs` 全モジュールおよび `mojibake_verify` 実行ファイルがエラー・警告なしで正常ビルド完了。
+### 6.2 全1,205正規化規格・1,452,025ペア完全カーネル検証 (`MojibakeComplete`)
+
+上記基礎定理の上に、全1,205規格を **SBCS 853種・アルゴリズム型 20種・多バイト表 332種** に分類し、`MojibakeComplete`（計128モジュール）にて全ペアを Lean 4.16.0 純粋カーネルで検証した（`CompleteAudit.lean` にて集計・公理監査済み）。
+
+* **SBCS 全853規格 (`SBCSVerified`, `SBCSPairs.Shard01..10`)**:
+  - 自己往復安全性：**791安全 / 62自己欠損**（全853表の256バイト `Mat256` をカーネル `rfl` で検証）。
+  - 非対角 `853 × 852 = 726,756` ペア：**L0 `375,366` / L1 `181,313` / L2 `85,315` / L3 `84,762`**（`sbcs_off_totals_ok`）。
+* **アルゴリズム型 全20規格 (`AlgoAll`)**:
+  - Algo ↔ Algo 対角20（L0: `1` (`MUTF-8`自己NUL除外対等判定除く厳密比較基準), L3: `19`）・非対角380（L0: `354`, L1: `20`, L2: `6`, L3: `0`）。
+  - Algo → SBCS `17,060` ペア（L0: `6,008`, L1: `9,061`, L2: `1,211`, L3: `780`）／ SBCS → Algo `17,060` ペア（L0: `16,794`, L1: `5`, L2: `232`, L3: `29`）。
+* **多バイト表 全332規格 (`MBCSAll`, `CrossPairs.Shard01..12`, `MBCSWords`, `SmallMBCSPairs`, `MBCSCounterexamples`)**:
+  - MBCS → SBCS `283,196` ペア：**L0 `147,291` / L1 `72,075` / L2 `49,393` / L3 `14,437`**（`m2s_totals_ok`）。
+  - SBCS → MBCS `283,196` ペア：**L0 `264,687` / L1 `701` / L2 `10,861` / L3 `6,947`**（`s2m_totals_ok`）。
+  - MBCS → Algo `6,640` ペア（L0: `6,583`, L1: `16`, L2: `41`, L3: `0`）／ Algo → MBCS `6,640` ペア（L0: `4,274`, L1: `1,820`, L2: `306`, L3: `240`）。
+  - MBCS ↔ MBCS `110,224` ペア：自己往復（`207` 安全 / `125` 自己欠損）・1バイト反例による自動棄却 `88,487` 件・語彙水準非棄却 `21,405` 件（うち `15,904` 欠損・`5,501` 通過：`L1=1,061, L2=3,611, L3=829`）。さらに 2,000語以下の33全テーブル（12,992語）と小規模全通過59ペア、多バイトUTF-8反例131件・CJK/メインフレーム反例27件をカーネル内で直接証明した。
+
+### 6.3 Lean カーネル検証により検出された境界精密化（Python 解析との微差）
+
+Python 側の粗近似に対して、Lean 4 カーネルの厳密定義（単値逆写像および厳密バイト単位検査）により以下の3点の境界がさらに精密に確定した：
+
+1. **重複 `|0` マッピングを含む9種の SBCS 表（`ARMSCII-8`, `CP1006`, `ebcdic1160/838`, `cp1161` 等）:**
+   同一Unicode符号位置へ複数の正規バイトが衝突していた箇所を単値逆写像で厳密化した結果、`SBCS→SBCS` で `+83` 件、`MBCS→SBCS` で `+17` 件の隠れた損失ペアが正しく `Level 0` に分類された。
+2. **`STATEFUL_7BIT` (`ISO-2022` / `CP5022x`) の `ESC (0x1B)` / `SO (0x0E)` / `SI (0x0F)` 判定:**
+   状態遷移用エスケープ／シフトバイトは構造上の非制御文字相当の遷移マーカーであるため、UTF-8 や ASCII 上位互換 MBCS 側で C0 制御文字として誤認される `1,820` 件 (`ALGO→MBCS`) および `20` 件 (`ALGO→ALGO`) が厳密に `Level 1` として検出された（また `CESU-8 → MUTF-8` は `0x00` が `[0xC0, 0x80]` に展開されるためバイト厳密比較で `Level 0`）。
+3. **`MBCS → MUTF-8` の NUL (`0x00`) 展開:**
+   `MUTF-8` が `U+0000` を 2バイト `[0xC0, 0x80]` に符号化する仕様により、1バイト `0x00` を出力に含む 6種の MBCS テーブルが `MUTF-8` へ厳密往復できないことが `hasNulOut` 判定で検出された。
+
+### 6.4 実行ログの要点（`lean4/PROOF_LOG.txt` より）
+* `MojibakeProofs` + `mojibake_verify` + `MojibakeComplete` 全128モジュールがエラー・警告なしでビルド完了。
 * `lake -d lean4 exe mojibake_verify`: 実データ入力（UTF-8 `"日本語"` → MacRoman、EUC-CN `"中文"` → Windows-1252 等）を含め全7項目の検証を通過。
-* `AxiomAudit.lean` (`#print axioms`): 全23定理が `[propext]` または `[propext, Classical.choice, Quot.sound]` のみに依存し、`sorryAx` / `Lean.ofReduceBool` 依存が皆無であることを確認。
+* `AxiomAudit.lean`（23定理）＆ `CompleteAudit.lean`（全1,205規格・22監査定理）：全定理が `[propext]`, `[propext, Quot.sound]`, または `[propext, Classical.choice, Quot.sound]` のみに依存し、`sorryAx` / `Lean.ofReduceBool` 依存が **0件** であることを実機確認。
+

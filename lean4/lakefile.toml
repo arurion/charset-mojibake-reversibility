@@ -1,9 +1,12 @@
 name = "mojibake_proofs"
 version = "0.1.0"
-defaultTargets = ["MojibakeProofs", "mojibake_verify"]
+defaultTargets = ["MojibakeProofs", "MojibakeComplete", "mojibake_verify"]
 
 [[lean_lib]]
 name = "MojibakeProofs"
+
+[[lean_lib]]
+name = "MojibakeComplete"
 
 [[lean_exe]]
 name = "mojibake_verify"

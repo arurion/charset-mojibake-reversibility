@@ -1,7 +1,7 @@
 /-
   MojibakeProofs.FastSBCS
   Fast, pure-kernel (no sorry, no native_decide) SBCS representation and pairwise verifier
-  for all 846 canonical single-byte encodings using 256-bit Mask256 bitvectors,
+  for all 853 canonical single-byte encodings using 256-bit Mask256 bitvectors,
   sorted inverse tables (O(256) verification), and shared control-map equivalence.
 -/
 import MojibakeProofs.Model
