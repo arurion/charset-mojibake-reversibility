@@ -1,4 +1,4 @@
-/- MBCSSig definitions part 1 (111 encodings). -/
+/- MBCSSig definitions part 1 (113 encodings). -/
 import MojibakeProofs.MBCSModel
 
 open Mojibake.FastSBCS
@@ -28,6 +28,14 @@ def mbcsSig_0 : MBCSSig where
   hasC281 := false
   hasNonUtf8Out := true
   hasNulOut := false
+  hasNonCesu8Out := true
+  hasNonMutf8Out := true
+  hasMultibyteC1 := false
+  hasNonUtf16LeOut := true
+  hasNonUtf16BeOut := true
+  hasNonUtf32LeOut := true
+  hasNonUtf32BeOut := true
+  primaryStandalone1 := ⟨0x0000000000000000, 0x0000000000000000, 0x0000000000000000, 0x0000000000000000⟩
 
 def mbcsSig_1 : MBCSSig where
   idx := 1
@@ -51,6 +59,14 @@ def mbcsSig_1 : MBCSSig where
   hasC281 := false
   hasNonUtf8Out := true
   hasNulOut := false
+  hasNonCesu8Out := true
+  hasNonMutf8Out := true
+  hasMultibyteC1 := false
+  hasNonUtf16LeOut := true
+  hasNonUtf16BeOut := true
+  hasNonUtf32LeOut := true
+  hasNonUtf32BeOut := true
+  primaryStandalone1 := ⟨0x0000000000000000, 0x0000000000000000, 0x0000000000000000, 0x0000000000000000⟩
 
 def mbcsSig_2 : MBCSSig where
   idx := 2
@@ -74,6 +90,14 @@ def mbcsSig_2 : MBCSSig where
   hasC281 := false
   hasNonUtf8Out := true
   hasNulOut := false
+  hasNonCesu8Out := true
+  hasNonMutf8Out := true
+  hasMultibyteC1 := false
+  hasNonUtf16LeOut := true
+  hasNonUtf16BeOut := true
+  hasNonUtf32LeOut := true
+  hasNonUtf32BeOut := true
+  primaryStandalone1 := ⟨0x0000000000000000, 0x0000000000000000, 0x0000000000000000, 0x0000000000000000⟩
 
 def mbcsSig_3 : MBCSSig where
   idx := 3
@@ -97,6 +121,14 @@ def mbcsSig_3 : MBCSSig where
   hasC281 := true
   hasNonUtf8Out := true
   hasNulOut := false
+  hasNonCesu8Out := true
+  hasNonMutf8Out := true
+  hasMultibyteC1 := false
+  hasNonUtf16LeOut := true
+  hasNonUtf16BeOut := true
+  hasNonUtf32LeOut := true
+  hasNonUtf32BeOut := true
+  primaryStandalone1 := ⟨0x0000000000000000, 0x0000000000000000, 0x0000000000000000, 0x0000000000000000⟩
 
 def mbcsSig_4 : MBCSSig where
   idx := 4
@@ -120,6 +152,14 @@ def mbcsSig_4 : MBCSSig where
   hasC281 := false
   hasNonUtf8Out := true
   hasNulOut := false
+  hasNonCesu8Out := true
+  hasNonMutf8Out := true
+  hasMultibyteC1 := false
+  hasNonUtf16LeOut := true
+  hasNonUtf16BeOut := false
+  hasNonUtf32LeOut := true
+  hasNonUtf32BeOut := true
+  primaryStandalone1 := ⟨0x0000000000000000, 0x0000000000000000, 0x0000000000000000, 0x0000000000000000⟩
 
 def mbcsSig_5 : MBCSSig where
   idx := 5
@@ -143,6 +183,14 @@ def mbcsSig_5 : MBCSSig where
   hasC281 := false
   hasNonUtf8Out := true
   hasNulOut := true
+  hasNonCesu8Out := true
+  hasNonMutf8Out := true
+  hasMultibyteC1 := false
+  hasNonUtf16LeOut := true
+  hasNonUtf16BeOut := true
+  hasNonUtf32LeOut := true
+  hasNonUtf32BeOut := true
+  primaryStandalone1 := ⟨0xFFFFFFFFFFFFFFFF, 0xFFFFFFFFFFFFFFFF, 0xFFFFFFFFFFFFFFFF, 0xFFFFFFFFFFFF3FFF⟩
 
 def mbcsSig_6 : MBCSSig where
   idx := 6
@@ -166,6 +214,14 @@ def mbcsSig_6 : MBCSSig where
   hasC281 := true
   hasNonUtf8Out := true
   hasNulOut := true
+  hasNonCesu8Out := true
+  hasNonMutf8Out := true
+  hasMultibyteC1 := false
+  hasNonUtf16LeOut := true
+  hasNonUtf16BeOut := true
+  hasNonUtf32LeOut := true
+  hasNonUtf32BeOut := true
+  primaryStandalone1 := ⟨0x7FFFFFDFFFFF3FFF, 0x0000000000000000, 0x0007FFFFEFFFFC00, 0x83FF000000000000⟩
 
 def mbcsSig_231 : MBCSSig where
   idx := 231
@@ -189,6 +245,14 @@ def mbcsSig_231 : MBCSSig where
   hasC281 := false
   hasNonUtf8Out := true
   hasNulOut := true
+  hasNonCesu8Out := true
+  hasNonMutf8Out := true
+  hasMultibyteC1 := false
+  hasNonUtf16LeOut := true
+  hasNonUtf16BeOut := true
+  hasNonUtf32LeOut := true
+  hasNonUtf32BeOut := true
+  primaryStandalone1 := ⟨0xFFFFFFFFFFFF3FFF, 0x0000000000000000, 0xFC07F7FFE7FFF7FE, 0x83FF03FD03FF03FF⟩
 
 def mbcsSig_232 : MBCSSig where
   idx := 232
@@ -212,6 +276,14 @@ def mbcsSig_232 : MBCSSig where
   hasC281 := true
   hasNonUtf8Out := true
   hasNulOut := true
+  hasNonCesu8Out := true
+  hasNonMutf8Out := true
+  hasMultibyteC1 := false
+  hasNonUtf16LeOut := true
+  hasNonUtf16BeOut := true
+  hasNonUtf32LeOut := true
+  hasNonUtf32BeOut := true
+  primaryStandalone1 := ⟨0xFFFFFFFFFFFF3FFF, 0xFFFDE00000008000, 0x000000000000000F, 0x83FF03FD00000000⟩
 
 def mbcsSig_233 : MBCSSig where
   idx := 233
@@ -235,6 +307,14 @@ def mbcsSig_233 : MBCSSig where
   hasC281 := true
   hasNonUtf8Out := true
   hasNulOut := true
+  hasNonCesu8Out := true
+  hasNonMutf8Out := true
+  hasMultibyteC1 := false
+  hasNonUtf16LeOut := true
+  hasNonUtf16BeOut := true
+  hasNonUtf32LeOut := true
+  hasNonUtf32BeOut := true
+  primaryStandalone1 := ⟨0xFFFFFFFFFFFF3FFF, 0xFFFDE00000008000, 0x000000000000000F, 0x83FF03FD00000000⟩
 
 def mbcsSig_234 : MBCSSig where
   idx := 234
@@ -258,6 +338,14 @@ def mbcsSig_234 : MBCSSig where
   hasC281 := true
   hasNonUtf8Out := true
   hasNulOut := true
+  hasNonCesu8Out := true
+  hasNonMutf8Out := true
+  hasMultibyteC1 := false
+  hasNonUtf16LeOut := true
+  hasNonUtf16BeOut := true
+  hasNonUtf32LeOut := true
+  hasNonUtf32BeOut := true
+  primaryStandalone1 := ⟨0xFFFFFFFFFFFF3FFF, 0x0000000000000000, 0x0000000000000000, 0x833F000000000000⟩
 
 def mbcsSig_235 : MBCSSig where
   idx := 235
@@ -281,6 +369,14 @@ def mbcsSig_235 : MBCSSig where
   hasC281 := true
   hasNonUtf8Out := true
   hasNulOut := true
+  hasNonCesu8Out := true
+  hasNonMutf8Out := true
+  hasMultibyteC1 := false
+  hasNonUtf16LeOut := true
+  hasNonUtf16BeOut := true
+  hasNonUtf32LeOut := true
+  hasNonUtf32BeOut := true
+  primaryStandalone1 := ⟨0xFFFFFFFFFFFF3FFF, 0x0000000000000C00, 0x0C0103FE83FC0000, 0x83FF03F800000003⟩
 
 def mbcsSig_236 : MBCSSig where
   idx := 236
@@ -304,6 +400,14 @@ def mbcsSig_236 : MBCSSig where
   hasC281 := true
   hasNonUtf8Out := true
   hasNulOut := true
+  hasNonCesu8Out := true
+  hasNonMutf8Out := true
+  hasMultibyteC1 := false
+  hasNonUtf16LeOut := true
+  hasNonUtf16BeOut := true
+  hasNonUtf32LeOut := true
+  hasNonUtf32BeOut := true
+  primaryStandalone1 := ⟨0xFFFFFFFFFFFF3FFF, 0x0000000000000C00, 0x0C0103FE83FC0000, 0x83FF03F800000003⟩
 
 def mbcsSig_237 : MBCSSig where
   idx := 237
@@ -327,6 +431,14 @@ def mbcsSig_237 : MBCSSig where
   hasC281 := true
   hasNonUtf8Out := true
   hasNulOut := true
+  hasNonCesu8Out := true
+  hasNonMutf8Out := true
+  hasMultibyteC1 := false
+  hasNonUtf16LeOut := true
+  hasNonUtf16BeOut := true
+  hasNonUtf32LeOut := true
+  hasNonUtf32BeOut := true
+  primaryStandalone1 := ⟨0xFFFFFFFFFFFF3FFF, 0x0000000000000000, 0x0C0103FE03FC0000, 0x83FF03F800000003⟩
 
 def mbcsSig_238 : MBCSSig where
   idx := 238
@@ -350,6 +462,14 @@ def mbcsSig_238 : MBCSSig where
   hasC281 := true
   hasNonUtf8Out := true
   hasNulOut := true
+  hasNonCesu8Out := true
+  hasNonMutf8Out := true
+  hasMultibyteC1 := false
+  hasNonUtf16LeOut := true
+  hasNonUtf16BeOut := true
+  hasNonUtf32LeOut := true
+  hasNonUtf32BeOut := true
+  primaryStandalone1 := ⟨0xFFFFFFFFFFFF3FFF, 0x0000000000000000, 0x0C0103FE03FC0000, 0x83FF03F800000003⟩
 
 def mbcsSig_239 : MBCSSig where
   idx := 239
@@ -373,6 +493,14 @@ def mbcsSig_239 : MBCSSig where
   hasC281 := true
   hasNonUtf8Out := true
   hasNulOut := true
+  hasNonCesu8Out := true
+  hasNonMutf8Out := true
+  hasMultibyteC1 := false
+  hasNonUtf16LeOut := true
+  hasNonUtf16BeOut := true
+  hasNonUtf32LeOut := true
+  hasNonUtf32BeOut := true
+  primaryStandalone1 := ⟨0xFFFFFFFFFFFF3FFF, 0x0000000000000000, 0x0C0103FE03FC0000, 0x83FF03F800000003⟩
 
 def mbcsSig_240 : MBCSSig where
   idx := 240
@@ -396,6 +524,14 @@ def mbcsSig_240 : MBCSSig where
   hasC281 := true
   hasNonUtf8Out := true
   hasNulOut := true
+  hasNonCesu8Out := true
+  hasNonMutf8Out := true
+  hasMultibyteC1 := false
+  hasNonUtf16LeOut := true
+  hasNonUtf16BeOut := true
+  hasNonUtf32LeOut := true
+  hasNonUtf32BeOut := true
+  primaryStandalone1 := ⟨0xFFFFFFFFFFFF3FFF, 0x0000000000000000, 0x0000000000000000, 0x821E000000000000⟩
 
 def mbcsSig_241 : MBCSSig where
   idx := 241
@@ -419,6 +555,14 @@ def mbcsSig_241 : MBCSSig where
   hasC281 := true
   hasNonUtf8Out := true
   hasNulOut := true
+  hasNonCesu8Out := true
+  hasNonMutf8Out := true
+  hasMultibyteC1 := false
+  hasNonUtf16LeOut := true
+  hasNonUtf16BeOut := true
+  hasNonUtf32LeOut := true
+  hasNonUtf32BeOut := true
+  primaryStandalone1 := ⟨0xFFFFFFFFFFFF3FFF, 0x0000000000000000, 0x0000000000000000, 0x823F000000000000⟩
 
 def mbcsSig_242 : MBCSSig where
   idx := 242
@@ -442,6 +586,14 @@ def mbcsSig_242 : MBCSSig where
   hasC281 := true
   hasNonUtf8Out := true
   hasNulOut := true
+  hasNonCesu8Out := true
+  hasNonMutf8Out := true
+  hasMultibyteC1 := false
+  hasNonUtf16LeOut := true
+  hasNonUtf16BeOut := true
+  hasNonUtf32LeOut := true
+  hasNonUtf32BeOut := true
+  primaryStandalone1 := ⟨0xFFFFFFFFFFFF3FFF, 0x0000E00000000000, 0x0000000000000000, 0x83FF03FD03FF0000⟩
 
 def mbcsSig_243 : MBCSSig where
   idx := 243
@@ -465,6 +617,14 @@ def mbcsSig_243 : MBCSSig where
   hasC281 := true
   hasNonUtf8Out := true
   hasNulOut := true
+  hasNonCesu8Out := true
+  hasNonMutf8Out := true
+  hasMultibyteC1 := false
+  hasNonUtf16LeOut := true
+  hasNonUtf16BeOut := true
+  hasNonUtf32LeOut := true
+  hasNonUtf32BeOut := true
+  primaryStandalone1 := ⟨0xFFFFFFFFFFFF3FFF, 0x0000000000000000, 0x00FFFFFFEFFFFC00, 0x83FF000200000000⟩
 
 def mbcsSig_244 : MBCSSig where
   idx := 244
@@ -488,6 +648,14 @@ def mbcsSig_244 : MBCSSig where
   hasC281 := true
   hasNonUtf8Out := true
   hasNulOut := true
+  hasNonCesu8Out := true
+  hasNonMutf8Out := true
+  hasMultibyteC1 := false
+  hasNonUtf16LeOut := true
+  hasNonUtf16BeOut := true
+  hasNonUtf32LeOut := true
+  hasNonUtf32BeOut := true
+  primaryStandalone1 := ⟨0xFFFFFFFFFFFF3FFF, 0x0000000000000000, 0x0007FFFFEFFFFC00, 0x83FF000000000000⟩
 
 def mbcsSig_245 : MBCSSig where
   idx := 245
@@ -511,6 +679,14 @@ def mbcsSig_245 : MBCSSig where
   hasC281 := true
   hasNonUtf8Out := true
   hasNulOut := true
+  hasNonCesu8Out := true
+  hasNonMutf8Out := true
+  hasMultibyteC1 := false
+  hasNonUtf16LeOut := true
+  hasNonUtf16BeOut := true
+  hasNonUtf32LeOut := true
+  hasNonUtf32BeOut := true
+  primaryStandalone1 := ⟨0xFFFFFFFFFFFF3FFF, 0x0000000000000000, 0x00FFFFFFFFFEFC00, 0x83FF000200000000⟩
 
 def mbcsSig_246 : MBCSSig where
   idx := 246
@@ -534,6 +710,14 @@ def mbcsSig_246 : MBCSSig where
   hasC281 := true
   hasNonUtf8Out := true
   hasNulOut := true
+  hasNonCesu8Out := true
+  hasNonMutf8Out := true
+  hasMultibyteC1 := false
+  hasNonUtf16LeOut := true
+  hasNonUtf16BeOut := true
+  hasNonUtf32LeOut := true
+  hasNonUtf32BeOut := true
+  primaryStandalone1 := ⟨0xFFFFFFFFFFFF3FFF, 0x0000000000000000, 0x0007FFFFFFFEFC00, 0x83FF000000000000⟩
 
 def mbcsSig_247 : MBCSSig where
   idx := 247
@@ -557,6 +741,14 @@ def mbcsSig_247 : MBCSSig where
   hasC281 := true
   hasNonUtf8Out := true
   hasNulOut := true
+  hasNonCesu8Out := true
+  hasNonMutf8Out := true
+  hasMultibyteC1 := false
+  hasNonUtf16LeOut := true
+  hasNonUtf16BeOut := true
+  hasNonUtf32LeOut := true
+  hasNonUtf32BeOut := true
+  primaryStandalone1 := ⟨0xFFFFFFFFFFFF3FFF, 0x0000000000000000, 0x0C0103FE03FC0000, 0x83FF03F800000003⟩
 
 def mbcsSig_248 : MBCSSig where
   idx := 248
@@ -580,6 +772,14 @@ def mbcsSig_248 : MBCSSig where
   hasC281 := false
   hasNonUtf8Out := true
   hasNulOut := true
+  hasNonCesu8Out := true
+  hasNonMutf8Out := true
+  hasMultibyteC1 := false
+  hasNonUtf16LeOut := true
+  hasNonUtf16BeOut := true
+  hasNonUtf32LeOut := true
+  hasNonUtf32BeOut := true
+  primaryStandalone1 := ⟨0xFFFFFFFFFFFF3FFF, 0x0000000000000000, 0xFFFFFFFFEFFFFFFF, 0x83FF03FD03FF03FF⟩
 
 def mbcsSig_249 : MBCSSig where
   idx := 249
@@ -603,6 +803,14 @@ def mbcsSig_249 : MBCSSig where
   hasC281 := false
   hasNonUtf8Out := true
   hasNulOut := true
+  hasNonCesu8Out := true
+  hasNonMutf8Out := true
+  hasMultibyteC1 := false
+  hasNonUtf16LeOut := true
+  hasNonUtf16BeOut := true
+  hasNonUtf32LeOut := true
+  hasNonUtf32BeOut := true
+  primaryStandalone1 := ⟨0xFFFFFFFFFFFF3FFF, 0x0000000000000000, 0xFFFFFFFFEFFFFFFF, 0x83FF03FD03FF03FF⟩
 
 def mbcsSig_250 : MBCSSig where
   idx := 250
@@ -626,6 +834,14 @@ def mbcsSig_250 : MBCSSig where
   hasC281 := false
   hasNonUtf8Out := true
   hasNulOut := true
+  hasNonCesu8Out := true
+  hasNonMutf8Out := true
+  hasMultibyteC1 := false
+  hasNonUtf16LeOut := true
+  hasNonUtf16BeOut := true
+  hasNonUtf32LeOut := true
+  hasNonUtf32BeOut := true
+  primaryStandalone1 := ⟨0xFFFFFFFFFFFF3FFF, 0x0000000000000000, 0xFFFFFFFFFFFEFFFE, 0x83FF03FD03FF03FF⟩
 
 def mbcsSig_251 : MBCSSig where
   idx := 251
@@ -649,6 +865,14 @@ def mbcsSig_251 : MBCSSig where
   hasC281 := true
   hasNonUtf8Out := true
   hasNulOut := true
+  hasNonCesu8Out := true
+  hasNonMutf8Out := true
+  hasMultibyteC1 := false
+  hasNonUtf16LeOut := true
+  hasNonUtf16BeOut := true
+  hasNonUtf32LeOut := true
+  hasNonUtf32BeOut := true
+  primaryStandalone1 := ⟨0xFFFFFFFFFFFF3FFF, 0xFFFDE0000000F000, 0x000000000000000F, 0x83FF03FD00000000⟩
 
 def mbcsSig_252 : MBCSSig where
   idx := 252
@@ -672,6 +896,14 @@ def mbcsSig_252 : MBCSSig where
   hasC281 := true
   hasNonUtf8Out := true
   hasNulOut := true
+  hasNonCesu8Out := true
+  hasNonMutf8Out := true
+  hasMultibyteC1 := false
+  hasNonUtf16LeOut := true
+  hasNonUtf16BeOut := true
+  hasNonUtf32LeOut := true
+  hasNonUtf32BeOut := true
+  primaryStandalone1 := ⟨0xFFFFFFFFFFFF3FFF, 0xFFFDE0000000F000, 0x000000000000000F, 0x83FF03FD00000000⟩
 
 def mbcsSig_253 : MBCSSig where
   idx := 253
@@ -695,6 +927,14 @@ def mbcsSig_253 : MBCSSig where
   hasC281 := false
   hasNonUtf8Out := true
   hasNulOut := true
+  hasNonCesu8Out := true
+  hasNonMutf8Out := true
+  hasMultibyteC1 := false
+  hasNonUtf16LeOut := true
+  hasNonUtf16BeOut := true
+  hasNonUtf32LeOut := true
+  hasNonUtf32BeOut := true
+  primaryStandalone1 := ⟨0xFFFFFFFFFFFF3FFF, 0x0000E00000000000, 0x0C0503FF03FE03FE, 0x83FF03FD03FF03FF⟩
 
 def mbcsSig_254 : MBCSSig where
   idx := 254
@@ -718,6 +958,14 @@ def mbcsSig_254 : MBCSSig where
   hasC281 := false
   hasNonUtf8Out := true
   hasNulOut := true
+  hasNonCesu8Out := true
+  hasNonMutf8Out := true
+  hasMultibyteC1 := false
+  hasNonUtf16LeOut := true
+  hasNonUtf16BeOut := true
+  hasNonUtf32LeOut := true
+  hasNonUtf32BeOut := true
+  primaryStandalone1 := ⟨0xFFFFFFFFFFFF3FFF, 0x0000E00000000000, 0x0C0503FF03FE03FE, 0x83FF03FD03FF03FF⟩
 
 def mbcsSig_255 : MBCSSig where
   idx := 255
@@ -741,6 +989,14 @@ def mbcsSig_255 : MBCSSig where
   hasC281 := true
   hasNonUtf8Out := true
   hasNulOut := true
+  hasNonCesu8Out := true
+  hasNonMutf8Out := true
+  hasMultibyteC1 := false
+  hasNonUtf16LeOut := true
+  hasNonUtf16BeOut := true
+  hasNonUtf32LeOut := true
+  hasNonUtf32BeOut := true
+  primaryStandalone1 := ⟨0xFFFFFFFFFFFF3FFF, 0x0000000000000C00, 0x0C0103FE03FC0000, 0x83FF03F800000003⟩
 
 def mbcsSig_256 : MBCSSig where
   idx := 256
@@ -764,6 +1020,14 @@ def mbcsSig_256 : MBCSSig where
   hasC281 := true
   hasNonUtf8Out := true
   hasNulOut := true
+  hasNonCesu8Out := true
+  hasNonMutf8Out := true
+  hasMultibyteC1 := false
+  hasNonUtf16LeOut := true
+  hasNonUtf16BeOut := true
+  hasNonUtf32LeOut := true
+  hasNonUtf32BeOut := true
+  primaryStandalone1 := ⟨0xFFFFFFFFFFFF3FFF, 0x0000000000000C00, 0x0C0103FE03FC0000, 0x83FF03F800000003⟩
 
 def mbcsSig_257 : MBCSSig where
   idx := 257
@@ -787,6 +1051,14 @@ def mbcsSig_257 : MBCSSig where
   hasC281 := false
   hasNonUtf8Out := true
   hasNulOut := true
+  hasNonCesu8Out := true
+  hasNonMutf8Out := true
+  hasMultibyteC1 := false
+  hasNonUtf16LeOut := true
+  hasNonUtf16BeOut := true
+  hasNonUtf32LeOut := true
+  hasNonUtf32BeOut := true
+  primaryStandalone1 := ⟨0xFFFFFFFFFFFF3FFF, 0x0000000000000000, 0xFFFFFFFFFFFEFFFE, 0x83FF03FD03FF03FF⟩
 
 def mbcsSig_258 : MBCSSig where
   idx := 258
@@ -810,6 +1082,14 @@ def mbcsSig_258 : MBCSSig where
   hasC281 := true
   hasNonUtf8Out := true
   hasNulOut := true
+  hasNonCesu8Out := true
+  hasNonMutf8Out := true
+  hasMultibyteC1 := false
+  hasNonUtf16LeOut := true
+  hasNonUtf16BeOut := true
+  hasNonUtf32LeOut := true
+  hasNonUtf32BeOut := true
+  primaryStandalone1 := ⟨0x7FFFFFDFFFFF3FFF, 0x0000000000000000, 0x0007FFFFFFFEFC00, 0x83FF000000200000⟩
 
 def mbcsSig_259 : MBCSSig where
   idx := 259
@@ -833,6 +1113,14 @@ def mbcsSig_259 : MBCSSig where
   hasC281 := false
   hasNonUtf8Out := true
   hasNulOut := true
+  hasNonCesu8Out := true
+  hasNonMutf8Out := true
+  hasMultibyteC1 := false
+  hasNonUtf16LeOut := true
+  hasNonUtf16BeOut := true
+  hasNonUtf32LeOut := true
+  hasNonUtf32BeOut := true
+  primaryStandalone1 := ⟨0x7FFFFFDFFFFF3FFF, 0x0000800000000000, 0xFFFFFFFFEFFFFFFF, 0x83FF03FD03FF03FF⟩
 
 def mbcsSig_260 : MBCSSig where
   idx := 260
@@ -856,6 +1144,14 @@ def mbcsSig_260 : MBCSSig where
   hasC281 := true
   hasNonUtf8Out := true
   hasNulOut := true
+  hasNonCesu8Out := true
+  hasNonMutf8Out := true
+  hasMultibyteC1 := false
+  hasNonUtf16LeOut := true
+  hasNonUtf16BeOut := true
+  hasNonUtf32LeOut := true
+  hasNonUtf32BeOut := true
+  primaryStandalone1 := ⟨0x7FFFFFFFFFFF3FFF, 0xFFFDE0000000F000, 0x000000000000000F, 0x83FF03FD00000000⟩
 
 def mbcsSig_261 : MBCSSig where
   idx := 261
@@ -879,6 +1175,14 @@ def mbcsSig_261 : MBCSSig where
   hasC281 := false
   hasNonUtf8Out := true
   hasNulOut := true
+  hasNonCesu8Out := true
+  hasNonMutf8Out := true
+  hasMultibyteC1 := false
+  hasNonUtf16LeOut := true
+  hasNonUtf16BeOut := true
+  hasNonUtf32LeOut := true
+  hasNonUtf32BeOut := true
+  primaryStandalone1 := ⟨0x7FFFFFDFFFFF3FFF, 0x0000E00000000000, 0x0C0503FF03FE03FE, 0x83FF03FD03FF03FF⟩
 
 def mbcsSig_262 : MBCSSig where
   idx := 262
@@ -902,6 +1206,14 @@ def mbcsSig_262 : MBCSSig where
   hasC281 := true
   hasNonUtf8Out := true
   hasNulOut := true
+  hasNonCesu8Out := true
+  hasNonMutf8Out := true
+  hasMultibyteC1 := false
+  hasNonUtf16LeOut := true
+  hasNonUtf16BeOut := true
+  hasNonUtf32LeOut := true
+  hasNonUtf32BeOut := true
+  primaryStandalone1 := ⟨0x7FFFFFDFFFFF3FFF, 0x0000800000000C00, 0x0C0103FE03FC0000, 0x83FF03F800000003⟩
 
 def mbcsSig_263 : MBCSSig where
   idx := 263
@@ -925,6 +1237,14 @@ def mbcsSig_263 : MBCSSig where
   hasC281 := false
   hasNonUtf8Out := true
   hasNulOut := true
+  hasNonCesu8Out := true
+  hasNonMutf8Out := true
+  hasMultibyteC1 := false
+  hasNonUtf16LeOut := true
+  hasNonUtf16BeOut := true
+  hasNonUtf32LeOut := true
+  hasNonUtf32BeOut := true
+  primaryStandalone1 := ⟨0x7FFFFFDFFFFF3FFF, 0x0000800000000000, 0xFFFFFFFFFFFEFFFE, 0x83FF03FD03FF03FF⟩
 
 def mbcsSig_264 : MBCSSig where
   idx := 264
@@ -948,6 +1268,14 @@ def mbcsSig_264 : MBCSSig where
   hasC281 := false
   hasNonUtf8Out := false
   hasNulOut := true
+  hasNonCesu8Out := false
+  hasNonMutf8Out := true
+  hasMultibyteC1 := false
+  hasNonUtf16LeOut := true
+  hasNonUtf16BeOut := true
+  hasNonUtf32LeOut := true
+  hasNonUtf32BeOut := true
+  primaryStandalone1 := ⟨0x8000E001FFFF3FFF, 0xC000000000000200, 0x0000000000000000, 0x0000000000000000⟩
 
 def mbcsSig_265 : MBCSSig where
   idx := 265
@@ -971,6 +1299,14 @@ def mbcsSig_265 : MBCSSig where
   hasC281 := false
   hasNonUtf8Out := false
   hasNulOut := true
+  hasNonCesu8Out := false
+  hasNonMutf8Out := true
+  hasMultibyteC1 := false
+  hasNonUtf16LeOut := true
+  hasNonUtf16BeOut := true
+  hasNonUtf32LeOut := true
+  hasNonUtf32BeOut := true
+  primaryStandalone1 := ⟨0x0000FE01F7FFFFFF, 0x8B80000000000000, 0x0000000000000000, 0x0000000000000000⟩
 
 def mbcsSig_266 : MBCSSig where
   idx := 266
@@ -994,6 +1330,14 @@ def mbcsSig_266 : MBCSSig where
   hasC281 := false
   hasNonUtf8Out := true
   hasNulOut := true
+  hasNonCesu8Out := true
+  hasNonMutf8Out := true
+  hasMultibyteC1 := false
+  hasNonUtf16LeOut := true
+  hasNonUtf16BeOut := true
+  hasNonUtf32LeOut := true
+  hasNonUtf32BeOut := true
+  primaryStandalone1 := ⟨0xFFFFFFFFFFFFFFFF, 0xFFFFFFFFFFFFFFFF, 0x0000000000000000, 0x0000000000000000⟩
 
 def mbcsSig_267 : MBCSSig where
   idx := 267
@@ -1017,6 +1361,14 @@ def mbcsSig_267 : MBCSSig where
   hasC281 := false
   hasNonUtf8Out := true
   hasNulOut := true
+  hasNonCesu8Out := true
+  hasNonMutf8Out := true
+  hasMultibyteC1 := false
+  hasNonUtf16LeOut := true
+  hasNonUtf16BeOut := true
+  hasNonUtf32LeOut := true
+  hasNonUtf32BeOut := true
+  primaryStandalone1 := ⟨0xFFFFFFE7FFFFFFFF, 0xFFFFFFFFFFFFFFFF, 0xFFFFFFFEFFFFFFFF, 0x7FFFFFFEFFEF0000⟩
 
 def mbcsSig_268 : MBCSSig where
   idx := 268
@@ -1040,6 +1392,14 @@ def mbcsSig_268 : MBCSSig where
   hasC281 := false
   hasNonUtf8Out := false
   hasNulOut := false
+  hasNonCesu8Out := false
+  hasNonMutf8Out := false
+  hasMultibyteC1 := false
+  hasNonUtf16LeOut := true
+  hasNonUtf16BeOut := true
+  hasNonUtf32LeOut := true
+  hasNonUtf32BeOut := true
+  primaryStandalone1 := ⟨0x27FE203500000000, 0x7FFFFFFE500C0010, 0x0000000000000000, 0x0000000000000000⟩
 
 def mbcsSig_269 : MBCSSig where
   idx := 269
@@ -1063,6 +1423,14 @@ def mbcsSig_269 : MBCSSig where
   hasC281 := false
   hasNonUtf8Out := false
   hasNulOut := false
+  hasNonCesu8Out := false
+  hasNonMutf8Out := false
+  hasMultibyteC1 := false
+  hasNonUtf16LeOut := true
+  hasNonUtf16BeOut := true
+  hasNonUtf32LeOut := true
+  hasNonUtf32BeOut := true
+  primaryStandalone1 := ⟨0x27FE203500000000, 0x7FFFFFFE500C0010, 0x0000000000000000, 0x0000000000000000⟩
 
 def mbcsSig_270 : MBCSSig where
   idx := 270
@@ -1086,6 +1454,14 @@ def mbcsSig_270 : MBCSSig where
   hasC281 := false
   hasNonUtf8Out := true
   hasNulOut := true
+  hasNonCesu8Out := true
+  hasNonMutf8Out := true
+  hasMultibyteC1 := false
+  hasNonUtf16LeOut := true
+  hasNonUtf16BeOut := true
+  hasNonUtf32LeOut := true
+  hasNonUtf32BeOut := true
+  primaryStandalone1 := ⟨0xFFFFFFFFFFFFFFFF, 0xFFFFFFFFFFFFFFFF, 0x0000000000000001, 0x0000000000000000⟩
 
 def mbcsSig_271 : MBCSSig where
   idx := 271
@@ -1109,6 +1485,14 @@ def mbcsSig_271 : MBCSSig where
   hasC281 := false
   hasNonUtf8Out := true
   hasNulOut := true
+  hasNonCesu8Out := true
+  hasNonMutf8Out := true
+  hasMultibyteC1 := false
+  hasNonUtf16LeOut := true
+  hasNonUtf16BeOut := true
+  hasNonUtf32LeOut := true
+  hasNonUtf32BeOut := true
+  primaryStandalone1 := ⟨0xFFFFFFFFFFFFFFFF, 0xFFFFFFFFFFFFFFFF, 0x00000001FFFFFFFF, 0x0000000000000000⟩
 
 def mbcsSig_272 : MBCSSig where
   idx := 272
@@ -1132,6 +1516,14 @@ def mbcsSig_272 : MBCSSig where
   hasC281 := false
   hasNonUtf8Out := true
   hasNulOut := false
+  hasNonCesu8Out := true
+  hasNonMutf8Out := true
+  hasMultibyteC1 := false
+  hasNonUtf16LeOut := true
+  hasNonUtf16BeOut := true
+  hasNonUtf32LeOut := true
+  hasNonUtf32BeOut := true
+  primaryStandalone1 := ⟨0x0000000000000000, 0x0000000000000000, 0x0000000000000000, 0x0000000000000000⟩
 
 def mbcsSig_273 : MBCSSig where
   idx := 273
@@ -1155,9 +1547,48 @@ def mbcsSig_273 : MBCSSig where
   hasC281 := false
   hasNonUtf8Out := true
   hasNulOut := true
+  hasNonCesu8Out := true
+  hasNonMutf8Out := true
+  hasMultibyteC1 := false
+  hasNonUtf16LeOut := true
+  hasNonUtf16BeOut := true
+  hasNonUtf32LeOut := true
+  hasNonUtf32BeOut := true
+  primaryStandalone1 := ⟨0xFFFFFFFFFFFFFFFF, 0xFFFFFFFFFFFFFFFF, 0x0000000000000001, 0x0000000000000000⟩
 
 def mbcsSig_274 : MBCSSig where
   idx := 274
+  id := "whatwg:big5"
+  family := .mbcs
+  mbCurMax := 2
+  is7Bit := false
+  selfRT := false
+  ctrlZero := false
+  ctrlId := 16
+  definedCount := 18722
+  validOut := ⟨0xFFFFFFFFFFFFFFFF, 0xFFFFFFFFFFFFFFFF, 0xFFFFFFFE00000000, 0x7FFFFFFFFFFFFFFF⟩
+  nonctrlUsed := ⟨0xFFFFFFFF00000000, 0x7FFFFFFFFFFFFFFF, 0xFFFFFFFE00000000, 0x7FFFFFFFFFFFFFFF⟩
+  ctrlUsed := ⟨0x00000000FFFFFFFF, 0x8000000000000000, 0x0000000000000000, 0x0000000000000000⟩
+  standalone1Out := ⟨0xFFFFFFFFFFFFFFFF, 0xFFFFFFFFFFFFFFFF, 0x0000000000000000, 0x0000000000000000⟩
+  standalone1 := ⟨0xFFFFFFFFFFFFFFFF, 0xFFFFFFFFFFFFFFFF, 0x0000000000000000, 0x0000000000000000⟩
+  leadBytes := ⟨0x0000000000000000, 0x0000000000000000, 0xFFFFFFFE00000000, 0x7FFFFFFFFFFFFFFF⟩
+  allWordsBytes := ⟨0xFFFFFFFFFFFFFFFF, 0xFFFFFFFFFFFFFFFF, 0xFFFFFFFFFFFFFF80, 0x7FFFFFFFFFFFFFFF⟩
+  ctrl1Mask := ⟨0x00000000FFFFFFFF, 0x8000000000000000, 0x0000000000000000, 0x0000000000000000⟩
+  hasC280 := false
+  hasC281 := false
+  hasNonUtf8Out := true
+  hasNulOut := true
+  hasNonCesu8Out := true
+  hasNonMutf8Out := true
+  hasMultibyteC1 := false
+  hasNonUtf16LeOut := true
+  hasNonUtf16BeOut := true
+  hasNonUtf32LeOut := true
+  hasNonUtf32BeOut := true
+  primaryStandalone1 := ⟨0xFFFFFFFFFFFFFFFF, 0xFFFFFFFFFFFFFFFF, 0x0000000000000000, 0x0000000000000000⟩
+
+def mbcsSig_275 : MBCSSig where
+  idx := 275
   id := "unicode:VENDORS/APPLE/CHINSIMP"
   family := .mbcs
   mbCurMax := 2
@@ -1178,9 +1609,17 @@ def mbcsSig_274 : MBCSSig where
   hasC281 := false
   hasNonUtf8Out := true
   hasNulOut := false
+  hasNonCesu8Out := true
+  hasNonMutf8Out := true
+  hasMultibyteC1 := false
+  hasNonUtf16LeOut := true
+  hasNonUtf16BeOut := true
+  hasNonUtf32LeOut := true
+  hasNonUtf32BeOut := true
+  primaryStandalone1 := ⟨0xFFFFFFFF00000000, 0x7FFFFFFFFFFFFFFF, 0x00000001FFFFFFFF, 0xE000000000000000⟩
 
-def mbcsSig_275 : MBCSSig where
-  idx := 275
+def mbcsSig_276 : MBCSSig where
+  idx := 276
   id := "unicode:VENDORS/APPLE/CHINTRAD"
   family := .mbcs
   mbCurMax := 2
@@ -1201,9 +1640,17 @@ def mbcsSig_275 : MBCSSig where
   hasC281 := false
   hasNonUtf8Out := true
   hasNulOut := false
+  hasNonCesu8Out := true
+  hasNonMutf8Out := true
+  hasMultibyteC1 := false
+  hasNonUtf16LeOut := true
+  hasNonUtf16BeOut := true
+  hasNonUtf32LeOut := true
+  hasNonUtf32BeOut := true
+  primaryStandalone1 := ⟨0xFFFFFFFF00000000, 0x7FFFFFFFFFFFFFFF, 0x00000001FFFFFFFF, 0xE000000000000000⟩
 
-def mbcsSig_276 : MBCSSig where
-  idx := 276
+def mbcsSig_277 : MBCSSig where
+  idx := 277
   id := "ucm:cns-11643-1992"
   family := .mbcs
   mbCurMax := 3
@@ -1224,9 +1671,17 @@ def mbcsSig_276 : MBCSSig where
   hasC281 := false
   hasNonUtf8Out := true
   hasNulOut := false
+  hasNonCesu8Out := true
+  hasNonMutf8Out := true
+  hasMultibyteC1 := false
+  hasNonUtf16LeOut := true
+  hasNonUtf16BeOut := true
+  hasNonUtf32LeOut := true
+  hasNonUtf32BeOut := true
+  primaryStandalone1 := ⟨0x0000000000000000, 0x0000000000000000, 0x0000000000000000, 0x0000000000000000⟩
 
-def mbcsSig_277 : MBCSSig where
-  idx := 277
+def mbcsSig_278 : MBCSSig where
+  idx := 278
   id := "unicode:OBSOLETE/EASTASIA/OTHER/CNS11643"
   family := .mbcs
   mbCurMax := 3
@@ -1247,9 +1702,17 @@ def mbcsSig_277 : MBCSSig where
   hasC281 := false
   hasNonUtf8Out := false
   hasNulOut := false
+  hasNonCesu8Out := false
+  hasNonMutf8Out := false
+  hasMultibyteC1 := false
+  hasNonUtf16LeOut := true
+  hasNonUtf16BeOut := true
+  hasNonUtf32LeOut := true
+  hasNonUtf32BeOut := true
+  primaryStandalone1 := ⟨0x0000000000000000, 0x0000000000000000, 0x0000000000000000, 0x0000000000000000⟩
 
-def mbcsSig_278 : MBCSSig where
-  idx := 278
+def mbcsSig_279 : MBCSSig where
+  idx := 279
   id := "ucm:aix-CNS11643.1986_1-4.3.6"
   family := .mbcs
   mbCurMax := 2
@@ -1270,9 +1733,17 @@ def mbcsSig_278 : MBCSSig where
   hasC281 := false
   hasNonUtf8Out := false
   hasNulOut := false
+  hasNonCesu8Out := false
+  hasNonMutf8Out := false
+  hasMultibyteC1 := false
+  hasNonUtf16LeOut := false
+  hasNonUtf16BeOut := false
+  hasNonUtf32LeOut := true
+  hasNonUtf32BeOut := true
+  primaryStandalone1 := ⟨0x0000000000000000, 0x0000000000000000, 0x0000000000000000, 0x0000000000000000⟩
 
-def mbcsSig_279 : MBCSSig where
-  idx := 279
+def mbcsSig_280 : MBCSSig where
+  idx := 280
   id := "ucm:aix-CNS11643.1986_2-4.3.6"
   family := .mbcs
   mbCurMax := 2
@@ -1293,9 +1764,17 @@ def mbcsSig_279 : MBCSSig where
   hasC281 := false
   hasNonUtf8Out := false
   hasNulOut := false
+  hasNonCesu8Out := false
+  hasNonMutf8Out := false
+  hasMultibyteC1 := false
+  hasNonUtf16LeOut := false
+  hasNonUtf16BeOut := false
+  hasNonUtf32LeOut := true
+  hasNonUtf32BeOut := true
+  primaryStandalone1 := ⟨0x0000000000000000, 0x0000000000000000, 0x0000000000000000, 0x0000000000000000⟩
 
-def mbcsSig_280 : MBCSSig where
-  idx := 280
+def mbcsSig_281 : MBCSSig where
+  idx := 281
   id := "jscodepage:CP10001"
   family := .mbcs
   mbCurMax := 2
@@ -1316,9 +1795,17 @@ def mbcsSig_280 : MBCSSig where
   hasC281 := false
   hasNonUtf8Out := true
   hasNulOut := true
+  hasNonCesu8Out := true
+  hasNonMutf8Out := true
+  hasMultibyteC1 := false
+  hasNonUtf16LeOut := true
+  hasNonUtf16BeOut := true
+  hasNonUtf32LeOut := true
+  hasNonUtf32BeOut := true
+  primaryStandalone1 := ⟨0xFFFFFFFFFFFFFFFF, 0xFFFFFFFFFFFFFFFF, 0xFFFFFFFF00000001, 0x60000000FFFFFFFF⟩
 
-def mbcsSig_281 : MBCSSig where
-  idx := 281
+def mbcsSig_282 : MBCSSig where
+  idx := 282
   id := "jscodepage:CP10002"
   family := .mbcs
   mbCurMax := 2
@@ -1339,9 +1826,17 @@ def mbcsSig_281 : MBCSSig where
   hasC281 := false
   hasNonUtf8Out := true
   hasNulOut := true
+  hasNonCesu8Out := true
+  hasNonMutf8Out := true
+  hasMultibyteC1 := false
+  hasNonUtf16LeOut := true
+  hasNonUtf16BeOut := true
+  hasNonUtf32LeOut := true
+  hasNonUtf32BeOut := true
+  primaryStandalone1 := ⟨0xFFFFFFFFFFFFFFFF, 0xFFFFFFFFFFFFFFFF, 0x0000000000000001, 0xE000000000000000⟩
 
-def mbcsSig_282 : MBCSSig where
-  idx := 282
+def mbcsSig_283 : MBCSSig where
+  idx := 283
   id := "jscodepage:CP10003"
   family := .mbcs
   mbCurMax := 2
@@ -1362,9 +1857,17 @@ def mbcsSig_282 : MBCSSig where
   hasC281 := false
   hasNonUtf8Out := true
   hasNulOut := true
+  hasNonCesu8Out := true
+  hasNonMutf8Out := true
+  hasMultibyteC1 := false
+  hasNonUtf16LeOut := true
+  hasNonUtf16BeOut := true
+  hasNonUtf32LeOut := true
+  hasNonUtf32BeOut := true
+  primaryStandalone1 := ⟨0xFFFFFFFFFFFFFFFF, 0xFFFFFFFFFFFFFFFF, 0x0000E001FFFFFFFF, 0xC000000000000000⟩
 
-def mbcsSig_283 : MBCSSig where
-  idx := 283
+def mbcsSig_284 : MBCSSig where
+  idx := 284
   id := "jscodepage:CP10008"
   family := .mbcs
   mbCurMax := 2
@@ -1385,9 +1888,17 @@ def mbcsSig_283 : MBCSSig where
   hasC281 := false
   hasNonUtf8Out := true
   hasNulOut := true
+  hasNonCesu8Out := true
+  hasNonMutf8Out := true
+  hasMultibyteC1 := false
+  hasNonUtf16LeOut := true
+  hasNonUtf16BeOut := true
+  hasNonUtf32LeOut := true
+  hasNonUtf32BeOut := true
+  primaryStandalone1 := ⟨0xFFFFFFFFFFFFFFFF, 0xFFFFFFFFFFFFFFFF, 0x00000001FFFFFFFF, 0xFF00000000000000⟩
 
-def mbcsSig_284 : MBCSSig where
-  idx := 284
+def mbcsSig_285 : MBCSSig where
+  idx := 285
   id := "jscodepage:CP1361"
   family := .mbcs
   mbCurMax := 2
@@ -1408,9 +1919,17 @@ def mbcsSig_284 : MBCSSig where
   hasC281 := true
   hasNonUtf8Out := true
   hasNulOut := true
+  hasNonCesu8Out := true
+  hasNonMutf8Out := true
+  hasMultibyteC1 := false
+  hasNonUtf16LeOut := true
+  hasNonUtf16BeOut := true
+  hasNonUtf32LeOut := true
+  hasNonUtf32BeOut := true
+  primaryStandalone1 := ⟨0xFFFFFFFFFFFFFFFF, 0xFFFFFFFFFFFFFFFF, 0x000000000000000F, 0xFC00000080F00000⟩
 
-def mbcsSig_285 : MBCSSig where
-  idx := 285
+def mbcsSig_286 : MBCSSig where
+  idx := 286
   id := "jscodepage:CP20000"
   family := .mbcs
   mbCurMax := 2
@@ -1431,9 +1950,17 @@ def mbcsSig_285 : MBCSSig where
   hasC281 := false
   hasNonUtf8Out := true
   hasNulOut := true
+  hasNonCesu8Out := true
+  hasNonMutf8Out := true
+  hasMultibyteC1 := false
+  hasNonUtf16LeOut := true
+  hasNonUtf16BeOut := true
+  hasNonUtf32LeOut := true
+  hasNonUtf32BeOut := true
+  primaryStandalone1 := ⟨0xFFFFFFFFFFFFFFFF, 0xFFFFFFFFFFFFFFFF, 0x00000001FFFFFFFF, 0x8000000000000000⟩
 
-def mbcsSig_286 : MBCSSig where
-  idx := 286
+def mbcsSig_287 : MBCSSig where
+  idx := 287
   id := "jscodepage:CP20001"
   family := .mbcs
   mbCurMax := 2
@@ -1454,9 +1981,17 @@ def mbcsSig_286 : MBCSSig where
   hasC281 := true
   hasNonUtf8Out := true
   hasNulOut := true
+  hasNonCesu8Out := true
+  hasNonMutf8Out := true
+  hasMultibyteC1 := false
+  hasNonUtf16LeOut := true
+  hasNonUtf16BeOut := true
+  hasNonUtf32LeOut := true
+  hasNonUtf32BeOut := true
+  primaryStandalone1 := ⟨0xFFFFFFFFFFFFFFFF, 0xFFFFFFFFFFFFFFFF, 0x000000000001FFE1, 0xE00000007E000000⟩
 
-def mbcsSig_287 : MBCSSig where
-  idx := 287
+def mbcsSig_288 : MBCSSig where
+  idx := 288
   id := "jscodepage:CP20002"
   family := .mbcs
   mbCurMax := 2
@@ -1477,9 +2012,17 @@ def mbcsSig_287 : MBCSSig where
   hasC281 := false
   hasNonUtf8Out := true
   hasNulOut := true
+  hasNonCesu8Out := true
+  hasNonMutf8Out := true
+  hasMultibyteC1 := false
+  hasNonUtf16LeOut := true
+  hasNonUtf16BeOut := true
+  hasNonUtf32LeOut := true
+  hasNonUtf32BeOut := true
+  primaryStandalone1 := ⟨0xFFFFFFFFFFFFFFFF, 0xFFFFFFFFFFFFFFFF, 0xFFFF000000000001, 0x800000001FFFFFFF⟩
 
-def mbcsSig_288 : MBCSSig where
-  idx := 288
+def mbcsSig_289 : MBCSSig where
+  idx := 289
   id := "jscodepage:CP20003"
   family := .mbcs
   mbCurMax := 2
@@ -1500,9 +2043,17 @@ def mbcsSig_288 : MBCSSig where
   hasC281 := true
   hasNonUtf8Out := true
   hasNulOut := true
+  hasNonCesu8Out := true
+  hasNonMutf8Out := true
+  hasMultibyteC1 := false
+  hasNonUtf16LeOut := true
+  hasNonUtf16BeOut := true
+  hasNonUtf32LeOut := true
+  hasNonUtf32BeOut := true
+  primaryStandalone1 := ⟨0xFFFFFFFFFFFFFFFF, 0xFFFFFFFFFFFFFFFF, 0x0000000000000161, 0xF1FFFE0000000000⟩
 
-def mbcsSig_289 : MBCSSig where
-  idx := 289
+def mbcsSig_290 : MBCSSig where
+  idx := 290
   id := "jscodepage:CP20004"
   family := .mbcs
   mbCurMax := 2
@@ -1523,9 +2074,17 @@ def mbcsSig_289 : MBCSSig where
   hasC281 := false
   hasNonUtf8Out := true
   hasNulOut := true
+  hasNonCesu8Out := true
+  hasNonMutf8Out := true
+  hasMultibyteC1 := false
+  hasNonUtf16LeOut := true
+  hasNonUtf16BeOut := true
+  hasNonUtf32LeOut := true
+  hasNonUtf32BeOut := true
+  primaryStandalone1 := ⟨0xFFFFFFFFFFFFFFFF, 0xFFFFFFFFFFFFFFFF, 0x00000001FFFFFFFF, 0x8000000000000000⟩
 
-def mbcsSig_290 : MBCSSig where
-  idx := 290
+def mbcsSig_291 : MBCSSig where
+  idx := 291
   id := "jscodepage:CP20005"
   family := .mbcs
   mbCurMax := 2
@@ -1546,9 +2105,17 @@ def mbcsSig_290 : MBCSSig where
   hasC281 := false
   hasNonUtf8Out := true
   hasNulOut := true
+  hasNonCesu8Out := true
+  hasNonMutf8Out := true
+  hasMultibyteC1 := false
+  hasNonUtf16LeOut := true
+  hasNonUtf16BeOut := true
+  hasNonUtf32LeOut := true
+  hasNonUtf32BeOut := true
+  primaryStandalone1 := ⟨0xFFFFFFFFFFFFFFFF, 0xFFFFFFFFFFFFFFFF, 0x0000000000001FFF, 0xE1C0000000000000⟩
 
-def mbcsSig_291 : MBCSSig where
-  idx := 291
+def mbcsSig_292 : MBCSSig where
+  idx := 292
   id := "jscodepage:CP20261"
   family := .mbcs
   mbCurMax := 2
@@ -1569,9 +2136,17 @@ def mbcsSig_291 : MBCSSig where
   hasC281 := false
   hasNonUtf8Out := true
   hasNulOut := true
+  hasNonCesu8Out := true
+  hasNonMutf8Out := true
+  hasMultibyteC1 := false
+  hasNonUtf16LeOut := true
+  hasNonUtf16BeOut := true
+  hasNonUtf32LeOut := true
+  hasNonUtf32BeOut := true
+  primaryStandalone1 := ⟨0xFFFFFFE7FFFFFFFF, 0xFFFFFFFFFFFFFFFF, 0xFFFFFFFFFFFFFFFF, 0xFFFFFFFFFFFF0001⟩
 
-def mbcsSig_292 : MBCSSig where
-  idx := 292
+def mbcsSig_293 : MBCSSig where
+  idx := 293
   id := "jscodepage:CP20932"
   family := .mbcs
   mbCurMax := 2
@@ -1592,9 +2167,17 @@ def mbcsSig_292 : MBCSSig where
   hasC281 := false
   hasNonUtf8Out := true
   hasNulOut := true
+  hasNonCesu8Out := true
+  hasNonMutf8Out := true
+  hasMultibyteC1 := false
+  hasNonUtf16LeOut := true
+  hasNonUtf16BeOut := true
+  hasNonUtf32LeOut := true
+  hasNonUtf32BeOut := true
+  primaryStandalone1 := ⟨0xFFFFFFFFFFFFFFFF, 0xFFFFFFFFFFFFFFFF, 0x00000001FFFFBFFF, 0x8000000000000000⟩
 
-def mbcsSig_293 : MBCSSig where
-  idx := 293
+def mbcsSig_294 : MBCSSig where
+  idx := 294
   id := "jscodepage:CP50220"
   family := .mbcs
   mbCurMax := 2
@@ -1615,9 +2198,17 @@ def mbcsSig_293 : MBCSSig where
   hasC281 := false
   hasNonUtf8Out := true
   hasNulOut := false
+  hasNonCesu8Out := true
+  hasNonMutf8Out := true
+  hasMultibyteC1 := true
+  hasNonUtf16LeOut := true
+  hasNonUtf16BeOut := true
+  hasNonUtf32LeOut := true
+  hasNonUtf32BeOut := true
+  primaryStandalone1 := ⟨0x0000000000000000, 0x0000000000000000, 0x0000000000000000, 0x0000000000000000⟩
 
-def mbcsSig_294 : MBCSSig where
-  idx := 294
+def mbcsSig_295 : MBCSSig where
+  idx := 295
   id := "jscodepage:CP50225"
   family := .mbcs
   mbCurMax := 2
@@ -1638,9 +2229,17 @@ def mbcsSig_294 : MBCSSig where
   hasC281 := false
   hasNonUtf8Out := false
   hasNulOut := false
+  hasNonCesu8Out := false
+  hasNonMutf8Out := false
+  hasMultibyteC1 := false
+  hasNonUtf16LeOut := true
+  hasNonUtf16BeOut := true
+  hasNonUtf32LeOut := true
+  hasNonUtf32BeOut := true
+  primaryStandalone1 := ⟨0x0000000000000000, 0x0000000000000000, 0x0000000000000000, 0x0000000000000000⟩
 
-def mbcsSig_295 : MBCSSig where
-  idx := 295
+def mbcsSig_296 : MBCSSig where
+  idx := 296
   id := "jscodepage:CP50227"
   family := .mbcs
   mbCurMax := 2
@@ -1661,9 +2260,17 @@ def mbcsSig_295 : MBCSSig where
   hasC281 := true
   hasNonUtf8Out := true
   hasNulOut := true
+  hasNonCesu8Out := true
+  hasNonMutf8Out := true
+  hasMultibyteC1 := false
+  hasNonUtf16LeOut := true
+  hasNonUtf16BeOut := true
+  hasNonUtf32LeOut := true
+  hasNonUtf32BeOut := true
+  primaryStandalone1 := ⟨0xFFFFFFFFFFFFFFFF, 0xFFFFFFFFFFFFFFFF, 0x0000000000000001, 0x8000000000000000⟩
 
-def mbcsSig_296 : MBCSSig where
-  idx := 296
+def mbcsSig_297 : MBCSSig where
+  idx := 297
   id := "jscodepage:CP51932"
   family := .mbcs
   mbCurMax := 2
@@ -1684,9 +2291,17 @@ def mbcsSig_296 : MBCSSig where
   hasC281 := false
   hasNonUtf8Out := true
   hasNulOut := true
+  hasNonCesu8Out := true
+  hasNonMutf8Out := true
+  hasMultibyteC1 := false
+  hasNonUtf16LeOut := true
+  hasNonUtf16BeOut := true
+  hasNonUtf32LeOut := true
+  hasNonUtf32BeOut := true
+  primaryStandalone1 := ⟨0xFFFFFFFFFFFFFFFF, 0xFFFFFFFFFFFFFFFF, 0x0000000100000001, 0x8000000000000000⟩
 
-def mbcsSig_297 : MBCSSig where
-  idx := 297
+def mbcsSig_298 : MBCSSig where
+  idx := 298
   id := "jscodepage:CP52936"
   family := .mbcs
   mbCurMax := 2
@@ -1707,9 +2322,17 @@ def mbcsSig_297 : MBCSSig where
   hasC281 := false
   hasNonUtf8Out := true
   hasNulOut := true
+  hasNonCesu8Out := true
+  hasNonMutf8Out := true
+  hasMultibyteC1 := false
+  hasNonUtf16LeOut := true
+  hasNonUtf16BeOut := true
+  hasNonUtf32LeOut := true
+  hasNonUtf32BeOut := true
+  primaryStandalone1 := ⟨0xFFFFFFFFFFFFFFFF, 0xBFFFFFFFFFFFFFFF, 0x0000000000000001, 0x0000000000000000⟩
 
-def mbcsSig_298 : MBCSSig where
-  idx := 298
+def mbcsSig_299 : MBCSSig where
+  idx := 299
   id := "jscodepage:CP54936"
   family := .mbcs
   mbCurMax := 2
@@ -1730,9 +2353,17 @@ def mbcsSig_298 : MBCSSig where
   hasC281 := true
   hasNonUtf8Out := true
   hasNulOut := true
+  hasNonCesu8Out := true
+  hasNonMutf8Out := true
+  hasMultibyteC1 := false
+  hasNonUtf16LeOut := true
+  hasNonUtf16BeOut := true
+  hasNonUtf32LeOut := true
+  hasNonUtf32BeOut := true
+  primaryStandalone1 := ⟨0xFFFFFFFFFFFFFFFF, 0xFFFFFFFFFFFFFFFF, 0x0000000000000000, 0x0000000000000000⟩
 
-def mbcsSig_299 : MBCSSig where
-  idx := 299
+def mbcsSig_300 : MBCSSig where
+  idx := 300
   id := "jscodepage:CP57002"
   family := .mbcs
   mbCurMax := 2
@@ -1753,9 +2384,17 @@ def mbcsSig_299 : MBCSSig where
   hasC281 := false
   hasNonUtf8Out := true
   hasNulOut := true
+  hasNonCesu8Out := true
+  hasNonMutf8Out := true
+  hasMultibyteC1 := false
+  hasNonUtf16LeOut := true
+  hasNonUtf16BeOut := true
+  hasNonUtf32LeOut := true
+  hasNonUtf32BeOut := true
+  primaryStandalone1 := ⟨0xFFFFFFFFFFFFFFFF, 0xFFFFFFFFFFFFFFFF, 0x7BC7FB3CFFFFFFFF, 0x03FE03FF65FFFDFE⟩
 
-def mbcsSig_300 : MBCSSig where
-  idx := 300
+def mbcsSig_301 : MBCSSig where
+  idx := 301
   id := "jscodepage:CP57003"
   family := .mbcs
   mbCurMax := 2
@@ -1776,9 +2415,17 @@ def mbcsSig_300 : MBCSSig where
   hasC281 := false
   hasNonUtf8Out := true
   hasNulOut := true
+  hasNonCesu8Out := true
+  hasNonMutf8Out := true
+  hasMultibyteC1 := false
+  hasNonUtf16LeOut := true
+  hasNonUtf16BeOut := true
+  hasNonUtf32LeOut := true
+  hasNonUtf32BeOut := true
+  primaryStandalone1 := ⟨0xFFFFBFFFFFFFFFFF, 0xFFFFFFFFFFFFFFFF, 0x7FFD533EFFFFFFFF, 0x03FE07AA65F97BBE⟩
 
-def mbcsSig_301 : MBCSSig where
-  idx := 301
+def mbcsSig_302 : MBCSSig where
+  idx := 302
   id := "jscodepage:CP57004"
   family := .mbcs
   mbCurMax := 2
@@ -1799,9 +2446,17 @@ def mbcsSig_301 : MBCSSig where
   hasC281 := false
   hasNonUtf8Out := true
   hasNulOut := true
+  hasNonCesu8Out := true
+  hasNonMutf8Out := true
+  hasMultibyteC1 := false
+  hasNonUtf16LeOut := true
+  hasNonUtf16BeOut := true
+  hasNonUtf32LeOut := true
+  hasNonUtf32BeOut := true
+  primaryStandalone1 := ⟨0xFFFEBFFFFFFFFFFF, 0xFFFFFFFFFFFFFFFF, 0x1AC5D3FCFFFFFFFF, 0x03FE05BB7DDFD8E3⟩
 
-def mbcsSig_302 : MBCSSig where
-  idx := 302
+def mbcsSig_303 : MBCSSig where
+  idx := 303
   id := "jscodepage:CP57005"
   family := .mbcs
   mbCurMax := 2
@@ -1822,9 +2477,17 @@ def mbcsSig_302 : MBCSSig where
   hasC281 := false
   hasNonUtf8Out := true
   hasNulOut := true
+  hasNonCesu8Out := true
+  hasNonMutf8Out := true
+  hasMultibyteC1 := false
+  hasNonUtf16LeOut := true
+  hasNonUtf16BeOut := true
+  hasNonUtf32LeOut := true
+  hasNonUtf32BeOut := true
+  primaryStandalone1 := ⟨0xFFFFBFFFFFFFFFFF, 0xFFFFFFFFFFFFFFFF, 0xFFFDDB3EFFFFFFFF, 0x03FE05BB7DFBDFBF⟩
 
-def mbcsSig_303 : MBCSSig where
-  idx := 303
+def mbcsSig_304 : MBCSSig where
+  idx := 304
   id := "jscodepage:CP57007"
   family := .mbcs
   mbCurMax := 2
@@ -1845,9 +2508,17 @@ def mbcsSig_303 : MBCSSig where
   hasC281 := false
   hasNonUtf8Out := true
   hasNulOut := true
+  hasNonCesu8Out := true
+  hasNonMutf8Out := true
+  hasMultibyteC1 := false
+  hasNonUtf16LeOut := true
+  hasNonUtf16BeOut := true
+  hasNonUtf32LeOut := true
+  hasNonUtf32BeOut := true
+  primaryStandalone1 := ⟨0xFFFFBFFFFFFFFFFF, 0xFFFFFFFFFFFFFFFF, 0x7FFD933EFFFFFFFF, 0x03FE03AA7DFB7BBE⟩
 
-def mbcsSig_304 : MBCSSig where
-  idx := 304
+def mbcsSig_305 : MBCSSig where
+  idx := 305
   id := "jscodepage:CP57008"
   family := .mbcs
   mbCurMax := 2
@@ -1868,9 +2539,17 @@ def mbcsSig_304 : MBCSSig where
   hasC281 := false
   hasNonUtf8Out := true
   hasNulOut := true
+  hasNonCesu8Out := true
+  hasNonMutf8Out := true
+  hasMultibyteC1 := false
+  hasNonUtf16LeOut := true
+  hasNonUtf16BeOut := true
+  hasNonUtf32LeOut := true
+  hasNonUtf32BeOut := true
+  primaryStandalone1 := ⟨0xFFFFBFFFFFFFFFFF, 0xFFFFFFFFFFFFFFFF, 0xFFFDDB3CFFFFFFFF, 0x03FE05BB7DFBDDBF⟩
 
-def mbcsSig_305 : MBCSSig where
-  idx := 305
+def mbcsSig_306 : MBCSSig where
+  idx := 306
   id := "jscodepage:CP57009"
   family := .mbcs
   mbCurMax := 2
@@ -1891,9 +2570,17 @@ def mbcsSig_305 : MBCSSig where
   hasC281 := false
   hasNonUtf8Out := true
   hasNulOut := true
+  hasNonCesu8Out := true
+  hasNonMutf8Out := true
+  hasMultibyteC1 := false
+  hasNonUtf16LeOut := true
+  hasNonUtf16BeOut := true
+  hasNonUtf32LeOut := true
+  hasNonUtf32BeOut := true
+  primaryStandalone1 := ⟨0xFFFFBFFFFFFFFFFF, 0xFFFFFFFFFFFFFFFF, 0xFFFDDB3CFFFFFFFF, 0x03FE05BBFDFFDFBF⟩
 
-def mbcsSig_306 : MBCSSig where
-  idx := 306
+def mbcsSig_307 : MBCSSig where
+  idx := 307
   id := "jscodepage:CP57010"
   family := .mbcs
   mbCurMax := 2
@@ -1914,9 +2601,17 @@ def mbcsSig_306 : MBCSSig where
   hasC281 := false
   hasNonUtf8Out := true
   hasNulOut := true
+  hasNonCesu8Out := true
+  hasNonMutf8Out := true
+  hasMultibyteC1 := false
+  hasNonUtf16LeOut := true
+  hasNonUtf16BeOut := true
+  hasNonUtf32LeOut := true
+  hasNonUtf32BeOut := true
+  primaryStandalone1 := ⟨0xFFFFBFFFFFFFFFFF, 0xFFFFFFFFFFFFFFFF, 0xFFFFB3FCFFFFFFFF, 0x03FE03EE7DFB5FBF⟩
 
-def mbcsSig_307 : MBCSSig where
-  idx := 307
+def mbcsSig_308 : MBCSSig where
+  idx := 308
   id := "jscodepage:CP57011"
   family := .mbcs
   mbCurMax := 2
@@ -1937,9 +2632,17 @@ def mbcsSig_307 : MBCSSig where
   hasC281 := false
   hasNonUtf8Out := true
   hasNulOut := true
+  hasNonCesu8Out := true
+  hasNonMutf8Out := true
+  hasMultibyteC1 := false
+  hasNonUtf16LeOut := true
+  hasNonUtf16BeOut := true
+  hasNonUtf32LeOut := true
+  hasNonUtf32BeOut := true
+  primaryStandalone1 := ⟨0xFFFFBFFFFFFFFFFF, 0xFFFFFFFFFFFFFFFF, 0xFBCD93F4FFFFFFFF, 0x03FE07AA7DDB5DBE⟩
 
-def mbcsSig_308 : MBCSSig where
-  idx := 308
+def mbcsSig_309 : MBCSSig where
+  idx := 309
   id := "jscodepage:CP932"
   family := .mbcs
   mbCurMax := 2
@@ -1960,9 +2663,17 @@ def mbcsSig_308 : MBCSSig where
   hasC281 := false
   hasNonUtf8Out := true
   hasNulOut := true
+  hasNonCesu8Out := true
+  hasNonMutf8Out := true
+  hasMultibyteC1 := false
+  hasNonUtf16LeOut := true
+  hasNonUtf16BeOut := true
+  hasNonUtf32LeOut := true
+  hasNonUtf32BeOut := true
+  primaryStandalone1 := ⟨0xFFFFFFFFFFFFFFFF, 0xFFFFFFFFFFFFFFFF, 0xFFFFFFFE00000000, 0x00000000FFFFFFFF⟩
 
-def mbcsSig_309 : MBCSSig where
-  idx := 309
+def mbcsSig_310 : MBCSSig where
+  idx := 310
   id := "unicode:VENDORS/MICSFT/WINDOWS/CP932"
   family := .mbcs
   mbCurMax := 2
@@ -1983,9 +2694,17 @@ def mbcsSig_309 : MBCSSig where
   hasC281 := false
   hasNonUtf8Out := true
   hasNulOut := true
+  hasNonCesu8Out := true
+  hasNonMutf8Out := true
+  hasMultibyteC1 := false
+  hasNonUtf16LeOut := true
+  hasNonUtf16BeOut := true
+  hasNonUtf32LeOut := true
+  hasNonUtf32BeOut := true
+  primaryStandalone1 := ⟨0xFFFFFFFFFFFFFFFF, 0xFFFFFFFFFFFFFFFF, 0xFFFFFFFE00000000, 0x00000000FFFFFFFF⟩
 
-def mbcsSig_310 : MBCSSig where
-  idx := 310
+def mbcsSig_311 : MBCSSig where
+  idx := 311
   id := "unicode:VENDORS/MICSFT/WINDOWS/CP936"
   family := .mbcs
   mbCurMax := 2
@@ -2006,29 +2725,14 @@ def mbcsSig_310 : MBCSSig where
   hasC281 := true
   hasNonUtf8Out := true
   hasNulOut := true
-
-def mbcsSig_311 : MBCSSig where
-  idx := 311
-  id := "unicode:VENDORS/MICSFT/WINDOWS/CP949"
-  family := .mbcs
-  mbCurMax := 2
-  is7Bit := false
-  selfRT := true
-  ctrlZero := false
-  ctrlId := 16
-  definedCount := 17176
-  validOut := ⟨0xFFFFFFFFFFFFFFFF, 0xFFFFFFFFFFFFFFFF, 0xFFFFFFFFFFFFFFFE, 0x7FFFFFFFFFFFFFFF⟩
-  nonctrlUsed := ⟨0xFFFFFFFF00000000, 0x7FFFFFFFFFFFFFFF, 0xFFFFFFFFFFFFFFFE, 0x7FFFFFFFFFFFFFFF⟩
-  ctrlUsed := ⟨0x00000000FFFFFFFF, 0x8000000000000000, 0x0000000000000000, 0x0000000000000000⟩
-  standalone1Out := ⟨0xFFFFFFFFFFFFFFFF, 0xFFFFFFFFFFFFFFFF, 0x0000000000000000, 0x0000000000000000⟩
-  standalone1 := ⟨0xFFFFFFFFFFFFFFFF, 0xFFFFFFFFFFFFFFFF, 0x0000000000000000, 0x0000000000000000⟩
-  leadBytes := ⟨0x0000000000000000, 0x0000000000000000, 0xFFFFFFFFFFFFFFFE, 0x3FFFFFFFFFFFFDFF⟩
-  allWordsBytes := ⟨0xFFFFFFFFFFFFFFFF, 0xFFFFFFFFFFFFFFFF, 0xFFFFFFFFFFFFFFFE, 0x7FFFFFFFFFFFFFFF⟩
-  ctrl1Mask := ⟨0x00000000FFFFFFFF, 0x8000000000000000, 0x0000000000000000, 0x0000000000000000⟩
-  hasC280 := false
-  hasC281 := true
-  hasNonUtf8Out := true
-  hasNulOut := true
+  hasNonCesu8Out := true
+  hasNonMutf8Out := true
+  hasMultibyteC1 := false
+  hasNonUtf16LeOut := true
+  hasNonUtf16BeOut := true
+  hasNonUtf32LeOut := true
+  hasNonUtf32BeOut := true
+  primaryStandalone1 := ⟨0xFFFFFFFFFFFFFFFF, 0xFFFFFFFFFFFFFFFF, 0x0000000000000001, 0x0000000000000000⟩
 
 def mbcsSig_312 : MBCSSig where
   idx := 312
@@ -2052,6 +2756,14 @@ def mbcsSig_312 : MBCSSig where
   hasC281 := false
   hasNonUtf8Out := true
   hasNulOut := true
+  hasNonCesu8Out := true
+  hasNonMutf8Out := true
+  hasMultibyteC1 := false
+  hasNonUtf16LeOut := true
+  hasNonUtf16BeOut := true
+  hasNonUtf32LeOut := true
+  hasNonUtf32BeOut := true
+  primaryStandalone1 := ⟨0xFFFFFFFFFFFFFFFF, 0xFFFFFFFFFFFFFFFF, 0x0000000000000000, 0x0000000000000000⟩
 
 def mbcsSig_313 : MBCSSig where
   idx := 313
@@ -2075,6 +2787,14 @@ def mbcsSig_313 : MBCSSig where
   hasC281 := false
   hasNonUtf8Out := true
   hasNulOut := true
+  hasNonCesu8Out := true
+  hasNonMutf8Out := true
+  hasMultibyteC1 := false
+  hasNonUtf16LeOut := true
+  hasNonUtf16BeOut := true
+  hasNonUtf32LeOut := true
+  hasNonUtf32BeOut := true
+  primaryStandalone1 := ⟨0xFFFFFFFFFFFFFFFF, 0xFFFFFFFFFFFFFFFF, 0x0000000000000000, 0x0000000000000000⟩
 
 def mbcsSig_314 : MBCSSig where
   idx := 314
@@ -2098,6 +2818,14 @@ def mbcsSig_314 : MBCSSig where
   hasC281 := false
   hasNonUtf8Out := true
   hasNulOut := true
+  hasNonCesu8Out := true
+  hasNonMutf8Out := true
+  hasMultibyteC1 := false
+  hasNonUtf16LeOut := true
+  hasNonUtf16BeOut := true
+  hasNonUtf32LeOut := true
+  hasNonUtf32BeOut := true
+  primaryStandalone1 := ⟨0xFFFFFFFFFFFFFFFF, 0xFFFFFFFFFFFFFFFF, 0xFFFFFFFF00000001, 0xE0000000FFFFFFFF⟩
 
 def mbcsSig_315 : MBCSSig where
   idx := 315
@@ -2121,6 +2849,14 @@ def mbcsSig_315 : MBCSSig where
   hasC281 := false
   hasNonUtf8Out := true
   hasNulOut := true
+  hasNonCesu8Out := true
+  hasNonMutf8Out := true
+  hasMultibyteC1 := false
+  hasNonUtf16LeOut := true
+  hasNonUtf16BeOut := true
+  hasNonUtf32LeOut := true
+  hasNonUtf32BeOut := true
+  primaryStandalone1 := ⟨0xFFFFFFFFFFFFFFFF, 0xFFFFFFFFFFFFFFFF, 0x00000000FFFF3FFF, 0x0000000000000000⟩
 
 def mbcsSig_316 : MBCSSig where
   idx := 316
@@ -2144,6 +2880,14 @@ def mbcsSig_316 : MBCSSig where
   hasC281 := false
   hasNonUtf8Out := true
   hasNulOut := true
+  hasNonCesu8Out := true
+  hasNonMutf8Out := true
+  hasMultibyteC1 := false
+  hasNonUtf16LeOut := true
+  hasNonUtf16BeOut := true
+  hasNonUtf32LeOut := true
+  hasNonUtf32BeOut := true
+  primaryStandalone1 := ⟨0xFFFFFFFFFFFFFFFF, 0xFFFFFFFFFFFFFFFF, 0x0000000000000000, 0x0000000000000000⟩
 
 def mbcsSig_317 : MBCSSig where
   idx := 317
@@ -2167,9 +2911,48 @@ def mbcsSig_317 : MBCSSig where
   hasC281 := false
   hasNonUtf8Out := true
   hasNulOut := true
+  hasNonCesu8Out := true
+  hasNonMutf8Out := true
+  hasMultibyteC1 := false
+  hasNonUtf16LeOut := true
+  hasNonUtf16BeOut := true
+  hasNonUtf32LeOut := true
+  hasNonUtf32BeOut := true
+  primaryStandalone1 := ⟨0xFFFFFFFFFFFFFFFF, 0xFFFFFFFFFFFFFFFF, 0x00000000FFFF3FFF, 0x0000000000000000⟩
 
 def mbcsSig_318 : MBCSSig where
   idx := 318
+  id := "whatwg:euc-jp"
+  family := .mbcs
+  mbCurMax := 3
+  is7Bit := false
+  selfRT := false
+  ctrlZero := false
+  ctrlId := 16
+  definedCount := 13594
+  validOut := ⟨0xFFFFFFFFFFFFFFFF, 0xFFFFFFFFFFFFFFFF, 0xFFFFFFFE00004000, 0x7FFFFFFFFFFFFFFF⟩
+  nonctrlUsed := ⟨0xFFFFFFFF00000000, 0x7FFFFFFFFFFFFFFF, 0xFFFFFFFE00004000, 0x7FFFFFFFFFFFFFFF⟩
+  ctrlUsed := ⟨0x00000000FFFFFFFF, 0x8000000000000000, 0x0000000000000000, 0x0000000000000000⟩
+  standalone1Out := ⟨0xFFFFFFFFFFFFFFFF, 0xFFFFFFFFFFFFFFFF, 0x0000000000000000, 0x0000000000000000⟩
+  standalone1 := ⟨0xFFFFFFFFFFFFFFFF, 0xFFFFFFFFFFFFFFFF, 0x0000000000000000, 0x0000000000000000⟩
+  leadBytes := ⟨0x0000000000000000, 0x0000000000000000, 0xFFFF21FE00004000, 0x1E1FFFFFFFFFFFFF⟩
+  allWordsBytes := ⟨0xFFFFFFFFFFFFFFFF, 0xFFFFFFFFFFFFFFFF, 0xFFFFFFFE0000C000, 0x7FFFFFFFFFFFFFFF⟩
+  ctrl1Mask := ⟨0x00000000FFFFFFFF, 0x8000000000000000, 0x0000000000000000, 0x0000000000000000⟩
+  hasC280 := false
+  hasC281 := false
+  hasNonUtf8Out := true
+  hasNulOut := true
+  hasNonCesu8Out := true
+  hasNonMutf8Out := true
+  hasMultibyteC1 := false
+  hasNonUtf16LeOut := true
+  hasNonUtf16BeOut := true
+  hasNonUtf32LeOut := true
+  hasNonUtf32BeOut := true
+  primaryStandalone1 := ⟨0xFFFFFFFFFFFFFFFF, 0xFFFFFFFFFFFFFFFF, 0x0000000000000000, 0x0000000000000000⟩
+
+def mbcsSig_319 : MBCSSig where
+  idx := 319
   id := "glibc:EUC-JP-MS"
   family := .mbcs
   mbCurMax := 3
@@ -2190,9 +2973,17 @@ def mbcsSig_318 : MBCSSig where
   hasC281 := false
   hasNonUtf8Out := true
   hasNulOut := true
+  hasNonCesu8Out := true
+  hasNonMutf8Out := true
+  hasMultibyteC1 := false
+  hasNonUtf16LeOut := true
+  hasNonUtf16BeOut := true
+  hasNonUtf32LeOut := true
+  hasNonUtf32BeOut := true
+  primaryStandalone1 := ⟨0xFFFFFFFFFFFFFFFF, 0xFFFFFFFFFFFFFFFF, 0x00000000FFFF3FFF, 0x0000000000000000⟩
 
-def mbcsSig_319 : MBCSSig where
-  idx := 319
+def mbcsSig_320 : MBCSSig where
+  idx := 320
   id := "glibc:EUC-KR"
   family := .mbcs
   mbCurMax := 2
@@ -2213,9 +3004,48 @@ def mbcsSig_319 : MBCSSig where
   hasC281 := false
   hasNonUtf8Out := true
   hasNulOut := true
+  hasNonCesu8Out := true
+  hasNonMutf8Out := true
+  hasMultibyteC1 := false
+  hasNonUtf16LeOut := true
+  hasNonUtf16BeOut := true
+  hasNonUtf32LeOut := true
+  hasNonUtf32BeOut := true
+  primaryStandalone1 := ⟨0xFFFFFFFFFFFFFFFF, 0xFFFFFFFFFFFFFFFF, 0x00000000FFFFFFFF, 0x0000000000000000⟩
 
-def mbcsSig_320 : MBCSSig where
-  idx := 320
+def mbcsSig_321 : MBCSSig where
+  idx := 321
+  id := "whatwg:euc-kr"
+  family := .mbcs
+  mbCurMax := 2
+  is7Bit := false
+  selfRT := true
+  ctrlZero := false
+  ctrlId := 16
+  definedCount := 17176
+  validOut := ⟨0xFFFFFFFFFFFFFFFF, 0xFFFFFFFFFFFFFFFF, 0xFFFFFFFFFFFFFFFE, 0x7FFFFFFFFFFFFFFF⟩
+  nonctrlUsed := ⟨0xFFFFFFFF00000000, 0x7FFFFFFFFFFFFFFF, 0xFFFFFFFFFFFFFFFE, 0x7FFFFFFFFFFFFFFF⟩
+  ctrlUsed := ⟨0x00000000FFFFFFFF, 0x8000000000000000, 0x0000000000000000, 0x0000000000000000⟩
+  standalone1Out := ⟨0xFFFFFFFFFFFFFFFF, 0xFFFFFFFFFFFFFFFF, 0x0000000000000000, 0x0000000000000000⟩
+  standalone1 := ⟨0xFFFFFFFFFFFFFFFF, 0xFFFFFFFFFFFFFFFF, 0x0000000000000000, 0x0000000000000000⟩
+  leadBytes := ⟨0x0000000000000000, 0x0000000000000000, 0xFFFFFFFFFFFFFFFE, 0x3FFFFFFFFFFFFDFF⟩
+  allWordsBytes := ⟨0xFFFFFFFFFFFFFFFF, 0xFFFFFFFFFFFFFFFF, 0xFFFFFFFFFFFFFFFE, 0x7FFFFFFFFFFFFFFF⟩
+  ctrl1Mask := ⟨0x00000000FFFFFFFF, 0x8000000000000000, 0x0000000000000000, 0x0000000000000000⟩
+  hasC280 := false
+  hasC281 := true
+  hasNonUtf8Out := true
+  hasNulOut := true
+  hasNonCesu8Out := true
+  hasNonMutf8Out := true
+  hasMultibyteC1 := false
+  hasNonUtf16LeOut := true
+  hasNonUtf16BeOut := true
+  hasNonUtf32LeOut := true
+  hasNonUtf32BeOut := true
+  primaryStandalone1 := ⟨0xFFFFFFFFFFFFFFFF, 0xFFFFFFFFFFFFFFFF, 0x0000000000000000, 0x0000000000000000⟩
+
+def mbcsSig_322 : MBCSSig where
+  idx := 322
   id := "glibc:EUC-TW"
   family := .mbcs
   mbCurMax := 4
@@ -2236,9 +3066,17 @@ def mbcsSig_320 : MBCSSig where
   hasC281 := false
   hasNonUtf8Out := true
   hasNulOut := true
+  hasNonCesu8Out := true
+  hasNonMutf8Out := true
+  hasMultibyteC1 := false
+  hasNonUtf16LeOut := true
+  hasNonUtf16BeOut := true
+  hasNonUtf32LeOut := true
+  hasNonUtf32BeOut := true
+  primaryStandalone1 := ⟨0xFFFFFFFFFFFFFFFF, 0xFFFFFFFFFFFFFFFF, 0x0000000000000000, 0x0000000000000000⟩
 
-def mbcsSig_321 : MBCSSig where
-  idx := 321
+def mbcsSig_323 : MBCSSig where
+  idx := 323
   id := "ucm:glibc-EUC_CN-2.1.2"
   family := .mbcs
   mbCurMax := 2
@@ -2259,9 +3097,17 @@ def mbcsSig_321 : MBCSSig where
   hasC281 := false
   hasNonUtf8Out := true
   hasNulOut := true
+  hasNonCesu8Out := true
+  hasNonMutf8Out := true
+  hasMultibyteC1 := false
+  hasNonUtf16LeOut := true
+  hasNonUtf16BeOut := true
+  hasNonUtf32LeOut := true
+  hasNonUtf32BeOut := true
+  primaryStandalone1 := ⟨0xFFFFFFFFFFFFFFFF, 0xFFFFFFFFFFFFFFFF, 0x0000000000000000, 0x0000000000000000⟩
 
-def mbcsSig_322 : MBCSSig where
-  idx := 322
+def mbcsSig_324 : MBCSSig where
+  idx := 324
   id := "ucm:glibc-EUC_JP-2.1.2"
   family := .mbcs
   mbCurMax := 3
@@ -2282,9 +3128,17 @@ def mbcsSig_322 : MBCSSig where
   hasC281 := false
   hasNonUtf8Out := true
   hasNulOut := true
+  hasNonCesu8Out := true
+  hasNonMutf8Out := true
+  hasMultibyteC1 := false
+  hasNonUtf16LeOut := true
+  hasNonUtf16BeOut := true
+  hasNonUtf32LeOut := true
+  hasNonUtf32BeOut := true
+  primaryStandalone1 := ⟨0xFFFFFFFFFFFFFFFF, 0xFFFFFFFFFFFFFFFF, 0x0000000000000000, 0x0000000000000000⟩
 
-def mbcsSig_323 : MBCSSig where
-  idx := 323
+def mbcsSig_325 : MBCSSig where
+  idx := 325
   id := "ucm:glibc-EUC_KR-2.1.2"
   family := .mbcs
   mbCurMax := 2
@@ -2305,9 +3159,17 @@ def mbcsSig_323 : MBCSSig where
   hasC281 := false
   hasNonUtf8Out := true
   hasNulOut := true
+  hasNonCesu8Out := true
+  hasNonMutf8Out := true
+  hasMultibyteC1 := false
+  hasNonUtf16LeOut := true
+  hasNonUtf16BeOut := true
+  hasNonUtf32LeOut := true
+  hasNonUtf32BeOut := true
+  primaryStandalone1 := ⟨0xFFFFFFFFFFFFFFFF, 0xFFFFFFFFFFFFFFFF, 0x0000000000000000, 0x0000000000000000⟩
 
-def mbcsSig_324 : MBCSSig where
-  idx := 324
+def mbcsSig_326 : MBCSSig where
+  idx := 326
   id := "ucm:glibc-EUC_TW-2.1.2"
   family := .mbcs
   mbCurMax := 4
@@ -2328,9 +3190,17 @@ def mbcsSig_324 : MBCSSig where
   hasC281 := false
   hasNonUtf8Out := true
   hasNulOut := true
+  hasNonCesu8Out := true
+  hasNonMutf8Out := true
+  hasMultibyteC1 := false
+  hasNonUtf16LeOut := true
+  hasNonUtf16BeOut := true
+  hasNonUtf32LeOut := true
+  hasNonUtf32BeOut := true
+  primaryStandalone1 := ⟨0xFFFFFFFFFFFFFFFF, 0xFFFFFFFFFFFFFFFF, 0x0000000000000000, 0x0000000000000000⟩
 
-def mbcsSig_325 : MBCSSig where
-  idx := 325
+def mbcsSig_327 : MBCSSig where
+  idx := 327
   id := "glibc:GB18030"
   family := .mbcs
   mbCurMax := 4
@@ -2338,7 +3208,7 @@ def mbcsSig_325 : MBCSSig where
   selfRT := true
   ctrlZero := false
   ctrlId := 16
-  definedCount := 63464
+  definedCount := 63488
   validOut := ⟨0xFFFFFFFFFFFFFFFF, 0xFFFFFFFFFFFFFFFF, 0xFFFFFFFFFFFFFFFF, 0x7FFFFFFFFFFFFFFF⟩
   nonctrlUsed := ⟨0xFFFFFFFF00000000, 0x7FFFFFFFFFFFFFFF, 0xFFFFFFFFFFFFFFFF, 0x7FFFFFFFFFFFFFFF⟩
   ctrlUsed := ⟨0x03FF0000FFFFFFFF, 0x8000000000000000, 0x000000000000001E, 0x0000000000000000⟩
@@ -2351,9 +3221,48 @@ def mbcsSig_325 : MBCSSig where
   hasC281 := true
   hasNonUtf8Out := true
   hasNulOut := true
+  hasNonCesu8Out := true
+  hasNonMutf8Out := true
+  hasMultibyteC1 := true
+  hasNonUtf16LeOut := true
+  hasNonUtf16BeOut := true
+  hasNonUtf32LeOut := true
+  hasNonUtf32BeOut := true
+  primaryStandalone1 := ⟨0xFFFFFFFFFFFFFFFF, 0xFFFFFFFFFFFFFFFF, 0x0000000000000000, 0x0000000000000000⟩
 
-def mbcsSig_326 : MBCSSig where
-  idx := 326
+def mbcsSig_328 : MBCSSig where
+  idx := 328
+  id := "whatwg:gbk"
+  family := .mbcs
+  mbCurMax := 4
+  is7Bit := false
+  selfRT := false
+  ctrlZero := false
+  ctrlId := 16
+  definedCount := 1112065
+  validOut := ⟨0xFFFFFFFFFFFFFFFF, 0xFFFFFFFFFFFFFFFF, 0xFFFFFFFFFFFFFFFF, 0x7FFFFFFFFFFFFFFF⟩
+  nonctrlUsed := ⟨0xFFFFFFFF00000000, 0x7FFFFFFFFFFFFFFF, 0xFFFFFFFFFFFFFFFF, 0x7FFFFFFFFFFFFFFF⟩
+  ctrlUsed := ⟨0x00000000FFFFFFFF, 0x8000000000000000, 0x0000000000000000, 0x0000000000000000⟩
+  standalone1Out := ⟨0xFFFFFFFFFFFFFFFF, 0xFFFFFFFFFFFFFFFF, 0x0000000000000001, 0x0000000000000000⟩
+  standalone1 := ⟨0xFFFFFFFFFFFFFFFF, 0xFFFFFFFFFFFFFFFF, 0x0000000000000001, 0x0000000000000000⟩
+  leadBytes := ⟨0x0000000000000000, 0x0000000000000000, 0xFFFFFFFFFFFFFFFE, 0x7FFFFFFFFFFFFFFF⟩
+  allWordsBytes := ⟨0xFFFFFFFFFFFFFFFF, 0xFFFFFFFFFFFFFFFF, 0xFFFFFFFFFFFFFFFF, 0x7FFFFFFFFFFFFFFF⟩
+  ctrl1Mask := ⟨0x00000000FFFFFFFF, 0x8000000000000000, 0x0000000000000000, 0x0000000000000000⟩
+  hasC280 := true
+  hasC281 := true
+  hasNonUtf8Out := true
+  hasNulOut := true
+  hasNonCesu8Out := true
+  hasNonMutf8Out := true
+  hasMultibyteC1 := false
+  hasNonUtf16LeOut := true
+  hasNonUtf16BeOut := true
+  hasNonUtf32LeOut := true
+  hasNonUtf32BeOut := true
+  primaryStandalone1 := ⟨0xFFFFFFFFFFFFFFFF, 0xFFFFFFFFFFFFFFFF, 0x0000000000000001, 0x0000000000000000⟩
+
+def mbcsSig_329 : MBCSSig where
+  idx := 329
   id := "unicode:ETSI/GSM0338"
   family := .mbcs
   mbCurMax := 2
@@ -2374,9 +3283,17 @@ def mbcsSig_326 : MBCSSig where
   hasC281 := false
   hasNonUtf8Out := false
   hasNulOut := true
+  hasNonCesu8Out := false
+  hasNonMutf8Out := true
+  hasMultibyteC1 := false
+  hasNonUtf16LeOut := true
+  hasNonUtf16BeOut := true
+  hasNonUtf32LeOut := true
+  hasNonUtf32BeOut := true
+  primaryStandalone1 := ⟨0xFFFFFFFFF7FFFFFF, 0xFFFFFFFFFFFFFFFF, 0x0000000000000000, 0x0000000000000000⟩
 
-def mbcsSig_327 : MBCSSig where
-  idx := 327
+def mbcsSig_330 : MBCSSig where
+  idx := 330
   id := "ucm:aix-IBM_932-4.3.6"
   family := .mbcs
   mbCurMax := 2
@@ -2397,9 +3314,17 @@ def mbcsSig_327 : MBCSSig where
   hasC281 := false
   hasNonUtf8Out := true
   hasNulOut := true
+  hasNonCesu8Out := true
+  hasNonMutf8Out := true
+  hasMultibyteC1 := false
+  hasNonUtf16LeOut := true
+  hasNonUtf16BeOut := true
+  hasNonUtf32LeOut := true
+  hasNonUtf32BeOut := true
+  primaryStandalone1 := ⟨0xFFFFFFFFFFFFFFFF, 0xFFFFFFFFFFFFFFFF, 0xFFFFFFFF00000001, 0x20000000FFFFFFFF⟩
 
-def mbcsSig_328 : MBCSSig where
-  idx := 328
+def mbcsSig_331 : MBCSSig where
+  idx := 331
   id := "ucm:aix-IBM_943-4.3.6"
   family := .mbcs
   mbCurMax := 2
@@ -2420,9 +3345,17 @@ def mbcsSig_328 : MBCSSig where
   hasC281 := false
   hasNonUtf8Out := true
   hasNulOut := true
+  hasNonCesu8Out := true
+  hasNonMutf8Out := true
+  hasMultibyteC1 := false
+  hasNonUtf16LeOut := true
+  hasNonUtf16BeOut := true
+  hasNonUtf32LeOut := true
+  hasNonUtf32BeOut := true
+  primaryStandalone1 := ⟨0xFFFFFFFFFFFFFFFF, 0xFFFFFFFFFFFFFFFF, 0xFFFFFFFE00000000, 0x00000000FFFFFFFF⟩
 
-def mbcsSig_329 : MBCSSig where
-  idx := 329
+def mbcsSig_332 : MBCSSig where
+  idx := 332
   id := "ucm:aix-IBM_eucJP-4.3.6"
   family := .mbcs
   mbCurMax := 3
@@ -2443,9 +3376,17 @@ def mbcsSig_329 : MBCSSig where
   hasC281 := false
   hasNonUtf8Out := true
   hasNulOut := true
+  hasNonCesu8Out := true
+  hasNonMutf8Out := true
+  hasMultibyteC1 := false
+  hasNonUtf16LeOut := true
+  hasNonUtf16BeOut := true
+  hasNonUtf32LeOut := true
+  hasNonUtf32BeOut := true
+  primaryStandalone1 := ⟨0xFFFFFFFFFFFFFFFF, 0xFFFFFFFFFFFFFFFF, 0x00000000FFFF3FFF, 0x0000000000000000⟩
 
-def mbcsSig_330 : MBCSSig where
-  idx := 330
+def mbcsSig_333 : MBCSSig where
+  idx := 333
   id := "ucm:aix-IBM_eucKR-4.3.6"
   family := .mbcs
   mbCurMax := 2
@@ -2466,9 +3407,17 @@ def mbcsSig_330 : MBCSSig where
   hasC281 := false
   hasNonUtf8Out := true
   hasNulOut := true
+  hasNonCesu8Out := true
+  hasNonMutf8Out := true
+  hasMultibyteC1 := false
+  hasNonUtf16LeOut := true
+  hasNonUtf16BeOut := true
+  hasNonUtf32LeOut := true
+  hasNonUtf32BeOut := true
+  primaryStandalone1 := ⟨0xFFFFFFFFFFFFFFFF, 0xFFFFFFFFFFFFFFFF, 0x00000000FFFF3FFF, 0x0000000000000000⟩
 
-def mbcsSig_331 : MBCSSig where
-  idx := 331
+def mbcsSig_334 : MBCSSig where
+  idx := 334
   id := "ucm:aix-IBM_eucTW-4.3.6"
   family := .mbcs
   mbCurMax := 4
@@ -2489,9 +3438,17 @@ def mbcsSig_331 : MBCSSig where
   hasC281 := false
   hasNonUtf8Out := true
   hasNulOut := true
+  hasNonCesu8Out := true
+  hasNonMutf8Out := true
+  hasMultibyteC1 := false
+  hasNonUtf16LeOut := true
+  hasNonUtf16BeOut := true
+  hasNonUtf32LeOut := true
+  hasNonUtf32BeOut := true
+  primaryStandalone1 := ⟨0xFFFFFFFFFFFFFFFF, 0xFFFFFFFFFFFFFFFF, 0x00000000FFFF3FFF, 0x0000000000000000⟩
 
-def mbcsSig_332 : MBCSSig where
-  idx := 332
+def mbcsSig_335 : MBCSSig where
+  idx := 335
   id := "ucm:aix-IBM_udcJP_GR-4.3.6"
   family := .mbcs
   mbCurMax := 2
@@ -2512,9 +3469,17 @@ def mbcsSig_332 : MBCSSig where
   hasC281 := false
   hasNonUtf8Out := true
   hasNulOut := false
+  hasNonCesu8Out := true
+  hasNonMutf8Out := true
+  hasMultibyteC1 := false
+  hasNonUtf16LeOut := true
+  hasNonUtf16BeOut := false
+  hasNonUtf32LeOut := true
+  hasNonUtf32BeOut := true
+  primaryStandalone1 := ⟨0x0000000000000000, 0x0000000000000000, 0x0000000000000000, 0x0000000000000000⟩
 
-def mbcsSig_333 : MBCSSig where
-  idx := 333
+def mbcsSig_336 : MBCSSig where
+  idx := 336
   id := "glibc:ISO-IR-90"
   family := .mbcs
   mbCurMax := 2
@@ -2535,30 +3500,15 @@ def mbcsSig_333 : MBCSSig where
   hasC281 := false
   hasNonUtf8Out := true
   hasNulOut := true
+  hasNonCesu8Out := true
+  hasNonMutf8Out := true
+  hasMultibyteC1 := false
+  hasNonUtf16LeOut := true
+  hasNonUtf16BeOut := true
+  hasNonUtf32LeOut := true
+  hasNonUtf32BeOut := true
+  primaryStandalone1 := ⟨0xFFFFFFFFFFFFFFFF, 0xFFFFFFFFFFFFFFFF, 0xFFFFFEBEFFFFFFFF, 0x7FFFFFDFF03F1000⟩
 
-def mbcsSig_334 : MBCSSig where
-  idx := 334
-  id := "glibc:ISO_6937"
-  family := .mbcs
-  mbCurMax := 2
-  is7Bit := false
-  selfRT := true
-  ctrlZero := false
-  ctrlId := 17
-  definedCount := 412
-  validOut := ⟨0xFFFFFFFFFFFFFFFF, 0xFFFFFFFFFFFFFFFF, 0xFFFFFFAFFFFFFFFF, 0xFFFFFFDFF0FFEFFE⟩
-  nonctrlUsed := ⟨0xFFFFFFFF00000000, 0x7FFFFFFFFFFFFFFF, 0xFFFFFFAF00000000, 0xFFFFFFDFF0FFEFFE⟩
-  ctrlUsed := ⟨0x00000000FFFFFFFF, 0x8000000000000000, 0x00000000FFFFFFFF, 0x0000000000000000⟩
-  standalone1Out := ⟨0xFFFFFFFFFFFFFFFF, 0xFFFFFFFFFFFFFFFF, 0xFFFFFFAFFFFFFFFF, 0xFFFFFFDFF0FFEFFE⟩
-  standalone1 := ⟨0xFFFFFFFFFFFFFFFF, 0xFFFFFFFFFFFFFFFF, 0xFFFFFFAFFFFFFFFF, 0xFFFFFFDFF0FF0200⟩
-  leadBytes := ⟨0x0000000000000000, 0x0000000000000000, 0x0000000000000000, 0x000000000000EDFE⟩
-  allWordsBytes := ⟨0xFFFFFFFFFFFFFFFF, 0xFFFFFFFFFFFFFFFF, 0xFFFFFFAFFFFFFFFF, 0xFFFFFFDFF0FFEFFE⟩
-  ctrl1Mask := ⟨0x00000000FFFFFFFF, 0x8000000000000000, 0x00000000FFFFFFFF, 0x0000000000000000⟩
-  hasC280 := false
-  hasC281 := false
-  hasNonUtf8Out := true
-  hasNulOut := true
-
-def partSigs : List MBCSSig := [mbcsSig_0, mbcsSig_1, mbcsSig_2, mbcsSig_3, mbcsSig_4, mbcsSig_5, mbcsSig_6, mbcsSig_231, mbcsSig_232, mbcsSig_233, mbcsSig_234, mbcsSig_235, mbcsSig_236, mbcsSig_237, mbcsSig_238, mbcsSig_239, mbcsSig_240, mbcsSig_241, mbcsSig_242, mbcsSig_243, mbcsSig_244, mbcsSig_245, mbcsSig_246, mbcsSig_247, mbcsSig_248, mbcsSig_249, mbcsSig_250, mbcsSig_251, mbcsSig_252, mbcsSig_253, mbcsSig_254, mbcsSig_255, mbcsSig_256, mbcsSig_257, mbcsSig_258, mbcsSig_259, mbcsSig_260, mbcsSig_261, mbcsSig_262, mbcsSig_263, mbcsSig_264, mbcsSig_265, mbcsSig_266, mbcsSig_267, mbcsSig_268, mbcsSig_269, mbcsSig_270, mbcsSig_271, mbcsSig_272, mbcsSig_273, mbcsSig_274, mbcsSig_275, mbcsSig_276, mbcsSig_277, mbcsSig_278, mbcsSig_279, mbcsSig_280, mbcsSig_281, mbcsSig_282, mbcsSig_283, mbcsSig_284, mbcsSig_285, mbcsSig_286, mbcsSig_287, mbcsSig_288, mbcsSig_289, mbcsSig_290, mbcsSig_291, mbcsSig_292, mbcsSig_293, mbcsSig_294, mbcsSig_295, mbcsSig_296, mbcsSig_297, mbcsSig_298, mbcsSig_299, mbcsSig_300, mbcsSig_301, mbcsSig_302, mbcsSig_303, mbcsSig_304, mbcsSig_305, mbcsSig_306, mbcsSig_307, mbcsSig_308, mbcsSig_309, mbcsSig_310, mbcsSig_311, mbcsSig_312, mbcsSig_313, mbcsSig_314, mbcsSig_315, mbcsSig_316, mbcsSig_317, mbcsSig_318, mbcsSig_319, mbcsSig_320, mbcsSig_321, mbcsSig_322, mbcsSig_323, mbcsSig_324, mbcsSig_325, mbcsSig_326, mbcsSig_327, mbcsSig_328, mbcsSig_329, mbcsSig_330, mbcsSig_331, mbcsSig_332, mbcsSig_333, mbcsSig_334]
+def partSigs : List MBCSSig := [mbcsSig_0, mbcsSig_1, mbcsSig_2, mbcsSig_3, mbcsSig_4, mbcsSig_5, mbcsSig_6, mbcsSig_231, mbcsSig_232, mbcsSig_233, mbcsSig_234, mbcsSig_235, mbcsSig_236, mbcsSig_237, mbcsSig_238, mbcsSig_239, mbcsSig_240, mbcsSig_241, mbcsSig_242, mbcsSig_243, mbcsSig_244, mbcsSig_245, mbcsSig_246, mbcsSig_247, mbcsSig_248, mbcsSig_249, mbcsSig_250, mbcsSig_251, mbcsSig_252, mbcsSig_253, mbcsSig_254, mbcsSig_255, mbcsSig_256, mbcsSig_257, mbcsSig_258, mbcsSig_259, mbcsSig_260, mbcsSig_261, mbcsSig_262, mbcsSig_263, mbcsSig_264, mbcsSig_265, mbcsSig_266, mbcsSig_267, mbcsSig_268, mbcsSig_269, mbcsSig_270, mbcsSig_271, mbcsSig_272, mbcsSig_273, mbcsSig_274, mbcsSig_275, mbcsSig_276, mbcsSig_277, mbcsSig_278, mbcsSig_279, mbcsSig_280, mbcsSig_281, mbcsSig_282, mbcsSig_283, mbcsSig_284, mbcsSig_285, mbcsSig_286, mbcsSig_287, mbcsSig_288, mbcsSig_289, mbcsSig_290, mbcsSig_291, mbcsSig_292, mbcsSig_293, mbcsSig_294, mbcsSig_295, mbcsSig_296, mbcsSig_297, mbcsSig_298, mbcsSig_299, mbcsSig_300, mbcsSig_301, mbcsSig_302, mbcsSig_303, mbcsSig_304, mbcsSig_305, mbcsSig_306, mbcsSig_307, mbcsSig_308, mbcsSig_309, mbcsSig_310, mbcsSig_311, mbcsSig_312, mbcsSig_313, mbcsSig_314, mbcsSig_315, mbcsSig_316, mbcsSig_317, mbcsSig_318, mbcsSig_319, mbcsSig_320, mbcsSig_321, mbcsSig_322, mbcsSig_323, mbcsSig_324, mbcsSig_325, mbcsSig_326, mbcsSig_327, mbcsSig_328, mbcsSig_329, mbcsSig_330, mbcsSig_331, mbcsSig_332, mbcsSig_333, mbcsSig_334, mbcsSig_335, mbcsSig_336]
 
 end MojibakeComplete.MBCSDefs1

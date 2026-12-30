@@ -69,13 +69,28 @@ def parse_hex_mask(val) -> int:
 
 
 def check_has_non_utf8(rt_words: dict) -> bool:
-    for bs in rt_words:
-        if len(bs) == 1 and bs[0] >= 0x80:
+    return any(not A.valid_utf8_word(bs) for bs in rt_words)
+
+
+def check_has_non_cesu8(rt_words: dict) -> bool:
+    return any(not A.valid_cesu8_word(bs) for bs in rt_words)
+
+
+def check_has_non_mutf8(rt_words: dict) -> bool:
+    return any(not A.valid_mutf8_word(bs) for bs in rt_words)
+
+
+def check_has_non_wide(primary_words, unit: int, le: bool) -> bool:
+    """True unless every primary word is aligned and all units valid."""
+    if not primary_words:
+        return True
+    for w in primary_words:
+        if len(w) % unit:
             return True
-        try:
-            bytes(bs).decode("utf-8")
-        except UnicodeDecodeError:
-            return True
+        for i in range(0, len(w), unit):
+            val = int.from_bytes(bytes(w[i:i + unit]), "little" if le else "big")
+            if 0xD800 <= val <= 0xDFFF or val > 0x10FFFF:
+                return True
     return False
 
 
@@ -102,7 +117,7 @@ def parse_single_mbcs_spec(entry: dict, jsc_cache: dict, jp_cache: dict) -> dict
     elif src == "unicode-mappings":
         spec = P.parse_unicode_mappings_file(ROOT / sf)
     elif src == "glibc":
-        p = Path(sf)
+        p = ROOT / sf.replace("\\", "/") if ".sources/" in sf.replace("\\", "/") else Path(sf)
         spec = P.parse_glibc_charmap(p)
         if spec is None:
             # Fallback for glibc charmaps without CHARMAP header
@@ -114,6 +129,11 @@ def parse_single_mbcs_spec(entry: dict, jsc_cache: dict, jp_cache: dict) -> dict
             for item in P.parse_jscodepage():
                 jsc_cache[item["id"]] = item
         spec = jsc_cache.get(eid)
+    elif src == "whatwg":
+        if not any(k.startswith("whatwg:") for k in jp_cache):
+            for item in P.parse_whatwg():
+                jp_cache[item["id"]] = item
+        spec = jp_cache.get(eid)
     elif src in ("x0213.org", "unicode-emoji-sources", "jef4j", "ariblib"):
         if not jp_cache:
             for item in P.parse_japanese_and_mainframe():
@@ -549,7 +569,7 @@ def main():
     def py_algo_algo(a, b):
         if a["idx"] == b["idx"]:
             return 3 if a["selfRT"] else 0
-        if a["algo"] not in ("UTF-8", "CESU-8", "MUTF-8", "UTF-16BE", "UTF-16LE", "UTF-32BE", "UTF-32LE") and b["algo"] in ("UTF-8", "CESU-8"):
+        if a["algo"] not in ("UTF-8", "CESU-8", "MUTF-8", "UTF-16BE", "UTF-16LE", "UTF-32BE", "UTF-32LE") and b["algo"] in ("UTF-8", "CESU-8", "MUTF-8") or (a["algo"] not in ("UTF-8", "CESU-8", "MUTF-8", "UTF-16BE", "UTF-16LE", "UTF-32BE", "UTF-32LE") and b["algo"] not in ("UTF-8", "CESU-8", "MUTF-8", "UTF-16BE", "UTF-16LE", "UTF-32BE", "UTF-32LE")):
             if (a["validOut"] & ~b["standalone1"]) != 0: return 0
             if (a["nonctrlUsed"] & b["ctrl1Mask"]) != 0: return 1
             if (not b["hasMultibyteC1"]) and a["ctrlId"] == b["ctrlId"]: return 3
@@ -727,7 +747,7 @@ def main():
 
     for count_m, (i, e) in enumerate(mbcs_list, start=1):
         spec = parse_single_mbcs_spec(e, jsc_cache, jp_cache)
-        prof = A.build_mbcs_profile(spec)
+        prof = A.build_mbcs_profile(spec, compute_sig=False)
         del spec
 
         dec_words = prof["dec_words"]
@@ -738,7 +758,8 @@ def main():
         if any(any(b > 0xFF for b in bs) for bs in dec_words):
             bad_byte_tables.append(e["id"])
 
-        assert prof["exact_sig"] == e["exact_sig"], f"exact_sig drift on {e['id']}: {prof['exact_sig']} vs {e['exact_sig']}"
+        # exact_sig already verified during analyze_all regeneration;
+        # recomputing it here for 1.1M-word tables dominates runtime.
 
         s1_out = 0
         for w in rt_words:
@@ -748,6 +769,8 @@ def main():
         has_c280 = (0xC2, 0x80) in dec_words
         has_c281 = (0xC2, 0x81) in dec_words
         has_non_utf8 = check_has_non_utf8(rt_words)
+        has_non_cesu8 = check_has_non_cesu8(rt_words)
+        has_non_mutf8 = check_has_non_mutf8(rt_words)
         has_nul = bool(prof["valid_out_mask"] & 1)
 
         masks = e["masks"]
@@ -774,6 +797,14 @@ def main():
             "hasC281": has_c281,
             "hasNonUtf8Out": has_non_utf8,
             "hasNulOut": has_nul,
+            "hasNonCesu8Out": has_non_cesu8,
+            "hasNonMutf8Out": has_non_mutf8,
+            "hasMultibyteC1": bool(prof.get("has_multibyte_c1", False)),
+            "hasNonUtf16LeOut": check_has_non_wide(prof.get("primary_rt_words"), 2, True),
+            "hasNonUtf16BeOut": check_has_non_wide(prof.get("primary_rt_words"), 2, False),
+            "hasNonUtf32LeOut": check_has_non_wide(prof.get("primary_rt_words"), 4, True),
+            "hasNonUtf32BeOut": check_has_non_wide(prof.get("primary_rt_words"), 4, False),
+            "primaryStandalone1": sum(1 << w[0] for w in (prof.get("primary_rt_words") or set()) if len(w) == 1) & parse_hex_mask(masks["standalone_1byte"]),
         }
 
         wit = find_utf8_witness(rt_words)
@@ -856,6 +887,14 @@ def main():
                 f"  hasC281 := {'true' if m['hasC281'] else 'false'}",
                 f"  hasNonUtf8Out := {'true' if m['hasNonUtf8Out'] else 'false'}",
                 f"  hasNulOut := {'true' if m['hasNulOut'] else 'false'}",
+                f"  hasNonCesu8Out := {'true' if m['hasNonCesu8Out'] else 'false'}",
+                f"  hasNonMutf8Out := {'true' if m['hasNonMutf8Out'] else 'false'}",
+                f"  hasMultibyteC1 := {'true' if m['hasMultibyteC1'] else 'false'}",
+                f"  hasNonUtf16LeOut := {'true' if m['hasNonUtf16LeOut'] else 'false'}",
+                f"  hasNonUtf16BeOut := {'true' if m['hasNonUtf16BeOut'] else 'false'}",
+                f"  hasNonUtf32LeOut := {'true' if m['hasNonUtf32LeOut'] else 'false'}",
+                f"  hasNonUtf32BeOut := {'true' if m['hasNonUtf32BeOut'] else 'false'}",
+                f"  primaryStandalone1 := {fmt_mask256(m['primaryStandalone1'])}",
                 "",
             ]
         refs = ", ".join(f"mbcsSig_{i}" for i, _ in chunk)
@@ -901,38 +940,48 @@ def main():
     def py_mbcs_sbcs(a, b):
         if (a["validOut"] & ~b["rt"]) != 0: return 0
         if (a["nonctrlUsed"] & b["ctrl"]) != 0: return 1
-        if (a["ctrlZero"] and b["ctrlZero"]) or (a["ctrlId"] == b["ctrlId"]): return 3
+        if (a["ctrlZero"] and b["ctrlZero"]) or ((not a["hasMultibyteC1"]) and a["ctrlId"] == b["ctrlId"]): return 3
         return 2
 
     def py_sbcs_mbcs(a, b):
-        if (a["vout"] & ~b["standalone1"]) != 0: return 0
+        if (a["vout"] & ~b["primaryStandalone1"]) != 0: return 0
         if (a["nc"] & b["ctrl1Mask"]) != 0: return 1
-        if (a["ctrlZero"] and b["ctrlZero"]) or (a["ctrlId"] == b["ctrlId"]): return 3
+        if (a["ctrlZero"] and b["ctrlZero"]) or ((not b["hasMultibyteC1"]) and a["ctrlId"] == b["ctrlId"]): return 3
         return 2
 
     def py_mbcs_algo(a, b):
         al = b["algo"]
-        if al in ("UTF-8", "CESU-8"):
-            if a["hasNonUtf8Out"]: return 0
+        bad = {"UTF-8": a["hasNonUtf8Out"], "CESU-8": a["hasNonCesu8Out"],
+               "MUTF-8": a["hasNonMutf8Out"], "UTF-16LE": a["hasNonUtf16LeOut"],
+               "UTF-16BE": a["hasNonUtf16BeOut"], "UTF-32LE": a["hasNonUtf32LeOut"],
+               "UTF-32BE": a["hasNonUtf32BeOut"]}.get(al)
+        if bad is None:
+            # Stateful B: standalone pass
+            if (a["validOut"] & ~b["standalone1"]) != 0: return 0
             if (a["nonctrlUsed"] & b["ctrl1Mask"]) != 0: return 1
+            if (a["ctrlZero"] and b["ctrlZero"]) or ((not a["hasMultibyteC1"]) and (not b["hasMultibyteC1"]) and a["ctrlId"] == b["ctrlId"]): return 3
             return 2
-        if al == "MUTF-8":
-            if a["hasNonUtf8Out"] or a["hasNulOut"]: return 0
-            if (a["nonctrlUsed"] & b["ctrl1Mask"]) != 0: return 1
-            return 2
-        return 0
+        if bad: return 0
+        if (a["nonctrlUsed"] & b["ctrl1Mask"]) != 0: return 1
+        if al.startswith("UTF-16") or al.startswith("UTF-32"):
+            if (a["ctrlZero"] and b["ctrlZero"]) or ((not a["hasMultibyteC1"]) and (not b["hasMultibyteC1"]) and a["ctrlId"] == b["ctrlId"]): return 3
+        return 2
 
     def py_algo_mbcs(a, b):
         if a["algo"] not in ("UTF-8", "CESU-8", "MUTF-8", "UTF-16BE", "UTF-16LE", "UTF-32BE", "UTF-32LE") and b["model_type"] == "MBCS":
-            if (a["validOut"] & ~b["standalone1"]) != 0: return 0
+            if (a["validOut"] & ~b["primaryStandalone1"]) != 0: return 0
             if (a["nonctrlUsed"] & b["ctrl1Mask"]) != 0: return 1
-            if (a["ctrlZero"] and b["ctrlZero"]) or (a["ctrlId"] == b["ctrlId"]): return 3
+            if (a["ctrlZero"] and b["ctrlZero"]) or ((not a["hasMultibyteC1"]) and (not b["hasMultibyteC1"]) and a["ctrlId"] == b["ctrlId"]): return 3
             return 2
         return 0
 
     def py_mbcs_refute(a, b):
         if a["idx"] == b["idx"]:
             return (True, 3 if a["selfRT"] else 0)
+        if (a["validOut"] & ~b["primaryStandalone1"]) == 0:
+            if (a["nonctrlUsed"] & b["ctrl1Mask"]) != 0: return (False, 1)
+            if (a["ctrlZero"] and b["ctrlZero"]) or ((not a["hasMultibyteC1"]) and (not b["hasMultibyteC1"]) and a["ctrlId"] == b["ctrlId"]): return (False, 3)
+            return (False, 2)
         if a["model_type"] == "EBCDIC_STATEFUL" and b["model_type"] != "EBCDIC_STATEFUL": return (False, 0)
         if b["model_type"] == "EBCDIC_STATEFUL" and a["model_type"] != "EBCDIC_STATEFUL": return (False, 0)
         if a["model_type"] == "ISO2022_ARIB" or b["model_type"] == "ISO2022_ARIB": return (False, 0)
@@ -987,6 +1036,7 @@ def main():
         "a2m": [0, 0, 0, 0],
         "m2m_self": [0, 0],
         "m2m_refuted0": 0,
+        "m2m_byte_pass": [0, 0, 0, 0],
         "m2m_needword": 0,
     }
 
@@ -1082,7 +1132,9 @@ def main():
                                 else:
                                     k_idx = 0; cross_totals["m2m_self"][0] += 1
                             else:
-                                k_idx = 2; cross_totals["m2m_refuted0"] += 1
+                                k_idx = 2
+                                if res[1] == 0: cross_totals["m2m_refuted0"] += 1
+                                else: cross_totals["m2m_byte_pass"][res[1]] += 1
                             sub_m2m[k_idx] += 1; m2m_c[k_idx] += 1
                     t3 = f"sub_m2m_{mc_idx}_{part_num}"
                     pref = f"MojibakeComplete.MBCSDefs{part_num}.partSigs"
@@ -1297,13 +1349,13 @@ def main():
                 if l == 0: m2m_fail += 1
                 else: m2m_pass[l] += 1
     m2m_nonrefuted_fail = m2m_fail - cross_totals["m2m_refuted0"]
-    assert m2m_nonrefuted_fail + sum(m2m_pass) == cross_totals["m2m_needword"]
+    assert m2m_nonrefuted_fail + (sum(m2m_pass) - sum(cross_totals["m2m_byte_pass"])) == cross_totals["m2m_needword"]
 
     m2s = cross_totals["m2s"]
     s2m = cross_totals["s2m"]
     m2a = cross_totals["m2a"]
     a2m = cross_totals["a2m"]
-    m2m_ref = (cross_totals["m2m_self"][0], cross_totals["m2m_self"][1], cross_totals["m2m_refuted0"], cross_totals["m2m_needword"])
+    m2m_ref = (cross_totals["m2m_self"][0], cross_totals["m2m_self"][1], cross_totals["m2m_refuted0"] + sum(cross_totals["m2m_byte_pass"]), cross_totals["m2m_needword"])
 
     first_small_i = small_ids[0]
     first_pair_i, first_pair_j = small_pass_pairs[0]
@@ -1422,6 +1474,7 @@ def main():
             "self0": cross_totals["m2m_self"][0],
             "self3": cross_totals["m2m_self"][1],
             "refuted0": cross_totals["m2m_refuted0"],
+            "byte_decided_pass": cross_totals["m2m_byte_pass"],
             "remaining_word_level": cross_totals["m2m_needword"],
             "nonrefuted_word_fail": m2m_nonrefuted_fail,
             "m2m_pass": m2m_pass,

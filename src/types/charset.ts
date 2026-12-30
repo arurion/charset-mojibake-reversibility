@@ -31,7 +31,7 @@ export interface CanonicalCharset {
   defined_count: number;
   hole_count: number;
   holes: number[];
-  slots?: number[]; // 256 Unicode codepoints (-1 if unmapped)
+  slots?: Array<number | number[] | null>; // 256 slots: codepoint, codepoint sequence, or null (hole)
   slot_flags?: number[]; // 0=roundtrip(|0), 1=fallback(|1), 3=reverse-fallback(|3)
   fallback_count: number;
   rev_fallback_count: number;

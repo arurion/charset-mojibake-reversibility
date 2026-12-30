@@ -7,23 +7,24 @@ https://arurion.github.io/charset-mojibake-reversibility/
 
 ## 1. エグゼクティブ・サマリー
 
-文字コード $A$ で符号化された正当なバイト列 $x \in L_{\text{out}}(A)$ を、受信側やエディタが誤って別の文字コード $B$ としてデコードし、そのまま $B$ で上書き保存（$y = \text{enc}_B(\text{dec}_B(x))$）した場合に、元のデータへ復元できるかどうかを **12系統・計1,829規格** の実測マッピングテーブルおよびDFAモデルを用いて網羅検証した。
+文字コード $A$ で符号化された正当なバイト列 $x \in L_{\text{out}}(A)$ を、受信側やエディタが誤って別の文字コード $B$ としてデコードし、そのまま $B$ で上書き保存（$y = \text{enc}_B(\text{dec}_B(x))$）した場合に、元のデータへ復元できるかどうかを **12系統・計1,836規格** の実測マッピングテーブルおよびDFAモデルを用いて網羅検証した。
 
-* **収集生テーブル数:** **1,829** 規格（`icu-data` 1,050、`glibc` 231、`unicode-mappings` 150、`js-codepage` 145、`libiconv` 112、`python-encodings` 71、`whatwg` 28、`standard-algorithmic` 22、`jef4j` 14、`unicode-emoji-sources` 3、`x0213.org` 2、`ariblib` 1）
-* **実体統合後の正規化エンコーディング数:** **1,205** 規格（デコード写像ベースでは **967** 種、完全実体一致による統合グループ **250** 組）
-* **総有向ペア検証数 ($1,205 \times 1,205$):** **1,452,025** ペア（対角除く非同一ペア **1,450,820** 組）
-  * **条件1+2+3 完全安全 (Level 3):** **108,850** ペア（7.50%）
-  * **条件1+2 制御汚染なし (Level 2):** **152,055** ペア（10.48%）
-  * **条件1 可逆のみ／制御汚染あり (Level 1):** **264,274** ペア（18.22%）
-  * **条件1未満 欠損・破壊 (Level 0):** **925,641** ペア（63.80%）
-* **片方向のみ安全ペア（$A \to B$ 安全・$B \to A$ 破綻）:** **383,715** ペア
-* **双方向完全同値クラスタ（サイズ2以上の極大クリーク）:** Level 3 **124組** / Level 2 **136組** / Level 1 **124組**
+* **収集生テーブル数:** **1,836** 規格（`icu-data` 1,050、`glibc` 231、`unicode-mappings` 150、`js-codepage` 145、`libiconv` 112、`python-encodings` 71、`whatwg` 35、`standard-algorithmic` 22、`jef4j` 14、`unicode-emoji-sources` 3、`x0213.org` 2、`ariblib` 1）
+* **実体統合後の正規化エンコーディング数:** **1,210** 規格（デコード写像ベースでは **971** 種、完全実体一致による統合グループ **251** 組）
+* **総有向ペア検証数 ($1,210 \times 1,210$):** **1,464,100** ペア（対角除く非同一ペア **1,462,890** 組。以下のレベル別内訳と割合は非同一ペアに対するもの）
+  * **条件1+2+3 完全安全 (Level 3):** **107,635** ペア（7.36%）
+  * **条件1+2 制御汚染なし (Level 2):** **153,285** ペア（10.48%）
+  * **条件1 可逆のみ／制御汚染あり (Level 1):** **267,583** ペア（18.29%）
+  * **条件1未満 欠損・破壊 (Level 0):** **934,387** ペア（63.87%）
+  * 対角（同一規格）1,210件は Level 3 が **1,017** 件、自己往復欠損による Level 0 が **193** 件
+* **片方向のみ安全ペア（無順序ペアで一方のみ Level 1以上）:** **387,031** ペア
+* **双方向クラスタ（サイズ2以上、連結成分の貪欲クリーク分割）:** Level 3 **124組** / Level 2 **136組** / Level 1 **124組**
 
 ---
 
 ## 2. 収集対象とモデル分類
 
-### 2.1 情報源別の収集内訳（1,829規格）
+### 2.1 情報源別の収集内訳（1,836規格）
 
 | 情報源 | 規格数 | 主な収録内容 |
 | :--- | ---: | :--- |
@@ -32,20 +33,20 @@ https://arurion.github.io/charset-mojibake-reversibility/
 | `unicode-mappings` | 150 | Unicode Consortium 公式 `ISO8859`, `EASTASIA`, `ETSI` (`GSM0338`), `VENDORS` (`MICSFT`/`APPLE`/`ADOBE`/`NEXT`), `OBSOLETE`, `WindowsBestFit` |
 | `js-codepage` | 145 | SheetJS が収集した各種 DOS/Windows/Mac/メインフレーム コードページ |
 | `libiconv` | 112 | GNU libiconv 1.17 の SBCS 変換テーブル |
-| `python-encodings` | 71 | Python 3.11 標準ライブラリ内蔵の 1バイトコーデック群 |
-| `whatwg` | 28 | WHATWG Encoding Standard（ブラウザ実装仕様） |
+| `python-encodings` | 71 | Python 標準ライブラリ内蔵の 1バイトコーデック群 |
+| `whatwg` | 35 | WHATWG Encoding Standard（ブラウザ実装仕様） |
 | `standard-algorithmic` | 22 | RFC/規格定義のアルゴリズム型・状態遷移型（UTF-8/16LE/16BE/32LE/32BE/7/7-IMAP, CESU-8, MUTF-8, ISO-2022-JP/1/2/3/2004/KR/CN, CP50220/1/2, HZ-GB-2312, US-ASCII, ISO-8859-1） |
 | `jef4j` | 14 | 富士通 JEF、日立 KEIS78/83、NEC JIPS、IBM EBCDIC-DBCS（5123/8482/11684等） |
 | `unicode-emoji-sources` | 3 | DoCoMo / KDDI / SoftBank 携帯絵文字拡張 Shift_JIS |
 | `x0213.org` | 2 | JIS X 0213:2004 (`Shift_JIS-2004`, `EUC-JIS-2004`) |
 | `ariblib` | 1 | ARIB STD-B24（日本のデジタル放送用文字・外字・制御文字集合） |
 
-### 2.2 構造モデル別の内訳（1,205正規化規格）
+### 2.2 構造モデル別の内訳（1,210正規化規格）
 
 | 構造モデル (`model_type`) | 規格数 | 特徴 |
 | :--- | ---: | :--- |
 | `SBCS_8BIT` | 532 | 256バイト空間に展開されるASCII系1バイト規格（ISO-8859系、Windows ANSI、DOS OEM、Mac、KOI8等） |
-| `MBCS` | 290 | UTF-8・Shift_JIS系・EUC系・GBK/GB18030・Big5等の可変長多バイト規格 |
+| `MBCS` | 295 | UTF-8・Shift_JIS系・EUC系・GBK/GB18030・Big5等の可変長多バイト規格 |
 | `EBCDIC_SBCS` | 224 | IBM系メインフレームの独自制御文字体系を持つ1バイト規格 |
 | `SBCS_7BIT` | 97 | 0x00–0x7F の7ビット範囲のみ定義する規格（US-ASCII、ISO 646各国変種、JIS C 6220/6229等） |
 | `EBCDIC_STATEFUL` | 34 | SO (`0x0E`) / SI (`0x0F`) シフトを伴う EBCDIC 漢字混合体系 |
@@ -66,6 +67,8 @@ https://arurion.github.io/charset-mojibake-reversibility/
    - 条件 1 に加え、$A$ における非制御文字（Unicode カテゴリ $\neq \text{Cc}$）が $B$ で制御文字（C0 `0x00–0x1F, 0x7F`、C1 `0x80–0x9F`、あるいは EBCDIC の `NEL`/`NL`/`BS` 等）として誤解釈されないこと。制御文字同士の入れ替えは許容。
 3. **条件 3 (`COND1_2_3` / Level 3 — 制御文字位置・意味完全一致／制御文字ゼロ同士)**
    - 条件 1+2 に加え、制御文字となるバイト位置およびその Unicode 制御文字コードポイントが $A$ と $B$ で完全一致すること（または両者とも制御文字を全く持たないこと）。
+
+判定モデルの約束事も明記する。$L_{\text{out}}(A)$ は原則として `|0`（往復）マッピングの語彙集合であり、重複する `|0` 語彙については代表（SBCSでは最小バイト、MBCSではソース順の先頭語彙）のみが正規エンコーダの出力として往復するものとする。条件2はバイト単位で評価するため、多バイト語彙の内部バイトや `ESC`/`SO`/`SI` のような構造バイトも対象になる。`|1`/`|4`（符号化専用フォールバック）と `|3`（復号専用）は往復を成立させないものとして扱う。また収録表には完全なエンコーディングではなく文字集合表（JIS X 0212、CNS 11643等のGL表）や近似モデル（GSM 03.38のセプテット列をバイト語彙として扱うもの、ARIB STD-B24の合成表）が含まれ、それらが関わるペアの判定はモデル上の値である。
 
 ---
 
@@ -101,7 +104,7 @@ https://arurion.github.io/charset-mojibake-reversibility/
 * **Level 2（136クラスタ）:** 制御文字の位置一致を緩和すると、たとえば EBCDIC 内で `NL`/`LF` の位置が異なる変種同士や、C0内の一部文字定義が異なる7ビット群が統合され、最大140規格のクリークが出現する。
 * **Level 1（124クラスタ）:** 制御汚染を許容すると、**穴のない全8-bit全単射（ISO-8859群 + DOS/Mac/KOI8群 + ハイブリッドC1のWHATWG Windows-125x群）計369規格が単一の巨大クリーク** を形成する。ただし ISO-8859 と Windows-1252 の間は、相互に C1 領域の図形↔制御入れ替わりが起きるため条件 2 には達しない。
 
-### 4.3 一方向のみ安全なペア（383,715ペアの代表例）
+### 4.3 一方向のみ安全なペア（387,031ペアの代表例）
 
 | 元コード $A$ | 誤解釈コード $B$ | $A \to B$ 判定 | $B \to A$ 判定 | 数学的・構造的理由 |
 | :--- | :--- | :--- | :--- | :--- |
@@ -154,37 +157,48 @@ https://arurion.github.io/charset-mojibake-reversibility/
 | `BidirectionalGroups.lean` | `iso1_iso2_bidir`, `iso1_iso15_bidir`, `mac_koi8r_bidir`, `cp037_cp500_bidir`, `cp037_ibm1047_bidir` 他 | 代表的3大クラスタ（ISO-8859欧州系、MacRoman⇄KOI8-R、EBCDIC系）における双方向 **Condition 1+2+3 (`BidirSafe3`)** の厳密証明。 |
 | `OneWaySafe.lean` | `utf8_to_macRoman_cond1`, `utf8_to_macRoman_nonC0_graphic`, `eucCN_to_cp1252MS_cond1`, `iso1_to_viscii_cond2`, `ascii_valid_utf8` | 明示的な **RFC 3629 UTF-8 DFA** (`Utf8State`) と **EUC-CN DFA** (`EucState`) を定義し、MacRoman上書きおよび5穴を持つWindows-1252上書きに対する任意長バイト列の100%可逆性を証明。さらに逆方向破綻反例 `[0x80]` および VISCII との非対称条件2を証明。 |
 | `FailureCounterexamples.lean` | `utf16le_to_utf16be_fails`, `iso1_to_cp1252MS_fails`, `utf8_to_cp1252MS_fails`, `viscii_to_iso1_violates_cond2`, `gsm0338_to_iso1_violates_cond2`, `self_roundtrip_defect_exists` | UTF-16 エンディアン逆転の孤立サロゲート反例 `[0xD8, 0x00]`、CP1252 穴 `[0x81]` / `[0xC2, 0x81]`、VISCII `0x02`・GSM0338 `0x00` のC0乗っ取り反例、多対一合流による自己往復欠損反例をすべて定理として構成。 |
-| `FastSBCS.lean` / `Algorithmic.lean` / `MBCSModel.lean` | `sbcs_self_sound`, `sbcs_pair_sound`, `algoToSbcs_cond1_sound`, `mbcsToSbcs_cond1_sound` | 全1,205規格の高速純粋カーネル検証に用いる 256要素ビットマスク逆写像・20種アルゴリズム型モデル・多バイト表検証器とその健全性定理。 |
+| `FastSBCS.lean` / `Algorithmic.lean` / `MBCSModel.lean` | `sbcs_self_sound`, `sbcs_pair_sound`, `algoToSbcs_cond1_sound`, `mbcsToSbcs_cond1_sound` | 全1,210規格の高速純粋カーネル検証に用いる 256要素ビットマスク逆写像・20種アルゴリズム型モデル・多バイト表検証器とその健全性定理。 |
 
-### 6.2 全1,205正規化規格・1,452,025ペア完全カーネル検証 (`MojibakeComplete`)
+### 6.2 全1,210正規化規格のシグネチャ・集計カーネル検証 (`MojibakeComplete`)
 
-上記基礎定理の上に、全1,205規格を **SBCS 853種・アルゴリズム型 20種・多バイト表 332種** に分類し、`MojibakeComplete`（計128モジュール）にて全ペアを Lean 4.16.0 純粋カーネルで検証した（`CompleteAudit.lean` にて集計・公理監査済み）。
+上記基礎定理の上に、全1,210規格を **SBCS 853種・アルゴリズム型 20種・多バイト表 337種** に分類し、`MojibakeComplete`（129ファイル）にて、生成されたシグネチャに対するレベル関数のカテゴリ別集計を Lean 4.16.0 カーネルで検証した（`CompleteAudit.lean` にて集計・公理監査）。
+
+検証範囲の限界を明記する。SBCS表はシグネチャとの整合が検証されるが、元の外部ソース表との一致はLeanでは証明されない。アルゴリズム型とMBCSのシグネチャ（マスク等）は大半がPython生成値の表明であり、実セマンティクスとの一致は代表定理と反例で支えられる範囲に限る。MBCS→MBCSのうちバイトマスクで棄却できない18,632件の語彙水準分類はPython判定であり、Lean定理ではない（小規模33表の全語彙と代表反例はLean内にある）。したがって「1,464,100ペアすべてが純粋カーネルで証明済み」とは言えない。
 
 * **SBCS 全853規格 (`SBCSVerified`, `SBCSPairs.Shard01..10`)**:
   - 自己往復安全性：**791安全 / 62自己欠損**（全853表の256バイト `Mat256` をカーネル `rfl` で検証）。
   - 非対角 `853 × 852 = 726,756` ペア：**L0 `375,366` / L1 `181,313` / L2 `85,315` / L3 `84,762`**（`sbcs_off_totals_ok`）。
 * **アルゴリズム型 全20規格 (`AlgoAll`)**:
-  - Algo ↔ Algo 対角20（L0: `1` (`MUTF-8`自己NUL除外対等判定除く厳密比較基準), L3: `19`）・非対角380（L0: `354`, L1: `20`, L2: `6`, L3: `0`）。
+  - Algo ↔ Algo 対角20（L0: `1`（`CP50220` の半角カナ→全角正規化による自己往復欠損）, L3: `19`）・非対角380（L0: `354`, L1: `20`, L2: `6`, L3: `0`）。
   - Algo → SBCS `17,060` ペア（L0: `6,008`, L1: `9,061`, L2: `1,211`, L3: `780`）／ SBCS → Algo `17,060` ペア（L0: `16,794`, L1: `5`, L2: `232`, L3: `29`）。
 * **多バイト表 全332規格 (`MBCSAll`, `CrossPairs.Shard01..12`, `MBCSWords`, `SmallMBCSPairs`, `MBCSCounterexamples`)**:
   - MBCS → SBCS `283,196` ペア：**L0 `147,291` / L1 `72,075` / L2 `49,393` / L3 `14,437`**（`m2s_totals_ok`）。
   - SBCS → MBCS `283,196` ペア：**L0 `264,687` / L1 `701` / L2 `10,861` / L3 `6,947`**（`s2m_totals_ok`）。
-  - MBCS → Algo `6,640` ペア（L0: `6,583`, L1: `16`, L2: `41`, L3: `0`）／ Algo → MBCS `6,640` ペア（L0: `4,274`, L1: `1,820`, L2: `306`, L3: `240`）。
+  - MBCS → Algo `6,640` ペア（L0: `6,584`, L1: `16`, L2: `40`, L3: `0`）／ Algo → MBCS `6,640` ペア（L0: `4,274`, L1: `1,820`, L2: `306`, L3: `240`）。
   - MBCS ↔ MBCS `110,224` ペア：自己往復（`207` 安全 / `125` 自己欠損）・1バイト反例による自動棄却 `88,487` 件・語彙水準非棄却 `21,405` 件（うち `15,904` 欠損・`5,501` 通過：`L1=1,061, L2=3,611, L3=829`）。さらに 2,000語以下の33全テーブル（12,992語）と小規模全通過59ペア、多バイトUTF-8反例131件・CJK/メインフレーム反例27件をカーネル内で直接証明した。
 
-### 6.3 Lean カーネル検証により検出された境界精密化（Python 解析との微差）
+### 6.3 境界精密化（旧Python行列との差1,964ペア、反映済み）
 
-Python 側の粗近似に対して、Lean 4 カーネルの厳密定義（単値逆写像および厳密バイト単位検査）により以下の3点の境界がさらに精密に確定した：
+旧Python行列はLean側の厳密定義と1,964ペアで食い違っていた。現在は `analyze_all.py` の判定を厳密定義に合わせ、公開行列・SQLite・クラスタ・片方向ペアを `scripts/reconcile_lean_strict.py` で再照合済みである（同スクリプトはカテゴリ別集計が `lean4/summary.json` と一致することを表明する）。差分の内訳は以下の通り：
 
 1. **重複 `|0` マッピングを含む9種の SBCS 表（`ARMSCII-8`, `CP1006`, `ebcdic1160/838`, `cp1161` 等）:**
    同一Unicode符号位置へ複数の正規バイトが衝突していた箇所を単値逆写像で厳密化した結果、`SBCS→SBCS` で `+83` 件、`MBCS→SBCS` で `+17` 件の隠れた損失ペアが正しく `Level 0` に分類された。
 2. **`STATEFUL_7BIT` (`ISO-2022` / `CP5022x`) の `ESC (0x1B)` / `SO (0x0E)` / `SI (0x0F)` 判定:**
    状態遷移用エスケープ／シフトバイトは構造上の非制御文字相当の遷移マーカーであるため、UTF-8 や ASCII 上位互換 MBCS 側で C0 制御文字として誤認される `1,820` 件 (`ALGO→MBCS`) および `20` 件 (`ALGO→ALGO`) が厳密に `Level 1` として検出された（また `CESU-8 → MUTF-8` は `0x00` が `[0xC0, 0x80]` に展開されるためバイト厳密比較で `Level 0`）。
-3. **`MBCS → MUTF-8` の NUL (`0x00`) 展開:**
-   `MUTF-8` が `U+0000` を 2バイト `[0xC0, 0x80]` に符号化する仕様により、1バイト `0x00` を出力に含む 6種の MBCS テーブルが `MUTF-8` へ厳密往復できないことが `hasNulOut` 判定で検出された。
+3. **`MBCS → CESU-8 / MUTF-8` の境界:**
+   CESU-8（UTR #26）は補助面文字を6バイトのサロゲート対で表し4バイト列を持たないため、補助面を含む `glibc:UTF-8` テーブルは CESU-8 へ往復できない（1件）。MUTF-8（JVMS 4.4.7）は `U+0000` を `[0xC0, 0x80]` に符号化し生の `0x00` を出さないため、出力に `0x00` を含む6種のMBCSテーブルは MUTF-8 へ厳密往復できない。Lean側は `hasNonCesu8Out` / `hasNonMutf8Out` フラグで変種ごとに判定する。
 
 ### 6.4 実行ログの要点（`lean4/PROOF_LOG.txt` より）
-* `MojibakeProofs` + `mojibake_verify` + `MojibakeComplete` 全128モジュールがエラー・警告なしでビルド完了。
-* `lake -d lean4 exe mojibake_verify`: 実データ入力（UTF-8 `"日本語"` → MacRoman、EUC-CN `"中文"` → Windows-1252 等）を含め全7項目の検証を通過。
-* `AxiomAudit.lean`（23定理）＆ `CompleteAudit.lean`（全1,205規格・22監査定理）：全定理が `[propext]`, `[propext, Quot.sound]`, または `[propext, Classical.choice, Quot.sound]` のみに依存し、`sorryAx` / `Lean.ofReduceBool` 依存が **0件** であることを実機確認。
+* `MojibakeProofs` + `mojibake_verify` + `MojibakeComplete` がビルド完了（実行ログは `lean4/PROOF_LOG.txt`）。
+* `lean4/` 内で `lake exe mojibake_verify`: 実データ入力（UTF-8 `"日本語"` → MacRoman、EUC-CN `"中文"` → Windows-1252 等）を含め全7項目の検証を通過。
+* `AxiomAudit.lean`（23定理）＆ `CompleteAudit.lean`（全1,210規格・22監査定理）：全定理が `[propext]`, `[propext, Quot.sound]`, または `[propext, Classical.choice, Quot.sound]` のみに依存し、`sorryAx` / `Lean.ofReduceBool` 依存が **0件** であることを実機確認。
 
+
+---
+
+## 7. 主な出典
+
+* CESU-8: Unicode Technical Report #26, *Compatibility Encoding Scheme for UTF-16: 8-Bit (CESU-8)* — 補助面文字は6バイトのサロゲート対で表し、4バイト列は不正。BMPはUTF-8と同一（U+0000は `0x00`）。https://www.unicode.org/reports/tr26/tr26-3.html
+* Modified UTF-8: Java Virtual Machine Specification §4.4.7 — U+0000は2バイト形式 `C0 80` で表し、生の `0x00` と4バイト形式は現れない。http://docs.oracle.com/javase/specs/jvms/se7/html/jvms-4.html
+* UCM precision: ICU User Guide, *Conversion Data* — `|0` 往復、`|1` 符号化専用フォールバック、`|2` subchar、`|3` 復号専用逆フォールバック、`|4` 符号化専用の good one-way。https://unicode-org.github.io/icu/userguide/conversion/data.html
+* ISO-2022-JP: RFC 1468, *Japanese Character Encoding for Internet Messages* — `ESC ( B` ASCII、`ESC ( J` JIS X 0201 Roman、`ESC $ @` JIS X 0208-1978、`ESC $ B` JIS X 0208-1983。

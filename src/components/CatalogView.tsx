@@ -1,7 +1,7 @@
 import React, { useMemo, useState } from 'react';
 import { Search, Grid3X3, Layers, AlertTriangle, X, CheckCircle2 } from 'lucide-react';
 import type { AnalysisStats, CanonicalCharset, ModelType } from '../types/charset';
-import { cpDisplay, isControlCp, controlName } from '../lib/mojibakeEngine';
+import { cpDisplay, isControlCp, controlName, slotCps } from '../lib/mojibakeEngine';
 import { getCharsetPurpose } from '../lib/charsetPurpose';
 
 interface CatalogViewProps {
@@ -512,17 +512,19 @@ export const CatalogView: React.FC<CatalogViewProps> = ({
                     </div>
                   </div>
                   <div className="grid grid-cols-8 sm:grid-cols-16 gap-0.5 border border-slate-200 p-1 sm:p-1.5 bg-slate-100 rounded text-center font-mono">
-                    {inspected.slots.map((cp, byteVal) => {
+                    {inspected.slots.map((slot, byteVal) => {
+                      const seq = slotCps(slot);
+                      const cp = seq.length > 0 ? seq[0] : -1;
                       const flag = inspected.slot_flags?.[byteVal] ?? 0;
-                      const isHole = cp < 0;
-                      const isCtrl = cp >= 0 && isControlCp(cp);
+                      const isHole = seq.length === 0;
+                      const isCtrl = seq.length === 1 && isControlCp(cp);
                       const isFallback = flag === 1 || flag === 3;
                       let cellCls = 'bg-white text-slate-900 border-slate-200';
                       if (isHole) cellCls = 'bg-amber-100 text-amber-800 border-amber-300';
                       else if (isFallback) cellCls = 'bg-rose-100 text-rose-800 border-rose-300';
                       else if (isCtrl) cellCls = 'bg-sky-50 text-sky-800 border-sky-200';
                       const hex = byteVal.toString(16).toUpperCase().padStart(2, '0');
-                      const uStr = cp >= 0 ? `U+${cp.toString(16).toUpperCase().padStart(4, '0')}` : 'UNMAPPED';
+                      const uStr = isHole ? 'UNMAPPED' : seq.map((c) => `U+${c.toString(16).toUpperCase().padStart(4, '0')}`).join(' ');
                       return (
                         <div
                           key={byteVal}
@@ -531,7 +533,7 @@ export const CatalogView: React.FC<CatalogViewProps> = ({
                         >
                           <div className="text-[9px] text-slate-400">{hex}</div>
                           <div className="text-[11px] font-medium truncate">
-                            {isHole ? '⊥' : isCtrl ? controlName(cp).slice(0, 3) : cpDisplay(cp)}
+                            {isHole ? '⊥' : isCtrl ? controlName(cp).slice(0, 3) : seq.map((c) => cpDisplay(c)).join('')}
                           </div>
                         </div>
                       );

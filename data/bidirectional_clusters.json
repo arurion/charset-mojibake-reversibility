@@ -576,6 +576,11 @@
       "whatwg:windows-874"
     ],
     [
+      "emoji:docomo-shift_jis",
+      "emoji:kddi-shift_jis",
+      "unicode:VENDORS/MICSFT/WindowsBestFit/bestfit932"
+    ],
+    [
       "libiconv:ebcdic1137",
       "ucm:ibm-1137_P100-1999",
       "ucm:ibm-1137_PMOD-1999"
@@ -701,6 +706,10 @@
     [
       "glibc:EUC-JP-MS",
       "ucm:glibc-EUC_JP_MS-2.3.3"
+    ],
+    [
+      "glibc:GB18030",
+      "ucm:ibm-5488_P100-2001"
     ],
     [
       "glibc:IBM424",
@@ -1581,6 +1590,11 @@
       "whatwg:windows-1254"
     ],
     [
+      "emoji:docomo-shift_jis",
+      "emoji:kddi-shift_jis",
+      "unicode:VENDORS/MICSFT/WindowsBestFit/bestfit932"
+    ],
+    [
       "jscodepage:CP20106",
       "jscodepage:CP20107",
       "jscodepage:CP20108"
@@ -1706,6 +1720,10 @@
     [
       "glibc:EUC-JP-MS",
       "ucm:glibc-EUC_JP_MS-2.3.3"
+    ],
+    [
+      "glibc:GB18030",
+      "ucm:ibm-5488_P100-2001"
     ],
     [
       "glibc:IBM424",
@@ -2599,6 +2617,11 @@
       "whatwg:windows-1254"
     ],
     [
+      "emoji:docomo-shift_jis",
+      "emoji:kddi-shift_jis",
+      "unicode:VENDORS/MICSFT/WindowsBestFit/bestfit932"
+    ],
+    [
       "glibc:IBM856",
       "ucm:aix-IBM_856-4.3.6",
       "ucm:glibc-IBM856-2.3.3"
@@ -2848,10 +2871,6 @@
     [
       "ucm:aix-big5-4.3.6",
       "ucm:java-Cp950-1.3_P"
-    ],
-    [
-      "ucm:gb-18030-2000",
-      "ucm:gb-18030-2005"
     ],
     [
       "ucm:glibc-DEC_MCS-2.1.2",

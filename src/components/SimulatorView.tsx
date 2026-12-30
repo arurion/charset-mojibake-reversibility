@@ -1,12 +1,14 @@
-import React, { useMemo, useState } from 'react';
-import { ArrowRight, CheckCircle2, RotateCcw, ShieldAlert, XCircle } from 'lucide-react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
+import { ArrowRight, CheckCircle2, Copy, Dices, Link2, RotateCcw, ShieldAlert, XCircle } from 'lucide-react';
 import type { CanonicalCharset, CjkTablesMap } from '../types/charset';
-import { formatHex, resolveDriver, runMojibakeSimulation, controlName } from '../lib/mojibakeEngine';
+import { formatHex, resolveDriver, resolveDriverInfo, runMojibakeSimulation, controlName } from '../lib/mojibakeEngine';
 import { getCharsetPurpose } from '../lib/charsetPurpose';
+import { buildGeneratorQuery, firstDiffIndex, parseGeneratorQuery, pickRandomPair } from '../lib/generatorState';
 
 interface SimulatorViewProps {
   charsets: CanonicalCharset[];
   cjkTables: CjkTablesMap | null;
+  matrixRows?: string[];
   initialAId?: string;
   initialBId?: string;
 }
@@ -19,7 +21,35 @@ interface SimPreset {
   note: string;
 }
 
-const SIM_PRESETS: SimPreset[] = [
+export const SIM_PRESETS: SimPreset[] = [
+  {
+    label: 'UTF-8 → Shift_JIS(CP932) [この入力では戻る]',
+    text: 'こんにちは世界',
+    aId: 'std:utf-8',
+    bId: 'unicode:VENDORS/MICSFT/WINDOWS/CP932',
+    note: '行列判定はL0（壊れる入力が存在する）だが、この文字列のUTF-8バイト列はCP932として読めて再保存でも一致するため復元できる',
+  },
+  {
+    label: 'Shift_JIS(CP932) → UTF-8 [壊れる]',
+    text: 'こんにちは世界',
+    aId: 'unicode:VENDORS/MICSFT/WINDOWS/CP932',
+    bId: 'std:utf-8',
+    note: 'CP932の2バイト列はUTF-8として不正な並びが多く、置換文字に化けて復元できない',
+  },
+  {
+    label: 'EUC-JP → Shift_JIS(CP932) [壊れる]',
+    text: '漢字とひらがな',
+    aId: 'glibc:EUC-JP',
+    bId: 'unicode:VENDORS/MICSFT/WINDOWS/CP932',
+    note: 'EUC-JPのバイト列はCP932でも読めてしまうが、別の文字に化けて再保存でバイト列が変わる',
+  },
+  {
+    label: 'UTF-8 → windows-1252 [戻る]',
+    text: '日本語テスト',
+    aId: 'std:utf-8',
+    bId: 'whatwg:windows-1252',
+    note: 'WHATWG windows-1252は256バイト全単射のため、文字化けしても再保存で完全に戻る（行列L1: 制御位置の扱いが異なる）',
+  },
   {
     label: 'UTF-8 → MacRoman [安全復元]',
     text: '日本語の文字化け復元テスト Café € 100%',
@@ -67,7 +97,7 @@ const SIM_PRESETS: SimPreset[] = [
     text: 'user@example.com ç',
     aId: 'unicode:ETSI/GSM0338',
     bId: 'std:iso-8859-1',
-    note: 'GSM 03.38では"@"が0x00、"ç"が0x09(HT)に割り当てられるためC文字列やCSVを破壊',
+    note: '未パックのセプテット列モデルでは"@"が0x00、"ç"が0x09(HT)に割り当てられるためC文字列やCSVを破壊（実機の7ビットパックとは別のモデル値）',
   },
   {
     label: 'UTF-16LE → UTF-16BE [破綻]',
@@ -88,6 +118,7 @@ const SIM_PRESETS: SimPreset[] = [
 export const SimulatorView: React.FC<SimulatorViewProps> = ({
   charsets,
   cjkTables,
+  matrixRows,
   initialAId,
   initialBId,
 }) => {
@@ -98,13 +129,50 @@ export const SimulatorView: React.FC<SimulatorViewProps> = ({
 
   const idSet = useMemo(() => new Set(supportedCharsets.map((c) => c.id)), [supportedCharsets]);
 
-  const [inputText, setInputText] = useState(SIM_PRESETS[0].text);
+  const urlState = useMemo(
+    () => (typeof window !== 'undefined' ? parseGeneratorQuery(window.location.search) : {}),
+    []
+  );
+  const [inputText, setInputText] = useState(urlState.text ?? SIM_PRESETS[0].text);
   const [aId, setAId] = useState(() =>
-    initialAId && idSet.has(initialAId) ? initialAId : SIM_PRESETS[0].aId
+    urlState.aId && idSet.has(urlState.aId)
+      ? urlState.aId
+      : initialAId && idSet.has(initialAId)
+        ? initialAId
+        : SIM_PRESETS[0].aId
   );
   const [bId, setBId] = useState(() =>
-    initialBId && idSet.has(initialBId) ? initialBId : SIM_PRESETS[0].bId
+    urlState.bId && idSet.has(urlState.bId)
+      ? urlState.bId
+      : initialBId && idSet.has(initialBId)
+        ? initialBId
+        : SIM_PRESETS[0].bId
   );
+  const [copied, setCopied] = useState<string | null>(null);
+  const copyTimer = useRef<number | undefined>(undefined);
+
+  // Keep the URL shareable: state <-> query parameters.
+  useEffect(() => {
+    if (typeof window === 'undefined') return;
+    const q = buildGeneratorQuery({ text: inputText, aId, bId });
+    window.history.replaceState(null, '', `${window.location.pathname}${q}`);
+  }, [inputText, aId, bId]);
+
+  const copyText = async (label: string, value: string) => {
+    try {
+      await navigator.clipboard.writeText(value);
+    } catch {
+      const ta = document.createElement('textarea');
+      ta.value = value;
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand('copy');
+      ta.remove();
+    }
+    setCopied(label);
+    window.clearTimeout(copyTimer.current);
+    copyTimer.current = window.setTimeout(() => setCopied(null), 1600);
+  };
   const [filterA, setFilterA] = useState('');
   const [filterB, setFilterB] = useState('');
 
@@ -143,6 +211,28 @@ export const SimulatorView: React.FC<SimulatorViewProps> = ({
     return runMojibakeSimulation(inputText, charsetA, charsetB, cjkTables);
   }, [inputText, charsetA, charsetB, cjkTables]);
 
+  const driverA = charsetA ? resolveDriverInfo(charsetA) : null;
+  const driverB = charsetB ? resolveDriverInfo(charsetB) : null;
+  const matrixLevel = useMemo(() => {
+    if (!matrixRows || !charsetA || !charsetB) return null;
+    const ia = charsets.findIndex((c) => c.id === charsetA.id);
+    const ib = charsets.findIndex((c) => c.id === charsetB.id);
+    if (ia < 0 || ib < 0) return null;
+    const ch = matrixRows[ia]?.charAt(ib);
+    return ch === undefined ? null : Number(ch);
+  }, [matrixRows, charsets, charsetA, charsetB]);
+
+  const suggestPair = (kind: 'safe' | 'danger') => {
+    if (!matrixRows) return;
+    const supportedIdx = charsets
+      .map((c, i) => (resolveDriver(c) !== 'unsupported' ? i : -1))
+      .filter((i) => i >= 0);
+    const picked = pickRandomPair(matrixRows, supportedIdx, kind);
+    if (!picked) return;
+    setAId(charsets[picked.aIdx].id);
+    setBId(charsets[picked.bIdx].id);
+  };
+
   const applyPreset = (p: SimPreset) => {
     setInputText(p.text);
     if (idSet.has(p.aId)) setAId(p.aId);
@@ -158,10 +248,28 @@ export const SimulatorView: React.FC<SimulatorViewProps> = ({
             代表実験シナリオ (ワンクリック読込)
           </div>
           <div className="text-[11px] sm:text-xs text-slate-500 font-mono">
-            実データ変換テーブル稼働中 ({supportedCharsets.length} 規格対応)
+            対応 {supportedCharsets.length} 規格 / 未対応 {charsets.length - supportedCharsets.length} 規格は選択不可
           </div>
         </div>
-        <div className="flex flex-wrap gap-1.5">
+        <div className="flex flex-wrap gap-1.5 items-center">
+          {matrixRows && (
+            <>
+              <button
+                type="button"
+                onClick={() => suggestPair('safe')}
+                className="px-2.5 py-1.5 sm:py-1 text-xs font-medium rounded border bg-emerald-50 text-emerald-900 border-emerald-200 hover:bg-emerald-100 inline-flex items-center gap-1"
+              >
+                <Dices className="w-3.5 h-3.5" /> ランダムな安全ペア
+              </button>
+              <button
+                type="button"
+                onClick={() => suggestPair('danger')}
+                className="px-2.5 py-1.5 sm:py-1 text-xs font-medium rounded border bg-rose-50 text-rose-900 border-rose-200 hover:bg-rose-100 inline-flex items-center gap-1"
+              >
+                <Dices className="w-3.5 h-3.5" /> ランダムな危険ペア
+              </button>
+            </>
+          )}
           {SIM_PRESETS.map((p) => (
             <button
               key={p.label}
@@ -186,13 +294,38 @@ export const SimulatorView: React.FC<SimulatorViewProps> = ({
           <label className="block text-xs font-semibold uppercase tracking-wider text-slate-600 mb-1.5">
             入力テキスト (元のデータ)
           </label>
-          <input
-            type="text"
+          <textarea
             value={inputText}
             onChange={(e) => setInputText(e.target.value)}
+            rows={2}
             className="w-full px-3 py-2 text-sm border border-slate-300 rounded font-mono bg-white focus:outline-none focus:border-sky-600"
-            placeholder="検証したい文字列を入力してください..."
+            placeholder="文字化けさせたい文字列を入力してください..."
           />
+          <div className="flex flex-wrap gap-1.5 mt-1.5">
+            <button
+              type="button"
+              onClick={() => sim && copyText('mojibake', sim.mojibakeText)}
+              className="px-2.5 py-1 text-xs rounded border bg-slate-50 border-slate-200 hover:bg-slate-100 inline-flex items-center gap-1"
+            >
+              <Copy className="w-3.5 h-3.5" /> {copied === 'mojibake' ? 'コピー済み' : '文字化け結果をコピー'}
+            </button>
+            <button
+              type="button"
+              onClick={() => sim && copyText('hex', formatHex(sim.originalBytes))}
+              className="px-2.5 py-1 text-xs rounded border bg-slate-50 border-slate-200 hover:bg-slate-100 inline-flex items-center gap-1"
+            >
+              <Copy className="w-3.5 h-3.5" /> {copied === 'hex' ? 'コピー済み' : 'バイト列hexをコピー'}
+            </button>
+            <button
+              type="button"
+              onClick={() =>
+                copyText('url', `${window.location.origin}${window.location.pathname}${buildGeneratorQuery({ text: inputText, aId, bId })}`)
+              }
+              className="px-2.5 py-1 text-xs rounded border bg-slate-50 border-slate-200 hover:bg-slate-100 inline-flex items-center gap-1"
+            >
+              <Link2 className="w-3.5 h-3.5" /> {copied === 'url' ? 'コピー済み' : '共有URLをコピー'}
+            </button>
+          </div>
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-11 gap-3 items-start">
@@ -216,6 +349,11 @@ export const SimulatorView: React.FC<SimulatorViewProps> = ({
                 </option>
               ))}
             </select>
+            {driverA?.approximate && (
+              <div className="text-[11px] text-amber-800 bg-amber-50 border border-amber-200 rounded px-2 py-1">
+                近似表で代用中: {driverA.note}
+              </div>
+            )}
             {purposeA && (
               <div className="text-[11px] text-slate-600 leading-snug pt-0.5">
                 <span className="font-semibold text-slate-500">用途:</span> {purposeA}
@@ -258,6 +396,11 @@ export const SimulatorView: React.FC<SimulatorViewProps> = ({
                 </option>
               ))}
             </select>
+            {driverB?.approximate && (
+              <div className="text-[11px] text-amber-800 bg-amber-50 border border-amber-200 rounded px-2 py-1">
+                近似表で代用中: {driverB.note}
+              </div>
+            )}
             {purposeB && (
               <div className="text-[11px] text-slate-600 leading-snug pt-0.5">
                 <span className="font-semibold text-slate-500">用途:</span> {purposeB}
@@ -291,8 +434,26 @@ export const SimulatorView: React.FC<SimulatorViewProps> = ({
                 <XCircle className="w-5 h-5 shrink-0 mt-0.5" />
               )}
               <div>
-                <div className="font-semibold text-sm font-mono">{sim.verdictLabel}</div>
+                <div className="font-semibold text-sm font-mono">
+                  この入力での結果: {sim.verdictLabel}
+                </div>
                 <div className="text-xs mt-1 leading-relaxed">{sim.verdictDetail}</div>
+                {matrixLevel !== null && (
+                  <div className="text-xs mt-1 leading-relaxed">
+                    行列のペア判定（全入力に対する保証）: Level {matrixLevel}
+                    {sim.verdictLevel !== matrixLevel &&
+                      (sim.verdictLevel > matrixLevel
+                        ? ' — この入力には、ペア判定を下げる反例バイトが含まれていません。'
+                        : ' — 入力依存の結果が行列より低くなっています。近似ドライバやモデル約束事の差が原因の可能性があります。')}
+                  </div>
+                )}
+                {!sim.bytesEqual && (
+                  <div className="text-xs mt-1 leading-relaxed">
+                    壊れた箇所: 最初の不一致はバイト位置 {firstDiffIndex(sim.originalBytes, sim.resavedBytes)}
+                    （欠損/置換 {sim.decodeErrors} 件、再符号化で落ちた文字 {sim.encodeDrops} 件、
+                    バイト変化 {sim.byteDiffs.filter((d) => d.status === 'changed' || d.status === 'dropped').length} 箇所）
+                  </div>
+                )}
                 {sim.unmappedInputChars.length > 0 && (
                   <div className="text-xs mt-1 font-mono text-amber-800 break-words">
                     注意: 元文字コード A ({charsetA.name}) で表現できない文字はスキップされました: {sim.unmappedInputChars.join(', ')}

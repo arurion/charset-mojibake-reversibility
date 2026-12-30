@@ -41,20 +41,35 @@ structure MBCSSig where
   hasC281        : Bool
   hasNonUtf8Out  : Bool
   hasNulOut      : Bool
+  -- Per-variant word validity: CESU-8/MUTF-8 reject 4-byte supplementary
+  -- sequences that UTF-8 accepts, and MUTF-8 also rejects raw 0x00.
+  -- Defaults are conservative (true = some word is invalid); generated
+  -- signatures set them explicitly from the word tables.
+  hasNonCesu8Out : Bool := true
+  hasNonMutf8Out : Bool := true
+  -- Fixed-width word tables whose aligned units are all valid
+  -- UTF-16/32 units (no lone surrogate / out-of-range unit).
+  hasNonUtf16LeOut : Bool := true
+  hasNonUtf16BeOut : Bool := true
+  hasNonUtf32LeOut : Bool := true
+  hasNonUtf32BeOut : Bool := true
+  hasMultibyteC1 : Bool := false
+  -- 1-byte primary roundtrip words that are not also lead bytes.
+  primaryStandalone1 : Mask256 := Mask256.zero
   deriving DecidableEq, Repr
 
 /-- Directed safety level from a Table-MBCS encoding `A` to a verified SBCS `B`. -/
 def mbcsToSbcsLevel (a : MBCSSig) (b : SBCSSig) : Nat :=
   if !(Mask256.subset a.validOut b.rt) then 0
   else if !(Mask256.disjoint a.nonctrlUsed b.ctrl) then 1
-  else if (a.ctrlZero && b.ctrlZero) || (a.ctrlId == b.ctrlId) then 3
+  else if (a.ctrlZero && b.ctrlZero) || (!a.hasMultibyteC1 && (a.ctrlId == b.ctrlId)) then 3
   else 2
 
 /-- Directed safety level from a verified SBCS `A` to a Table-MBCS encoding `B`. -/
 def sbcsToMbcsLevel (a : SBCSSig) (b : MBCSSig) : Nat :=
-  if !(Mask256.subset a.vout b.standalone1) then 0
+  if !(Mask256.subset a.vout b.primaryStandalone1) then 0
   else if !(Mask256.disjoint a.nc b.ctrl1Mask) then 1
-  else if (a.ctrlZero && b.ctrlZero) || (a.ctrlId == b.ctrlId) then 3
+  else if (a.ctrlZero && b.ctrlZero) || (!b.hasMultibyteC1 && (a.ctrlId == b.ctrlId)) then 3
   else 2
 
 /-- Directed safety level from a Table-MBCS encoding `A` to an Algorithmic encoding `B`. -/
@@ -65,22 +80,48 @@ def mbcsToAlgoLevel (a : MBCSSig) (b : AlgoSig) : Nat :=
     else if !(Mask256.disjoint a.nonctrlUsed b.ctrl1Mask) then 1
     else 2
   | .cesu8 =>
-    if a.hasNonUtf8Out then 0
+    if a.hasNonCesu8Out then 0
     else if !(Mask256.disjoint a.nonctrlUsed b.ctrl1Mask) then 1
     else 2
   | .mutf8 =>
-    if a.hasNonUtf8Out || a.hasNulOut then 0
+    if a.hasNonMutf8Out then 0
     else if !(Mask256.disjoint a.nonctrlUsed b.ctrl1Mask) then 1
     else 2
-  | _ => 0
+  | .utf16le =>
+    if a.hasNonUtf16LeOut then 0
+    else if !(Mask256.disjoint a.nonctrlUsed b.ctrl1Mask) then 1
+    else if (a.ctrlZero && b.ctrlZero) || (!a.hasMultibyteC1 && !b.hasMultibyteC1 && (a.ctrlId == b.ctrlId)) then 3
+    else 2
+  | .utf16be =>
+    if a.hasNonUtf16BeOut then 0
+    else if !(Mask256.disjoint a.nonctrlUsed b.ctrl1Mask) then 1
+    else if (a.ctrlZero && b.ctrlZero) || (!a.hasMultibyteC1 && !b.hasMultibyteC1 && (a.ctrlId == b.ctrlId)) then 3
+    else 2
+  | .utf32le =>
+    if a.hasNonUtf32LeOut then 0
+    else if !(Mask256.disjoint a.nonctrlUsed b.ctrl1Mask) then 1
+    else if (a.ctrlZero && b.ctrlZero) || (!a.hasMultibyteC1 && !b.hasMultibyteC1 && (a.ctrlId == b.ctrlId)) then 3
+    else 2
+  | .utf32be =>
+    if a.hasNonUtf32BeOut then 0
+    else if !(Mask256.disjoint a.nonctrlUsed b.ctrl1Mask) then 1
+    else if (a.ctrlZero && b.ctrlZero) || (!a.hasMultibyteC1 && !b.hasMultibyteC1 && (a.ctrlId == b.ctrlId)) then 3
+    else 2
+  | .stateful7 _ =>
+    -- Standalone pass: every byte A can emit is a standalone byte in B
+    -- (e.g. 7-bit GL tables -> ISO-2022-JP).
+    if !(Mask256.subset a.validOut b.standalone1) then 0
+    else if !(Mask256.disjoint a.nonctrlUsed b.ctrl1Mask) then 1
+    else if (a.ctrlZero && b.ctrlZero) || (!a.hasMultibyteC1 && !b.hasMultibyteC1 && (a.ctrlId == b.ctrlId)) then 3
+    else 2
 
 /-- Directed safety level from an Algorithmic encoding `A` to a Table-MBCS encoding `B`. -/
 def algoToMbcsLevel (a : AlgoSig) (b : MBCSSig) : Nat :=
   match a.kind, b.family with
   | .stateful7 _, .mbcs =>
-    if !(Mask256.subset a.validOut b.standalone1) then 0
+    if !(Mask256.subset a.validOut b.primaryStandalone1) then 0
     else if !(Mask256.disjoint a.nonctrlUsed b.ctrl1Mask) then 1
-    else if (a.ctrlZero && b.ctrlZero) || (a.ctrlId == b.ctrlId) then 3
+    else if (a.ctrlZero && b.ctrlZero) || (!a.hasMultibyteC1 && !b.hasMultibyteC1 && (a.ctrlId == b.ctrlId)) then 3
     else 2
   | _, _ => 0
 
@@ -90,6 +131,13 @@ def algoToMbcsLevel (a : AlgoSig) (b : MBCSSig) : Nat :=
 def mbcsByteRefutes (a b : MBCSSig) : Option Nat :=
   if a.idx == b.idx then
     if a.selfRT then some 3 else some 0
+  else if Mask256.subset a.validOut b.primaryStandalone1 then
+    -- Standalone pass: B decodes byte-by-byte and re-encodes identically,
+    -- whatever A's own structure (EBCDIC shift, ARIB, 7-bit table) is.
+    if !(Mask256.disjoint a.nonctrlUsed b.ctrl1Mask) then some 1
+    else if (a.ctrlZero && b.ctrlZero) ||
+        (!a.hasMultibyteC1 && !b.hasMultibyteC1 && (a.ctrlId == b.ctrlId)) then some 3
+    else some 2
   else if a.family == .ebcdicStateful && b.family != .ebcdicStateful then some 0
   else if b.family == .ebcdicStateful && a.family != .ebcdicStateful then some 0
   else if (a.family == .iso2022Arib || b.family == .iso2022Arib) then some 0
@@ -162,6 +210,18 @@ def checkAnyNonUtf8RT : List MBCSWordEntry → Bool
     if e.flag == 0 && !utf8Valid e.word then true
     else checkAnyNonUtf8RT rest
 
+def checkAnyNonCesu8RT : List MBCSWordEntry → Bool
+  | [] => false
+  | e :: rest =>
+    if e.flag == 0 && !cesu8Valid e.word then true
+    else checkAnyNonCesu8RT rest
+
+def checkAnyNonMutf8RT : List MBCSWordEntry → Bool
+  | [] => false
+  | e :: rest =>
+    if e.flag == 0 && !mutf8Valid e.word then true
+    else checkAnyNonMutf8RT rest
+
 def checkHasNulRT : List MBCSWordEntry → Bool
   | [] => false
   | e :: rest =>
@@ -177,6 +237,8 @@ def verifyWordTable (T : MBCSWordTable) (sig : MBCSSig) (hasRtWords : Bool) : Bo
   (computeAllWordsMask T.entries == sig.allWordsBytes) &&
   (if hasRtWords then
     (checkAnyNonUtf8RT T.entries == sig.hasNonUtf8Out) &&
+    (checkAnyNonCesu8RT T.entries == sig.hasNonCesu8Out) &&
+    (checkAnyNonMutf8RT T.entries == sig.hasNonMutf8Out) &&
     (sig.selfRT == (countRTEntries T.entries == T.entries.length))
    else true)
 

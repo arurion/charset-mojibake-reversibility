@@ -1,4 +1,4 @@
-/- Cross-family verification shard 08A (14 Table-MBCS × SBCS/Algo/MBCS-ByteRefute). -/
+/- Cross-family verification shard 08A (15 Table-MBCS × SBCS/Algo/MBCS-ByteRefute). -/
 import MojibakeComplete.SBCSAll
 import MojibakeComplete.AlgoAll
 import MojibakeComplete.MBCSAll
@@ -48,9 +48,10 @@ def batchM2MRefute (ms bs : List MBCSSig) : Nat × Nat × Nat × Nat :=
       | some _ => (s0, s3, r0 + 1, nw)
       | none => (s0, s3, r0, nw + 1)) acc) (0, 0, 0, 0)
 
-def shardMbcs : List MBCSSig := [MojibakeComplete.MBCSDefs2.mbcsSig_420, MojibakeComplete.MBCSDefs2.mbcsSig_421, MojibakeComplete.MBCSDefs2.mbcsSig_422, MojibakeComplete.MBCSDefs2.mbcsSig_423, MojibakeComplete.MBCSDefs2.mbcsSig_424, MojibakeComplete.MBCSDefs2.mbcsSig_425, MojibakeComplete.MBCSDefs2.mbcsSig_426, MojibakeComplete.MBCSDefs2.mbcsSig_427, MojibakeComplete.MBCSDefs2.mbcsSig_428, MojibakeComplete.MBCSDefs2.mbcsSig_429, MojibakeComplete.MBCSDefs2.mbcsSig_430, MojibakeComplete.MBCSDefs2.mbcsSig_431, MojibakeComplete.MBCSDefs2.mbcsSig_432, MojibakeComplete.MBCSDefs2.mbcsSig_433]
-def mbcs_1 : List MBCSSig := [MojibakeComplete.MBCSDefs2.mbcsSig_420, MojibakeComplete.MBCSDefs2.mbcsSig_421, MojibakeComplete.MBCSDefs2.mbcsSig_422, MojibakeComplete.MBCSDefs2.mbcsSig_423, MojibakeComplete.MBCSDefs2.mbcsSig_424, MojibakeComplete.MBCSDefs2.mbcsSig_425, MojibakeComplete.MBCSDefs2.mbcsSig_426]
-def mbcs_2 : List MBCSSig := [MojibakeComplete.MBCSDefs2.mbcsSig_427, MojibakeComplete.MBCSDefs2.mbcsSig_428, MojibakeComplete.MBCSDefs2.mbcsSig_429, MojibakeComplete.MBCSDefs2.mbcsSig_430, MojibakeComplete.MBCSDefs2.mbcsSig_431, MojibakeComplete.MBCSDefs2.mbcsSig_432, MojibakeComplete.MBCSDefs2.mbcsSig_433]
+def shardMbcs : List MBCSSig := [MojibakeComplete.MBCSDefs2.mbcsSig_427, MojibakeComplete.MBCSDefs2.mbcsSig_428, MojibakeComplete.MBCSDefs2.mbcsSig_429, MojibakeComplete.MBCSDefs2.mbcsSig_430, MojibakeComplete.MBCSDefs2.mbcsSig_431, MojibakeComplete.MBCSDefs2.mbcsSig_432, MojibakeComplete.MBCSDefs2.mbcsSig_433, MojibakeComplete.MBCSDefs2.mbcsSig_434, MojibakeComplete.MBCSDefs2.mbcsSig_435, MojibakeComplete.MBCSDefs2.mbcsSig_436, MojibakeComplete.MBCSDefs2.mbcsSig_437, MojibakeComplete.MBCSDefs2.mbcsSig_438, MojibakeComplete.MBCSDefs2.mbcsSig_439, MojibakeComplete.MBCSDefs2.mbcsSig_440, MojibakeComplete.MBCSDefs2.mbcsSig_441]
+def mbcs_1 : List MBCSSig := [MojibakeComplete.MBCSDefs2.mbcsSig_427, MojibakeComplete.MBCSDefs2.mbcsSig_428, MojibakeComplete.MBCSDefs2.mbcsSig_429, MojibakeComplete.MBCSDefs2.mbcsSig_430, MojibakeComplete.MBCSDefs2.mbcsSig_431, MojibakeComplete.MBCSDefs2.mbcsSig_432, MojibakeComplete.MBCSDefs2.mbcsSig_433]
+def mbcs_2 : List MBCSSig := [MojibakeComplete.MBCSDefs2.mbcsSig_434, MojibakeComplete.MBCSDefs2.mbcsSig_435, MojibakeComplete.MBCSDefs2.mbcsSig_436, MojibakeComplete.MBCSDefs2.mbcsSig_437, MojibakeComplete.MBCSDefs2.mbcsSig_438, MojibakeComplete.MBCSDefs2.mbcsSig_439, MojibakeComplete.MBCSDefs2.mbcsSig_440]
+def mbcs_3 : List MBCSSig := [MojibakeComplete.MBCSDefs2.mbcsSig_441]
 
 def sgrp_1 : List (List SBCSSig) := [MojibakeComplete.SBCS.SigShard01.shardSigs, MojibakeComplete.SBCS.SigShard02.shardSigs, MojibakeComplete.SBCS.SigShard03.shardSigs, MojibakeComplete.SBCS.SigShard04.shardSigs]
 def sgrp_2 : List (List SBCSSig) := [MojibakeComplete.SBCS.SigShard05.shardSigs, MojibakeComplete.SBCS.SigShard06.shardSigs, MojibakeComplete.SBCS.SigShard07.shardSigs, MojibakeComplete.SBCS.SigShard08.shardSigs]
@@ -59,50 +60,65 @@ def sgrp_4 : List (List SBCSSig) := [MojibakeComplete.SBCS.SigShard13.shardSigs,
 def sgrp_5 : List (List SBCSSig) := [MojibakeComplete.SBCS.SigShard17.shardSigs, MojibakeComplete.SBCS.SigShard18.shardSigs, MojibakeComplete.SBCS.SigShard19.shardSigs, MojibakeComplete.SBCS.SigShard20.shardSigs]
 def sgrp_6 : List (List SBCSSig) := [MojibakeComplete.SBCS.SigShard21.shardSigs, MojibakeComplete.SBCS.SigShard22.shardSigs, MojibakeComplete.SBCS.SigShard23.shardSigs, MojibakeComplete.SBCS.SigShard24.shardSigs]
 
-theorem sub_m2s_1_1 : batchM2SShards mbcs_1 sgrp_1 = (463, 213, 332, 0) := rfl
+theorem sub_m2s_1_1 : batchM2SShards mbcs_1 sgrp_1 = (477, 284, 247, 0) := rfl
 theorem sub_s2m_1_1 : batchS2MShards sgrp_1 mbcs_1 = (1008, 0, 0, 0) := rfl
-theorem sub_m2s_1_2 : batchM2SShards mbcs_1 sgrp_2 = (710, 126, 172, 0) := rfl
-theorem sub_s2m_1_2 : batchS2MShards sgrp_2 mbcs_1 = (816, 3, 189, 0) := rfl
-theorem sub_m2s_1_3 : batchM2SShards mbcs_1 sgrp_3 = (574, 91, 319, 24) := rfl
-theorem sub_s2m_1_3 : batchS2MShards sgrp_3 mbcs_1 = (909, 3, 88, 8) := rfl
-theorem sub_m2s_1_4 : batchM2SShards mbcs_1 sgrp_4 = (536, 155, 283, 34) := rfl
+theorem sub_m2s_1_2 : batchM2SShards mbcs_1 sgrp_2 = (712, 170, 126, 0) := rfl
+theorem sub_s2m_1_2 : batchS2MShards sgrp_2 mbcs_1 = (752, 4, 252, 0) := rfl
+theorem sub_m2s_1_3 : batchM2SShards mbcs_1 sgrp_3 = (588, 95, 307, 18) := rfl
+theorem sub_s2m_1_3 : batchS2MShards sgrp_3 mbcs_1 = (876, 4, 120, 8) := rfl
+theorem sub_m2s_1_4 : batchM2SShards mbcs_1 sgrp_4 = (543, 119, 320, 26) := rfl
 theorem sub_s2m_1_4 : batchS2MShards sgrp_4 mbcs_1 = (1008, 0, 0, 0) := rfl
-theorem sub_m2s_1_5 : batchM2SShards mbcs_1 sgrp_5 = (492, 82, 396, 38) := rfl
-theorem sub_s2m_1_5 : batchS2MShards sgrp_5 mbcs_1 = (1002, 2, 0, 4) := rfl
-theorem sub_m2s_1_6 : batchM2SShards mbcs_1 sgrp_6 = (278, 136, 517, 0) := rfl
+theorem sub_m2s_1_5 : batchM2SShards mbcs_1 sgrp_5 = (507, 60, 403, 38) := rfl
+theorem sub_s2m_1_5 : batchS2MShards sgrp_5 mbcs_1 = (1000, 4, 0, 4) := rfl
+theorem sub_m2s_1_6 : batchM2SShards mbcs_1 sgrp_6 = (287, 102, 542, 0) := rfl
 theorem sub_s2m_1_6 : batchS2MShards sgrp_6 mbcs_1 = (931, 0, 0, 0) := rfl
-theorem sub_m2s_2_1 : batchM2SShards mbcs_2 sgrp_1 = (471, 213, 324, 0) := rfl
+theorem sub_m2s_2_1 : batchM2SShards mbcs_2 sgrp_1 = (461, 142, 405, 0) := rfl
 theorem sub_s2m_2_1 : batchS2MShards sgrp_1 mbcs_2 = (1008, 0, 0, 0) := rfl
-theorem sub_m2s_2_2 : batchM2SShards mbcs_2 sgrp_2 = (714, 134, 160, 0) := rfl
-theorem sub_s2m_2_2 : batchS2MShards sgrp_2 mbcs_2 = (816, 3, 189, 0) := rfl
-theorem sub_m2s_2_3 : batchM2SShards mbcs_2 sgrp_3 = (600, 185, 211, 12) := rfl
-theorem sub_s2m_2_3 : batchS2MShards sgrp_3 mbcs_2 = (909, 3, 88, 8) := rfl
-theorem sub_m2s_2_4 : batchM2SShards mbcs_2 sgrp_4 = (564, 279, 147, 18) := rfl
+theorem sub_m2s_2_2 : batchM2SShards mbcs_2 sgrp_2 = (714, 94, 200, 0) := rfl
+theorem sub_s2m_2_2 : batchS2MShards sgrp_2 mbcs_2 = (880, 2, 126, 0) := rfl
+theorem sub_m2s_2_3 : batchM2SShards mbcs_2 sgrp_3 = (592, 215, 189, 12) := rfl
+theorem sub_s2m_2_3 : batchS2MShards sgrp_3 mbcs_2 = (942, 2, 56, 8) := rfl
+theorem sub_m2s_2_4 : batchM2SShards mbcs_2 sgrp_4 = (564, 338, 87, 19) := rfl
 theorem sub_s2m_2_4 : batchS2MShards sgrp_4 mbcs_2 = (1008, 0, 0, 0) := rfl
-theorem sub_m2s_2_5 : batchM2SShards mbcs_2 sgrp_5 = (508, 208, 254, 38) := rfl
-theorem sub_s2m_2_5 : batchS2MShards sgrp_5 mbcs_2 = (1006, 2, 0, 0) := rfl
-theorem sub_m2s_2_6 : batchM2SShards mbcs_2 sgrp_6 = (302, 310, 319, 0) := rfl
+theorem sub_m2s_2_5 : batchM2SShards mbcs_2 sgrp_5 = (494, 273, 203, 38) := rfl
+theorem sub_s2m_2_5 : batchS2MShards sgrp_5 mbcs_2 = (1008, 0, 0, 0) := rfl
+theorem sub_m2s_2_6 : batchM2SShards mbcs_2 sgrp_6 = (297, 397, 237, 0) := rfl
 theorem sub_s2m_2_6 : batchS2MShards sgrp_6 mbcs_2 = (931, 0, 0, 0) := rfl
-theorem sub_m2m_1_1 : batchM2MRefute mbcs_1 MojibakeComplete.MBCSDefs1.partSigs = (0, 0, 608, 169) := rfl
-theorem sub_m2m_1_2 : batchM2MRefute mbcs_1 MojibakeComplete.MBCSDefs2.partSigs = (3, 4, 500, 270) := rfl
-theorem sub_m2m_1_3 : batchM2MRefute mbcs_1 MojibakeComplete.MBCSDefs3.partSigs = (0, 0, 483, 287) := rfl
-theorem sub_m2m_2_1 : batchM2MRefute mbcs_2 MojibakeComplete.MBCSDefs1.partSigs = (0, 0, 644, 133) := rfl
-theorem sub_m2m_2_2 : batchM2MRefute mbcs_2 MojibakeComplete.MBCSDefs2.partSigs = (2, 5, 644, 126) := rfl
-theorem sub_m2m_2_3 : batchM2MRefute mbcs_2 MojibakeComplete.MBCSDefs3.partSigs = (0, 0, 559, 211) := rfl
+theorem sub_m2s_3_1 : batchM2SShards mbcs_3 sgrp_1 = (63, 0, 81, 0) := rfl
+theorem sub_s2m_3_1 : batchS2MShards sgrp_1 mbcs_3 = (144, 0, 0, 0) := rfl
+theorem sub_m2s_3_2 : batchM2SShards mbcs_3 sgrp_2 = (102, 2, 40, 0) := rfl
+theorem sub_s2m_3_2 : batchS2MShards sgrp_2 mbcs_3 = (144, 0, 0, 0) := rfl
+theorem sub_m2s_3_3 : batchM2SShards mbcs_3 sgrp_3 = (78, 13, 47, 6) := rfl
+theorem sub_s2m_3_3 : batchS2MShards sgrp_3 mbcs_3 = (144, 0, 0, 0) := rfl
+theorem sub_m2s_3_4 : batchM2SShards mbcs_3 sgrp_4 = (77, 39, 22, 6) := rfl
+theorem sub_s2m_3_4 : batchS2MShards sgrp_4 mbcs_3 = (144, 0, 0, 0) := rfl
+theorem sub_m2s_3_5 : batchM2SShards mbcs_3 sgrp_5 = (66, 21, 57, 0) := rfl
+theorem sub_s2m_3_5 : batchS2MShards sgrp_5 mbcs_3 = (144, 0, 0, 0) := rfl
+theorem sub_m2s_3_6 : batchM2SShards mbcs_3 sgrp_6 = (41, 34, 58, 0) := rfl
+theorem sub_s2m_3_6 : batchS2MShards sgrp_6 mbcs_3 = (133, 0, 0, 0) := rfl
+theorem sub_m2m_1_1 : batchM2MRefute mbcs_1 MojibakeComplete.MBCSDefs1.partSigs = (0, 0, 628, 163) := rfl
+theorem sub_m2m_1_2 : batchM2MRefute mbcs_1 MojibakeComplete.MBCSDefs2.partSigs = (3, 4, 580, 197) := rfl
+theorem sub_m2m_1_3 : batchM2MRefute mbcs_1 MojibakeComplete.MBCSDefs3.partSigs = (0, 0, 543, 241) := rfl
+theorem sub_m2m_2_1 : batchM2MRefute mbcs_2 MojibakeComplete.MBCSDefs1.partSigs = (0, 0, 643, 148) := rfl
+theorem sub_m2m_2_2 : batchM2MRefute mbcs_2 MojibakeComplete.MBCSDefs2.partSigs = (2, 5, 623, 154) := rfl
+theorem sub_m2m_2_3 : batchM2MRefute mbcs_2 MojibakeComplete.MBCSDefs3.partSigs = (0, 0, 540, 244) := rfl
+theorem sub_m2m_3_1 : batchM2MRefute mbcs_3 MojibakeComplete.MBCSDefs1.partSigs = (0, 0, 89, 24) := rfl
+theorem sub_m2m_3_2 : batchM2MRefute mbcs_3 MojibakeComplete.MBCSDefs2.partSigs = (1, 0, 73, 38) := rfl
+theorem sub_m2m_3_3 : batchM2MRefute mbcs_3 MojibakeComplete.MBCSDefs3.partSigs = (0, 0, 70, 42) := rfl
 
-def tallyM2S : Nat × Nat × Nat × Nat := sum4 [batchM2SShards mbcs_1 sgrp_1, batchM2SShards mbcs_1 sgrp_2, batchM2SShards mbcs_1 sgrp_3, batchM2SShards mbcs_1 sgrp_4, batchM2SShards mbcs_1 sgrp_5, batchM2SShards mbcs_1 sgrp_6, batchM2SShards mbcs_2 sgrp_1, batchM2SShards mbcs_2 sgrp_2, batchM2SShards mbcs_2 sgrp_3, batchM2SShards mbcs_2 sgrp_4, batchM2SShards mbcs_2 sgrp_5, batchM2SShards mbcs_2 sgrp_6]
-def tallyS2M : Nat × Nat × Nat × Nat := sum4 [batchS2MShards sgrp_1 mbcs_1, batchS2MShards sgrp_2 mbcs_1, batchS2MShards sgrp_3 mbcs_1, batchS2MShards sgrp_4 mbcs_1, batchS2MShards sgrp_5 mbcs_1, batchS2MShards sgrp_6 mbcs_1, batchS2MShards sgrp_1 mbcs_2, batchS2MShards sgrp_2 mbcs_2, batchS2MShards sgrp_3 mbcs_2, batchS2MShards sgrp_4 mbcs_2, batchS2MShards sgrp_5 mbcs_2, batchS2MShards sgrp_6 mbcs_2]
+def tallyM2S : Nat × Nat × Nat × Nat := sum4 [batchM2SShards mbcs_1 sgrp_1, batchM2SShards mbcs_1 sgrp_2, batchM2SShards mbcs_1 sgrp_3, batchM2SShards mbcs_1 sgrp_4, batchM2SShards mbcs_1 sgrp_5, batchM2SShards mbcs_1 sgrp_6, batchM2SShards mbcs_2 sgrp_1, batchM2SShards mbcs_2 sgrp_2, batchM2SShards mbcs_2 sgrp_3, batchM2SShards mbcs_2 sgrp_4, batchM2SShards mbcs_2 sgrp_5, batchM2SShards mbcs_2 sgrp_6, batchM2SShards mbcs_3 sgrp_1, batchM2SShards mbcs_3 sgrp_2, batchM2SShards mbcs_3 sgrp_3, batchM2SShards mbcs_3 sgrp_4, batchM2SShards mbcs_3 sgrp_5, batchM2SShards mbcs_3 sgrp_6]
+def tallyS2M : Nat × Nat × Nat × Nat := sum4 [batchS2MShards sgrp_1 mbcs_1, batchS2MShards sgrp_2 mbcs_1, batchS2MShards sgrp_3 mbcs_1, batchS2MShards sgrp_4 mbcs_1, batchS2MShards sgrp_5 mbcs_1, batchS2MShards sgrp_6 mbcs_1, batchS2MShards sgrp_1 mbcs_2, batchS2MShards sgrp_2 mbcs_2, batchS2MShards sgrp_3 mbcs_2, batchS2MShards sgrp_4 mbcs_2, batchS2MShards sgrp_5 mbcs_2, batchS2MShards sgrp_6 mbcs_2, batchS2MShards sgrp_1 mbcs_3, batchS2MShards sgrp_2 mbcs_3, batchS2MShards sgrp_3 mbcs_3, batchS2MShards sgrp_4 mbcs_3, batchS2MShards sgrp_5 mbcs_3, batchS2MShards sgrp_6 mbcs_3]
 def tallyM2A : Nat × Nat × Nat × Nat := batchM2A shardMbcs MojibakeComplete.AlgoAll.allAlgoSigs
 def tallyA2M : Nat × Nat × Nat × Nat := batchA2M MojibakeComplete.AlgoAll.allAlgoSigs shardMbcs
-def tallyM2MRefute : Nat × Nat × Nat × Nat := sum4 [batchM2MRefute mbcs_1 MojibakeComplete.MBCSDefs1.partSigs, batchM2MRefute mbcs_1 MojibakeComplete.MBCSDefs2.partSigs, batchM2MRefute mbcs_1 MojibakeComplete.MBCSDefs3.partSigs, batchM2MRefute mbcs_2 MojibakeComplete.MBCSDefs1.partSigs, batchM2MRefute mbcs_2 MojibakeComplete.MBCSDefs2.partSigs, batchM2MRefute mbcs_2 MojibakeComplete.MBCSDefs3.partSigs]
+def tallyM2MRefute : Nat × Nat × Nat × Nat := sum4 [batchM2MRefute mbcs_1 MojibakeComplete.MBCSDefs1.partSigs, batchM2MRefute mbcs_1 MojibakeComplete.MBCSDefs2.partSigs, batchM2MRefute mbcs_1 MojibakeComplete.MBCSDefs3.partSigs, batchM2MRefute mbcs_2 MojibakeComplete.MBCSDefs1.partSigs, batchM2MRefute mbcs_2 MojibakeComplete.MBCSDefs2.partSigs, batchM2MRefute mbcs_2 MojibakeComplete.MBCSDefs3.partSigs, batchM2MRefute mbcs_3 MojibakeComplete.MBCSDefs1.partSigs, batchM2MRefute mbcs_3 MojibakeComplete.MBCSDefs2.partSigs, batchM2MRefute mbcs_3 MojibakeComplete.MBCSDefs3.partSigs]
 
-theorem m2s_ok : tallyM2S = (6212, 2132, 3434, 164) := by
-  unfold tallyM2S; rw [sub_m2s_1_1, sub_m2s_1_2, sub_m2s_1_3, sub_m2s_1_4, sub_m2s_1_5, sub_m2s_1_6, sub_m2s_2_1, sub_m2s_2_2, sub_m2s_2_3, sub_m2s_2_4, sub_m2s_2_5, sub_m2s_2_6]; rfl
-theorem s2m_ok : tallyS2M = (11352, 16, 554, 20) := by
-  unfold tallyS2M; rw [sub_s2m_1_1, sub_s2m_1_2, sub_s2m_1_3, sub_s2m_1_4, sub_s2m_1_5, sub_s2m_1_6, sub_s2m_2_1, sub_s2m_2_2, sub_s2m_2_3, sub_s2m_2_4, sub_s2m_2_5, sub_s2m_2_6]; rfl
-theorem m2a_ok : tallyM2A = (280, 0, 0, 0) := rfl
-theorem a2m_ok : tallyA2M = (202, 60, 18, 0) := rfl
-theorem m2m_refute_ok : tallyM2MRefute = (5, 9, 3438, 1196) := by
-  unfold tallyM2MRefute; rw [sub_m2m_1_1, sub_m2m_1_2, sub_m2m_1_3, sub_m2m_2_1, sub_m2m_2_2, sub_m2m_2_3]; rfl
+theorem m2s_ok : tallyM2S = (6663, 2398, 3571, 163) := by
+  unfold tallyM2S; rw [sub_m2s_1_1, sub_m2s_1_2, sub_m2s_1_3, sub_m2s_1_4, sub_m2s_1_5, sub_m2s_1_6, sub_m2s_2_1, sub_m2s_2_2, sub_m2s_2_3, sub_m2s_2_4, sub_m2s_2_5, sub_m2s_2_6, sub_m2s_3_1, sub_m2s_3_2, sub_m2s_3_3, sub_m2s_3_4, sub_m2s_3_5, sub_m2s_3_6]; rfl
+theorem s2m_ok : tallyS2M = (12205, 16, 554, 20) := by
+  unfold tallyS2M; rw [sub_s2m_1_1, sub_s2m_1_2, sub_s2m_1_3, sub_s2m_1_4, sub_s2m_1_5, sub_s2m_1_6, sub_s2m_2_1, sub_s2m_2_2, sub_s2m_2_3, sub_s2m_2_4, sub_s2m_2_5, sub_s2m_2_6, sub_s2m_3_1, sub_s2m_3_2, sub_s2m_3_3, sub_s2m_3_4, sub_s2m_3_5, sub_s2m_3_6]; rfl
+theorem m2a_ok : tallyM2A = (300, 0, 0, 0) := rfl
+theorem a2m_ok : tallyA2M = (222, 60, 18, 0) := rfl
+theorem m2m_refute_ok : tallyM2MRefute = (6, 9, 3789, 1251) := by
+  unfold tallyM2MRefute; rw [sub_m2m_1_1, sub_m2m_1_2, sub_m2m_1_3, sub_m2m_2_1, sub_m2m_2_2, sub_m2m_2_3, sub_m2m_3_1, sub_m2m_3_2, sub_m2m_3_3]; rfl
 
 end MojibakeComplete.CrossPairs.Shard08A

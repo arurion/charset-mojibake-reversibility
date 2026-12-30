@@ -1,8 +1,6 @@
 /- Directed SBCS×SBCS off-diagonal verification shard 02B (43 × 853). -/
 import MojibakeComplete.SBCSAll
 
-set_option maxRecDepth 8192
-
 open Mojibake.FastSBCS
 
 namespace MojibakeComplete.SBCSPairs.Shard02B

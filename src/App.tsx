@@ -11,7 +11,11 @@ type TabKey = 'catalog' | 'compatibility' | 'simulator' | 'anomalies';
 const REPO_URL = 'https://github.com/arurion/charset-mojibake-reversibility';
 
 export default function App() {
-  const [activeTab, setActiveTab] = useState<TabKey>('catalog');
+  const [activeTab, setActiveTab] = useState<TabKey>(() => {
+    if (typeof window === 'undefined') return 'catalog';
+    const tab = new URLSearchParams(window.location.search).get('tab');
+    return tab === 'simulator' || tab === 'compatibility' || tab === 'anomalies' ? tab : 'catalog';
+  });
   const [bundle, setBundle] = useState<ExplorerBundle | null>(null);
   const [cjkTables, setCjkTables] = useState<CjkTablesMap | null>(null);
   const [anomaliesBundle, setAnomaliesBundle] = useState<AnomaliesAndProofsBundle | null>(null);
@@ -50,7 +54,7 @@ export default function App() {
   const navItems: Array<{ key: TabKey; label: string; shortLabel: string }> = [
     { key: 'catalog', label: 'カタログ＆検索', shortLabel: 'カタログ' },
     { key: 'compatibility', label: '相性チェッカー', shortLabel: '相性判定' },
-    { key: 'simulator', label: '文字化け実験室', shortLabel: '実験室' },
+    { key: 'simulator', label: '文字化けジェネレータ', shortLabel: '生成' },
     { key: 'anomalies', label: '特異ケースとLean 4', shortLabel: '珍種·Lean4' },
   ];
 
@@ -65,7 +69,7 @@ export default function App() {
               Mojibake Reversibility Lab
             </span>
             <span className="hidden xl:inline text-xs font-mono text-slate-500 whitespace-nowrap">
-              1,205規格 · 1,452,025ペア検証
+              1,210規格 · 1,464,100ペア検証
             </span>
           </div>
 
@@ -130,7 +134,7 @@ export default function App() {
               文字コード変換テーブル・全ペア検証データを読込中...
             </div>
             <div className="text-xs font-mono text-slate-500">
-              1,829規格 → 1,205正規化エンコーディング / 1,452,025ペア行列
+              1,836規格 → 1,210正規化エンコーディング / 1,464,100ペア行列
             </div>
           </div>
         ) : (
@@ -164,6 +168,7 @@ export default function App() {
               <SimulatorView
                 charsets={bundle.charsets}
                 cjkTables={cjkTables}
+                matrixRows={bundle.matrix_rows}
                 initialAId={simAId}
                 initialBId={simBId}
               />
@@ -210,7 +215,7 @@ export default function App() {
               <div className="border border-slate-200 rounded divide-y divide-slate-100 font-mono text-[11px]">
                 <div className="px-3 py-2 flex flex-wrap justify-between gap-1">
                   <span>data/charsets_canonical.csv · .json</span>
-                  <span className="text-slate-500">1,205 正規化定義</span>
+                  <span className="text-slate-500">1,210 正規化定義</span>
                 </div>
                 <div className="px-3 py-2 flex flex-wrap justify-between gap-1">
                   <span>data/equivalence_groups.json</span>
@@ -222,11 +227,11 @@ export default function App() {
                 </div>
                 <div className="px-3 py-2 flex flex-wrap justify-between gap-1">
                   <span>data/one_way_pairs.csv.gz</span>
-                  <span className="text-slate-500">383,715 片方向安全ペア</span>
+                  <span className="text-slate-500">387,031 片方向安全ペア</span>
                 </div>
                 <div className="px-3 py-2 flex flex-wrap justify-between gap-1">
                   <span>data/charset_reversibility.sqlite</span>
-                  <span className="text-slate-500">全1,452,025ペア行列DB</span>
+                  <span className="text-slate-500">全1,464,100ペア行列DB</span>
                 </div>
                 <div className="px-3 py-2 flex flex-wrap justify-between gap-1">
                   <span>lean4/MojibakeProofs/*.lean</span>

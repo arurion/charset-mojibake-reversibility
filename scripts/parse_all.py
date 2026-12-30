@@ -18,6 +18,7 @@ import gzip
 import json
 import pkgutil
 import re
+import sys
 import unicodedata
 from pathlib import Path
 
@@ -109,7 +110,7 @@ def parse_ucm_file(path: Path) -> dict | None:
         "id": f"ucm:{path.stem}",
         "name": meta["code_set_name"],
         "source": "icu-data",
-        "source_file": str(path.relative_to(ROOT)),
+        "source_file": path.relative_to(ROOT).as_posix(),
         "uconv_class": uclass,
         "charset_family": meta["charset_family"] or ("EBCDIC" if any(k in path.stem.lower() for k in ("ebcdic", "ibm-037", "ibm-1047", "ibm-500")) else "ASCII"),
         "mb_cur_min": mb_cur_min,
@@ -122,10 +123,13 @@ def parse_ucm_file(path: Path) -> dict | None:
 
 def parse_glibc_charmap(path: Path) -> dict | None:
     try:
-        text = gzip.open(path, "rt", encoding="utf-8", errors="replace").read()
+        if str(path).endswith(".gz"):
+            text = gzip.open(path, "rt", encoding="utf-8", errors="replace").read()
+        else:
+            text = Path(path).read_text(encoding="utf-8", errors="replace")
     except Exception:
         return None
-    name = path.name[:-3]
+    name = path.name[:-3] if path.name.endswith(".gz") else path.name
     mb_min, mb_max = 1, 1
     in_charmap = False
     mappings = []
@@ -206,7 +210,7 @@ def parse_glibc_charmap(path: Path) -> dict | None:
 
 
 def parse_unicode_mappings_file(path: Path) -> dict | None:
-    rel = str(path.relative_to(SOURCES / "unicode-mappings"))
+    rel = path.relative_to(SOURCES / "unicode-mappings").as_posix()
     if path.name.lower().startswith("readme") or path.name == "UNI2SGML.TXT":
         return None
 
@@ -268,7 +272,7 @@ def parse_unicode_mappings_file(path: Path) -> dict | None:
             "id": f"unicode:{rel[:-4]}",
             "name": path.stem,
             "source": "unicode-mappings",
-            "source_file": str(path.relative_to(ROOT)),
+            "source_file": path.relative_to(ROOT).as_posix(),
             "uconv_class": "SBCS" if max_len == 1 else "MBCS",
             "charset_family": "ASCII",
             "mb_cur_min": 1,
@@ -318,7 +322,7 @@ def parse_unicode_mappings_file(path: Path) -> dict | None:
         "id": f"unicode:{rel[:-4]}",
         "name": path.stem,
         "source": "unicode-mappings",
-        "source_file": str(path.relative_to(ROOT)),
+        "source_file": path.relative_to(ROOT).as_posix(),
         "uconv_class": "SBCS" if max_len == 1 else "MBCS",
         "charset_family": "EBCDIC" if is_ebcdic else "ASCII",
         "mb_cur_min": 1,
@@ -449,7 +453,7 @@ def parse_libiconv_sbcs() -> list[dict]:
             "id": f"libiconv:{stem}",
             "name": cname,
             "source": "libiconv",
-            "source_file": str(hfile.relative_to(ROOT)),
+            "source_file": hfile.relative_to(ROOT).as_posix(),
             "uconv_class": "SBCS",
             "charset_family": "EBCDIC" if is_ebcdic else "ASCII",
             "mb_cur_min": 1,
@@ -506,7 +510,7 @@ def parse_python_sbcs() -> list[dict]:
             "id": f"python:{mod}",
             "name": f"python-{mod}",
             "source": "python-encodings",
-            "source_file": f"python3.11/encodings/{mod}.py",
+            "source_file": f"python{sys.version_info.major}.{sys.version_info.minor}/encodings/{mod}.py",
             "uconv_class": "SBCS",
             "charset_family": "EBCDIC" if is_ebcdic else "ASCII",
             "mb_cur_min": 1,
@@ -515,6 +519,423 @@ def parse_python_sbcs() -> list[dict]:
             "states": [],
             "mappings": mappings,
         })
+    return out
+
+
+# --- WHATWG multi-byte encodings -------------------------------------------
+# Decoder/encoder algorithms and index definitions follow the WHATWG
+# Encoding Standard (Living Standard), sections 5 (Indexes), 10 (GBK /
+# gb18030), 11 (Big5), 12 (EUC-JP / ISO-2022-JP / Shift_JIS) and 13 (EUC-KR):
+# https://encoding.spec.whatwg.org/
+# Index files are the ones fetched into .sources/whatwg/ (index-big5.txt,
+# index-euc-kr.txt, index-gb18030.txt, index-gb18030-ranges.txt,
+# index-jis0208.txt, index-jis0212.txt, index-iso-2022-jp-katakana.txt).
+#
+# Flag convention (same as UCM precision flags used elsewhere):
+#   |0  decoder maps these bytes to this code point AND the encoder emits
+#       exactly these bytes for it (roundtrip).
+#   |3  decoder-only: the bytes decode, but the encoder emits different
+#       bytes (or errors) for the resulting code point.
+#   |1  encoder-only fallback: the encoder emits these bytes for the code
+#       point, but the decoder maps them to something else.
+# The mappings are derived by constructing the full decode table and the
+# full encode table from the spec algorithms and comparing them, so
+# asymmetries (Big5 HKSCS, Shift_JIS PUA, GBK 0x80 = U+20AC, EUC-JP
+# jis0212, U+00A5/U+203E/U+2212 substitutions, ...) fall out of the
+# comparison rather than being hand-listed.
+
+
+def _whatwg_index(wdir: Path, name: str) -> dict | None:
+    """Read a WHATWG index file into {pointer: code_point}."""
+    p = wdir / f"index-{name}.txt"
+    if not p.exists():
+        return None
+    index = {}
+    for line in p.read_text(encoding="utf-8").splitlines():
+        cols = line.split("#", 1)[0].split()
+        if len(cols) >= 2 and cols[0].isdigit() and cols[1].startswith("0x"):
+            index[int(cols[0])] = int(cols[1], 16)
+    return index
+
+
+def _whatwg_finalize(decode: dict, encode: dict) -> list:
+    """Turn decode {bytes: cps} + encode {cp: bytes} into flagged mappings."""
+    mappings = []
+    for bs in sorted(decode):
+        cps = decode[bs]
+        flag = 0 if len(cps) == 1 and encode.get(cps[0]) == bs else 3
+        mappings.append((bs, cps, flag))
+    for cp in sorted(encode):
+        bs = encode[cp]
+        if decode.get(bs) != (cp,):
+            mappings.append((bs, (cp,), 1))
+    return mappings
+
+
+def _whatwg_first_pointer(index: dict, lo: int = 0, hi: int | None = None) -> dict:
+    """Index pointer operation: first pointer for each code point."""
+    first = {}
+    for ptr in sorted(index):
+        if ptr < lo or (hi is not None and ptr > hi):
+            continue
+        first.setdefault(index[ptr], ptr)
+    return first
+
+
+def _whatwg_spec(eid, name, source_file, uclass, mb_max, mappings, states=None, algo=None):
+    spec = {
+        "id": eid,
+        "name": name,
+        "source": "whatwg",
+        "source_file": source_file,
+        "uconv_class": uclass,
+        "charset_family": "ASCII",
+        "mb_cur_min": 1,
+        "mb_cur_max": mb_max,
+        "subchar": None,
+        "states": states or [],
+        "mappings": mappings,
+    }
+    if algo is not None:
+        spec["algo"] = algo
+    return spec
+
+
+def _whatwg_big5(wdir: Path) -> dict | None:
+    index = _whatwg_index(wdir, "big5")
+    if index is None:
+        return None
+    # Decoder (11.1.1): ASCII, else lead 0x81-0xFE + trail 0x40-0x7E/0xA1-0xFE,
+    # pointer = (lead - 0x81) * 157 + trail - (0x40 if trail < 0x7F else 0x62).
+    decode = {(b,): (b,) for b in range(128)}
+    for ptr, cp in index.items():
+        lead = ptr // 157 + 0x81
+        trail = ptr % 157
+        trail += 0x40 if trail < 0x3F else 0x62
+        decode[(lead, trail)] = (cp,)
+    # Four pointers decode to two code points (decoder table in 11.1.1).
+    for ptr, cps in [
+        (1133, (0x00CA, 0x0304)),
+        (1135, (0x00CA, 0x030C)),
+        (1164, (0x00EA, 0x0304)),
+        (1166, (0x00EA, 0x030C)),
+    ]:
+        lead = ptr // 157 + 0x81
+        trail = ptr % 157
+        trail += 0x40 if trail < 0x3F else 0x62
+        decode[(lead, trail)] = cps
+    # Encoder (11.1.2) uses the index Big5 pointer (section 5): entries with
+    # pointer < (0xA1 - 0x81) * 157 are excluded, so HKSCS extensions decode
+    # but are never emitted; six code points use their last pointer.
+    encode = {(cp): (cp,) for cp in range(128)}
+    last_six = {0x2550, 0x255E, 0x2561, 0x256A, 0x5341, 0x5345}
+    pointers = {}
+    for ptr in sorted(index):
+        if ptr < (0xA1 - 0x81) * 157:
+            continue
+        cp = index[ptr]
+        if cp in last_six or cp not in pointers:
+            pointers[cp] = ptr
+    for cp, ptr in pointers.items():
+        if cp < 128:
+            continue
+        lead = ptr // 157 + 0x81
+        trail = ptr % 157
+        trail += 0x40 if trail < 0x3F else 0x62
+        encode[cp] = (lead, trail)
+    return _whatwg_spec("whatwg:big5", "Big5", ".sources/whatwg/index-big5.txt",
+                         "MBCS", 2, _whatwg_finalize(decode, encode))
+
+
+def _whatwg_euc_kr(wdir: Path) -> dict | None:
+    index = _whatwg_index(wdir, "euc-kr")
+    if index is None:
+        return None
+    # Decoder (13.1.1): ASCII, else lead 0x81-0xFE + trail 0x41-0xFE,
+    # pointer = (lead - 0x81) * 190 + trail - 0x41. Encoder (13.1.2) is the
+    # plain index pointer operation.
+    decode = {(b,): (b,) for b in range(128)}
+    for ptr, cp in index.items():
+        decode[(ptr // 190 + 0x81, ptr % 190 + 0x41)] = (cp,)
+    encode = {cp: (cp,) for cp in range(128)}
+    for cp, ptr in _whatwg_first_pointer(index).items():
+        if cp >= 128:
+            encode[cp] = (ptr // 190 + 0x81, ptr % 190 + 0x41)
+    return _whatwg_spec("whatwg:euc-kr", "EUC-KR", ".sources/whatwg/index-euc-kr.txt",
+                         "MBCS", 2, _whatwg_finalize(decode, encode))
+
+
+# gb18030 encoder side table (10.2.2 step 5): PUA code points that keep
+# their GB18030-2005 two-byte sequences.
+_GB18030_SIDE_TABLE = {
+    0xE78D: (0xA6, 0xD9), 0xE78E: (0xA6, 0xDA), 0xE78F: (0xA6, 0xDB),
+    0xE790: (0xA6, 0xDC), 0xE791: (0xA6, 0xDD), 0xE792: (0xA6, 0xDE),
+    0xE793: (0xA6, 0xDF), 0xE794: (0xA6, 0xEC), 0xE795: (0xA6, 0xED),
+    0xE796: (0xA6, 0xF3), 0xE81E: (0xFE, 0x59), 0xE826: (0xFE, 0x61),
+    0xE82B: (0xFE, 0x66), 0xE82C: (0xFE, 0x67), 0xE832: (0xFE, 0x6D),
+    0xE843: (0xFE, 0x7E), 0xE854: (0xFE, 0x90), 0xE864: (0xFE, 0xA0),
+}
+
+
+def _gb18030_ranges_cp(ptr: int, ranges: list) -> int | None:
+    """Index gb18030 ranges code point algorithm (section 5)."""
+    if 39419 < ptr < 189000 or ptr > 1237575:
+        return None
+    if ptr == 7457:
+        return 0xE7C7
+    import bisect
+    i = bisect.bisect_right(ranges, (ptr, 0x110000)) - 1
+    offset, cp_offset = ranges[i]
+    return cp_offset + ptr - offset
+
+
+def _gb18030_ranges_ptr(cp: int, ranges_by_cp: list) -> int:
+    """Index gb18030 ranges pointer algorithm (section 5)."""
+    if cp == 0xE7C7:
+        return 7457
+    import bisect
+    i = bisect.bisect_right(ranges_by_cp, (cp, 1 << 30)) - 1
+    cp_offset, ptr_offset = ranges_by_cp[i]
+    return ptr_offset + cp - cp_offset
+
+
+def _gb18030_ptr_bytes(ptr: int) -> tuple:
+    return (ptr // 126000 + 0x81, (ptr % 126000) // 1260 + 0x30,
+            (ptr % 1260) // 10 + 0x81, ptr % 10 + 0x30)
+
+
+def _whatwg_gb(wdir: Path) -> list:
+    index = _whatwg_index(wdir, "gb18030")
+    ranges_index = _whatwg_index(wdir, "gb18030-ranges")
+    if index is None or ranges_index is None:
+        return []
+    ranges = sorted(ranges_index.items())            # (pointer, code point)
+    ranges_by_cp = sorted((cp, ptr) for ptr, cp in ranges)
+    # Decoder (10.2.1), shared by GBK and gb18030: ASCII, 0x80 -> U+20AC,
+    # two-byte via index gb18030 (lead 0x81-0xFE, trail 0x40-0x7E/0x80-0xFE,
+    # pointer = (lead - 0x81) * 190 + trail - (0x40 if trail < 0x7F else
+    # 0x41)), and four-byte via index gb18030 ranges. The four-byte space
+    # is enumerated in full (~1.09M words) because the mappings model has
+    # no range representation.
+    decode = {(b,): (b,) for b in range(128)}
+    decode[(0x80,)] = (0x20AC,)
+    for ptr, cp in index.items():
+        lead = ptr // 190 + 0x81
+        trail = ptr % 190
+        trail += 0x40 if trail < 0x3F else 0x41
+        decode[(lead, trail)] = (cp,)
+    for ptr in range(1237576):
+        cp = _gb18030_ranges_cp(ptr, ranges)
+        if cp is not None:
+            decode[_gb18030_ptr_bytes(ptr)] = (cp,)
+    first = _whatwg_first_pointer(index)
+
+    def encode_table(is_gbk: bool) -> dict:
+        # Encoder (10.2.2): ASCII; U+E5E5 errors; GBK emits 0x80 for
+        # U+20AC; side table; index gb18030 pointer; GBK then errors,
+        # gb18030 falls through to the four-byte ranges pointer.
+        encode = {cp: (cp,) for cp in range(128)}
+        if is_gbk:
+            encode[0x20AC] = (0x80,)
+        encode.update(_GB18030_SIDE_TABLE)
+        for cp, ptr in first.items():
+            if cp < 128 or cp in encode:
+                continue
+            lead = ptr // 190 + 0x81
+            trail = ptr % 190
+            trail += 0x40 if trail < 0x3F else 0x41
+            encode[cp] = (lead, trail)
+        if not is_gbk:
+            for cp in range(128, 0x110000):
+                if 0xD800 <= cp <= 0xDFFF or cp == 0xE5E5 or cp in encode:
+                    continue
+                encode[cp] = _gb18030_ptr_bytes(_gb18030_ranges_ptr(cp, ranges_by_cp))
+        return encode
+
+    out = [
+        _whatwg_spec("whatwg:gbk", "GBK", ".sources/whatwg/index-gb18030.txt",
+                     "MBCS", 4, _whatwg_finalize(decode, encode_table(True))),
+        _whatwg_spec("whatwg:gb18030", "gb18030", ".sources/whatwg/index-gb18030.txt",
+                     "MBCS", 4, _whatwg_finalize(decode, encode_table(False))),
+    ]
+    return out
+
+
+def _jis0208_first_pointer(index: dict) -> dict:
+    # EUC-JP / ISO-2022-JP encoders use the index jis0208 pointer and assert
+    # it is < 8836 (94*94); pointers >= 10716 exist only for Shift_JIS lead
+    # bytes 0xFA-0xFC and duplicate earlier code points.
+    return _whatwg_first_pointer(index, hi=8835)
+
+
+def _whatwg_euc_jp(wdir: Path) -> dict | None:
+    jis0208 = _whatwg_index(wdir, "jis0208")
+    jis0212 = _whatwg_index(wdir, "jis0212")
+    if jis0208 is None or jis0212 is None:
+        return None
+    # Decoder (12.1.1): ASCII; 0x8E + 0xA1-0xDF halfwidth katakana;
+    # lead/trail 0xA1-0xFE via index jis0208; 0x8F + pair via index
+    # jis0212 (decode-only: the encoder never emits it).
+    decode = {(b,): (b,) for b in range(128)}
+    for b in range(0xA1, 0xE0):
+        decode[(0x8E, b)] = (0xFF61 - 0xA1 + b,)
+    for ptr, cp in jis0208.items():
+        if ptr < 8836:
+            decode[(ptr // 94 + 0xA1, ptr % 94 + 0xA1)] = (cp,)
+    for ptr, cp in jis0212.items():
+        if ptr < 8836:
+            decode[(0x8F, ptr // 94 + 0xA1, ptr % 94 + 0xA1)] = (cp,)
+    # Encoder (12.1.2): ASCII; U+00A5 -> 0x5C, U+203E -> 0x7E; halfwidth
+    # katakana via 0x8E; U+2212 is first replaced by U+FF0D; then index
+    # jis0208 pointer.
+    encode = {cp: (cp,) for cp in range(128)}
+    encode[0x00A5] = (0x5C,)
+    encode[0x203E] = (0x7E,)
+    for cp in range(0xFF61, 0xFFA0):
+        encode[cp] = (0x8E, cp - 0xFF61 + 0xA1)
+    first = _jis0208_first_pointer(jis0208)
+    for cp, ptr in first.items():
+        if cp >= 128 and cp not in encode:
+            encode[cp] = (ptr // 94 + 0xA1, ptr % 94 + 0xA1)
+    if 0xFF0D in encode:
+        encode[0x2212] = encode[0xFF0D]
+    return _whatwg_spec("whatwg:euc-jp", "EUC-JP", ".sources/whatwg/index-jis0208.txt",
+                         "MBCS", 3, _whatwg_finalize(decode, encode))
+
+
+def _whatwg_shift_jis(wdir: Path) -> dict | None:
+    jis0208 = _whatwg_index(wdir, "jis0208")
+    if jis0208 is None:
+        return None
+    # Decoder (12.3.1): ASCII and 0x80 -> U+0080; 0xA1-0xDF halfwidth
+    # katakana; lead 0x81-0x9F/0xE0-0xFC + trail 0x40-0x7E/0x80-0xFC with
+    # pointer = (lead - leadingOffset) * 188 + trail - offset, where
+    # leadingOffset is 0x81 below 0xA0 else 0xC1 and offset is 0x40 below
+    # 0x7F else 0x41. Pointers 8836-10715 decode to PUA U+E000-... (EUDC)
+    # before the index is consulted.
+    decode = {(b,): (b,) for b in range(129)}
+    for b in range(0xA1, 0xE0):
+        decode[(b,)] = (0xFF61 - 0xA1 + b,)
+    for lead in list(range(0x81, 0xA0)) + list(range(0xE0, 0xFD)):
+        leading_offset = 0x81 if lead < 0xA0 else 0xC1
+        for trail in list(range(0x40, 0x7F)) + list(range(0x80, 0xFD)):
+            offset = 0x40 if trail < 0x7F else 0x41
+            ptr = (lead - leading_offset) * 188 + trail - offset
+            if 8836 <= ptr <= 10715:
+                decode[(lead, trail)] = (0xE000 - 8836 + ptr,)
+            elif ptr in jis0208:
+                decode[(lead, trail)] = (jis0208[ptr],)
+    # Encoder (12.3.2): ASCII and U+0080; U+00A5 -> 0x5C, U+203E -> 0x7E;
+    # halfwidth katakana single byte; U+2212 replaced by U+FF0D; then the
+    # index Shift_JIS pointer (section 5: index jis0208 excluding pointers
+    # 8272-8835). PUA code points from the EUDC range are not in the index,
+    # so they error on encode and their bytes are decode-only (|3).
+    encode = {cp: (cp,) for cp in range(129)}
+    encode[0x00A5] = (0x5C,)
+    encode[0x203E] = (0x7E,)
+    for cp in range(0xFF61, 0xFFA0):
+        encode[cp] = (cp - 0xFF61 + 0xA1,)
+    first = {}
+    for ptr in sorted(jis0208):
+        if 8272 <= ptr <= 8835:
+            continue
+        first.setdefault(jis0208[ptr], ptr)
+    for cp, ptr in first.items():
+        if cp < 128 or cp in encode:
+            continue
+        lead = ptr // 188
+        leading_offset = 0x81 if lead < 0x1F else 0xC1
+        trail = ptr % 188
+        offset = 0x40 if trail < 0x3F else 0x41
+        encode[cp] = (lead + leading_offset, trail + offset)
+    if 0xFF0D in encode:
+        encode[0x2212] = encode[0xFF0D]
+    return _whatwg_spec("whatwg:shift_jis", "Shift_JIS", ".sources/whatwg/index-jis0208.txt",
+                         "MBCS", 2, _whatwg_finalize(decode, encode))
+
+
+def _whatwg_iso_2022_jp(wdir: Path) -> dict | None:
+    jis0208 = _whatwg_index(wdir, "jis0208")
+    katakana = _whatwg_index(wdir, "iso-2022-jp-katakana")
+    if jis0208 is None or katakana is None:
+        return None
+    # ISO-2022-JP (12.2) is stateful: ASCII / Roman (ESC ( J) / katakana
+    # (ESC ( I, decoder only) / jis0208 (ESC $ @ or ESC $ B; the encoder
+    # emits only ESC $ B) states, returning to ASCII with ESC ( B. A flat
+    # word table cannot represent state carry-over between characters, so
+    # this follows the existing std:cp5022x / std:iso-2022-jp convention:
+    # uconv_class ISO2022_STATEFUL plus an "algo" key, and analyze_all.py
+    # builds the profile from the algo name, not from these mappings.
+    # The mappings below record the contextual decode sequences and the
+    # encoder's emitted forms (from the initial ASCII state) with flags:
+    # ESC ( I halfwidth katakana and ESC $ @ pairs are decode-only (|3),
+    # halfwidth katakana and U+2212 encode through their fullwidth /
+    # U+FF0D forms (|1). U+000E/U+000F/U+001B neither decode as single
+    # bytes nor encode. The trailing ESC ( B the encoder emits at
+    # end-of-queue is not a per-character mapping and is not listed.
+    first = _jis0208_first_pointer(jis0208)
+    decode = {}
+    encode = {}
+    for b in range(128):
+        if b in (0x0E, 0x0F, 0x1B):
+            continue
+        decode[(b,)] = (b,)
+        encode[b] = (b,)
+    # Roman state: ESC ( J then a byte; only U+00A5/U+203E are emitted.
+    for b in range(128):
+        if b in (0x0E, 0x0F, 0x1B):
+            continue
+        cp = 0x00A5 if b == 0x5C else 0x203E if b == 0x7E else b
+        decode[(0x1B, 0x28, 0x4A, b)] = (cp,)
+    encode[0x00A5] = (0x1B, 0x28, 0x4A, 0x5C)
+    encode[0x203E] = (0x1B, 0x28, 0x4A, 0x7E)
+    # Redundant ASCII designation: ESC ( B then a byte (decode-only form).
+    for b in range(128):
+        if b in (0x0E, 0x0F, 0x1B):
+            continue
+        decode[(0x1B, 0x28, 0x42, b)] = (b,)
+    # Katakana state: ESC ( I then 0x21-0x5F (decoder only).
+    for b in range(0x21, 0x60):
+        decode[(0x1B, 0x28, 0x49, b)] = (0xFF61 - 0x21 + b,)
+    # jis0208 state: ESC $ @ / ESC $ B then a 0x21-0x7E pair.
+    for ptr, cp in jis0208.items():
+        if ptr >= 8836:
+            continue
+        pair = (ptr // 94 + 0x21, ptr % 94 + 0x21)
+        decode[(0x1B, 0x24, 0x40) + pair] = (cp,)
+        decode[(0x1B, 0x24, 0x42) + pair] = (cp,)
+    for cp, ptr in first.items():
+        if cp < 128 or cp in encode:
+            continue
+        encode[cp] = (0x1B, 0x24, 0x42, ptr // 94 + 0x21, ptr % 94 + 0x21)
+    # Encoder converts halfwidth katakana through index ISO-2022-JP
+    # katakana to fullwidth, and U+2212 to U+FF0D, before the index lookup.
+    for i in range(0xFF9F - 0xFF61 + 1):
+        full = katakana.get(i)
+        if full is not None and full in encode:
+            encode[0xFF61 + i] = encode[full]
+    if 0xFF0D in encode:
+        encode[0x2212] = encode[0xFF0D]
+    return _whatwg_spec(
+        "whatwg:iso-2022-jp", "ISO-2022-JP", ".sources/whatwg/index-jis0208.txt",
+        "ISO2022_STATEFUL", 8, _whatwg_finalize(decode, encode),
+        states=["ASCII / Roman ESC ( J / katakana ESC ( I (decode only) / "
+                "jis0208 ESC $ @, ESC $ B; encoder emits ESC $ B and ESC ( J "
+                "only for U+00A5/U+203E"],
+        algo="ISO-2022-JP")
+
+
+def _parse_whatwg_multibyte(wdir: Path) -> list[dict]:
+    out = []
+    for builder in (_whatwg_big5, _whatwg_euc_jp, _whatwg_euc_kr,
+                    _whatwg_iso_2022_jp, _whatwg_shift_jis):
+        spec = builder(wdir)
+        if spec is not None:
+            out.append(spec)
+    out.extend(_whatwg_gb(wdir))
+    order = ["whatwg:big5", "whatwg:euc-jp", "whatwg:euc-kr", "whatwg:gbk",
+             "whatwg:gb18030", "whatwg:iso-2022-jp", "whatwg:shift_jis"]
+    out.sort(key=lambda s: order.index(s["id"]))
     return out
 
 
@@ -572,7 +993,7 @@ def parse_whatwg() -> list[dict]:
             "id": f"whatwg:{slug}",
             "name": cname,
             "source": "whatwg",
-            "source_file": str(p.relative_to(ROOT)),
+            "source_file": p.relative_to(ROOT).as_posix(),
             "uconv_class": "SBCS",
             "charset_family": "ASCII",
             "mb_cur_min": 1,
@@ -595,6 +1016,7 @@ def parse_whatwg() -> list[dict]:
         "states": [],
         "mappings": [((b,), (b if b < 128 else 0xF700 + b,), 0) for b in range(256)],
     })
+    out.extend(_parse_whatwg_multibyte(wdir))
     return out
 
 
@@ -629,7 +1051,7 @@ def parse_japanese_and_mainframe() -> list[dict]:
                     "id": eid,
                     "name": ename,
                     "source": "x0213.org",
-                    "source_file": str(p.relative_to(ROOT)),
+                    "source_file": p.relative_to(ROOT).as_posix(),
                     "uconv_class": "MBCS",
                     "charset_family": "ASCII",
                     "mb_cur_min": 1,
@@ -678,7 +1100,7 @@ def parse_japanese_and_mainframe() -> list[dict]:
                 "id": f"emoji:{cname}-shift_jis",
                 "name": f"{cname.capitalize()} Shift_JIS (EmojiSources)",
                 "source": "unicode-emoji-sources",
-                "source_file": str(ep.relative_to(ROOT)),
+                "source_file": ep.relative_to(ROOT).as_posix(),
                 "uconv_class": "MBCS",
                 "charset_family": "ASCII",
                 "mb_cur_min": 1,
@@ -710,7 +1132,7 @@ def parse_japanese_and_mainframe() -> list[dict]:
                     "id": f"jef4j:{jp.stem.replace('_mapping', '')}",
                     "name": jp.stem.replace("_mapping", "").upper(),
                     "source": "jef4j",
-                    "source_file": str(jp.relative_to(ROOT)),
+                    "source_file": jp.relative_to(ROOT).as_posix(),
                     "uconv_class": uclass,
                     "charset_family": "EBCDIC" if is_ebcdic else "ASCII",
                     "mb_cur_min": min_len,
@@ -746,7 +1168,7 @@ def parse_japanese_and_mainframe() -> list[dict]:
             "id": "arib:std-b24",
             "name": "ARIB STD-B24 (8-bit Stateful + Additional Symbols)",
             "source": "ariblib",
-            "source_file": str(ap.relative_to(ROOT)),
+            "source_file": ap.relative_to(ROOT).as_posix(),
             "uconv_class": "ISO2022_ARIB",
             "charset_family": "ASCII",
             "mb_cur_min": 1,

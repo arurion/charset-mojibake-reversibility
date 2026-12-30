@@ -11550,6 +11550,16 @@
     "reverse_fail_detail": "Byte 0xCE is not a standalone 1-byte char in ibm-1137_PMOD-1999"
   },
   {
+    "from_id": "ucm:java-ISO2022KR-1.3_P",
+    "from_name": "java-ISO2022KR-1.3_P",
+    "to_id": "ucm:ibm-1137_PMOD-1999",
+    "to_name": "ibm-1137_PMOD-1999",
+    "level": 1,
+    "pass_code": "NONCTRL_TO_CTRL",
+    "reverse_fail_code": "STATEFUL_MISMATCH",
+    "reverse_fail_detail": "ibm-1137_PMOD-1999 incompatible with shift model of java-ISO2022KR-1.3_P"
+  },
+  {
     "from_id": "unicode:VENDORS/MISC/APL-ISO-IR-68",
     "from_name": "APL-ISO-IR-68",
     "to_id": "ucm:ibm-1137_PMOD-1999",
@@ -13607,7 +13617,7 @@
     "level": 1,
     "pass_code": "NONCTRL_TO_CTRL",
     "reverse_fail_code": "HOLE_IN_B",
-    "reverse_fail_detail": "Byte 0x01 is unmapped in KEYBOARD"
+    "reverse_fail_detail": "Byte 0x01 is unmapped hole in KEYBOARD"
   },
   {
     "from_id": "ucm:ibm-1137_PMOD-1999",
@@ -14017,7 +14027,7 @@
     "level": 1,
     "pass_code": "NONCTRL_TO_CTRL",
     "reverse_fail_code": "HOLE_IN_B",
-    "reverse_fail_detail": "Byte 0xA0 is unmapped in ibm-1133_P100-1997"
+    "reverse_fail_detail": "Byte 0xA0 is unmapped hole in ibm-1133_P100-1997"
   },
   {
     "from_id": "ucm:ibm-1137_PMOD-1999",
@@ -14984,16 +14994,6 @@
     "from_name": "ibm-1137_PMOD-1999",
     "to_id": "python:mac_turkish",
     "to_name": "python-mac_turkish",
-    "level": 1,
-    "pass_code": "NONCTRL_TO_CTRL",
-    "reverse_fail_code": "INVALID_OR_HOLE_IN_B",
-    "reverse_fail_detail": "Byte 0xCE is not a standalone 1-byte char in ibm-1137_PMOD-1999"
-  },
-  {
-    "from_id": "ucm:ibm-1137_PMOD-1999",
-    "from_name": "ibm-1137_PMOD-1999",
-    "to_id": "ucm:hpux-roma8-11.0",
-    "to_name": "roma8",
     "level": 1,
     "pass_code": "NONCTRL_TO_CTRL",
     "reverse_fail_code": "INVALID_OR_HOLE_IN_B",

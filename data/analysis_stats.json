@@ -1,8 +1,8 @@
 {
-  "raw_total": 1829,
-  "canonical_total": 1205,
-  "decode_distinct_total": 967,
-  "exact_merged_groups": 250,
+  "raw_total": 1836,
+  "canonical_total": 1210,
+  "decode_distinct_total": 971,
+  "exact_merged_groups": 251,
   "source_counts": {
     "ariblib": 1,
     "glibc": 231,
@@ -14,7 +14,7 @@
     "standard-algorithmic": 22,
     "unicode-emoji-sources": 3,
     "unicode-mappings": 150,
-    "whatwg": 28,
+    "whatwg": 35,
     "x0213.org": 2
   },
   "model_counts": {
@@ -22,22 +22,22 @@
     "EBCDIC_SBCS": 224,
     "EBCDIC_STATEFUL": 34,
     "ISO2022_ARIB": 1,
-    "MBCS": 290,
+    "MBCS": 295,
     "SBCS_7BIT": 97,
     "SBCS_8BIT": 532,
     "STATEFUL_7BIT": 13,
     "UTF": 7
   },
   "pair_counts_directed": {
-    "0": 925641,
-    "1": 264274,
-    "2": 152055,
-    "3": 108850
+    "0": 934387,
+    "1": 267583,
+    "2": 153285,
+    "3": 107635
   },
-  "one_way_count": 383715,
+  "one_way_count": 387031,
   "bidir_cliques": {
-    "level1": 124,
-    "level2": 136,
+    "level1": 126,
+    "level2": 138,
     "level3": 124
   }
 }

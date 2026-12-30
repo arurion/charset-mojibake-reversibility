@@ -1,7 +1,7 @@
 import React, { useMemo, useState } from 'react';
 import { ArrowLeftRight, ArrowRight, Layers, Search, ShieldCheck } from 'lucide-react';
 import type { CanonicalCharset, ExplorerBundle } from '../types/charset';
-import { cpDisplay, isControlCp, controlName } from '../lib/mojibakeEngine';
+import { cpDisplay, isControlCp, controlName, slotCps } from '../lib/mojibakeEngine';
 import { getCharsetPurpose } from '../lib/charsetPurpose';
 
 interface CompatibilityViewProps {
@@ -162,19 +162,25 @@ export const CompatibilityView: React.FC<CompatibilityViewProps> = ({
 
     const byteFindings: Array<{ byte: number; aCp: number; bCp: number; issue: string }> = [];
     if (charsetA.slots && charsetB.slots) {
-      const bEncCounts = new Map<number, number>();
+      const bEncCounts = new Map<string, number>();
       for (let i = 0; i < 256; i++) {
-        const u = charsetB.slots[i];
-        if (u >= 0) bEncCounts.set(u, (bEncCounts.get(u) ?? 0) + 1);
+        const seq = slotCps(charsetB.slots[i]);
+        // Only |0 slots are encoder output; |3 slots never roundtrip.
+        if (seq.length > 0 && (charsetB.slot_flags?.[i] ?? 0) === 0) {
+          const key = seq.join(',');
+          bEncCounts.set(key, (bEncCounts.get(key) ?? 0) + 1);
+        }
       }
       for (let b = 0; b < 256; b++) {
-        const aCp = charsetA.slots[b];
-        const bCp = charsetB.slots[b];
+        const aSeq = slotCps(charsetA.slots[b]);
+        const bSeq = slotCps(charsetB.slots[b]);
+        const aCp = aSeq.length > 0 ? aSeq[0] : -1;
+        const bCp = bSeq.length > 0 ? bSeq[0] : -1;
         const bFlag = charsetB.slot_flags?.[b] ?? 0;
-        if (aCp < 0) continue;
-        if (bCp < 0) {
+        if (aSeq.length === 0) continue;
+        if (bSeq.length === 0) {
           byteFindings.push({ byte: b, aCp, bCp, issue: 'B未定義穴(デコードエラー)' });
-        } else if (bFlag === 1 || bFlag === 3 || (bEncCounts.get(bCp) ?? 0) > 1) {
+        } else if (bFlag !== 0 || (bEncCounts.get(bSeq.join(',')) ?? 0) > 1) {
           byteFindings.push({ byte: b, aCp, bCp, issue: 'B多対一/フォールバック合流' });
         } else if (!isControlCp(aCp) && isControlCp(bCp)) {
           byteFindings.push({ byte: b, aCp, bCp, issue: `非制御→制御文字(${controlName(bCp)})` });

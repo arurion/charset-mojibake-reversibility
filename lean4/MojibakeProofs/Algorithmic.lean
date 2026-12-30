@@ -108,7 +108,13 @@ def algoToAlgoLevel (a b : AlgoSig) : Nat :=
   else
     match a.kind, b.kind with
     | .stateful7 _, .utf8
-    | .stateful7 _, .cesu8 =>
+    | .stateful7 _, .cesu8
+    | .stateful7 _, .mutf8
+    | .stateful7 _, .stateful7 _ =>
+      -- Byte-mask standalone pass: every byte A can emit is a standalone
+      -- byte in B (never a shift trigger there).  This covers e.g.
+      -- UTF-7 -> ISO-2022/HZ/MUTF-8, whose output contains no
+      -- ESC/SO/SI/tilde/NUL.
       if !(Mask256.subset a.validOut b.standalone1) then 0
       else if !(Mask256.disjoint a.nonctrlUsed b.ctrl1Mask) then 1
       else if !b.hasMultibyteC1 && (a.ctrlId == b.ctrlId) then 3

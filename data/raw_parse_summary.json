@@ -1,5 +1,15 @@
 [
   {
+    "id": "ucm:aix-big5-4.3.6",
+    "name": "big5",
+    "source": "icu-data",
+    "uconv_class": "MBCS",
+    "charset_family": "ASCII",
+    "mb_cur_min": 1,
+    "mb_cur_max": 2,
+    "mapping_count": 20345
+  },
+  {
     "id": "ucm:aix-CNS11643.1986_1-4.3.6",
     "name": "CNS11643.1986_1",
     "source": "icu-data",
@@ -318,16 +328,6 @@
     "mb_cur_min": 1,
     "mb_cur_max": 1,
     "mapping_count": 309
-  },
-  {
-    "id": "ucm:aix-big5-4.3.6",
-    "name": "big5",
-    "source": "icu-data",
-    "uconv_class": "MBCS",
-    "charset_family": "ASCII",
-    "mb_cur_min": 1,
-    "mb_cur_max": 2,
-    "mapping_count": 20345
   },
   {
     "id": "ucm:cns-11643-1992",
@@ -950,16 +950,6 @@
     "mapping_count": 17849
   },
   {
-    "id": "ucm:glibc-GBK-2.3.3",
-    "name": "glibc-GBK-2.3.3",
-    "source": "icu-data",
-    "uconv_class": "MBCS",
-    "charset_family": "ASCII",
-    "mb_cur_min": 1,
-    "mb_cur_max": 2,
-    "mapping_count": 21919
-  },
-  {
     "id": "ucm:glibc-GB_1988_80-2.3.3",
     "name": "glibc-GB_1988_80-2.3.3",
     "source": "icu-data",
@@ -968,6 +958,16 @@
     "mb_cur_min": 1,
     "mb_cur_max": 1,
     "mapping_count": 128
+  },
+  {
+    "id": "ucm:glibc-GBK-2.3.3",
+    "name": "glibc-GBK-2.3.3",
+    "source": "icu-data",
+    "uconv_class": "MBCS",
+    "charset_family": "ASCII",
+    "mb_cur_min": 1,
+    "mb_cur_max": 2,
+    "mapping_count": 21919
   },
   {
     "id": "ucm:glibc-GEORGIAN_ACADEMY-2.3.3",
@@ -2130,26 +2130,6 @@
     "mapping_count": 128
   },
   {
-    "id": "ucm:glibc-MACINTOSH-2.1.2",
-    "name": "MACINTOSH",
-    "source": "icu-data",
-    "uconv_class": "SBCS",
-    "charset_family": "ASCII",
-    "mb_cur_min": 1,
-    "mb_cur_max": 1,
-    "mapping_count": 254
-  },
-  {
-    "id": "ucm:glibc-MACINTOSH-2.3.3",
-    "name": "glibc-MACINTOSH-2.3.3",
-    "source": "icu-data",
-    "uconv_class": "SBCS",
-    "charset_family": "ASCII",
-    "mb_cur_min": 1,
-    "mb_cur_max": 1,
-    "mapping_count": 256
-  },
-  {
     "id": "ucm:glibc-MAC_IS-2.1.2",
     "name": "MAC_IS",
     "source": "icu-data",
@@ -2172,6 +2152,26 @@
   {
     "id": "ucm:glibc-MAC_UK-2.1.2",
     "name": "MAC_UK",
+    "source": "icu-data",
+    "uconv_class": "SBCS",
+    "charset_family": "ASCII",
+    "mb_cur_min": 1,
+    "mb_cur_max": 1,
+    "mapping_count": 256
+  },
+  {
+    "id": "ucm:glibc-MACINTOSH-2.1.2",
+    "name": "MACINTOSH",
+    "source": "icu-data",
+    "uconv_class": "SBCS",
+    "charset_family": "ASCII",
+    "mb_cur_min": 1,
+    "mb_cur_max": 1,
+    "mapping_count": 254
+  },
+  {
+    "id": "ucm:glibc-MACINTOSH-2.3.3",
+    "name": "glibc-MACINTOSH-2.3.3",
     "source": "icu-data",
     "uconv_class": "SBCS",
     "charset_family": "ASCII",
@@ -8300,6 +8300,16 @@
     "mapping_count": 13139
   },
   {
+    "id": "ucm:java-euc_jp_linux-1.6_P",
+    "name": "java-euc_jp_linux-1.6_P.ucm",
+    "source": "icu-data",
+    "uconv_class": "MBCS",
+    "charset_family": "ASCII",
+    "mb_cur_min": 1,
+    "mb_cur_max": 3,
+    "mapping_count": 7071
+  },
+  {
     "id": "ucm:java-EUC_KR-1.3_P",
     "name": "java-EUC_KR-1.3_P",
     "source": "icu-data",
@@ -8500,26 +8510,6 @@
     "mapping_count": 7072
   },
   {
-    "id": "ucm:java-TIS620-1.3_P",
-    "name": "java-TIS620-1.3_P",
-    "source": "icu-data",
-    "uconv_class": "SBCS",
-    "charset_family": "ASCII",
-    "mb_cur_min": 1,
-    "mb_cur_max": 1,
-    "mapping_count": 216
-  },
-  {
-    "id": "ucm:java-euc_jp_linux-1.6_P",
-    "name": "java-euc_jp_linux-1.6_P.ucm",
-    "source": "icu-data",
-    "uconv_class": "MBCS",
-    "charset_family": "ASCII",
-    "mb_cur_min": 1,
-    "mb_cur_max": 3,
-    "mapping_count": 7071
-  },
-  {
     "id": "ucm:java-sjis_0213-1.6_P",
     "name": "java-sjis_0213-1.6_P",
     "source": "icu-data",
@@ -8528,6 +8518,16 @@
     "mb_cur_min": 1,
     "mb_cur_max": 2,
     "mapping_count": 11095
+  },
+  {
+    "id": "ucm:java-TIS620-1.3_P",
+    "name": "java-TIS620-1.3_P",
+    "source": "icu-data",
+    "uconv_class": "SBCS",
+    "charset_family": "ASCII",
+    "mb_cur_min": 1,
+    "mb_cur_max": 1,
+    "mapping_count": 216
   },
   {
     "id": "ucm:macos-0_1-10.2",
@@ -9200,26 +9200,6 @@
     "mapping_count": 11044
   },
   {
-    "id": "ucm:solaris-KOI8_R-2.7",
-    "name": "KOI8_R",
-    "source": "icu-data",
-    "uconv_class": "SBCS",
-    "charset_family": "ASCII",
-    "mb_cur_min": 1,
-    "mb_cur_max": 1,
-    "mapping_count": 256
-  },
-  {
-    "id": "ucm:solaris-PCK-2.7",
-    "name": "PCK",
-    "source": "icu-data",
-    "uconv_class": "MBCS",
-    "charset_family": "ASCII",
-    "mb_cur_min": 1,
-    "mb_cur_max": 2,
-    "mapping_count": 9396
-  },
-  {
     "id": "ucm:solaris-eucJP-2.7",
     "name": "eucJP",
     "source": "icu-data",
@@ -9238,6 +9218,26 @@
     "mb_cur_min": 1,
     "mb_cur_max": 1,
     "mapping_count": 725
+  },
+  {
+    "id": "ucm:solaris-KOI8_R-2.7",
+    "name": "KOI8_R",
+    "source": "icu-data",
+    "uconv_class": "SBCS",
+    "charset_family": "ASCII",
+    "mb_cur_min": 1,
+    "mb_cur_max": 1,
+    "mapping_count": 256
+  },
+  {
+    "id": "ucm:solaris-PCK-2.7",
+    "name": "PCK",
+    "source": "icu-data",
+    "uconv_class": "MBCS",
+    "charset_family": "ASCII",
+    "mb_cur_min": 1,
+    "mb_cur_max": 2,
+    "mapping_count": 9396
   },
   {
     "id": "ucm:solaris-zh_CN.euc-2.7",
@@ -11730,126 +11730,6 @@
     "mapping_count": 13631
   },
   {
-    "id": "unicode:VENDORS/MISC/APL-ISO-IR-68",
-    "name": "APL-ISO-IR-68",
-    "source": "unicode-mappings",
-    "uconv_class": "MBCS",
-    "charset_family": "ASCII",
-    "mb_cur_min": 1,
-    "mb_cur_max": 3,
-    "mapping_count": 236
-  },
-  {
-    "id": "unicode:VENDORS/MISC/ATARIST",
-    "name": "ATARIST",
-    "source": "unicode-mappings",
-    "uconv_class": "SBCS",
-    "charset_family": "ASCII",
-    "mb_cur_min": 1,
-    "mb_cur_max": 1,
-    "mapping_count": 256
-  },
-  {
-    "id": "unicode:VENDORS/MISC/CP1006",
-    "name": "CP1006",
-    "source": "unicode-mappings",
-    "uconv_class": "SBCS",
-    "charset_family": "ASCII",
-    "mb_cur_min": 1,
-    "mb_cur_max": 1,
-    "mapping_count": 256
-  },
-  {
-    "id": "unicode:VENDORS/MISC/CP424",
-    "name": "CP424",
-    "source": "unicode-mappings",
-    "uconv_class": "SBCS",
-    "charset_family": "EBCDIC",
-    "mb_cur_min": 1,
-    "mb_cur_max": 1,
-    "mapping_count": 218
-  },
-  {
-    "id": "unicode:VENDORS/MISC/CP856",
-    "name": "CP856",
-    "source": "unicode-mappings",
-    "uconv_class": "SBCS",
-    "charset_family": "ASCII",
-    "mb_cur_min": 1,
-    "mb_cur_max": 1,
-    "mapping_count": 215
-  },
-  {
-    "id": "unicode:VENDORS/MISC/DatedVersions/APL-ISO-IR-68-2004",
-    "name": "APL-ISO-IR-68-2004",
-    "source": "unicode-mappings",
-    "uconv_class": "MBCS",
-    "charset_family": "ASCII",
-    "mb_cur_min": 1,
-    "mb_cur_max": 3,
-    "mapping_count": 236
-  },
-  {
-    "id": "unicode:VENDORS/MISC/KOI8-R",
-    "name": "KOI8-R",
-    "source": "unicode-mappings",
-    "uconv_class": "SBCS",
-    "charset_family": "ASCII",
-    "mb_cur_min": 1,
-    "mb_cur_max": 1,
-    "mapping_count": 256
-  },
-  {
-    "id": "unicode:VENDORS/MISC/KOI8-U",
-    "name": "KOI8-U",
-    "source": "unicode-mappings",
-    "uconv_class": "SBCS",
-    "charset_family": "ASCII",
-    "mb_cur_min": 1,
-    "mb_cur_max": 1,
-    "mapping_count": 256
-  },
-  {
-    "id": "unicode:VENDORS/MISC/KPS9566",
-    "name": "KPS9566",
-    "source": "unicode-mappings",
-    "uconv_class": "MBCS",
-    "charset_family": "ASCII",
-    "mb_cur_min": 1,
-    "mb_cur_max": 2,
-    "mapping_count": 16959
-  },
-  {
-    "id": "unicode:VENDORS/MISC/KZ1048",
-    "name": "KZ1048",
-    "source": "unicode-mappings",
-    "uconv_class": "SBCS",
-    "charset_family": "ASCII",
-    "mb_cur_min": 1,
-    "mb_cur_max": 1,
-    "mapping_count": 255
-  },
-  {
-    "id": "unicode:VENDORS/MISC/US-ASCII-QUOTES",
-    "name": "US-ASCII-QUOTES",
-    "source": "unicode-mappings",
-    "uconv_class": "SBCS",
-    "charset_family": "ASCII",
-    "mb_cur_min": 1,
-    "mb_cur_max": 1,
-    "mapping_count": 128
-  },
-  {
-    "id": "unicode:VENDORS/NEXT/NEXTSTEP",
-    "name": "NEXTSTEP",
-    "source": "unicode-mappings",
-    "uconv_class": "SBCS",
-    "charset_family": "ASCII",
-    "mb_cur_min": 1,
-    "mb_cur_max": 1,
-    "mapping_count": 128
-  },
-  {
     "id": "unicode:VENDORS/MICSFT/WindowsBestFit/bestfit1250",
     "name": "bestfit1250",
     "source": "unicode-mappings",
@@ -11998,6 +11878,126 @@
     "mb_cur_min": 1,
     "mb_cur_max": 2,
     "mapping_count": 20331
+  },
+  {
+    "id": "unicode:VENDORS/MISC/APL-ISO-IR-68",
+    "name": "APL-ISO-IR-68",
+    "source": "unicode-mappings",
+    "uconv_class": "MBCS",
+    "charset_family": "ASCII",
+    "mb_cur_min": 1,
+    "mb_cur_max": 3,
+    "mapping_count": 236
+  },
+  {
+    "id": "unicode:VENDORS/MISC/ATARIST",
+    "name": "ATARIST",
+    "source": "unicode-mappings",
+    "uconv_class": "SBCS",
+    "charset_family": "ASCII",
+    "mb_cur_min": 1,
+    "mb_cur_max": 1,
+    "mapping_count": 256
+  },
+  {
+    "id": "unicode:VENDORS/MISC/CP1006",
+    "name": "CP1006",
+    "source": "unicode-mappings",
+    "uconv_class": "SBCS",
+    "charset_family": "ASCII",
+    "mb_cur_min": 1,
+    "mb_cur_max": 1,
+    "mapping_count": 256
+  },
+  {
+    "id": "unicode:VENDORS/MISC/CP424",
+    "name": "CP424",
+    "source": "unicode-mappings",
+    "uconv_class": "SBCS",
+    "charset_family": "EBCDIC",
+    "mb_cur_min": 1,
+    "mb_cur_max": 1,
+    "mapping_count": 218
+  },
+  {
+    "id": "unicode:VENDORS/MISC/CP856",
+    "name": "CP856",
+    "source": "unicode-mappings",
+    "uconv_class": "SBCS",
+    "charset_family": "ASCII",
+    "mb_cur_min": 1,
+    "mb_cur_max": 1,
+    "mapping_count": 215
+  },
+  {
+    "id": "unicode:VENDORS/MISC/DatedVersions/APL-ISO-IR-68-2004",
+    "name": "APL-ISO-IR-68-2004",
+    "source": "unicode-mappings",
+    "uconv_class": "MBCS",
+    "charset_family": "ASCII",
+    "mb_cur_min": 1,
+    "mb_cur_max": 3,
+    "mapping_count": 236
+  },
+  {
+    "id": "unicode:VENDORS/MISC/KOI8-R",
+    "name": "KOI8-R",
+    "source": "unicode-mappings",
+    "uconv_class": "SBCS",
+    "charset_family": "ASCII",
+    "mb_cur_min": 1,
+    "mb_cur_max": 1,
+    "mapping_count": 256
+  },
+  {
+    "id": "unicode:VENDORS/MISC/KOI8-U",
+    "name": "KOI8-U",
+    "source": "unicode-mappings",
+    "uconv_class": "SBCS",
+    "charset_family": "ASCII",
+    "mb_cur_min": 1,
+    "mb_cur_max": 1,
+    "mapping_count": 256
+  },
+  {
+    "id": "unicode:VENDORS/MISC/KPS9566",
+    "name": "KPS9566",
+    "source": "unicode-mappings",
+    "uconv_class": "MBCS",
+    "charset_family": "ASCII",
+    "mb_cur_min": 1,
+    "mb_cur_max": 2,
+    "mapping_count": 16959
+  },
+  {
+    "id": "unicode:VENDORS/MISC/KZ1048",
+    "name": "KZ1048",
+    "source": "unicode-mappings",
+    "uconv_class": "SBCS",
+    "charset_family": "ASCII",
+    "mb_cur_min": 1,
+    "mb_cur_max": 1,
+    "mapping_count": 255
+  },
+  {
+    "id": "unicode:VENDORS/MISC/US-ASCII-QUOTES",
+    "name": "US-ASCII-QUOTES",
+    "source": "unicode-mappings",
+    "uconv_class": "SBCS",
+    "charset_family": "ASCII",
+    "mb_cur_min": 1,
+    "mb_cur_max": 1,
+    "mapping_count": 128
+  },
+  {
+    "id": "unicode:VENDORS/NEXT/NEXTSTEP",
+    "name": "NEXTSTEP",
+    "source": "unicode-mappings",
+    "uconv_class": "SBCS",
+    "charset_family": "ASCII",
+    "mb_cur_min": 1,
+    "mb_cur_max": 1,
+    "mapping_count": 128
   },
   {
     "id": "glibc:ANSI_X3.110-1983",
@@ -12607,7 +12607,7 @@
     "charset_family": "ASCII",
     "mb_cur_min": 1,
     "mb_cur_max": 4,
-    "mapping_count": 63464
+    "mapping_count": 63488
   },
   {
     "id": "glibc:GB2312",
@@ -12620,16 +12620,6 @@
     "mapping_count": 7573
   },
   {
-    "id": "glibc:GBK",
-    "name": "GBK",
-    "source": "glibc",
-    "uconv_class": "MBCS",
-    "charset_family": "ASCII",
-    "mb_cur_min": 1,
-    "mb_cur_max": 2,
-    "mapping_count": 21920
-  },
-  {
     "id": "glibc:GB_1988-80",
     "name": "GB_1988-80",
     "source": "glibc",
@@ -12638,6 +12628,16 @@
     "mb_cur_min": 1,
     "mb_cur_max": 1,
     "mapping_count": 128
+  },
+  {
+    "id": "glibc:GBK",
+    "name": "GBK",
+    "source": "glibc",
+    "uconv_class": "MBCS",
+    "charset_family": "ASCII",
+    "mb_cur_min": 1,
+    "mb_cur_max": 2,
+    "mapping_count": 21920
   },
   {
     "id": "glibc:GEORGIAN-ACADEMY",
@@ -14277,7 +14277,7 @@
     "charset_family": "ASCII",
     "mb_cur_min": 1,
     "mb_cur_max": 6,
-    "mapping_count": 62032
+    "mapping_count": 62039
   },
   {
     "id": "glibc:VIDEOTEX-SUPPL",
@@ -17158,6 +17158,76 @@
     "mb_cur_min": 1,
     "mb_cur_max": 1,
     "mapping_count": 256
+  },
+  {
+    "id": "whatwg:big5",
+    "name": "Big5",
+    "source": "whatwg",
+    "uconv_class": "MBCS",
+    "charset_family": "ASCII",
+    "mb_cur_min": 1,
+    "mb_cur_max": 2,
+    "mapping_count": 18722
+  },
+  {
+    "id": "whatwg:euc-jp",
+    "name": "EUC-JP",
+    "source": "whatwg",
+    "uconv_class": "MBCS",
+    "charset_family": "ASCII",
+    "mb_cur_min": 1,
+    "mb_cur_max": 3,
+    "mapping_count": 13597
+  },
+  {
+    "id": "whatwg:euc-kr",
+    "name": "EUC-KR",
+    "source": "whatwg",
+    "uconv_class": "MBCS",
+    "charset_family": "ASCII",
+    "mb_cur_min": 1,
+    "mb_cur_max": 2,
+    "mapping_count": 17176
+  },
+  {
+    "id": "whatwg:gbk",
+    "name": "GBK",
+    "source": "whatwg",
+    "uconv_class": "MBCS",
+    "charset_family": "ASCII",
+    "mb_cur_min": 1,
+    "mb_cur_max": 4,
+    "mapping_count": 1112083
+  },
+  {
+    "id": "whatwg:gb18030",
+    "name": "gb18030",
+    "source": "whatwg",
+    "uconv_class": "MBCS",
+    "charset_family": "ASCII",
+    "mb_cur_min": 1,
+    "mb_cur_max": 4,
+    "mapping_count": 1112083
+  },
+  {
+    "id": "whatwg:iso-2022-jp",
+    "name": "ISO-2022-JP",
+    "source": "whatwg",
+    "uconv_class": "ISO2022_STATEFUL",
+    "charset_family": "ASCII",
+    "mb_cur_min": 1,
+    "mb_cur_max": 8,
+    "mapping_count": 15174
+  },
+  {
+    "id": "whatwg:shift_jis",
+    "name": "Shift_JIS",
+    "source": "whatwg",
+    "uconv_class": "MBCS",
+    "charset_family": "ASCII",
+    "mb_cur_min": 1,
+    "mb_cur_max": 2,
+    "mapping_count": 9799
   },
   {
     "id": "python:ascii",

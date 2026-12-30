@@ -5,8 +5,8 @@ open Mojibake.FastSBCS
 
 namespace MojibakeComplete.SBCS.SigShard15
 
-def sig_836 : SBCSSig where
-  idx := 836
+def sig_841 : SBCSSig where
+  idx := 841
   id := "ucm:glibc-KOI_8-2.1.2"
   selfRT := true
   ctrlZero := false
@@ -16,8 +16,8 @@ def sig_836 : SBCSSig where
   nc := ⟨0xFFFFFFFF00000000, 0x7FFFFFFFFFFFFFFF, 0x0000000000000000, 0x7FFFFFFFFFFFFFFF⟩
   ctrl := ⟨0x00000000FFFFFFFF, 0x8000000000000000, 0x0000000000000000, 0x0000000000000000⟩
 
-def sig_837 : SBCSSig where
-  idx := 837
+def sig_842 : SBCSSig where
+  idx := 842
   id := "unicode:VENDORS/MISC/KZ1048"
   selfRT := true
   ctrlZero := false
@@ -27,8 +27,8 @@ def sig_837 : SBCSSig where
   nc := ⟨0xFFFFFFFF00000000, 0x7FFFFFFFFFFFFFFF, 0xFFFFFFFFFEFFFFFF, 0xFFFFFFFFFFFFFFFF⟩
   ctrl := ⟨0x00000000FFFFFFFF, 0x8000000000000000, 0x0000000000000000, 0x0000000000000000⟩
 
-def sig_838 : SBCSSig where
-  idx := 838
+def sig_843 : SBCSSig where
+  idx := 843
   id := "unicode:VENDORS/MICSFT/MAC/LATIN2"
   selfRT := true
   ctrlZero := false
@@ -38,8 +38,8 @@ def sig_838 : SBCSSig where
   nc := ⟨0xFFFFFFFF00000000, 0x7FFFFFFFFFFFFFFF, 0xFFFFFFFFFFFFFFFF, 0xFFFFFFFFFFFFFFFF⟩
   ctrl := ⟨0x00000000FFFFFFFF, 0x8000000000000000, 0x0000000000000000, 0x0000000000000000⟩
 
-def sig_839 : SBCSSig where
-  idx := 839
+def sig_844 : SBCSSig where
+  idx := 844
   id := "ucm:glibc-MACINTOSH-2.1.2"
   selfRT := true
   ctrlZero := false
@@ -49,8 +49,8 @@ def sig_839 : SBCSSig where
   nc := ⟨0xFFFFFFFF00000000, 0x7FFFFFFFFFFFFFFF, 0xFFFFFFFFFFFFFFFF, 0xFF3FFFFFFFFFFFFF⟩
   ctrl := ⟨0x00000000FFFFFFFF, 0x8000000000000000, 0x0000000000000000, 0x0000000000000000⟩
 
-def sig_840 : SBCSSig where
-  idx := 840
+def sig_845 : SBCSSig where
+  idx := 845
   id := "ucm:glibc-MAC_IS-2.1.2"
   selfRT := true
   ctrlZero := false
@@ -60,8 +60,8 @@ def sig_840 : SBCSSig where
   nc := ⟨0xFFFFFFFF00000000, 0x7FFFFFFFFFFFFFFF, 0xFFFFFFFFFFFFFFFF, 0xFF3FFFFFFFFFFFFF⟩
   ctrl := ⟨0x00000000FFFFFFFF, 0x8000000000000000, 0x0000000000000000, 0x0000000000000000⟩
 
-def sig_841 : SBCSSig where
-  idx := 841
+def sig_846 : SBCSSig where
+  idx := 846
   id := "ucm:glibc-MAC_UK-2.1.2"
   selfRT := true
   ctrlZero := false
@@ -71,8 +71,8 @@ def sig_841 : SBCSSig where
   nc := ⟨0xFFFFFFFF00000000, 0x7FFFFFFFFFFFFFFF, 0xFFFFFFFFFFFFFFFF, 0xFFFFFFFFFFFFFFFF⟩
   ctrl := ⟨0x00000000FFFFFFFF, 0x8000000000000000, 0x0000000000000000, 0x0000000000000000⟩
 
-def sig_842 : SBCSSig where
-  idx := 842
+def sig_847 : SBCSSig where
+  idx := 847
   id := "glibc:MIK"
   selfRT := true
   ctrlZero := false
@@ -82,8 +82,8 @@ def sig_842 : SBCSSig where
   nc := ⟨0xFFFFFFFF00000000, 0x7FFFFFFFFFFFFFFF, 0xFFFFFFFFFFFFFFFF, 0xFFFFFFFFFFFFFFFF⟩
   ctrl := ⟨0x00000000FFFFFFFF, 0x8000000000000000, 0x0000000000000000, 0x0000000000000000⟩
 
-def sig_843 : SBCSSig where
-  idx := 843
+def sig_848 : SBCSSig where
+  idx := 848
   id := "libiconv:mulelao"
   selfRT := true
   ctrlZero := false
@@ -93,8 +93,8 @@ def sig_843 : SBCSSig where
   nc := ⟨0xFFFFFFFF00000000, 0x7FFFFFFFFFFFFFFF, 0xFEF0259700000000, 0x33FF3F5F3BFFECAE⟩
   ctrl := ⟨0x00000000FFFFFFFF, 0x8000000000000000, 0x00000000FFFFFFFF, 0x0000000000000000⟩
 
-def sig_844 : SBCSSig where
-  idx := 844
+def sig_849 : SBCSSig where
+  idx := 849
   id := "libiconv:mac_arabic"
   selfRT := true
   ctrlZero := false
@@ -104,8 +104,8 @@ def sig_844 : SBCSSig where
   nc := ⟨0xFFFFFFFF00000000, 0x7FFFFFFFFFFFFFFF, 0x8BFF1020FFFFFFFF, 0xC7FFFFFF07FFFFFF⟩
   ctrl := ⟨0x00000000FFFFFFFF, 0x8000000000000000, 0x0000000000000000, 0x0000000000000000⟩
 
-def sig_845 : SBCSSig where
-  idx := 845
+def sig_850 : SBCSSig where
+  idx := 850
   id := "libiconv:mac_croatian"
   selfRT := true
   ctrlZero := false
@@ -115,8 +115,8 @@ def sig_845 : SBCSSig where
   nc := ⟨0xFFFFFFFF00000000, 0x7FFFFFFFFFFFFFFF, 0xFFFFFFFFFFFFFFFF, 0xFFFFFFFFFEFFFFFF⟩
   ctrl := ⟨0x00000000FFFFFFFF, 0x8000000000000000, 0x0000000000000000, 0x0000000000000000⟩
 
-def sig_846 : SBCSSig where
-  idx := 846
+def sig_851 : SBCSSig where
+  idx := 851
   id := "libiconv:mac_hebrew"
   selfRT := true
   ctrlZero := false
@@ -126,8 +126,8 @@ def sig_846 : SBCSSig where
   nc := ⟨0xFFFFFFFF00000000, 0x7FFFFFFFFFFFFFFF, 0x00000040FFFFFFFF, 0x07FFFFFFBFFFFFC2⟩
   ctrl := ⟨0x00000000FFFFFFFF, 0x8000000000000000, 0x0000000000000000, 0x0000000000000000⟩
 
-def sig_847 : SBCSSig where
-  idx := 847
+def sig_852 : SBCSSig where
+  idx := 852
   id := "libiconv:mac_romania"
   selfRT := true
   ctrlZero := false
@@ -137,8 +137,8 @@ def sig_847 : SBCSSig where
   nc := ⟨0xFFFFFFFF00000000, 0x7FFFFFFFFFFFFFFF, 0xFFFFFFFFFFFFFFFF, 0xFFFEFFFFFFFFFFFF⟩
   ctrl := ⟨0x00000000FFFFFFFF, 0x8000000000000000, 0x0000000000000000, 0x0000000000000000⟩
 
-def sig_848 : SBCSSig where
-  idx := 848
+def sig_853 : SBCSSig where
+  idx := 853
   id := "libiconv:mac_thai"
   selfRT := true
   ctrlZero := false
@@ -148,8 +148,8 @@ def sig_848 : SBCSSig where
   nc := ⟨0xFFFFFFFF00000000, 0x7FFFFFFFFFFFFFFF, 0xFFFFFFFF7FFEFFFF, 0x0FFFFFFFFFFFFFFF⟩
   ctrl := ⟨0x00000000FFFFFFFF, 0x8000000000000000, 0x0000000000000000, 0x0000000000000000⟩
 
-def sig_849 : SBCSSig where
-  idx := 849
+def sig_854 : SBCSSig where
+  idx := 854
   id := "jef4j:nec_jis8"
   selfRT := true
   ctrlZero := false
@@ -159,8 +159,8 @@ def sig_849 : SBCSSig where
   nc := ⟨0xFFFFFFFF00000000, 0x5FFFDFFFDFFFDFFF, 0xFFFFFFFE00000000, 0x00000000FFFFFFFF⟩
   ctrl := ⟨0x00000000FFFFFFFF, 0x8000000000000000, 0x0000000000000000, 0x0000000000000000⟩
 
-def sig_850 : SBCSSig where
-  idx := 850
+def sig_855 : SBCSSig where
+  idx := 855
   id := "glibc:NEXTSTEP"
   selfRT := true
   ctrlZero := false
@@ -170,8 +170,8 @@ def sig_850 : SBCSSig where
   nc := ⟨0xFFFFFFFF00000000, 0x7FFFFFFFFFFFFFFF, 0xFFFFFFFFFFFFFFFF, 0x3FFFFFFFFFFFFFFF⟩
   ctrl := ⟨0x00000000FFFFFFFF, 0x8000000000000000, 0x0000000000000000, 0x0000000000000000⟩
 
-def sig_851 : SBCSSig where
-  idx := 851
+def sig_856 : SBCSSig where
+  idx := 856
   id := "unicode:VENDORS/NEXT/NEXTSTEP"
   selfRT := false
   ctrlZero := true
@@ -181,8 +181,8 @@ def sig_851 : SBCSSig where
   nc := ⟨0x0000000000000000, 0x0000000000000000, 0xFFFFFFFFFFFFFFFF, 0xFFFFFFFFFFFFFFFF⟩
   ctrl := ⟨0x0000000000000000, 0x0000000000000000, 0x0000000000000000, 0x0000000000000000⟩
 
-def sig_852 : SBCSSig where
-  idx := 852
+def sig_857 : SBCSSig where
+  idx := 857
   id := "unicode:VENDORS/APPLE/ROMAN"
   selfRT := true
   ctrlZero := true
@@ -192,8 +192,8 @@ def sig_852 : SBCSSig where
   nc := ⟨0xFFFFFFFF00000000, 0x7FFFFFFFFFFFFFFF, 0xFFFFFFFFFFFFFFFF, 0xFFFFFFFFFFFFFFFF⟩
   ctrl := ⟨0x0000000000000000, 0x0000000000000000, 0x0000000000000000, 0x0000000000000000⟩
 
-def sig_853 : SBCSSig where
-  idx := 853
+def sig_858 : SBCSSig where
+  idx := 858
   id := "unicode:VENDORS/MICSFT/MAC/ROMAN"
   selfRT := true
   ctrlZero := false
@@ -203,8 +203,8 @@ def sig_853 : SBCSSig where
   nc := ⟨0xFFFFFFFF00000000, 0x7FFFFFFFFFFFFFFF, 0xFFFFFFFFFFFFFFFF, 0xFFFEFFFFFFFFFFFF⟩
   ctrl := ⟨0x00000000FFFFFFFF, 0x8000000000000000, 0x0000000000000000, 0x0000000000000000⟩
 
-def sig_854 : SBCSSig where
-  idx := 854
+def sig_859 : SBCSSig where
+  idx := 859
   id := "unicode:VENDORS/APPLE/ROMANIAN"
   selfRT := true
   ctrlZero := true
@@ -214,8 +214,8 @@ def sig_854 : SBCSSig where
   nc := ⟨0xFFFFFFFF00000000, 0x7FFFFFFFFFFFFFFF, 0xFFFFFFFFFFFFFFFF, 0xFFFFFFFFFFFFFFFF⟩
   ctrl := ⟨0x0000000000000000, 0x0000000000000000, 0x0000000000000000, 0x0000000000000000⟩
 
-def sig_855 : SBCSSig where
-  idx := 855
+def sig_860 : SBCSSig where
+  idx := 860
   id := "glibc:SAMI"
   selfRT := true
   ctrlZero := false
@@ -225,8 +225,8 @@ def sig_855 : SBCSSig where
   nc := ⟨0xFFFFFFFF00000000, 0x7FFFFFFFFFFFFFFF, 0x0001000100000000, 0x0000FFFF0000FFFF⟩
   ctrl := ⟨0x00000000FFFFFFFF, 0x8000000000000000, 0x00000000FFFFFFFF, 0x0000000000000000⟩
 
-def sig_856 : SBCSSig where
-  idx := 856
+def sig_861 : SBCSSig where
+  idx := 861
   id := "unicode:VENDORS/APPLE/SYMBOL"
   selfRT := true
   ctrlZero := true
@@ -236,8 +236,8 @@ def sig_856 : SBCSSig where
   nc := ⟨0xFFFFFFFF00000000, 0x7FFFFFFFFFFFFFFF, 0xFFFFFFFF00000000, 0x7FFFFFFFFFFFFFFF⟩
   ctrl := ⟨0x0000000000000000, 0x0000000000000000, 0x0000000000000000, 0x0000000000000000⟩
 
-def sig_857 : SBCSSig where
-  idx := 857
+def sig_862 : SBCSSig where
+  idx := 862
   id := "unicode:VENDORS/APPLE/THAI"
   selfRT := true
   ctrlZero := true
@@ -247,8 +247,8 @@ def sig_857 : SBCSSig where
   nc := ⟨0xFFFFFFFF00000000, 0x7FFFFFFFFFFFFFFF, 0xFFFFFFFF7FFEFFFF, 0x0FFFFFFFFFFFFFFF⟩
   ctrl := ⟨0x0000000000000000, 0x0000000000000000, 0x0000000000000000, 0x0000000000000000⟩
 
-def sig_858 : SBCSSig where
-  idx := 858
+def sig_863 : SBCSSig where
+  idx := 863
   id := "ucm:aix-TIS_620-4.3.6"
   selfRT := true
   ctrlZero := false
@@ -258,8 +258,8 @@ def sig_858 : SBCSSig where
   nc := ⟨0xFFFFFFFF00000000, 0x7FFFFFFFFFFFFFFF, 0xFFFFFFFE00000000, 0x0FFFFFFF87FFFFFF⟩
   ctrl := ⟨0x00000000FFFFFFFF, 0x8000000000000000, 0x0000000000000000, 0x0000000000000000⟩
 
-def sig_859 : SBCSSig where
-  idx := 859
+def sig_864 : SBCSSig where
+  idx := 864
   id := "ucm:glibc-TIS_620-2.1.2"
   selfRT := true
   ctrlZero := false
@@ -269,8 +269,8 @@ def sig_859 : SBCSSig where
   nc := ⟨0xFFFFFFFF00000000, 0x7FFFFFFFFFFFFFFF, 0xFFFFFFFE00000000, 0x0FFFFFFF87FFFFFF⟩
   ctrl := ⟨0x00000000FFFFFFFF, 0x8000000000000000, 0x0000000000000000, 0x0000000000000000⟩
 
-def sig_860 : SBCSSig where
-  idx := 860
+def sig_865 : SBCSSig where
+  idx := 865
   id := "unicode:VENDORS/APPLE/TURKISH"
   selfRT := true
   ctrlZero := true
@@ -280,8 +280,8 @@ def sig_860 : SBCSSig where
   nc := ⟨0xFFFFFFFF00000000, 0x7FFFFFFFFFFFFFFF, 0xFFFFFFFFFFFFFFFF, 0xFFFFFFFFFFFFFFFF⟩
   ctrl := ⟨0x0000000000000000, 0x0000000000000000, 0x0000000000000000, 0x0000000000000000⟩
 
-def sig_861 : SBCSSig where
-  idx := 861
+def sig_866 : SBCSSig where
+  idx := 866
   id := "unicode:VENDORS/MICSFT/MAC/TURKISH"
   selfRT := true
   ctrlZero := false
@@ -291,8 +291,8 @@ def sig_861 : SBCSSig where
   nc := ⟨0xFFFFFFFF00000000, 0x7FFFFFFFFFFFFFFF, 0xFFFFFFFFFFFFFFFF, 0xFFDEFFFFFFFFFFFF⟩
   ctrl := ⟨0x00000000FFFFFFFF, 0x8000000000000000, 0x0000000000000000, 0x0000000000000000⟩
 
-def sig_862 : SBCSSig where
-  idx := 862
+def sig_867 : SBCSSig where
+  idx := 867
   id := "unicode:VENDORS/MICSFT/WindowsBestFit/bestfit1250"
   selfRT := true
   ctrlZero := false
@@ -302,8 +302,8 @@ def sig_862 : SBCSSig where
   nc := ⟨0xFFFFFFFF00000000, 0x7FFFFFFFFFFFFFFF, 0xFFFFFFFFFEFEFEF5, 0xFFFFFFFFFFFFFFFF⟩
   ctrl := ⟨0x00000000FFFFFFFF, 0x8000000000000000, 0x000000000101010A, 0x0000000000000000⟩
 
-def sig_863 : SBCSSig where
-  idx := 863
+def sig_868 : SBCSSig where
+  idx := 868
   id := "unicode:VENDORS/MICSFT/WindowsBestFit/bestfit1251"
   selfRT := true
   ctrlZero := false
@@ -313,8 +313,8 @@ def sig_863 : SBCSSig where
   nc := ⟨0xFFFFFFFF00000000, 0x7FFFFFFFFFFFFFFF, 0xFFFFFFFFFEFFFFFF, 0xFFFFFFFFFFFFFFFF⟩
   ctrl := ⟨0x00000000FFFFFFFF, 0x8000000000000000, 0x0000000001000000, 0x0000000000000000⟩
 
-def sig_864 : SBCSSig where
-  idx := 864
+def sig_869 : SBCSSig where
+  idx := 869
   id := "unicode:VENDORS/MICSFT/WindowsBestFit/bestfit1252"
   selfRT := true
   ctrlZero := false
@@ -324,8 +324,8 @@ def sig_864 : SBCSSig where
   nc := ⟨0xFFFFFFFF00000000, 0x7FFFFFFFFFFFFFFF, 0xFFFFFFFFDFFE5FFD, 0xFFFFFFFFFFFFFFFF⟩
   ctrl := ⟨0x00000000FFFFFFFF, 0x8000000000000000, 0x000000002001A002, 0x0000000000000000⟩
 
-def sig_865 : SBCSSig where
-  idx := 865
+def sig_870 : SBCSSig where
+  idx := 870
   id := "unicode:VENDORS/MICSFT/WindowsBestFit/bestfit1253"
   selfRT := true
   ctrlZero := false
@@ -335,8 +335,8 @@ def sig_865 : SBCSSig where
   nc := ⟨0xFFFFFFFF00000000, 0x7FFFFFFFFFFFFFFF, 0xFFFFFFFF0AFE0AFD, 0xFFFFFFFFFFFFFFFF⟩
   ctrl := ⟨0x00000000FFFFFFFF, 0x8000000000000000, 0x00000000F501F502, 0x0000000000000000⟩
 
-def sig_866 : SBCSSig where
-  idx := 866
+def sig_871 : SBCSSig where
+  idx := 871
   id := "unicode:VENDORS/MICSFT/WindowsBestFit/bestfit1254"
   selfRT := true
   ctrlZero := false
@@ -346,8 +346,8 @@ def sig_866 : SBCSSig where
   nc := ⟨0xFFFFFFFF00000000, 0x7FFFFFFFFFFFFFFF, 0xFFFFFFFF9FFE1FFD, 0xFFFFFFFFFFFFFFFF⟩
   ctrl := ⟨0x00000000FFFFFFFF, 0x8000000000000000, 0x000000006001E002, 0x0000000000000000⟩
 
-def sig_867 : SBCSSig where
-  idx := 867
+def sig_872 : SBCSSig where
+  idx := 872
   id := "unicode:VENDORS/MICSFT/WindowsBestFit/bestfit1255"
   selfRT := true
   ctrlZero := false
@@ -357,8 +357,8 @@ def sig_867 : SBCSSig where
   nc := ⟨0xFFFFFFFF00000000, 0x7FFFFFFFFFFFFFFF, 0xFFFFFFFF0BFE0BFD, 0xFFFFFFFFFFFFFFFF⟩
   ctrl := ⟨0x00000000FFFFFFFF, 0x8000000000000000, 0x00000000F401F402, 0x0000000000000000⟩
 
-def sig_868 : SBCSSig where
-  idx := 868
+def sig_873 : SBCSSig where
+  idx := 873
   id := "unicode:VENDORS/MICSFT/WindowsBestFit/bestfit1256"
   selfRT := true
   ctrlZero := false
@@ -368,8 +368,8 @@ def sig_868 : SBCSSig where
   nc := ⟨0xFFFFFFFF00000000, 0x7FFFFFFFFFFFFFFF, 0xFFFFFFFFFFFFFFFF, 0xFFFFFFFFFFFFFFFF⟩
   ctrl := ⟨0x00000000FFFFFFFF, 0x8000000000000000, 0x0000000000000000, 0x0000000000000000⟩
 
-def sig_869 : SBCSSig where
-  idx := 869
+def sig_874 : SBCSSig where
+  idx := 874
   id := "unicode:VENDORS/MICSFT/WindowsBestFit/bestfit1257"
   selfRT := true
   ctrlZero := false
@@ -379,8 +379,8 @@ def sig_869 : SBCSSig where
   nc := ⟨0xFFFFFFFF00000000, 0x7FFFFFFFFFFFFFFF, 0xFFFFFFFF6AFEEAF5, 0xFFFFFFFFFFFFFFFF⟩
   ctrl := ⟨0x00000000FFFFFFFF, 0x8000000000000000, 0x000000009501150A, 0x0000000000000000⟩
 
-def sig_870 : SBCSSig where
-  idx := 870
+def sig_875 : SBCSSig where
+  idx := 875
   id := "unicode:VENDORS/MICSFT/WindowsBestFit/bestfit1258"
   selfRT := true
   ctrlZero := false
@@ -390,8 +390,8 @@ def sig_870 : SBCSSig where
   nc := ⟨0xFFFFFFFF00000000, 0x7FFFFFFFFFFFFFFF, 0xFFFFFFFF9BFE1BFD, 0xFFFFFFFFFFFFFFFF⟩
   ctrl := ⟨0x00000000FFFFFFFF, 0x8000000000000000, 0x000000006401E402, 0x0000000000000000⟩
 
-def sig_871 : SBCSSig where
-  idx := 871
+def sig_876 : SBCSSig where
+  idx := 876
   id := "unicode:VENDORS/MICSFT/WindowsBestFit/bestfit874"
   selfRT := true
   ctrlZero := false
@@ -401,6 +401,6 @@ def sig_871 : SBCSSig where
   nc := ⟨0xFFFFFFFF00000000, 0x7FFFFFFFFFFFFFFF, 0xFFFFFFFF00FE0021, 0xFFFFFFFFFFFFFFFF⟩
   ctrl := ⟨0x00000000FFFFFFFF, 0x8000000000000000, 0x00000000FF01FFDE, 0x0000000000000000⟩
 
-def shardSigs : List SBCSSig := [sig_836, sig_837, sig_838, sig_839, sig_840, sig_841, sig_842, sig_843, sig_844, sig_845, sig_846, sig_847, sig_848, sig_849, sig_850, sig_851, sig_852, sig_853, sig_854, sig_855, sig_856, sig_857, sig_858, sig_859, sig_860, sig_861, sig_862, sig_863, sig_864, sig_865, sig_866, sig_867, sig_868, sig_869, sig_870, sig_871]
+def shardSigs : List SBCSSig := [sig_841, sig_842, sig_843, sig_844, sig_845, sig_846, sig_847, sig_848, sig_849, sig_850, sig_851, sig_852, sig_853, sig_854, sig_855, sig_856, sig_857, sig_858, sig_859, sig_860, sig_861, sig_862, sig_863, sig_864, sig_865, sig_866, sig_867, sig_868, sig_869, sig_870, sig_871, sig_872, sig_873, sig_874, sig_875, sig_876]
 
 end MojibakeComplete.SBCS.SigShard15

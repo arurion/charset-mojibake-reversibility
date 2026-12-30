@@ -7,15 +7,15 @@ Comment/doc mentions only: 5 (0 executable uses of sorryAx or Lean.ofReduceBool)
 === Lake Build (MojibakeProofs + mojibake_verify) ===
 Build completed successfully.
 
-=== Complete Verification Coverage (MojibakeComplete: 1,205 Canonical Encodings / 1,452,025 Pairs) ===
+=== Complete Verification Coverage (MojibakeComplete: 1,210 Canonical Encodings; category tallies over generated signatures) ===
 Verified .olean artifacts built under lean4/.lake/build/lib/MojibakeComplete/:
   - CtrlTable + SBCS.SigShard01..24 + SBCS.Shard01..24 + SBCSAll + SBCSVerified (853 SBCS Mat256 tables + self-safety)
   - SBCSPairs.Shard01..10 (A/B halves): all 853 x 853 = 727,609 SBCS directed pairs
   - AlgoAll: 20 x 20 = 400 Algo-Algo + 20 x 853 = 17,060 Algo-SBCS + 853 x 20 = 17,060 SBCS-Algo pairs
-  - MBCSDefs1..3 + MBCSAll + CrossPairs.Shard01..12 (A/B halves): 332 MBCS x (853 SBCS + 20 Algo) & reverse + 332 x 332 byte-refutation + 21,405 non-refuted word-level classification
+  - MBCSDefs1..3 + MBCSAll + CrossPairs.Shard01..12 (A/B halves): 337 MBCS x (853 SBCS + 20 Algo) & reverse + 337 x 337 byte-refutation (the remaining 18,632 word-level classifications are Python results, not Lean theorems; see REPORT 6.2)
   - MBCSWords.Shard01..04 + SmallMBCSPairs: 33 complete MBCS word tables (12,992 entries) + 59 small off-diagonal passing pairs
-  - MBCSCounterexamples: 131 UTF-8 multi-byte witnesses + 27 key CJK/Mainframe witnesses
-  - Total .olean modules in MojibakeComplete: 128
+  - MBCSCounterexamples: 134 UTF-8 multi-byte witnesses + 27 key CJK/Mainframe witnesses
+  - Total .lean files in MojibakeComplete: 129 (including CompleteAudit.lean)
 
 === Executable Verification Output (mojibake_verify) ===
 === Mojibake Formal Proof Verification (Lean 4.16.0) ===
@@ -52,7 +52,7 @@ Verified .olean artifacts built under lean4/.lake/build/lib/MojibakeComplete/:
 'Mojibake.FailureCounterexamples.cp1252MS_to_iso1_violates_cond2' depends on axioms: [propext]
 'Mojibake.FailureCounterexamples.self_roundtrip_defect_exists' depends on axioms: [propext]
 
-=== Axiom Audit: All 1,205 Canonical Encodings (CompleteAudit.lean) ===
+=== Axiom Audit: All 1,210 Canonical Encodings (CompleteAudit.lean) ===
 'Mojibake.FastSBCS.sbcs_self_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Mojibake.FastSBCS.sbcs_pair_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Mojibake.Algorithmic.algoToSbcs_cond1_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -75,3 +75,16 @@ Verified .olean artifacts built under lean4/.lake/build/lib/MojibakeComplete/:
 'MojibakeComplete.CompleteAudit.m2a_totals_ok' depends on axioms: [propext, Quot.sound]
 'MojibakeComplete.CompleteAudit.a2m_totals_ok' depends on axioms: [propext, Quot.sound]
 'MojibakeComplete.CompleteAudit.m2m_refute_totals_ok' depends on axioms: [propext, Quot.sound]
+
+=== Re-verification 2026-12-28 (branch muse/verify-strengthen) ===
+lake build (Lean 4.16.0, inside lean4/): Build completed successfully (156 targets).
+lake exe mojibake_verify: all 7 representative checks VERIFIED.
+Axiom audits (CompleteAudit + MojibakeProofs/AxiomAudit): only propext / Classical.choice / Quot.sound; no sorryAx, no Lean.ofReduceBool.
+
+=== Re-verification 2026-12-30/31 (perfection phase, 1,210 canonical) ===
+Full regeneration from pinned sources (sources.lock.json): raw 1,836 -> canonical 1,210.
+lake build (Lean 4.16.0, inside lean4/): Build completed successfully (156 targets).
+lake exe mojibake_verify: all 7 representative checks VERIFIED.
+Axiom audits (CompleteAudit + MojibakeProofs/AxiomAudit): only propext / Classical.choice / Quot.sound; no sorryAx, no Lean.ofReduceBool.
+Python matrix vs Lean category tallies (scripts/reconcile_lean_strict.py): 0 changed pairs.
+Real-codec brute force (scripts/bruteforce_check.py): 83 encodings, 6,806 pairs, 0 refuted, 0 level-0 without witness.

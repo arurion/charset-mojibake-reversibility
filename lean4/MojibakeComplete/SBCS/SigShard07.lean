@@ -93,8 +93,8 @@ def sig_230 : SBCSSig where
   nc := ⟨0x0000000000000000, 0xFFFFFFFFFFFFFFFF, 0xFFFFFFFFFFFFFFFF, 0x4FFFCFFDEFFFFFFF⟩
   ctrl := ⟨0xFFFFFFFFFFFFFFFF, 0x0000000000000000, 0x0000000000000000, 0x8000000000000000⟩
 
-def sig_556 : SBCSSig where
-  idx := 556
+def sig_561 : SBCSSig where
+  idx := 561
   id := "ucm:glibc-ASMO_449-2.1.2"
   selfRT := true
   ctrlZero := false
@@ -104,8 +104,8 @@ def sig_556 : SBCSSig where
   nc := ⟨0xFFFFFFFF00000000, 0x7807FFFFFFFFFFFF, 0x0000000000000000, 0x0000000000000000⟩
   ctrl := ⟨0x00000000FFFFFFFF, 0x8000000000000000, 0x0000000000000000, 0x0000000000000000⟩
 
-def sig_557 : SBCSSig where
-  idx := 557
+def sig_562 : SBCSSig where
+  idx := 562
   id := "glibc:BRF"
   selfRT := true
   ctrlZero := false
@@ -115,8 +115,8 @@ def sig_557 : SBCSSig where
   nc := ⟨0xFFFFFFFF00000000, 0x00000000FFFFFFFF, 0x0000000000000000, 0x0000000000000000⟩
   ctrl := ⟨0x00000000FFFFFFFF, 0x0000000000000000, 0x0000000000000000, 0x0000000000000000⟩
 
-def sig_558 : SBCSSig where
-  idx := 558
+def sig_563 : SBCSSig where
+  idx := 563
   id := "glibc:BS_VIEWDATA"
   selfRT := true
   ctrlZero := false
@@ -126,8 +126,8 @@ def sig_558 : SBCSSig where
   nc := ⟨0xFFFFFFFF00000000, 0x7FFFFFFFFFFFFFFF, 0x0000000000000000, 0x0000000000000000⟩
   ctrl := ⟨0x00000000FFFFFFFF, 0x8000000000000000, 0x0000000000000000, 0x0000000000000000⟩
 
-def sig_559 : SBCSSig where
-  idx := 559
+def sig_564 : SBCSSig where
+  idx := 564
   id := "jscodepage:CP1010"
   selfRT := true
   ctrlZero := false
@@ -137,8 +137,8 @@ def sig_559 : SBCSSig where
   nc := ⟨0xFFFFFFFF00000000, 0x7FFFFFFFFFFFFFFF, 0x0000000000000000, 0x0000000000000000⟩
   ctrl := ⟨0x00000000FFFFFFFE, 0x0000000000000000, 0x0000000000000000, 0x0000000000000000⟩
 
-def sig_560 : SBCSSig where
-  idx := 560
+def sig_565 : SBCSSig where
+  idx := 565
   id := "jscodepage:CP20105"
   selfRT := true
   ctrlZero := false
@@ -148,8 +148,8 @@ def sig_560 : SBCSSig where
   nc := ⟨0xFFFFFFFF00000000, 0xFFFFFFFFFFFFFFFF, 0x0000000000000000, 0x0000000000000000⟩
   ctrl := ⟨0x00000000FFFFFFFC, 0x0000000000000000, 0x0000000000000000, 0x0000000000000000⟩
 
-def sig_561 : SBCSSig where
-  idx := 561
+def sig_566 : SBCSSig where
+  idx := 566
   id := "jscodepage:CP20106"
   selfRT := true
   ctrlZero := false
@@ -159,8 +159,8 @@ def sig_561 : SBCSSig where
   nc := ⟨0xFFFFFFFF00000000, 0x7FFFFFFFFFFFFFFF, 0x0000000000000000, 0x0000000000000000⟩
   ctrl := ⟨0x00000000FFFFFFFC, 0x8000000000000000, 0x0000000000000000, 0x0000000000000000⟩
 
-def sig_562 : SBCSSig where
-  idx := 562
+def sig_567 : SBCSSig where
+  idx := 567
   id := "jscodepage:CP20107"
   selfRT := true
   ctrlZero := false
@@ -170,8 +170,8 @@ def sig_562 : SBCSSig where
   nc := ⟨0xFFFFFFFF00000000, 0x7FFFFFFFFFFFFFFF, 0x0000000000000000, 0x0000000000000000⟩
   ctrl := ⟨0x00000000FFFFFFFC, 0x8000000000000000, 0x0000000000000000, 0x0000000000000000⟩
 
-def sig_563 : SBCSSig where
-  idx := 563
+def sig_568 : SBCSSig where
+  idx := 568
   id := "jscodepage:CP20108"
   selfRT := true
   ctrlZero := false
@@ -181,8 +181,8 @@ def sig_563 : SBCSSig where
   nc := ⟨0xFFFFFFFF00000000, 0x7FFFFFFFFFFFFFFF, 0x0000000000000000, 0x0000000000000000⟩
   ctrl := ⟨0x00000000FFFFFFFC, 0x8000000000000000, 0x0000000000000000, 0x0000000000000000⟩
 
-def sig_564 : SBCSSig where
-  idx := 564
+def sig_569 : SBCSSig where
+  idx := 569
   id := "ucm:glibc-GREEK7-2.1.2"
   selfRT := true
   ctrlZero := false
@@ -192,8 +192,8 @@ def sig_564 : SBCSSig where
   nc := ⟨0xFFFFFFFF00000000, 0x7FFFFBFFFF7FFBFF, 0x0000000000000000, 0x0000000000000000⟩
   ctrl := ⟨0x00000000FFFFFFFF, 0x8000000000000000, 0x0000000000000000, 0x0000000000000000⟩
 
-def sig_565 : SBCSSig where
-  idx := 565
+def sig_570 : SBCSSig where
+  idx := 570
   id := "ucm:glibc-GREEK7_OLD-2.1.2"
   selfRT := true
   ctrlZero := false
@@ -203,8 +203,8 @@ def sig_565 : SBCSSig where
   nc := ⟨0xFFFFFFFF00000000, 0x7FFDFFFFFFFFFFFF, 0x0000000000000000, 0x0000000000000000⟩
   ctrl := ⟨0x00000000FFFFFFFF, 0x8000000000000000, 0x0000000000000000, 0x0000000000000000⟩
 
-def sig_566 : SBCSSig where
-  idx := 566
+def sig_571 : SBCSSig where
+  idx := 571
   id := "ucm:glibc-GREEK_CCITT-2.1.2"
   selfRT := true
   ctrlZero := false
@@ -214,8 +214,8 @@ def sig_566 : SBCSSig where
   nc := ⟨0xFFFFFFFF00000000, 0x7BFFFFFEFBFBFFFF, 0x0000000000000000, 0x0000000000000000⟩
   ctrl := ⟨0x00000000FFFFFFFF, 0x8000000000000000, 0x0000000000000000, 0x0000000000000000⟩
 
-def sig_567 : SBCSSig where
-  idx := 567
+def sig_572 : SBCSSig where
+  idx := 572
   id := "ucm:glibc-INIS-2.1.2"
   selfRT := true
   ctrlZero := false
@@ -225,8 +225,8 @@ def sig_567 : SBCSSig where
   nc := ⟨0x7FFFFFB100000000, 0x17FFFFFE2FFFFFFE, 0x0000000000000000, 0x0000000000000000⟩
   ctrl := ⟨0x00000000FFFFFFFF, 0x8000000000000000, 0x0000000000000000, 0x0000000000000000⟩
 
-def sig_568 : SBCSSig where
-  idx := 568
+def sig_573 : SBCSSig where
+  idx := 573
   id := "ucm:glibc-INIS_8-2.1.2"
   selfRT := true
   ctrlZero := false
@@ -236,8 +236,8 @@ def sig_568 : SBCSSig where
   nc := ⟨0x7C00000100000000, 0x7FFFFFFFC0000000, 0x0000000000000000, 0x0000000000000000⟩
   ctrl := ⟨0x00000000FFFFFFFF, 0x8000000000000000, 0x0000000000000000, 0x0000000000000000⟩
 
-def sig_569 : SBCSSig where
-  idx := 569
+def sig_574 : SBCSSig where
+  idx := 574
   id := "ucm:glibc-INIS_CYRILLIC-2.1.2"
   selfRT := true
   ctrlZero := false
@@ -247,8 +247,8 @@ def sig_569 : SBCSSig where
   nc := ⟨0xFFFFD00100000000, 0x7FFFFFFFFFFFFFFF, 0x0000000000000000, 0x0000000000000000⟩
   ctrl := ⟨0x00000000FFFFFFFF, 0x8000000000000000, 0x0000000000000000, 0x0000000000000000⟩
 
-def sig_570 : SBCSSig where
-  idx := 570
+def sig_575 : SBCSSig where
+  idx := 575
   id := "glibc:INVARIANT"
   selfRT := true
   ctrlZero := false
@@ -258,8 +258,8 @@ def sig_570 : SBCSSig where
   nc := ⟨0xFFFFFFE700000000, 0x07FFFFFE87FFFFFE, 0x0000000000000000, 0x0000000000000000⟩
   ctrl := ⟨0x00000000FFFFFFFF, 0x8000000000000000, 0x0000000000000000, 0x0000000000000000⟩
 
-def sig_571 : SBCSSig where
-  idx := 571
+def sig_576 : SBCSSig where
+  idx := 576
   id := "glibc:ISO_2033-1983"
   selfRT := true
   ctrlZero := false
@@ -269,8 +269,8 @@ def sig_571 : SBCSSig where
   nc := ⟨0x3FFF000100000000, 0x0000000000000000, 0x0000000000000000, 0x0000000000000000⟩
   ctrl := ⟨0x00000000FFFFFFFF, 0x8000000000000000, 0x0000000000000000, 0x0000000000000000⟩
 
-def sig_572 : SBCSSig where
-  idx := 572
+def sig_577 : SBCSSig where
+  idx := 577
   id := "ucm:glibc-ISO_5427-2.1.2"
   selfRT := true
   ctrlZero := false
@@ -280,8 +280,8 @@ def sig_572 : SBCSSig where
   nc := ⟨0xFFFFFFFF00000000, 0x7FFFFFFFFFFFFFFF, 0x0000000000000000, 0x0000000000000000⟩
   ctrl := ⟨0x00000000FFFFFFFF, 0x8000000000000000, 0x0000000000000000, 0x0000000000000000⟩
 
-def sig_573 : SBCSSig where
-  idx := 573
+def sig_578 : SBCSSig where
+  idx := 578
   id := "ucm:glibc-ISO_5427_EXT-2.1.2"
   selfRT := true
   ctrlZero := false
@@ -291,8 +291,8 @@ def sig_573 : SBCSSig where
   nc := ⟨0x0000000100000000, 0x000FFFFFA80F7FFF, 0x0000000000000000, 0x0000000000000000⟩
   ctrl := ⟨0x00000000FFFFFFFF, 0x8000000000000000, 0x0000000000000000, 0x0000000000000000⟩
 
-def sig_574 : SBCSSig where
-  idx := 574
+def sig_579 : SBCSSig where
+  idx := 579
   id := "ucm:glibc-ISO_5428-2.1.2"
   selfRT := true
   ctrlZero := false
@@ -302,8 +302,8 @@ def sig_574 : SBCSSig where
   nc := ⟨0x883F00FF00000000, 0x7FFFFFFE7F7FFFF6, 0x0000000000000000, 0x0000000000000000⟩
   ctrl := ⟨0x00000000FFFFFFFF, 0x8000000000000000, 0x0000000000000000, 0x0000000000000000⟩
 
-def sig_575 : SBCSSig where
-  idx := 575
+def sig_580 : SBCSSig where
+  idx := 580
   id := "glibc:ISO_646.BASIC"
   selfRT := true
   ctrlZero := false
@@ -313,8 +313,8 @@ def sig_575 : SBCSSig where
   nc := ⟨0xFFFFFFE700000000, 0x07FFFFFE87FFFFFE, 0x0000000000000000, 0x0000000000000000⟩
   ctrl := ⟨0x0000000000000001, 0x0000000000000000, 0x0000000000000000, 0x0000000000000000⟩
 
-def sig_576 : SBCSSig where
-  idx := 576
+def sig_581 : SBCSSig where
+  idx := 581
   id := "glibc:ISO_646.IRV"
   selfRT := true
   ctrlZero := false
@@ -324,8 +324,8 @@ def sig_576 : SBCSSig where
   nc := ⟨0xFFFFFFFF00000000, 0x7FFFFFFFFFFFFFFF, 0x0000000000000000, 0x0000000000000000⟩
   ctrl := ⟨0x00000000FFFFFFFF, 0x8000000000000000, 0x0000000000000000, 0x0000000000000000⟩
 
-def sig_577 : SBCSSig where
-  idx := 577
+def sig_582 : SBCSSig where
+  idx := 582
   id := "glibc:JIS_C6220-1969-JP"
   selfRT := true
   ctrlZero := false
@@ -335,8 +335,8 @@ def sig_577 : SBCSSig where
   nc := ⟨0xFFFFFFFF00000000, 0x00000000FFFFFFFF, 0x0000000000000000, 0x0000000000000000⟩
   ctrl := ⟨0x00000000FFFFFFFF, 0x8000000000000000, 0x0000000000000000, 0x0000000000000000⟩
 
-def sig_578 : SBCSSig where
-  idx := 578
+def sig_583 : SBCSSig where
+  idx := 583
   id := "glibc:JIS_C6229-1984-A"
   selfRT := true
   ctrlZero := false
@@ -346,8 +346,8 @@ def sig_578 : SBCSSig where
   nc := ⟨0xFFFFFFFD00000000, 0x10000000F7FFFFFE, 0x0000000000000000, 0x0000000000000000⟩
   ctrl := ⟨0x00000000FFFFFFFF, 0x8000000000000000, 0x0000000000000000, 0x0000000000000000⟩
 
-def sig_579 : SBCSSig where
-  idx := 579
+def sig_584 : SBCSSig where
+  idx := 584
   id := "glibc:JIS_C6229-1984-B-ADD"
   selfRT := true
   ctrlZero := false
@@ -357,8 +357,8 @@ def sig_579 : SBCSSig where
   nc := ⟨0x000000B900000000, 0x0000000000000000, 0x0000000000000000, 0x0000000000000000⟩
   ctrl := ⟨0x00000000FFFFFFFF, 0x8000000000000000, 0x0000000000000000, 0x0000000000000000⟩
 
-def sig_580 : SBCSSig where
-  idx := 580
+def sig_585 : SBCSSig where
+  idx := 585
   id := "glibc:JIS_C6229-1984-HAND"
   selfRT := true
   ctrlZero := false
@@ -368,8 +368,8 @@ def sig_580 : SBCSSig where
   nc := ⟨0xFFFFFFFF00000000, 0x10000000FFFFFFFF, 0x0000000000000000, 0x0000000000000000⟩
   ctrl := ⟨0x00000000FFFFFFFF, 0x8000000000000000, 0x0000000000000000, 0x0000000000000000⟩
 
-def sig_581 : SBCSSig where
-  idx := 581
+def sig_586 : SBCSSig where
+  idx := 586
   id := "glibc:JIS_C6229-1984-HAND-ADD"
   selfRT := true
   ctrlZero := false
@@ -379,8 +379,8 @@ def sig_581 : SBCSSig where
   nc := ⟨0x0000002100000000, 0x0000000000000000, 0x0000000000000000, 0x0000000000000000⟩
   ctrl := ⟨0x00000000FFFFFFFF, 0x8000000000000000, 0x0000000000000000, 0x0000000000000000⟩
 
-def sig_582 : SBCSSig where
-  idx := 582
+def sig_587 : SBCSSig where
+  idx := 587
   id := "glibc:JIS_C6229-1984-KANA"
   selfRT := true
   ctrlZero := false
@@ -390,8 +390,8 @@ def sig_582 : SBCSSig where
   nc := ⟨0xFFFF004D00000000, 0x00000000FFFFFFFF, 0x0000000000000000, 0x0000000000000000⟩
   ctrl := ⟨0x00000000FFFFFFFF, 0x8000000000000000, 0x0000000000000000, 0x0000000000000000⟩
 
-def sig_583 : SBCSSig where
-  idx := 583
+def sig_588 : SBCSSig where
+  idx := 588
   id := "glibc:JUS_I.B1.003-MAC"
   selfRT := true
   ctrlZero := false
@@ -401,6 +401,6 @@ def sig_583 : SBCSSig where
   nc := ⟨0xFFFFFFFF00000000, 0x7FFFFFFFFFFFFFFF, 0x0000000000000000, 0x0000000000000000⟩
   ctrl := ⟨0x00000000FFFFFFFF, 0x8000000000000000, 0x0000000000000000, 0x0000000000000000⟩
 
-def shardSigs : List SBCSSig := [sig_223, sig_224, sig_225, sig_226, sig_227, sig_228, sig_229, sig_230, sig_556, sig_557, sig_558, sig_559, sig_560, sig_561, sig_562, sig_563, sig_564, sig_565, sig_566, sig_567, sig_568, sig_569, sig_570, sig_571, sig_572, sig_573, sig_574, sig_575, sig_576, sig_577, sig_578, sig_579, sig_580, sig_581, sig_582, sig_583]
+def shardSigs : List SBCSSig := [sig_223, sig_224, sig_225, sig_226, sig_227, sig_228, sig_229, sig_230, sig_561, sig_562, sig_563, sig_564, sig_565, sig_566, sig_567, sig_568, sig_569, sig_570, sig_571, sig_572, sig_573, sig_574, sig_575, sig_576, sig_577, sig_578, sig_579, sig_580, sig_581, sig_582, sig_583, sig_584, sig_585, sig_586, sig_587, sig_588]
 
 end MojibakeComplete.SBCS.SigShard07

@@ -22,17 +22,43 @@ sys.path.insert(0, str(ROOT / "scripts"))
 import parse_all as P
 
 
+def glibc_charmap_files():
+    """glibc charmaps: prefer pinned .sources/glibc-charmaps, else host."""
+    pinned = ROOT / ".sources" / "glibc-charmaps"
+    if pinned.is_dir():
+        files = sorted(pinned.glob("*.gz")) + sorted(
+            f for f in pinned.iterdir() if f.is_file() and not f.name.endswith(".gz"))
+        if files:
+            return files
+    return sorted(Path("/usr/share/i18n/charmaps").glob("*.gz"))
+
+
+def read_maybe_gzip(path):
+    import gzip
+    if str(path).endswith(".gz"):
+        return gzip.open(path, "rt", encoding="utf-8", errors="replace").read()
+    return Path(path).read_text(encoding="utf-8", errors="replace")
+
+
+def classify_kind(spec, model_type):
+    """encoding / charset-table / approx-model separation."""
+    sid = spec["id"].lower()
+    if "gsm0338" in sid or spec["id"] == "arib:std-b24":
+        return "approx-model"
+    return "encoding"
+
+
 def add_algorithmic_and_missing_specs(specs: list[dict]) -> list[dict]:
     """Add algorithmic/stateful/standard encodings and fix any missed glibc charmaps."""
     existing_ids = {s["id"] for s in specs}
 
     # Fix glibc charmaps that omitted the CHARMAP line
-    for gp in sorted(Path("/usr/share/i18n/charmaps").glob("*.gz")):
-        gid = f"glibc:{gp.name[:-3]}"
+    for gp in glibc_charmap_files():
+        gid = f"glibc:{gp.name[:-3] if gp.name.endswith('.gz') else gp.name}"
         if gid in existing_ids:
             continue
         import gzip, re
-        txt = gzip.open(gp, "rt", encoding="utf-8", errors="replace").read()
+        txt = read_maybe_gzip(gp)
         mappings = []
         for line in txt.splitlines():
             s = line.strip()
@@ -48,7 +74,7 @@ def add_algorithmic_and_missing_specs(specs: list[dict]) -> list[dict]:
             is_ebcdic = "EBCDIC" in gp.name.upper()
             specs.append({
                 "id": gid,
-                "name": gp.name[:-3],
+                "name": gp.name[:-3] if gp.name.endswith(".gz") else gp.name,
                 "source": "glibc",
                 "source_file": str(gp),
                 "uconv_class": "SBCS" if max_len == 1 else "MBCS",
@@ -195,7 +221,7 @@ def build_profile(spec: dict) -> dict:
             if len(bs) != 1:
                 continue
             b = bs[0]
-            if flag == 1:
+            if flag in (1, 4):
                 fb_to_byte[b] += 1
                 continue
             if flag == 2:
@@ -265,6 +291,20 @@ def build_profile(spec: dict) -> dict:
                 elif 0x80 <= b <= 0x9F:
                     c1_graphic.append(b)
 
+        # Primary roundtrip bytes: when several |0 bytes decode to the same
+        # code point, a canonical encoder can only emit one of them.  The
+        # model designates the smallest such byte as primary (the same
+        # convention as the Lean rt mask); the other duplicate bytes decode
+        # but do not roundtrip through resave_B.
+        rt_mask = 0
+        seen_cp = set()
+        for b in range(256):
+            if slots[b] is not None and slot_flags[b] == 0:
+                key = repr(slots[b])
+                if key not in seen_cp:
+                    seen_cp.add(key)
+                    rt_mask |= (1 << b)
+
         is_7bit = (valid_dec_mask >> 128) == 0
         ctrl_map_all = {**c0_map, **c1_map}
         self_rt_safe = (len(many_to_one_bytes) == 0) and all(
@@ -314,6 +354,7 @@ def build_profile(spec: dict) -> dict:
             "ctrl_map": ctrl_map_all,
             "valid_out_mask": valid_out_mask,
             "valid_dec_mask": valid_dec_mask,
+            "rt_mask": rt_mask,
             "nonctrl_mask": nonctrl_mask,
             "ctrl_mask": ctrl_mask,
             "standalone_1byte_mask": valid_dec_mask,  # SBCS: every valid byte is standalone
@@ -324,7 +365,7 @@ def build_profile(spec: dict) -> dict:
     return build_mbcs_profile(spec)
 
 
-def build_mbcs_profile(spec: dict) -> dict:
+def build_mbcs_profile(spec: dict, compute_sig: bool = True) -> dict:
     algo = spec.get("algo")
     uclass = spec["uconv_class"]
     mappings = spec["mappings"]
@@ -481,6 +522,20 @@ def build_mbcs_profile(spec: dict) -> dict:
             if algo in ("CP50222", "ISO-2022-KR", "ISO-2022-CN"):
                 bytes_used_nonctrl |= (1 << 0x0E) | (1 << 0x0F)
         bytes_used_ctrl = sum(1 << b for b in range(0, 32)) | (1 << 127)
+        if algo == "UTF-7":
+            # RFC 2152: direct + optional-direct + Base64 alphabet + '+-';
+            # controls other than TAB/CR/LF are Base64-encoded, and
+            # backslash, tilde and DEL are never emitted raw.
+            out = {9, 10, 13} | (set(range(0x20, 0x7E)) - {0x5C})
+            bytes_used_nonctrl = sum(1 << b for b in out if b >= 0x20)
+            bytes_used_ctrl = sum(1 << b for b in (9, 10, 13))
+        elif algo == "UTF-7-IMAP":
+            # RFC 3501 modified UTF-7: printable ASCII except '&' direct,
+            # '&' starts modified Base64, '&-' is a literal '&'.
+            bytes_used_nonctrl = sum(1 << b for b in range(0x20, 0x7F))
+            bytes_used_ctrl = 0
+        c0_map = {b: b for b in list(range(32)) + [127]}
+        ctrl_seqs = {(b,): b for b in list(range(32)) + [127]}
         # Standalone 1-byte mask (which ASCII bytes do NOT trigger state shift in B):
         shift_triggers = set()
         if algo.startswith(("ISO-2022", "CP5022")):
@@ -540,7 +595,7 @@ def build_mbcs_profile(spec: dict) -> dict:
     fb_count = 0
     rev_fb_count = 0
     for bs, cps, flag in mappings:
-        if flag == 1:
+        if flag in (1, 4):
             fb_count += 1
             continue
         if flag == 2:
@@ -565,6 +620,16 @@ def build_mbcs_profile(spec: dict) -> dict:
                     many_to_one_seqs.add(bs)
 
     self_rt_safe = (rev_fb_count == 0) and (len(many_to_one_seqs) == 0)
+
+    # Primary roundtrip words: first |0 word per code point sequence in
+    # source order.  Duplicate |0 words beyond the primary decode but are
+    # not what a canonical encoder emits, so they do not roundtrip.
+    primary_rt_words = set()
+    seen_cps = set()
+    for bs, cps in rt_words.items():
+        if cps not in seen_cps:
+            seen_cps.add(cps)
+            primary_rt_words.add(bs)
 
     # Compute byte usage masks from canonical output words (rt_words, or dec_words if no |0 distinction)
     out_words = rt_words if rt_words else dec_words
@@ -618,8 +683,24 @@ def build_mbcs_profile(spec: dict) -> dict:
     is_7bit = (all_used >> 128) == 0
 
     # Signatures
-    dec_sig = hashlib.sha256(repr(sorted(dec_words.items())).encode()).hexdigest()[:16]
-    exact_sig = hashlib.sha256(repr((uclass, sorted(rt_words.items()), rev_fb_count, fb_count > 0)).encode()).hexdigest()[:16]
+    if not compute_sig:
+        dec_sig = exact_sig = ""
+    else:
+        _dh = hashlib.sha256()
+        for _bs, _cps in sorted(dec_words.items()):
+            _dh.update(bytes(_bs)); _dh.update(b"="); _dh.update(repr(_cps).encode()); _dh.update(b";")
+        dec_sig = _dh.hexdigest()[:16]
+        _h = hashlib.sha256()
+        _h.update(repr((uclass, spec["charset_family"], spec["mb_cur_max"], fb_count > 0)).encode())
+        for _bs, _cps in sorted(rt_words.items()):
+            _h.update(bytes(_bs)); _h.update(b"="); _h.update(repr(_cps).encode()); _h.update(b";")
+        _h.update(b"|dec|")
+        for _bs, _cps in sorted(dec_words.items()):
+            _h.update(bytes(_bs)); _h.update(b"="); _h.update(repr(_cps).encode()); _h.update(b";")
+        _h.update(b"|primary|")
+        for _bs in sorted(primary_rt_words):
+            _h.update(bytes(_bs)); _h.update(b";")
+        exact_sig = _h.hexdigest()[:16]
 
     if uclass == "EBCDIC_STATEFUL":
         model_type = "EBCDIC_STATEFUL"
@@ -644,6 +725,9 @@ def build_mbcs_profile(spec: dict) -> dict:
         "source": spec["source"],
         "source_file": spec["source_file"],
         "model_type": model_type,
+        "kind": ("approx-model" if classify_kind(spec, model_type) == "approx-model"
+                 else "charset-table" if (len(c0_map) == 0 and len(c1_map) == 0 and spec["mb_cur_min"] >= 2)
+                 else "encoding"),
         "charset_family": spec["charset_family"],
         "mb_cur_min": spec["mb_cur_min"],
         "mb_cur_max": spec["mb_cur_max"],
@@ -671,6 +755,10 @@ def build_mbcs_profile(spec: dict) -> dict:
         "all_bytes_in_words_mask": all_bytes_in_words_mask,
         "prefixes": b_prefixes,
         "rt_words": out_words,
+        "has_multibyte_c1": any(
+            len(bs) > 1 and len(cps) == 1 and 0x80 <= cps[0] <= 0x9F
+            for bs, cps in out_words.items()),
+        "primary_rt_words": primary_rt_words,
         "dec_words": dec_words,
         "many_to_one_seqs": many_to_one_seqs,
     }
@@ -698,6 +786,89 @@ def pick_primary_spec(group: list[dict]) -> dict:
     return min(group, key=key_fn)
 
 
+def _is_cont(b: int) -> bool:
+    return 0x80 <= b <= 0xBF
+
+
+def valid_utf8_word(bs: tuple) -> bool:
+    """Strict RFC 3629 UTF-8 validity of one word (no surrogates/overlongs)."""
+    try:
+        bytes(bs).decode("utf-8")
+        return True
+    except UnicodeDecodeError:
+        return False
+
+
+def valid_cesu8_word(bs: tuple) -> bool:
+    """CESU-8 validity (UTR #26): BMP as UTF-8, supplementary characters as
+    two 3-byte surrogate sequences; 4-byte sequences are illegal and U+0000
+    is the single byte 0x00."""
+    i = 0
+    while i < len(bs):
+        b0 = bs[i]
+        if b0 <= 0x7F:
+            i += 1
+        elif 0xC2 <= b0 <= 0xDF:
+            if i + 1 >= len(bs) or not _is_cont(bs[i + 1]):
+                return False
+            i += 2
+        elif 0xE0 <= b0 <= 0xEF:
+            if i + 2 >= len(bs):
+                return False
+            b1, b2 = bs[i + 1], bs[i + 2]
+            if b0 == 0xE0:
+                if not (0xA0 <= b1 <= 0xBF):
+                    return False
+            elif not _is_cont(b1):
+                return False
+            if not _is_cont(b2):
+                return False
+            i += 3
+        else:
+            return False
+    return True
+
+
+def valid_mutf8_word(bs: tuple) -> bool:
+    """Modified UTF-8 validity (JVMS 4.4.7): like CESU-8, but U+0000 is the
+    overlong pair C0 80 and a raw 0x00 byte never occurs."""
+    i = 0
+    while i < len(bs):
+        b0 = bs[i]
+        if 0x01 <= b0 <= 0x7F:
+            i += 1
+        elif b0 == 0xC0:
+            if i + 1 >= len(bs) or bs[i + 1] != 0x80:
+                return False
+            i += 2
+        elif 0xC2 <= b0 <= 0xDF:
+            if i + 1 >= len(bs) or not _is_cont(bs[i + 1]):
+                return False
+            i += 2
+        elif 0xE0 <= b0 <= 0xEF:
+            if i + 2 >= len(bs):
+                return False
+            b1, b2 = bs[i + 1], bs[i + 2]
+            if b0 == 0xE0:
+                if not (0xA0 <= b1 <= 0xBF):
+                    return False
+            elif not _is_cont(b1):
+                return False
+            if not _is_cont(b2):
+                return False
+            i += 3
+        else:
+            return False
+    return True
+
+
+UTF8LIKE_VALIDATORS = {
+    "UTF-8": valid_utf8_word,
+    "CESU-8": valid_cesu8_word,
+    "MUTF-8": valid_mutf8_word,
+}
+
+
 def check_pair(A: dict, B: dict) -> tuple[int, str, str]:
     """
     Verify A -> B mojibake reversibility.
@@ -716,30 +887,18 @@ def check_pair(A: dict, B: dict) -> tuple[int, str, str]:
     if b_sbcs:
         # Check every byte used by A is valid roundtrip in B
         req_mask = A["valid_out_mask"]
-        if not B["self_roundtrip_safe"]:
-            # Any byte in req_mask that hits |3 or many-to-one in B fails roundtrip
-            bad_b_mask = 0
-            for b in range(256):
-                if (req_mask >> b) & 1:
-                    if B["slots"][b] is None or B["slot_flags"][b] != 0 or ((B["valid_out_mask"] >> b) & 1) == 0:
-                        bad_b_mask |= (1 << b)
-            # Also check if two bytes in req_mask share same slots[b] in B!
-            seen_u = {}
-            for b in range(256):
-                if (req_mask >> b) & 1:
-                    u = B["slots"][b]
-                    if u is None:
-                        return (0, "HOLE_IN_B", f"Byte 0x{b:02X} is unmapped in {B['name']}")
-                    if u in seen_u:
-                        return (0, "COLLISION_IN_B", f"Bytes 0x{seen_u[u]:02X} and 0x{b:02X} collide to U+{u:04X} in {B['name']}" if isinstance(u, int) else f"Collision in {B['name']}")
-                    seen_u[u] = b
-                    if B["slot_flags"][b] != 0:
-                        return (0, "REV_FALLBACK_IN_B", f"Byte 0x{b:02X} has |3 reverse fallback in {B['name']}")
-        else:
-            missing = req_mask & ~B["valid_dec_mask"]
-            if missing:
-                b0 = (missing & -missing).bit_length() - 1
+        # Cond1 holds iff every byte A can emit is a primary roundtrip byte
+        # in B (decodes in B and B's canonical encoder emits that same byte).
+        # This subsumes holes, |3 reverse fallbacks, and duplicate |0 bytes
+        # beyond the primary (smallest byte per code point).
+        bad = req_mask & ~B["rt_mask"]
+        if bad:
+            b0 = (bad & -bad).bit_length() - 1
+            if B["slots"][b0] is None:
                 return (0, "HOLE_IN_B", f"Byte 0x{b0:02X} is unmapped hole in {B['name']}")
+            if B["slot_flags"][b0] != 0:
+                return (0, "REV_FALLBACK_IN_B", f"Byte 0x{b0:02X} has |3 reverse fallback in {B['name']}")
+            return (0, "COLLISION_IN_B", f"Byte 0x{b0:02X} is a non-primary duplicate in {B['name']} and re-encodes to a different byte")
 
         # Condition 1 holds! Now check Condition 2:
         # No non-control byte of A may land on a control byte of B
@@ -769,13 +928,12 @@ def check_pair(A: dict, B: dict) -> tuple[int, str, str]:
                 return (0, "LEAD_OR_SHIFT_CLASH", f"Byte 0x{b0:02X} is a multi-byte lead/shift trigger in {B['name']}")
             return (0, "INVALID_OR_HOLE_IN_B", f"Byte 0x{b0:02X} is not a standalone 1-byte char in {B['name']}")
 
-        # Check Condition 2 on those 1-byte characters
-        if not B["self_roundtrip_safe"]:
-            # Verify no 1-byte in req_mask is in B.many_to_one_seqs
-            if "many_to_one_seqs" in B:
-                for b in range(256):
-                    if ((req_mask >> b) & 1) and ((b,) in B["many_to_one_seqs"]):
-                        return (0, "COLLISION_IN_B", f"Byte 0x{b:02X} collides in {B['name']}")
+        # A required 1-byte word must be B's primary word for its code point;
+        # a non-primary duplicate decodes but re-encodes to another word.
+        if "primary_rt_words" in B:
+            for b in range(256):
+                if ((req_mask >> b) & 1) and (b,) not in B["primary_rt_words"]:
+                    return (0, "COLLISION_IN_B", f"Byte 0x{b:02X} is not a primary roundtrip word in {B['name']}")
 
         a_nonctrl = A["nonctrl_mask"]
         b_ctrl_1byte = sum(1 << b for b in B["ctrl_map"].keys())
@@ -792,6 +950,61 @@ def check_pair(A: dict, B: dict) -> tuple[int, str, str]:
 
     # --- Case 3: Both A and B are MBCS / UTF / Stateful ---
     return check_mbcs_to_mbcs(A, B)
+
+
+
+def _level_from_ctrl(A, B, pass_code, pass_detail):
+    """Cond2/Cond3 grading once Cond1 (byte preservation) is established."""
+    b_ctrl_1byte = sum(1 << b for b in B["ctrl_map"].keys())
+    hit = A["bytes_used_nonctrl"] & b_ctrl_1byte
+    if hit:
+        b0 = (hit & -hit).bit_length() - 1
+        return (1, "NONCTRL_TO_CTRL", f"Non-ctrl byte 0x{b0:02X} of {A['name']} becomes control in {B['name']}")
+    if A["ctrl_zero"] and B["ctrl_zero"]:
+        return (3, "CTRL_ZERO_MATCH", "Both encodings have zero control characters")
+    if A["ctrl_map"] == B["ctrl_map"] and not B.get("has_multibyte_c1") and not A.get("has_multibyte_c1"):
+        return (3, "CTRL_EXACT_MATCH", "Lossless & identical control map")
+    return (2, pass_code, pass_detail)
+
+
+def _standalone_pass(A, B):
+    """Every byte A can emit is a standalone primary 1-byte word in B.
+
+    Then B decodes byte-by-byte and re-encodes identically, whatever A's
+    own structure (stateful, ARIB, EBCDIC shift, 7-bit table) is.
+    Returns a level tuple or None if the mask test fails.
+    """
+    req = A["valid_out_mask"]
+    if req & ~B["standalone_1byte_mask"]:
+        return None
+    prim = B.get("primary_rt_words")
+    if prim is not None:
+        for b in range(256):
+            if ((req >> b) & 1) and (b,) not in prim:
+                return None
+    return _level_from_ctrl(A, B, "STANDALONE_SUBSET",
+                             f"All bytes of {A['name']} are standalone primary 1-byte words in {B['name']}")
+
+
+def _fixed_width_to_wide(A, B, b_algo):
+    """Table A with fixed even word length -> UTF-16/32, checked per unit."""
+    words = A.get("primary_rt_words") or set()
+    if not words:
+        return None
+    unit = 2 if b_algo.startswith("UTF-16") else 4
+    if any(len(w) % unit for w in words):
+        return None
+    le = b_algo.endswith("LE")
+    for w in words:
+        for i in range(0, len(w), unit):
+            chunk = w[i:i + unit]
+            val = int.from_bytes(bytes(chunk), "little" if le else "big")
+            if unit == 2 and 0xD800 <= val <= 0xDFFF:
+                return None
+            if unit == 4 and (val > 0x10FFFF or 0xD800 <= val <= 0xDFFF):
+                return None
+    return _level_from_ctrl(A, B, "FIXED_WIDTH_UNITS_VALID",
+                             f"All fixed-width words of {A['name']} are valid {b_algo} units")
 
 
 def check_mbcs_to_mbcs(A: dict, B: dict) -> tuple[int, str, str]:
@@ -813,8 +1026,24 @@ def check_mbcs_to_mbcs(A: dict, B: dict) -> tuple[int, str, str]:
         if a_algo in ("UTF-16LE", "UTF-16BE", "UTF-32LE", "UTF-32BE"):
             return (0, "INVALID_MB_SYNTAX", f"{a_algo} emits arbitrary byte pairs (e.g. 0x00, 0xFF) invalid/unaligned in {B['name']}")
         else:
-            # A -> UTF-16/32: odd-length char (e.g. 1-byte 'A' 0x41) fails UTF-16/32!
-            return (0, "ODD_BYTE_ALIGNMENT", f"1-byte or odd-length sequence (e.g. 'A' = 0x41) fails alignment in {b_algo}")
+            fixed = _fixed_width_to_wide(A, B, b_algo)
+            if fixed:
+                return fixed
+            # Pair-specific witness: a word whose length breaks alignment,
+            # or whose aligned unit is a lone surrogate / out of range.
+            words = sorted(A.get("primary_rt_words") or A.get("rt_words") or [])
+            unit = 2 if b_algo.startswith("UTF-16") else 4
+            le = b_algo.endswith("LE")
+            for w in words:
+                if len(w) % unit:
+                    hex_s = " ".join(f"{x:02X}" for x in w)
+                    return (0, "ODD_BYTE_ALIGNMENT", f"Sequence [{hex_s}] from {A['name']} breaks {b_algo} unit alignment")
+                for i in range(0, len(w), unit):
+                    val = int.from_bytes(bytes(w[i:i + unit]), "little" if le else "big")
+                    if 0xD800 <= val <= 0xDFFF or val > 0x10FFFF:
+                        hex_s = " ".join(f"{x:02X}" for x in w)
+                        return (0, "INVALID_WIDE_UNIT", f"Sequence [{hex_s}] from {A['name']} is a lone surrogate / out-of-range unit in {b_algo}")
+            return (0, "ODD_BYTE_ALIGNMENT", f"Byte stream of {A['name']} fails alignment in {b_algo}")
 
     # Handle 7-bit stateful encodings as source A -> 8-bit MBCS/UTF B
     if A["model_type"] == "STATEFUL_7BIT":
@@ -823,12 +1052,29 @@ def check_mbcs_to_mbcs(A: dict, B: dict) -> tuple[int, str, str]:
         if b_algo in ("UTF-8", "CESU-8", "MUTF-8") or B["model_type"] == "MBCS":
             # Check if every 7-bit byte used by A is standalone 1-byte in B!
             if (req_mask & ~B["standalone_1byte_mask"]) == 0:
+                b_ctrl_1byte = sum(1 << b for b in B["ctrl_map"].keys())
+                hit_ctrl = A["bytes_used_nonctrl"] & b_ctrl_1byte
+                if hit_ctrl:
+                    b0 = (hit_ctrl & -hit_ctrl).bit_length() - 1
+                    return (1, "NONCTRL_TO_CTRL", f"Structural/non-ctrl byte 0x{b0:02X} of {A['name']} becomes control in {B['name']}")
+                if A["ctrl_zero"] and B["ctrl_zero"]:
+                    return (3, "CTRL_ZERO_MATCH", "Both encodings have zero control characters")
                 if A["ctrl_map"] == B["ctrl_map"] and not B.get("has_multibyte_c1"):
                     return (3, "CTRL_EXACT_MATCH", f"All 7-bit bytes of {A['name']} are standalone 1-byte ASCII in {B['name']}")
                 return (2, "CTRL_MISMATCH", f"7-bit stream of {A['name']} preserved byte-for-byte in {B['name']} (C1 differs)")
         # What if B is ALSO stateful 7-bit?
         if B["model_type"] == "STATEFUL_7BIT":
-            # If A can emit B's shift trigger as literal graphic/ESC (e.g. ESC in ISO-2022 -> another ISO-2022 variant or UTF-7 -> HZ)
+            # Passes iff every byte A can emit is a standalone byte in B
+            # (never a shift trigger there): e.g. UTF-7 output contains
+            # no ESC/SO/SI/tilde, so ISO-2022 and HZ read it as plain
+            # ASCII and re-emit it unchanged.
+            if (req_mask & ~B["standalone_1byte_mask"]) == 0:
+                b_ctrl_1byte = sum(1 << b for b in B["ctrl_map"].keys())
+                if A["bytes_used_nonctrl"] & b_ctrl_1byte:
+                    return (1, "NONCTRL_TO_CTRL", f"Structural/non-ctrl byte of {A['name']} becomes control in {B['name']}")
+                if A["ctrl_map"] == B["ctrl_map"]:
+                    return (3, "CTRL_EXACT_MATCH", f"Output bytes of {A['name']} are standalone in {B['name']}")
+                return (2, "CTRL_MISMATCH", f"Output bytes of {A['name']} are standalone in {B['name']} (control sets differ)")
             return (0, "STATE_MACHINE_COLLISION", f"Shift/ESC sequences of {A['name']} conflict or fail in {B['name']}")
         return (0, "INVALID_MB_SYNTAX", f"7-bit stream of {A['name']} fails in {B['name']}")
 
@@ -836,48 +1082,94 @@ def check_mbcs_to_mbcs(A: dict, B: dict) -> tuple[int, str, str]:
     if B["model_type"] == "STATEFUL_7BIT":
         if not A["is_7bit"]:
             return (0, "HIGH_BIT_REJECTED", f"8-bit bytes in {A['name']} are rejected by 7-bit {B['name']}")
+        sp = _standalone_pass(A, B)
+        if sp:
+            return sp
         return (0, "STATE_MACHINE_COLLISION", f"Shift sequences conflict in {B['name']}")
 
     if b_algo in ("UTF-8", "CESU-8", "MUTF-8"):
         if a_algo in ("UTF-8", "CESU-8", "MUTF-8"):
-            # UTF-8 -> CESU-8: 4-byte supplementary char (F0 9F 98 80) rejected in CESU-8!
             if a_algo == "UTF-8" and b_algo in ("CESU-8", "MUTF-8"):
                 return (0, "SUPPLEMENTARY_UTF8_REJECTED", f"4-byte UTF-8 supplementary char (U+1F600) is invalid in {b_algo}")
-            # CESU-8 -> UTF-8: surrogate bytes ED A0 80 rejected in strict UTF-8!
             if a_algo in ("CESU-8", "MUTF-8") and b_algo == "UTF-8":
                 return (0, "SURROGATE_UTF8_REJECTED", f"6-byte surrogate sequence (ED A0 80) in {a_algo} is invalid in UTF-8")
             if a_algo == "MUTF-8" and b_algo == "CESU-8":
                 return (0, "OVERLONG_NUL_REJECTED", "Overlong NUL (C0 80) in MUTF-8 is invalid in CESU-8")
             if a_algo == "CESU-8" and b_algo == "MUTF-8":
-                return (2, "NUL_COMPAT", "CESU-8 NUL 0x00 accepted by MUTF-8 decoder (re-encoded as C0 80)")
-        # Non-UTF MBCS (e.g. Shift_JIS, EUC-JP, Big5, GBK) -> UTF-8:
-        # Almost all emit 0x80..0xFE bytes that violate UTF-8 lead/continuation rules!
-        # Unless all multi-byte words in A happen to be valid UTF-8! Check:
+                # CESU-8 encodes U+0000 as 0x00 (UTR #26); MUTF-8 encodes it
+                # as C0 80 and never emits a raw 0x00 (JVMS 4.4.7).
+                return (0, "OVERLONG_NUL_EXPANSION", "CESU-8 NUL byte 0x00 re-encodes as C0 80 in MUTF-8, so bytes are not preserved")
+        # Table MBCS -> UTF-8/CESU-8/MUTF-8: every canonical word of A must
+        # be a valid sequence of the target variant, and Cond2 must hold.
         if A.get("rt_words"):
+            validate = UTF8LIKE_VALIDATORS[b_algo]
             for bs in A["rt_words"]:
-                if len(bs) == 1 and bs[0] >= 0x80:
-                    return (0, "INVALID_UTF8_BYTE", f"Standalone high byte 0x{bs[0]:02X} in {A['name']} is invalid in {b_algo}")
-                try:
-                    bytes(bs).decode("utf-8")
-                except UnicodeDecodeError:
+                if not validate(bs):
                     hex_s = " ".join(f"{x:02X}" for x in bs)
-                    return (0, "INVALID_UTF8_SEQ", f"Sequence [{hex_s}] from {A['name']} is invalid UTF-8")
-            return (2, "SUBSET_VALID_UTF8", "All byte sequences are valid UTF-8")
-        return (0, "INVALID_UTF8_SEQ", f"High bytes in {A['name']} fail UTF-8 validation")
+                    code = "INVALID_UTF8_SEQ" if b_algo == "UTF-8" else f"INVALID_{b_algo.replace('-', '')}_SEQ"
+                    return (0, code, f"Sequence [{hex_s}] from {A['name']} is invalid {b_algo}")
+            b_ctrl_1byte = sum(1 << b for b in B["ctrl_map"].keys())
+            hit_ctrl = A["bytes_used_nonctrl"] & b_ctrl_1byte
+            if hit_ctrl:
+                b0 = (hit_ctrl & -hit_ctrl).bit_length() - 1
+                return (1, "NONCTRL_TO_CTRL", f"Non-ctrl byte 0x{b0:02X} of {A['name']} becomes control in {B['name']}")
+            return (2, "SUBSET_VALID_UTF8LIKE", f"All byte sequences are valid {b_algo}")
+        return (0, "INVALID_UTF8_SEQ", f"High bytes in {A['name']} fail {b_algo} validation")
 
     if a_algo in ("UTF-8", "CESU-8", "MUTF-8"):
-        # UTF-8 -> Table MBCS (e.g., Shift_JIS, EUC-JP, GBK, Big5):
-        # UTF-8 emits 2-byte [C2, 80] (U+0080) and 3-byte [E3, 81, 82].
-        # In any DBCS/MBCS where 0xC2 or 0xE3 is a lead byte, check [0xC2, 0x80] or [0xC2, 0x81]
-        if B.get("dec_words"):
-            if (0xC2, 0x80) not in B["dec_words"]:
-                return (0, "INVALID_MB_SYNTAX", f"Valid UTF-8 sequence [C2 80] is unmapped/invalid in {B['name']}")
-            if (0xC2, 0x81) not in B["dec_words"]:
-                return (0, "INVALID_MB_SYNTAX", f"Valid UTF-8 sequence [C2 81] is unmapped/invalid in {B['name']}")
-            # Also check 3-byte UTF-8 [E3, 81, 82] -> if B is max 2-byte DBCS, [E3, 81] + [82 at EOF] fails!
-            if B["mb_cur_max"] <= 2:
-                return (0, "INVALID_MB_SYNTAX", f"3-byte UTF-8 [E3 81 82] leaves trailing byte 0x82 in {B['name']}")
-        return (0, "INVALID_MB_SYNTAX", f"UTF-8 multi-byte grammar incompatible with {B['name']}")
+        # Pair-specific witnesses first; a table B that survives them gets
+        # an exhaustive check over every sequence A can emit for one
+        # character (all scalar values / surrogate units).
+        b_primary = B.get("primary_rt_words", set())
+        b_prefixes = B.get("prefixes", set())
+        b_dec = B.get("dec_words", {})
+        b_prefix_free = not any(w in b_prefixes for w in b_dec)
+
+        def segmentable(bs):
+            reachable = {0}
+            for pos in range(len(bs)):
+                if pos not in reachable:
+                    continue
+                for step in range(1, B["mb_cur_max"] + 1):
+                    sub = bs[pos:pos + step]
+                    if len(sub) == step and sub in b_primary and (b_prefix_free or sub not in b_prefixes):
+                        reachable.add(pos + step)
+            return len(bs) in reachable
+
+        def seqs():
+            if a_algo == "UTF-8":
+                for cp in range(0x110000):
+                    if 0xD800 <= cp <= 0xDFFF:
+                        continue
+                    yield chr(cp).encode("utf-8")
+            elif a_algo == "CESU-8":
+                for cp in range(0x10000):
+                    yield chr(cp).encode("utf-8", "surrogatepass") if cp < 0xD800 or cp > 0xDFFF else bytes([0xED, 0xA0 | ((cp >> 6) & 0xF), 0x80 | (cp & 0x3F)])
+                for hi in range(0xD800, 0xDC00, 0x400):
+                    yield bytes([0xED, 0xA0 | ((hi >> 6) & 0xF), 0x80 | (hi & 0x3F),
+                                 0xED, 0xB0, 0x80])
+            else:  # MUTF-8
+                yield b"\xc0\x80"
+                for cp in range(1, 0x10000):
+                    if 0xD800 <= cp <= 0xDFFF:
+                        yield bytes([0xED, 0xA0 | ((cp >> 6) & 0xF), 0x80 | (cp & 0x3F)])
+                    else:
+                        yield chr(cp).encode("utf-8")
+
+        witnesses = [b"\x00", b"A", b"\x7f", b"\xc2\x80", b"\xc2\x81",
+                     b"\xe3\x81\x82", b"\xf0\x9f\x98\x80",
+                     b"\xed\xa0\xbd\xed\xb8\x80", b"\xc0\x80"]
+        validate = UTF8LIKE_VALIDATORS[a_algo]
+        for w in witnesses:
+            if validate(tuple(w)) and not segmentable(tuple(w)):
+                hex_s = " ".join(f"{x:02X}" for x in w)
+                return (0, "INVALID_MB_SYNTAX", f"Valid {a_algo} sequence [{hex_s}] cannot be segmented into primary words of {B['name']}")
+        for bs in seqs():
+            if not segmentable(tuple(bs)):
+                hex_s = " ".join(f"{x:02X}" for x in bs)
+                return (0, "INVALID_MB_SYNTAX", f"Valid {a_algo} sequence [{hex_s}] cannot be segmented into primary words of {B['name']}")
+        return _level_from_ctrl(A, B, "UTF8LIKE_SUBSET",
+                                 f"Every {a_algo} character sequence segments into primary words of {B['name']}")
 
     # --- Both A and B are Table-Driven MBCS / DBCS / EBCDIC_STATEFUL ---
     a_words = A.get("rt_words")
@@ -896,14 +1188,16 @@ def check_mbcs_to_mbcs(A: dict, B: dict) -> tuple[int, str, str]:
 
     # Note on EBCDIC_STATEFUL: 1-byte words are in SBCS state, 2-byte words are wrapped in SO (0x0E) ... SI (0x0F).
     # In EBCDIC_STATEFUL -> EBCDIC_STATEFUL, SO/SI states align 1-to-1 if 1-byte words stay 1-byte and 2-byte words stay 2-byte!
-    if A["model_type"] == "EBCDIC_STATEFUL" and B["model_type"] != "EBCDIC_STATEFUL":
-        return (0, "STATEFUL_MISMATCH", f"EBCDIC SO/SI shift model of {A['name']} incompatible with {B['name']}")
-    if B["model_type"] == "EBCDIC_STATEFUL" and A["model_type"] != "EBCDIC_STATEFUL":
-        return (0, "STATEFUL_MISMATCH", f"{A['name']} incompatible with EBCDIC SO/SI stateful {B['name']}")
-
-    if A["model_type"] == "ISO2022_ARIB" or B["model_type"] == "ISO2022_ARIB":
-        if A["id"] != B["id"]:
-            return (0, "STATEFUL_MISMATCH", "ARIB STD-B24 G-set invocation & Gaiji incompatible")
+    if A["model_type"] in ("EBCDIC_STATEFUL", "ISO2022_ARIB") and B["model_type"] != A["model_type"]:
+        sp = _standalone_pass(A, B)
+        if sp:
+            return sp
+        return (0, "STATEFUL_MISMATCH", f"Shift model of {A['name']} incompatible with {B['name']}")
+    if B["model_type"] in ("EBCDIC_STATEFUL", "ISO2022_ARIB") and A["model_type"] != B["model_type"]:
+        sp = _standalone_pass(A, B)
+        if sp:
+            return sp
+        return (0, "STATEFUL_MISMATCH", f"{A['name']} incompatible with shift model of {B['name']}")
 
     # Fast byte-mask pre-check
     missing_bytes = A["valid_out_mask"] & ~B["all_bytes_in_words_mask"]
@@ -912,54 +1206,57 @@ def check_mbcs_to_mbcs(A: dict, B: dict) -> tuple[int, str, str]:
         return (0, "UNMAPPED_BYTE", f"Byte 0x{b0:02X} used by {A['name']} never appears in {B['name']}")
 
     b_prefixes = B["prefixes"]
+    b_primary = B.get("primary_rt_words", set(b_rt))
+    # B is prefix-free when no decodable word is a proper prefix of another;
+    # then segmentation of a concatenation is unique and per-word checks
+    # compose exactly.  Otherwise a piece that is also a prefix could be
+    # extended by the next byte under longest-match decoding, so such
+    # pieces are not accepted as segment boundaries (conservative).
+    b_prefix_free = not any(w in b_prefixes for w in b_dec)
+    # A-side domain: canonical encoder output = primary words only.
+    a_domain = {bs: a_words[bs] for bs in A.get("primary_rt_words", a_words) if bs in a_words} or a_words
 
     nonctrl_to_ctrl_hit = None
 
-    for bs, a_cps in a_words.items():
-        # Check if B can parse `bs` cleanly from Ground state back to Ground state!
-        # Condition: bs must NOT be a proper prefix of a longer word in B unless it's NOT ambiguous;
-        # specifically if `bs` is in `b_prefixes`, then `bs + next_byte` could parse differently or fail if `bs` is NOT in b_dec!
-        # Wait: in deterministic prefix-free MBCS (like Shift_JIS, EUC-JP, GBK, Big5), no valid word is a prefix of another word!
-        # Let's check if `bs` is directly in `b_dec` AND `bs` is NOT in `b_prefixes`:
-        if bs in b_dec and bs not in b_prefixes:
-            if bs in b_m2o or (b_rt and bs not in b_rt):
-                hex_s = " ".join(f"{x:02X}" for x in bs)
-                return (0, "COLLISION_OR_FALLBACK_IN_B", f"Sequence [{hex_s}] collapses or hits |3 reverse fallback in {B['name']}")
-            b_cps = b_dec[bs]
+    seg_cache = B.setdefault("_seg_cache", {})
+    # Short words first: failing pairs find a witness early (matters for
+    # million-word tables such as WHATWG gb18030).  Cached on A.
+    sorted_domain = A.get("_sorted_domain")
+    if sorted_domain is None or len(sorted_domain) != len(a_domain):
+        sorted_domain = sorted(a_domain.items(), key=lambda kv: len(kv[0]))
+        A["_sorted_domain"] = sorted_domain
+    for bs, a_cps in sorted_domain:
+        parse = seg_cache.get(bs, False)
+        if parse is False:
+            if bs in b_primary and (b_prefix_free or bs not in b_prefixes):
+                parse = [b_dec[bs]]
+            else:
+                # Exact segmentation into primary B words (DP, not greedy).
+                reachable = {0: []}
+                for pos in range(len(bs)):
+                    if pos not in reachable:
+                        continue
+                    for step in range(1, B["mb_cur_max"] + 1):
+                        sub = bs[pos:pos + step]
+                        if len(sub) != step or sub not in b_primary:
+                            continue
+                        if not b_prefix_free and sub in b_prefixes:
+                            continue
+                        if pos + step not in reachable:
+                            reachable[pos + step] = reachable[pos] + [b_dec[sub]]
+                parse = reachable.get(len(bs))
+            seg_cache[bs] = parse
+        if parse is None:
+            hex_s = " ".join(f"{x:02X}" for x in bs)
+            return (0, "UNMAPPED_OR_BOUNDARY_ERR", f"Sequence [{hex_s}] from {A['name']} cannot be segmented into primary words of {B['name']}")
+        if nonctrl_to_ctrl_hit is None:
             a_cc = P.ctrl_class_of_cp(a_cps[0] if len(a_cps) == 1 else -1)
-            b_cc = P.ctrl_class_of_cp(b_cps[0] if len(b_cps) == 1 else -1)
-            if a_cc not in ("C0", "C1", "CC_OTHER") and b_cc in ("C0", "C1", "CC_OTHER"):
-                if nonctrl_to_ctrl_hit is None:
-                    nonctrl_to_ctrl_hit = (bs, b_cps[0])
-        else:
-            # Either bs is unmapped in B, OR bs is a prefix in B, OR bs splits into multiple B words!
-            # Try parsing `bs` greedily as multiple B words (e.g. a 2-byte sequence of A read as two 1-byte chars in B, if B doesn't have 2-byte prefix):
-            idx = 0
-            ok_split = True
-            while idx < len(bs):
-                matched = False
-                for step in range(1, B["mb_cur_max"] + 1):
-                    sub = bs[idx:idx + step]
-                    if len(sub) == step and sub in b_dec and sub not in b_prefixes:
-                        if sub in b_m2o or (b_rt and sub not in b_rt):
-                            ok_split = False
-                            break
-                        # Check nonctrl -> ctrl
-                        a_cc = P.ctrl_class_of_cp(a_cps[0] if len(a_cps) == 1 else -1)
-                        b_cps = b_dec[sub]
-                        b_cc = P.ctrl_class_of_cp(b_cps[0] if len(b_cps) == 1 else -1)
-                        if a_cc not in ("C0", "C1", "CC_OTHER") and b_cc in ("C0", "C1", "CC_OTHER"):
-                            if nonctrl_to_ctrl_hit is None:
-                                nonctrl_to_ctrl_hit = (sub, b_cps[0])
-                        idx += step
-                        matched = True
+            if a_cc not in ("C0", "C1", "CC_OTHER"):
+                for b_cps in parse:
+                    b_cc = P.ctrl_class_of_cp(b_cps[0] if len(b_cps) == 1 else -1)
+                    if b_cc in ("C0", "C1", "CC_OTHER"):
+                        nonctrl_to_ctrl_hit = (bs, b_cps[0])
                         break
-                if not matched:
-                    ok_split = False
-                    break
-            if not ok_split:
-                hex_s = " ".join(f"{x:02X}" for x in bs)
-                return (0, "UNMAPPED_OR_BOUNDARY_ERR", f"Sequence [{hex_s}] from {A['name']} is unmapped/invalid in {B['name']}")
 
     if nonctrl_to_ctrl_hit:
         bs, cp = nonctrl_to_ctrl_hit
@@ -968,7 +1265,7 @@ def check_mbcs_to_mbcs(A: dict, B: dict) -> tuple[int, str, str]:
 
     if A["ctrl_zero"] and B["ctrl_zero"]:
         return (3, "CTRL_ZERO_MATCH", "Both encodings have zero control characters")
-    if A["ctrl_map"] == B["ctrl_map"]:
+    if A["ctrl_map"] == B["ctrl_map"] and not A.get("has_multibyte_c1") and not B.get("has_multibyte_c1"):
         return (3, "CTRL_EXACT_MATCH", "100% lossless and identical control map")
     return (2, "CTRL_MISMATCH", "100% lossless & non-ctrl safe, control maps differ")
 
@@ -1025,11 +1322,16 @@ def main():
         s = P.parse_ucm_file(p)
         if s:
             specs.append(s)
-    for p in sorted((P.SOURCES / "unicode-mappings").rglob("*.TXT")) + sorted((P.SOURCES / "unicode-mappings").rglob("*.txt")):
+    # Case-insensitive filesystems (Windows) match *.TXT and *.txt to the
+    # same files; deduplicate by lowercased path.
+    _um = sorted({str(p).lower(): p for p in
+                  list((P.SOURCES / "unicode-mappings").rglob("*.TXT")) +
+                  list((P.SOURCES / "unicode-mappings").rglob("*.txt"))}.values())
+    for p in _um:
         s = P.parse_unicode_mappings_file(p)
         if s:
             specs.append(s)
-    for p in sorted(Path("/usr/share/i18n/charmaps").glob("*.gz")):
+    for p in glibc_charmap_files():
         s = P.parse_glibc_charmap(p)
         if s:
             specs.append(s)
@@ -1059,6 +1361,8 @@ def main():
 
     print("Step 2: Building profiles & deduplicating identical tables...")
     profiles = [build_profile(s) for s in specs]
+    for prof in profiles:
+        prof.setdefault("kind", "approx-model" if "gsm0338" in prof["id"].lower() or prof["id"] == "arib:std-b24" else "encoding")
 
     by_exact = defaultdict(list)
     by_decode = defaultdict(list)
@@ -1104,6 +1408,8 @@ def main():
     mbcs_pair_reasons = {}
 
     for i, A in enumerate(canonical_list):
+        if i % 50 == 0:
+            print(f"  row {i}/{n} {A['id']}", flush=True)
         row = levels[i]
         a_mb = A["mb_cur_max"] > 1
         for j, B in enumerate(canonical_list):
@@ -1179,17 +1485,37 @@ def main():
         "rt_words", "dec_words", "many_to_one_seqs", "ctrl_seqs",
         "valid_out_mask", "valid_dec_mask", "nonctrl_mask", "ctrl_mask",
         "bytes_used_nonctrl", "bytes_used_ctrl", "standalone_1byte_mask",
-        "lead_byte_mask", "prefixes", "all_bytes_in_words_mask",
+        "lead_byte_mask", "prefixes", "all_bytes_in_words_mask", "primary_rt_words", "_seg_cache", "_sorted_domain",
     }
+    def _norm_source_file(sf):
+        # Portable relative path: no host-specific absolute paths or
+        # Windows separators in published data.
+        sf = str(sf).replace("\\", "/")
+        i = sf.find(".sources/")
+        return sf[i:] if i >= 0 else sf
+
     clean_canonical = []
     for c in canonical_list:
         item = {k: v for k, v in c.items() if k not in exclude_keys}
+        item["source_file"] = _norm_source_file(item.get("source_file", ""))
+        for _al in item.get("aliases", []):
+            _al["source_file"] = _norm_source_file(_al.get("source_file", ""))
         item["ctrl_map"] = {str(k): v for k, v in c["ctrl_map"].items()}
+        item["has_multibyte_c1"] = bool(c.get("has_multibyte_c1", False))
+        _rt = c.get("rt_words") or {}
+        item["has_non_utf8_out"] = any(not valid_utf8_word(w) for w in _rt)
+        item["has_non_cesu8_out"] = any(not valid_cesu8_word(w) for w in _rt)
+        item["has_non_mutf8_out"] = any(not valid_mutf8_word(w) for w in _rt)
         item["masks"] = {
             "valid_out": hex(c["valid_out_mask"]),
             "nonctrl": hex(c.get("nonctrl_mask", c.get("bytes_used_nonctrl", 0))),
             "ctrl": hex(c.get("ctrl_mask", c.get("bytes_used_ctrl", 0))),
             "standalone_1byte": hex(c["standalone_1byte_mask"]),
+            "primary_standalone_1byte": hex(
+                sum(1 << w[0] for w in (c.get("primary_rt_words") or set())
+                    if len(w) == 1) & c["standalone_1byte_mask"]
+                if c.get("primary_rt_words") is not None
+                else c["standalone_1byte_mask"]),
             "lead_byte": hex(c["lead_byte_mask"]),
         }
         clean_canonical.append(item)

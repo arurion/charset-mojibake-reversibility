@@ -1,4 +1,4 @@
-/- Auto-generated canonical control-map table across all 1,205 encodings. -/
+/- Auto-generated canonical control-map table across all 1,210 encodings. -/
 namespace MojibakeComplete
 
 def ctrlListById (id : Nat) : List (Nat × UInt32) :=

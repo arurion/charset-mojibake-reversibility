@@ -31,7 +31,7 @@
         "id": "glibc:IBM1129",
         "name": "IBM1129",
         "source": "glibc",
-        "source_file": "/usr/share/i18n/charmaps/IBM1129.gz"
+        "source_file": ".sources/glibc-charmaps/IBM1129.gz"
       },
       {
         "id": "ucm:aix-IBM_1129-4.3.6",
@@ -117,7 +117,7 @@
     ]
   },
   {
-    "exact_sig": "4679b442ad8dd7ab",
+    "exact_sig": "cd755bf4a9d152f4",
     "primary_id": "ucm:aix-IBM_eucKR-4.3.6",
     "primary_name": "IBM_eucKR",
     "model_type": "MBCS",
@@ -328,7 +328,7 @@
         "id": "glibc:ASMO_449",
         "name": "ASMO_449",
         "source": "glibc",
-        "source_file": "/usr/share/i18n/charmaps/ASMO_449.gz"
+        "source_file": ".sources/glibc-charmaps/ASMO_449.gz"
       },
       {
         "id": "ucm:glibc-ASMO_449-2.1.2",
@@ -349,7 +349,7 @@
         "id": "glibc:BS_4730",
         "name": "BS_4730",
         "source": "glibc",
-        "source_file": "/usr/share/i18n/charmaps/BS_4730.gz"
+        "source_file": ".sources/glibc-charmaps/BS_4730.gz"
       },
       {
         "id": "ucm:glibc-BS_4730-2.3.3",
@@ -370,13 +370,13 @@
         "id": "glibc:CP10007",
         "name": "CP10007",
         "source": "glibc",
-        "source_file": "/usr/share/i18n/charmaps/CP10007.gz"
+        "source_file": ".sources/glibc-charmaps/CP10007.gz"
       },
       {
         "id": "glibc:MAC-CYRILLIC",
         "name": "MAC-CYRILLIC",
         "source": "glibc",
-        "source_file": "/usr/share/i18n/charmaps/MAC-CYRILLIC.gz"
+        "source_file": ".sources/glibc-charmaps/MAC-CYRILLIC.gz"
       },
       {
         "id": "ucm:glibc-CP10007-2.3.3",
@@ -397,7 +397,7 @@
         "id": "glibc:CP1125",
         "name": "CP1125",
         "source": "glibc",
-        "source_file": "/usr/share/i18n/charmaps/CP1125.gz"
+        "source_file": ".sources/glibc-charmaps/CP1125.gz"
       },
       {
         "id": "ucm:glibc-CP1125-2.3.3",
@@ -409,7 +409,7 @@
         "id": "python:cp1125",
         "name": "python-cp1125",
         "source": "python-encodings",
-        "source_file": "python3.11/encodings/cp1125.py"
+        "source_file": "python3.13/encodings/cp1125.py"
       }
     ]
   },
@@ -424,7 +424,7 @@
         "id": "glibc:CP1250",
         "name": "CP1250",
         "source": "glibc",
-        "source_file": "/usr/share/i18n/charmaps/CP1250.gz"
+        "source_file": ".sources/glibc-charmaps/CP1250.gz"
       },
       {
         "id": "ucm:glibc-CP1250-2.1.2",
@@ -454,7 +454,7 @@
         "id": "python:cp1250",
         "name": "python-cp1250",
         "source": "python-encodings",
-        "source_file": "python3.11/encodings/cp1250.py"
+        "source_file": "python3.13/encodings/cp1250.py"
       },
       {
         "id": "unicode:VENDORS/MICSFT/WINDOWS/CP1250",
@@ -475,7 +475,7 @@
         "id": "glibc:CP1251",
         "name": "CP1251",
         "source": "glibc",
-        "source_file": "/usr/share/i18n/charmaps/CP1251.gz"
+        "source_file": ".sources/glibc-charmaps/CP1251.gz"
       },
       {
         "id": "ucm:glibc-CP1251-2.1.2",
@@ -511,7 +511,7 @@
         "id": "python:cp1251",
         "name": "python-cp1251",
         "source": "python-encodings",
-        "source_file": "python3.11/encodings/cp1251.py"
+        "source_file": "python3.13/encodings/cp1251.py"
       },
       {
         "id": "unicode:VENDORS/MICSFT/WINDOWS/CP1251",
@@ -532,7 +532,7 @@
         "id": "glibc:CP1252",
         "name": "CP1252",
         "source": "glibc",
-        "source_file": "/usr/share/i18n/charmaps/CP1252.gz"
+        "source_file": ".sources/glibc-charmaps/CP1252.gz"
       },
       {
         "id": "ucm:glibc-CP1252-2.1.2",
@@ -568,7 +568,7 @@
         "id": "python:cp1252",
         "name": "python-cp1252",
         "source": "python-encodings",
-        "source_file": "python3.11/encodings/cp1252.py"
+        "source_file": "python3.13/encodings/cp1252.py"
       },
       {
         "id": "unicode:VENDORS/MICSFT/WINDOWS/CP1252",
@@ -589,7 +589,7 @@
         "id": "glibc:CP1253",
         "name": "CP1253",
         "source": "glibc",
-        "source_file": "/usr/share/i18n/charmaps/CP1253.gz"
+        "source_file": ".sources/glibc-charmaps/CP1253.gz"
       },
       {
         "id": "ucm:glibc-CP1253-2.1.2",
@@ -625,7 +625,7 @@
         "id": "python:cp1253",
         "name": "python-cp1253",
         "source": "python-encodings",
-        "source_file": "python3.11/encodings/cp1253.py"
+        "source_file": "python3.13/encodings/cp1253.py"
       },
       {
         "id": "unicode:VENDORS/MICSFT/WINDOWS/CP1253",
@@ -646,7 +646,7 @@
         "id": "glibc:CP1254",
         "name": "CP1254",
         "source": "glibc",
-        "source_file": "/usr/share/i18n/charmaps/CP1254.gz"
+        "source_file": ".sources/glibc-charmaps/CP1254.gz"
       },
       {
         "id": "ucm:glibc-CP1254-2.1.2",
@@ -676,7 +676,7 @@
         "id": "python:cp1254",
         "name": "python-cp1254",
         "source": "python-encodings",
-        "source_file": "python3.11/encodings/cp1254.py"
+        "source_file": "python3.13/encodings/cp1254.py"
       },
       {
         "id": "unicode:VENDORS/MICSFT/WINDOWS/CP1254",
@@ -697,7 +697,7 @@
         "id": "glibc:CP1255",
         "name": "CP1255",
         "source": "glibc",
-        "source_file": "/usr/share/i18n/charmaps/CP1255.gz"
+        "source_file": ".sources/glibc-charmaps/CP1255.gz"
       },
       {
         "id": "ucm:glibc-CP1255-2.1.2",
@@ -721,7 +721,7 @@
         "id": "python:cp1255",
         "name": "python-cp1255",
         "source": "python-encodings",
-        "source_file": "python3.11/encodings/cp1255.py"
+        "source_file": "python3.13/encodings/cp1255.py"
       },
       {
         "id": "unicode:VENDORS/MICSFT/WINDOWS/CP1255",
@@ -742,7 +742,7 @@
         "id": "glibc:CP1256",
         "name": "CP1256",
         "source": "glibc",
-        "source_file": "/usr/share/i18n/charmaps/CP1256.gz"
+        "source_file": ".sources/glibc-charmaps/CP1256.gz"
       },
       {
         "id": "ucm:glibc-CP1256-2.1.2",
@@ -772,7 +772,7 @@
         "id": "python:cp1256",
         "name": "python-cp1256",
         "source": "python-encodings",
-        "source_file": "python3.11/encodings/cp1256.py"
+        "source_file": "python3.13/encodings/cp1256.py"
       },
       {
         "id": "unicode:VENDORS/MICSFT/WINDOWS/CP1256",
@@ -799,7 +799,7 @@
         "id": "glibc:CP1257",
         "name": "CP1257",
         "source": "glibc",
-        "source_file": "/usr/share/i18n/charmaps/CP1257.gz"
+        "source_file": ".sources/glibc-charmaps/CP1257.gz"
       },
       {
         "id": "ucm:glibc-CP1257-2.1.2",
@@ -835,7 +835,7 @@
         "id": "python:cp1257",
         "name": "python-cp1257",
         "source": "python-encodings",
-        "source_file": "python3.11/encodings/cp1257.py"
+        "source_file": "python3.13/encodings/cp1257.py"
       },
       {
         "id": "unicode:VENDORS/MICSFT/WINDOWS/CP1257",
@@ -856,7 +856,7 @@
         "id": "glibc:CP737",
         "name": "CP737",
         "source": "glibc",
-        "source_file": "/usr/share/i18n/charmaps/CP737.gz"
+        "source_file": ".sources/glibc-charmaps/CP737.gz"
       },
       {
         "id": "ucm:glibc-CP737-2.1.2",
@@ -892,7 +892,7 @@
         "id": "python:cp737",
         "name": "python-cp737",
         "source": "python-encodings",
-        "source_file": "python3.11/encodings/cp737.py"
+        "source_file": "python3.13/encodings/cp737.py"
       },
       {
         "id": "unicode:VENDORS/MICSFT/PC/CP737",
@@ -913,7 +913,7 @@
         "id": "glibc:CP775",
         "name": "CP775",
         "source": "glibc",
-        "source_file": "/usr/share/i18n/charmaps/CP775.gz"
+        "source_file": ".sources/glibc-charmaps/CP775.gz"
       },
       {
         "id": "ucm:glibc-CP775-2.1.2",
@@ -949,7 +949,7 @@
         "id": "python:cp775",
         "name": "python-cp775",
         "source": "python-encodings",
-        "source_file": "python3.11/encodings/cp775.py"
+        "source_file": "python3.13/encodings/cp775.py"
       },
       {
         "id": "unicode:VENDORS/MICSFT/PC/CP775",
@@ -970,7 +970,7 @@
         "id": "glibc:CSA_Z243.4-1985-1",
         "name": "CSA_Z243.4-1985-1",
         "source": "glibc",
-        "source_file": "/usr/share/i18n/charmaps/CSA_Z243.4-1985-1.gz"
+        "source_file": ".sources/glibc-charmaps/CSA_Z243.4-1985-1.gz"
       },
       {
         "id": "ucm:glibc-CSA_Z243.4_1985_1-2.3.3",
@@ -991,7 +991,7 @@
         "id": "glibc:CSA_Z243.4-1985-2",
         "name": "CSA_Z243.4-1985-2",
         "source": "glibc",
-        "source_file": "/usr/share/i18n/charmaps/CSA_Z243.4-1985-2.gz"
+        "source_file": ".sources/glibc-charmaps/CSA_Z243.4-1985-2.gz"
       },
       {
         "id": "ucm:glibc-CSA_Z243.4_1985_2-2.3.3",
@@ -1012,7 +1012,7 @@
         "id": "glibc:CSN_369103",
         "name": "CSN_369103",
         "source": "glibc",
-        "source_file": "/usr/share/i18n/charmaps/CSN_369103.gz"
+        "source_file": ".sources/glibc-charmaps/CSN_369103.gz"
       },
       {
         "id": "ucm:glibc-CSN_369103-2.1.2",
@@ -1033,7 +1033,7 @@
         "id": "glibc:CWI",
         "name": "CWI",
         "source": "glibc",
-        "source_file": "/usr/share/i18n/charmaps/CWI.gz"
+        "source_file": ".sources/glibc-charmaps/CWI.gz"
       },
       {
         "id": "ucm:glibc-CWI-2.1.2",
@@ -1054,7 +1054,7 @@
         "id": "glibc:DEC-MCS",
         "name": "DEC-MCS",
         "source": "glibc",
-        "source_file": "/usr/share/i18n/charmaps/DEC-MCS.gz"
+        "source_file": ".sources/glibc-charmaps/DEC-MCS.gz"
       },
       {
         "id": "ucm:glibc-DEC_MCS-2.1.2",
@@ -1075,7 +1075,7 @@
         "id": "glibc:DIN_66003",
         "name": "DIN_66003",
         "source": "glibc",
-        "source_file": "/usr/share/i18n/charmaps/DIN_66003.gz"
+        "source_file": ".sources/glibc-charmaps/DIN_66003.gz"
       },
       {
         "id": "ucm:glibc-DIN_66003-2.3.3",
@@ -1096,7 +1096,7 @@
         "id": "glibc:DS_2089",
         "name": "DS_2089",
         "source": "glibc",
-        "source_file": "/usr/share/i18n/charmaps/DS_2089.gz"
+        "source_file": ".sources/glibc-charmaps/DS_2089.gz"
       },
       {
         "id": "ucm:glibc-DS_2089-2.3.3",
@@ -1117,7 +1117,7 @@
         "id": "glibc:EBCDIC-AT-DE",
         "name": "EBCDIC-AT-DE",
         "source": "glibc",
-        "source_file": "/usr/share/i18n/charmaps/EBCDIC-AT-DE.gz"
+        "source_file": ".sources/glibc-charmaps/EBCDIC-AT-DE.gz"
       },
       {
         "id": "ucm:glibc-EBCDIC_AT_DE-2.1.2",
@@ -1138,7 +1138,7 @@
         "id": "glibc:EBCDIC-AT-DE-A",
         "name": "EBCDIC-AT-DE-A",
         "source": "glibc",
-        "source_file": "/usr/share/i18n/charmaps/EBCDIC-AT-DE-A.gz"
+        "source_file": ".sources/glibc-charmaps/EBCDIC-AT-DE-A.gz"
       },
       {
         "id": "ucm:glibc-EBCDIC_AT_DE_A-2.1.2",
@@ -1159,7 +1159,7 @@
         "id": "glibc:EBCDIC-CA-FR",
         "name": "EBCDIC-CA-FR",
         "source": "glibc",
-        "source_file": "/usr/share/i18n/charmaps/EBCDIC-CA-FR.gz"
+        "source_file": ".sources/glibc-charmaps/EBCDIC-CA-FR.gz"
       },
       {
         "id": "ucm:glibc-EBCDIC_CA_FR-2.1.2",
@@ -1180,7 +1180,7 @@
         "id": "glibc:EBCDIC-DK-NO",
         "name": "EBCDIC-DK-NO",
         "source": "glibc",
-        "source_file": "/usr/share/i18n/charmaps/EBCDIC-DK-NO.gz"
+        "source_file": ".sources/glibc-charmaps/EBCDIC-DK-NO.gz"
       },
       {
         "id": "ucm:glibc-EBCDIC_DK_NO-2.1.2",
@@ -1201,7 +1201,7 @@
         "id": "glibc:EBCDIC-DK-NO-A",
         "name": "EBCDIC-DK-NO-A",
         "source": "glibc",
-        "source_file": "/usr/share/i18n/charmaps/EBCDIC-DK-NO-A.gz"
+        "source_file": ".sources/glibc-charmaps/EBCDIC-DK-NO-A.gz"
       },
       {
         "id": "ucm:glibc-EBCDIC_DK_NO_A-2.1.2",
@@ -1222,7 +1222,7 @@
         "id": "glibc:EBCDIC-ES",
         "name": "EBCDIC-ES",
         "source": "glibc",
-        "source_file": "/usr/share/i18n/charmaps/EBCDIC-ES.gz"
+        "source_file": ".sources/glibc-charmaps/EBCDIC-ES.gz"
       },
       {
         "id": "ucm:glibc-EBCDIC_ES-2.1.2",
@@ -1243,7 +1243,7 @@
         "id": "glibc:EBCDIC-ES-A",
         "name": "EBCDIC-ES-A",
         "source": "glibc",
-        "source_file": "/usr/share/i18n/charmaps/EBCDIC-ES-A.gz"
+        "source_file": ".sources/glibc-charmaps/EBCDIC-ES-A.gz"
       },
       {
         "id": "ucm:glibc-EBCDIC_ES_A-2.1.2",
@@ -1264,7 +1264,7 @@
         "id": "glibc:EBCDIC-ES-S",
         "name": "EBCDIC-ES-S",
         "source": "glibc",
-        "source_file": "/usr/share/i18n/charmaps/EBCDIC-ES-S.gz"
+        "source_file": ".sources/glibc-charmaps/EBCDIC-ES-S.gz"
       },
       {
         "id": "ucm:glibc-EBCDIC_ES_S-2.1.2",
@@ -1285,7 +1285,7 @@
         "id": "glibc:EBCDIC-FI-SE",
         "name": "EBCDIC-FI-SE",
         "source": "glibc",
-        "source_file": "/usr/share/i18n/charmaps/EBCDIC-FI-SE.gz"
+        "source_file": ".sources/glibc-charmaps/EBCDIC-FI-SE.gz"
       },
       {
         "id": "ucm:glibc-EBCDIC_FI_SE-2.1.2",
@@ -1306,7 +1306,7 @@
         "id": "glibc:EBCDIC-FI-SE-A",
         "name": "EBCDIC-FI-SE-A",
         "source": "glibc",
-        "source_file": "/usr/share/i18n/charmaps/EBCDIC-FI-SE-A.gz"
+        "source_file": ".sources/glibc-charmaps/EBCDIC-FI-SE-A.gz"
       },
       {
         "id": "ucm:glibc-EBCDIC_FI_SE_A-2.1.2",
@@ -1327,7 +1327,7 @@
         "id": "glibc:EBCDIC-FR",
         "name": "EBCDIC-FR",
         "source": "glibc",
-        "source_file": "/usr/share/i18n/charmaps/EBCDIC-FR.gz"
+        "source_file": ".sources/glibc-charmaps/EBCDIC-FR.gz"
       },
       {
         "id": "ucm:glibc-EBCDIC_FR-2.1.2",
@@ -1348,7 +1348,7 @@
         "id": "glibc:EBCDIC-IS-FRISS",
         "name": "EBCDIC-IS-FRISS",
         "source": "glibc",
-        "source_file": "/usr/share/i18n/charmaps/EBCDIC-IS-FRISS.gz"
+        "source_file": ".sources/glibc-charmaps/EBCDIC-IS-FRISS.gz"
       },
       {
         "id": "ucm:glibc-EBCDIC_IS_FRISS-2.1.2",
@@ -1369,7 +1369,7 @@
         "id": "glibc:EBCDIC-IT",
         "name": "EBCDIC-IT",
         "source": "glibc",
-        "source_file": "/usr/share/i18n/charmaps/EBCDIC-IT.gz"
+        "source_file": ".sources/glibc-charmaps/EBCDIC-IT.gz"
       },
       {
         "id": "ucm:glibc-EBCDIC_IT-2.1.2",
@@ -1390,7 +1390,7 @@
         "id": "glibc:EBCDIC-PT",
         "name": "EBCDIC-PT",
         "source": "glibc",
-        "source_file": "/usr/share/i18n/charmaps/EBCDIC-PT.gz"
+        "source_file": ".sources/glibc-charmaps/EBCDIC-PT.gz"
       },
       {
         "id": "ucm:glibc-EBCDIC_PT-2.1.2",
@@ -1411,7 +1411,7 @@
         "id": "glibc:EBCDIC-UK",
         "name": "EBCDIC-UK",
         "source": "glibc",
-        "source_file": "/usr/share/i18n/charmaps/EBCDIC-UK.gz"
+        "source_file": ".sources/glibc-charmaps/EBCDIC-UK.gz"
       },
       {
         "id": "ucm:glibc-EBCDIC_UK-2.1.2",
@@ -1432,7 +1432,7 @@
         "id": "glibc:EBCDIC-US",
         "name": "EBCDIC-US",
         "source": "glibc",
-        "source_file": "/usr/share/i18n/charmaps/EBCDIC-US.gz"
+        "source_file": ".sources/glibc-charmaps/EBCDIC-US.gz"
       },
       {
         "id": "ucm:glibc-EBCDIC_US-2.1.2",
@@ -1453,7 +1453,7 @@
         "id": "glibc:ECMA-CYRILLIC",
         "name": "ECMA-CYRILLIC",
         "source": "glibc",
-        "source_file": "/usr/share/i18n/charmaps/ECMA-CYRILLIC.gz"
+        "source_file": ".sources/glibc-charmaps/ECMA-CYRILLIC.gz"
       },
       {
         "id": "ucm:glibc-ECMA_CYRILLIC-2.3.3",
@@ -1474,7 +1474,7 @@
         "id": "glibc:ES",
         "name": "ES",
         "source": "glibc",
-        "source_file": "/usr/share/i18n/charmaps/ES.gz"
+        "source_file": ".sources/glibc-charmaps/ES.gz"
       },
       {
         "id": "ucm:glibc-ES-2.3.3",
@@ -1495,7 +1495,7 @@
         "id": "glibc:ES2",
         "name": "ES2",
         "source": "glibc",
-        "source_file": "/usr/share/i18n/charmaps/ES2.gz"
+        "source_file": ".sources/glibc-charmaps/ES2.gz"
       },
       {
         "id": "ucm:glibc-ES2-2.3.3",
@@ -1506,7 +1506,7 @@
     ]
   },
   {
-    "exact_sig": "12467b9d1a00405a",
+    "exact_sig": "807b780df34eefc9",
     "primary_id": "ucm:java-EUC_CN-1.3_P",
     "primary_name": "java-EUC_CN-1.3_P",
     "model_type": "MBCS",
@@ -1516,7 +1516,7 @@
         "id": "glibc:GB2312",
         "name": "GB2312",
         "source": "glibc",
-        "source_file": "/usr/share/i18n/charmaps/GB2312.gz"
+        "source_file": ".sources/glibc-charmaps/GB2312.gz"
       },
       {
         "id": "ucm:glibc-EUC_CN-2.3.3",
@@ -1533,7 +1533,7 @@
     ]
   },
   {
-    "exact_sig": "682234c5c192a91b",
+    "exact_sig": "5c395ba9386fc95e",
     "primary_id": "ucm:glibc-EUC_JP-2.1.2",
     "primary_name": "EUC_JP",
     "model_type": "MBCS",
@@ -1554,7 +1554,7 @@
     ]
   },
   {
-    "exact_sig": "63772e595aa1880d",
+    "exact_sig": "f103e3ee21bbb96f",
     "primary_id": "ucm:glibc-EUC_KR-2.1.2",
     "primary_name": "EUC_KR",
     "model_type": "MBCS",
@@ -1585,7 +1585,7 @@
         "id": "glibc:GB_1988-80",
         "name": "GB_1988-80",
         "source": "glibc",
-        "source_file": "/usr/share/i18n/charmaps/GB_1988-80.gz"
+        "source_file": ".sources/glibc-charmaps/GB_1988-80.gz"
       },
       {
         "id": "ucm:glibc-GB_1988_80-2.3.3",
@@ -1606,7 +1606,7 @@
         "id": "glibc:GEORGIAN-ACADEMY",
         "name": "GEORGIAN-ACADEMY",
         "source": "glibc",
-        "source_file": "/usr/share/i18n/charmaps/GEORGIAN-ACADEMY.gz"
+        "source_file": ".sources/glibc-charmaps/GEORGIAN-ACADEMY.gz"
       },
       {
         "id": "ucm:glibc-GEORGIAN_ACADEMY-2.3.3",
@@ -1627,7 +1627,7 @@
         "id": "glibc:GEORGIAN-PS",
         "name": "GEORGIAN-PS",
         "source": "glibc",
-        "source_file": "/usr/share/i18n/charmaps/GEORGIAN-PS.gz"
+        "source_file": ".sources/glibc-charmaps/GEORGIAN-PS.gz"
       },
       {
         "id": "ucm:glibc-GEORGIAN_PS-2.3.3",
@@ -1648,7 +1648,7 @@
         "id": "glibc:GOST_19768-74",
         "name": "GOST_19768-74",
         "source": "glibc",
-        "source_file": "/usr/share/i18n/charmaps/GOST_19768-74.gz"
+        "source_file": ".sources/glibc-charmaps/GOST_19768-74.gz"
       },
       {
         "id": "ucm:glibc-GOST_19768_74-2.1.2",
@@ -1669,7 +1669,7 @@
         "id": "glibc:GREEK7",
         "name": "GREEK7",
         "source": "glibc",
-        "source_file": "/usr/share/i18n/charmaps/GREEK7.gz"
+        "source_file": ".sources/glibc-charmaps/GREEK7.gz"
       },
       {
         "id": "ucm:glibc-GREEK7-2.1.2",
@@ -1690,7 +1690,7 @@
         "id": "glibc:GREEK7-OLD",
         "name": "GREEK7-OLD",
         "source": "glibc",
-        "source_file": "/usr/share/i18n/charmaps/GREEK7-OLD.gz"
+        "source_file": ".sources/glibc-charmaps/GREEK7-OLD.gz"
       },
       {
         "id": "ucm:glibc-GREEK7_OLD-2.1.2",
@@ -1711,7 +1711,7 @@
         "id": "glibc:GREEK-CCITT",
         "name": "GREEK-CCITT",
         "source": "glibc",
-        "source_file": "/usr/share/i18n/charmaps/GREEK-CCITT.gz"
+        "source_file": ".sources/glibc-charmaps/GREEK-CCITT.gz"
       },
       {
         "id": "ucm:glibc-GREEK_CCITT-2.1.2",
@@ -1732,7 +1732,7 @@
         "id": "glibc:HP-ROMAN8",
         "name": "HP-ROMAN8",
         "source": "glibc",
-        "source_file": "/usr/share/i18n/charmaps/HP-ROMAN8.gz"
+        "source_file": ".sources/glibc-charmaps/HP-ROMAN8.gz"
       },
       {
         "id": "ucm:glibc-HP_ROMAN8-2.1.2",
@@ -1750,7 +1750,7 @@
         "id": "python:hp_roman8",
         "name": "python-hp_roman8",
         "source": "python-encodings",
-        "source_file": "python3.11/encodings/hp_roman8.py"
+        "source_file": "python3.13/encodings/hp_roman8.py"
       }
     ]
   },
@@ -1765,7 +1765,7 @@
         "id": "glibc:IBM037",
         "name": "IBM037",
         "source": "glibc",
-        "source_file": "/usr/share/i18n/charmaps/IBM037.gz"
+        "source_file": ".sources/glibc-charmaps/IBM037.gz"
       },
       {
         "id": "ucm:glibc-IBM037-2.1.2",
@@ -1789,7 +1789,7 @@
         "id": "python:cp037",
         "name": "python-cp037",
         "source": "python-encodings",
-        "source_file": "python3.11/encodings/cp037.py"
+        "source_file": "python3.13/encodings/cp037.py"
       },
       {
         "id": "unicode:VENDORS/MICSFT/EBCDIC/CP037",
@@ -1810,7 +1810,7 @@
         "id": "glibc:IBM038",
         "name": "IBM038",
         "source": "glibc",
-        "source_file": "/usr/share/i18n/charmaps/IBM038.gz"
+        "source_file": ".sources/glibc-charmaps/IBM038.gz"
       },
       {
         "id": "ucm:glibc-IBM038-2.1.2",
@@ -1831,7 +1831,7 @@
         "id": "glibc:IBM1004",
         "name": "IBM1004",
         "source": "glibc",
-        "source_file": "/usr/share/i18n/charmaps/IBM1004.gz"
+        "source_file": ".sources/glibc-charmaps/IBM1004.gz"
       },
       {
         "id": "ucm:glibc-IBM1004-2.1.2",
@@ -1852,7 +1852,7 @@
         "id": "glibc:IBM1026",
         "name": "IBM1026",
         "source": "glibc",
-        "source_file": "/usr/share/i18n/charmaps/IBM1026.gz"
+        "source_file": ".sources/glibc-charmaps/IBM1026.gz"
       },
       {
         "id": "ucm:glibc-IBM1026-2.1.2",
@@ -1873,7 +1873,7 @@
         "id": "glibc:IBM1047",
         "name": "IBM1047",
         "source": "glibc",
-        "source_file": "/usr/share/i18n/charmaps/IBM1047.gz"
+        "source_file": ".sources/glibc-charmaps/IBM1047.gz"
       },
       {
         "id": "ucm:glibc-IBM1047-2.1.2",
@@ -1900,7 +1900,7 @@
         "id": "glibc:IBM1124",
         "name": "IBM1124",
         "source": "glibc",
-        "source_file": "/usr/share/i18n/charmaps/IBM1124.gz"
+        "source_file": ".sources/glibc-charmaps/IBM1124.gz"
       },
       {
         "id": "ucm:glibc-IBM1124-2.3.3",
@@ -1933,7 +1933,7 @@
         "id": "glibc:IBM1132",
         "name": "IBM1132",
         "source": "glibc",
-        "source_file": "/usr/share/i18n/charmaps/IBM1132.gz"
+        "source_file": ".sources/glibc-charmaps/IBM1132.gz"
       },
       {
         "id": "ucm:glibc-IBM1132-2.3.3",
@@ -1954,7 +1954,7 @@
         "id": "glibc:IBM1133",
         "name": "IBM1133",
         "source": "glibc",
-        "source_file": "/usr/share/i18n/charmaps/IBM1133.gz"
+        "source_file": ".sources/glibc-charmaps/IBM1133.gz"
       },
       {
         "id": "ucm:glibc-IBM1133-2.3.3",
@@ -1975,7 +1975,7 @@
         "id": "glibc:IBM1160",
         "name": "IBM1160",
         "source": "glibc",
-        "source_file": "/usr/share/i18n/charmaps/IBM1160.gz"
+        "source_file": ".sources/glibc-charmaps/IBM1160.gz"
       },
       {
         "id": "ucm:glibc-IBM1160-2.3.3",
@@ -1996,7 +1996,7 @@
         "id": "glibc:IBM1161",
         "name": "IBM1161",
         "source": "glibc",
-        "source_file": "/usr/share/i18n/charmaps/IBM1161.gz"
+        "source_file": ".sources/glibc-charmaps/IBM1161.gz"
       },
       {
         "id": "ucm:glibc-IBM1161-2.3.3",
@@ -2017,7 +2017,7 @@
         "id": "glibc:IBM1162",
         "name": "IBM1133",
         "source": "glibc",
-        "source_file": "/usr/share/i18n/charmaps/IBM1162.gz"
+        "source_file": ".sources/glibc-charmaps/IBM1162.gz"
       },
       {
         "id": "ucm:glibc-IBM1162-2.3.3",
@@ -2050,7 +2050,7 @@
         "id": "python:cp273",
         "name": "python-cp273",
         "source": "python-encodings",
-        "source_file": "python3.11/encodings/cp273.py"
+        "source_file": "python3.13/encodings/cp273.py"
       }
     ]
   },
@@ -2065,7 +2065,7 @@
         "id": "glibc:IBM274",
         "name": "IBM274",
         "source": "glibc",
-        "source_file": "/usr/share/i18n/charmaps/IBM274.gz"
+        "source_file": ".sources/glibc-charmaps/IBM274.gz"
       },
       {
         "id": "ucm:glibc-IBM274-2.1.2",
@@ -2086,7 +2086,7 @@
         "id": "glibc:IBM275",
         "name": "IBM275",
         "source": "glibc",
-        "source_file": "/usr/share/i18n/charmaps/IBM275.gz"
+        "source_file": ".sources/glibc-charmaps/IBM275.gz"
       },
       {
         "id": "ucm:glibc-IBM275-2.1.2",
@@ -2107,7 +2107,7 @@
         "id": "glibc:IBM281",
         "name": "IBM281",
         "source": "glibc",
-        "source_file": "/usr/share/i18n/charmaps/IBM281.gz"
+        "source_file": ".sources/glibc-charmaps/IBM281.gz"
       },
       {
         "id": "ucm:glibc-IBM281-2.1.2",
@@ -2128,7 +2128,7 @@
         "id": "glibc:IBM285",
         "name": "IBM285",
         "source": "glibc",
-        "source_file": "/usr/share/i18n/charmaps/IBM285.gz"
+        "source_file": ".sources/glibc-charmaps/IBM285.gz"
       },
       {
         "id": "ucm:glibc-IBM285-2.1.2",
@@ -2149,7 +2149,7 @@
         "id": "glibc:IBM290",
         "name": "IBM290",
         "source": "glibc",
-        "source_file": "/usr/share/i18n/charmaps/IBM290.gz"
+        "source_file": ".sources/glibc-charmaps/IBM290.gz"
       },
       {
         "id": "ucm:glibc-IBM290-2.1.2",
@@ -2170,7 +2170,7 @@
         "id": "glibc:IBM420",
         "name": "IBM420",
         "source": "glibc",
-        "source_file": "/usr/share/i18n/charmaps/IBM420.gz"
+        "source_file": ".sources/glibc-charmaps/IBM420.gz"
       },
       {
         "id": "ucm:glibc-IBM420-2.1.2",
@@ -2191,7 +2191,7 @@
         "id": "glibc:IBM423",
         "name": "IBM423",
         "source": "glibc",
-        "source_file": "/usr/share/i18n/charmaps/IBM423.gz"
+        "source_file": ".sources/glibc-charmaps/IBM423.gz"
       },
       {
         "id": "ucm:glibc-IBM423-2.1.2",
@@ -2212,7 +2212,7 @@
         "id": "glibc:IBM437",
         "name": "IBM437",
         "source": "glibc",
-        "source_file": "/usr/share/i18n/charmaps/IBM437.gz"
+        "source_file": ".sources/glibc-charmaps/IBM437.gz"
       },
       {
         "id": "ucm:glibc-IBM437-2.1.2",
@@ -2248,7 +2248,7 @@
         "id": "python:cp437",
         "name": "python-cp437",
         "source": "python-encodings",
-        "source_file": "python3.11/encodings/cp437.py"
+        "source_file": "python3.13/encodings/cp437.py"
       },
       {
         "id": "unicode:VENDORS/MICSFT/PC/CP437",
@@ -2269,7 +2269,7 @@
         "id": "glibc:IBM500",
         "name": "IBM500",
         "source": "glibc",
-        "source_file": "/usr/share/i18n/charmaps/IBM500.gz"
+        "source_file": ".sources/glibc-charmaps/IBM500.gz"
       },
       {
         "id": "ucm:glibc-IBM500-2.1.2",
@@ -2293,7 +2293,7 @@
         "id": "python:cp500",
         "name": "python-cp500",
         "source": "python-encodings",
-        "source_file": "python3.11/encodings/cp500.py"
+        "source_file": "python3.13/encodings/cp500.py"
       },
       {
         "id": "unicode:VENDORS/MICSFT/EBCDIC/CP500",
@@ -2314,7 +2314,7 @@
         "id": "glibc:IBM850",
         "name": "IBM850",
         "source": "glibc",
-        "source_file": "/usr/share/i18n/charmaps/IBM850.gz"
+        "source_file": ".sources/glibc-charmaps/IBM850.gz"
       },
       {
         "id": "ucm:glibc-IBM850-2.1.2",
@@ -2350,7 +2350,7 @@
         "id": "python:cp850",
         "name": "python-cp850",
         "source": "python-encodings",
-        "source_file": "python3.11/encodings/cp850.py"
+        "source_file": "python3.13/encodings/cp850.py"
       },
       {
         "id": "unicode:VENDORS/MICSFT/PC/CP850",
@@ -2371,7 +2371,7 @@
         "id": "glibc:IBM851",
         "name": "IBM851",
         "source": "glibc",
-        "source_file": "/usr/share/i18n/charmaps/IBM851.gz"
+        "source_file": ".sources/glibc-charmaps/IBM851.gz"
       },
       {
         "id": "ucm:glibc-IBM851-2.1.2",
@@ -2392,7 +2392,7 @@
         "id": "glibc:IBM852",
         "name": "IBM852",
         "source": "glibc",
-        "source_file": "/usr/share/i18n/charmaps/IBM852.gz"
+        "source_file": ".sources/glibc-charmaps/IBM852.gz"
       },
       {
         "id": "ucm:glibc-IBM852-2.1.2",
@@ -2428,7 +2428,7 @@
         "id": "python:cp852",
         "name": "python-cp852",
         "source": "python-encodings",
-        "source_file": "python3.11/encodings/cp852.py"
+        "source_file": "python3.13/encodings/cp852.py"
       },
       {
         "id": "unicode:VENDORS/MICSFT/PC/CP852",
@@ -2449,7 +2449,7 @@
         "id": "glibc:IBM855",
         "name": "IBM855",
         "source": "glibc",
-        "source_file": "/usr/share/i18n/charmaps/IBM855.gz"
+        "source_file": ".sources/glibc-charmaps/IBM855.gz"
       },
       {
         "id": "ucm:glibc-IBM855-2.1.2",
@@ -2485,7 +2485,7 @@
         "id": "python:cp855",
         "name": "python-cp855",
         "source": "python-encodings",
-        "source_file": "python3.11/encodings/cp855.py"
+        "source_file": "python3.13/encodings/cp855.py"
       },
       {
         "id": "unicode:VENDORS/MICSFT/PC/CP855",
@@ -2506,7 +2506,7 @@
         "id": "glibc:IBM857",
         "name": "IBM857",
         "source": "glibc",
-        "source_file": "/usr/share/i18n/charmaps/IBM857.gz"
+        "source_file": ".sources/glibc-charmaps/IBM857.gz"
       },
       {
         "id": "ucm:glibc-IBM857-2.1.2",
@@ -2542,7 +2542,7 @@
         "id": "python:cp857",
         "name": "python-cp857",
         "source": "python-encodings",
-        "source_file": "python3.11/encodings/cp857.py"
+        "source_file": "python3.13/encodings/cp857.py"
       },
       {
         "id": "unicode:VENDORS/MICSFT/PC/CP857",
@@ -2563,7 +2563,7 @@
         "id": "glibc:IBM860",
         "name": "IBM860",
         "source": "glibc",
-        "source_file": "/usr/share/i18n/charmaps/IBM860.gz"
+        "source_file": ".sources/glibc-charmaps/IBM860.gz"
       },
       {
         "id": "ucm:glibc-IBM860-2.1.2",
@@ -2599,7 +2599,7 @@
         "id": "python:cp860",
         "name": "python-cp860",
         "source": "python-encodings",
-        "source_file": "python3.11/encodings/cp860.py"
+        "source_file": "python3.13/encodings/cp860.py"
       },
       {
         "id": "unicode:VENDORS/MICSFT/PC/CP860",
@@ -2620,7 +2620,7 @@
         "id": "glibc:IBM861",
         "name": "IBM861",
         "source": "glibc",
-        "source_file": "/usr/share/i18n/charmaps/IBM861.gz"
+        "source_file": ".sources/glibc-charmaps/IBM861.gz"
       },
       {
         "id": "ucm:glibc-IBM861-2.1.2",
@@ -2656,7 +2656,7 @@
         "id": "python:cp861",
         "name": "python-cp861",
         "source": "python-encodings",
-        "source_file": "python3.11/encodings/cp861.py"
+        "source_file": "python3.13/encodings/cp861.py"
       },
       {
         "id": "unicode:VENDORS/MICSFT/PC/CP861",
@@ -2677,7 +2677,7 @@
         "id": "glibc:IBM862",
         "name": "IBM862",
         "source": "glibc",
-        "source_file": "/usr/share/i18n/charmaps/IBM862.gz"
+        "source_file": ".sources/glibc-charmaps/IBM862.gz"
       },
       {
         "id": "ucm:glibc-IBM862-2.1.2",
@@ -2713,7 +2713,7 @@
         "id": "python:cp862",
         "name": "python-cp862",
         "source": "python-encodings",
-        "source_file": "python3.11/encodings/cp862.py"
+        "source_file": "python3.13/encodings/cp862.py"
       },
       {
         "id": "unicode:VENDORS/MICSFT/PC/CP862",
@@ -2734,7 +2734,7 @@
         "id": "glibc:IBM863",
         "name": "IBM863",
         "source": "glibc",
-        "source_file": "/usr/share/i18n/charmaps/IBM863.gz"
+        "source_file": ".sources/glibc-charmaps/IBM863.gz"
       },
       {
         "id": "ucm:glibc-IBM863-2.1.2",
@@ -2770,7 +2770,7 @@
         "id": "python:cp863",
         "name": "python-cp863",
         "source": "python-encodings",
-        "source_file": "python3.11/encodings/cp863.py"
+        "source_file": "python3.13/encodings/cp863.py"
       },
       {
         "id": "unicode:VENDORS/MICSFT/PC/CP863",
@@ -2791,7 +2791,7 @@
         "id": "glibc:IBM864",
         "name": "IBM864",
         "source": "glibc",
-        "source_file": "/usr/share/i18n/charmaps/IBM864.gz"
+        "source_file": ".sources/glibc-charmaps/IBM864.gz"
       },
       {
         "id": "ucm:glibc-IBM864-2.3.3",
@@ -2821,7 +2821,7 @@
         "id": "python:cp864",
         "name": "python-cp864",
         "source": "python-encodings",
-        "source_file": "python3.11/encodings/cp864.py"
+        "source_file": "python3.13/encodings/cp864.py"
       },
       {
         "id": "unicode:VENDORS/MICSFT/PC/CP864",
@@ -2842,7 +2842,7 @@
         "id": "glibc:IBM865",
         "name": "IBM865",
         "source": "glibc",
-        "source_file": "/usr/share/i18n/charmaps/IBM865.gz"
+        "source_file": ".sources/glibc-charmaps/IBM865.gz"
       },
       {
         "id": "ucm:glibc-IBM865-2.1.2",
@@ -2878,7 +2878,7 @@
         "id": "python:cp865",
         "name": "python-cp865",
         "source": "python-encodings",
-        "source_file": "python3.11/encodings/cp865.py"
+        "source_file": "python3.13/encodings/cp865.py"
       },
       {
         "id": "unicode:VENDORS/MICSFT/PC/CP865",
@@ -2899,7 +2899,7 @@
         "id": "glibc:IBM866",
         "name": "IBM866",
         "source": "glibc",
-        "source_file": "/usr/share/i18n/charmaps/IBM866.gz"
+        "source_file": ".sources/glibc-charmaps/IBM866.gz"
       },
       {
         "id": "ucm:glibc-IBM866-2.1.2",
@@ -2929,7 +2929,7 @@
         "id": "python:cp866",
         "name": "python-cp866",
         "source": "python-encodings",
-        "source_file": "python3.11/encodings/cp866.py"
+        "source_file": "python3.13/encodings/cp866.py"
       },
       {
         "id": "unicode:VENDORS/MICSFT/PC/CP866",
@@ -2956,7 +2956,7 @@
         "id": "glibc:IBM866NAV",
         "name": "IBM866NAV",
         "source": "glibc",
-        "source_file": "/usr/share/i18n/charmaps/IBM866NAV.gz"
+        "source_file": ".sources/glibc-charmaps/IBM866NAV.gz"
       },
       {
         "id": "ucm:glibc-IBM866NAV-2.3.3",
@@ -2977,7 +2977,7 @@
         "id": "glibc:IBM868",
         "name": "IBM868",
         "source": "glibc",
-        "source_file": "/usr/share/i18n/charmaps/IBM868.gz"
+        "source_file": ".sources/glibc-charmaps/IBM868.gz"
       },
       {
         "id": "ucm:glibc-IBM868-2.1.2",
@@ -2998,7 +2998,7 @@
         "id": "glibc:IBM869",
         "name": "IBM869",
         "source": "glibc",
-        "source_file": "/usr/share/i18n/charmaps/IBM869.gz"
+        "source_file": ".sources/glibc-charmaps/IBM869.gz"
       },
       {
         "id": "ucm:glibc-IBM869-2.1.2",
@@ -3034,7 +3034,7 @@
         "id": "python:cp869",
         "name": "python-cp869",
         "source": "python-encodings",
-        "source_file": "python3.11/encodings/cp869.py"
+        "source_file": "python3.13/encodings/cp869.py"
       },
       {
         "id": "unicode:VENDORS/MICSFT/PC/CP869",
@@ -3055,7 +3055,7 @@
         "id": "glibc:IBM870",
         "name": "IBM870",
         "source": "glibc",
-        "source_file": "/usr/share/i18n/charmaps/IBM870.gz"
+        "source_file": ".sources/glibc-charmaps/IBM870.gz"
       },
       {
         "id": "ucm:glibc-IBM870-2.3.3",
@@ -3076,7 +3076,7 @@
         "id": "glibc:IBM871",
         "name": "IBM871",
         "source": "glibc",
-        "source_file": "/usr/share/i18n/charmaps/IBM871.gz"
+        "source_file": ".sources/glibc-charmaps/IBM871.gz"
       },
       {
         "id": "ucm:glibc-IBM871-2.1.2",
@@ -3118,7 +3118,7 @@
         "id": "glibc:IBM874",
         "name": "IBM874",
         "source": "glibc",
-        "source_file": "/usr/share/i18n/charmaps/IBM874.gz"
+        "source_file": ".sources/glibc-charmaps/IBM874.gz"
       },
       {
         "id": "ucm:glibc-IBM874-2.3.3",
@@ -3148,7 +3148,7 @@
         "id": "python:cp874",
         "name": "python-cp874",
         "source": "python-encodings",
-        "source_file": "python3.11/encodings/cp874.py"
+        "source_file": "python3.13/encodings/cp874.py"
       },
       {
         "id": "unicode:VENDORS/MICSFT/PC/CP874",
@@ -3175,7 +3175,7 @@
         "id": "glibc:IBM880",
         "name": "IBM880",
         "source": "glibc",
-        "source_file": "/usr/share/i18n/charmaps/IBM880.gz"
+        "source_file": ".sources/glibc-charmaps/IBM880.gz"
       },
       {
         "id": "ucm:glibc-IBM880-2.1.2",
@@ -3196,19 +3196,19 @@
         "id": "glibc:ANSI_X3.4-1968",
         "name": "ANSI_X3.4-1968",
         "source": "glibc",
-        "source_file": "/usr/share/i18n/charmaps/ANSI_X3.4-1968.gz"
+        "source_file": ".sources/glibc-charmaps/ANSI_X3.4-1968.gz"
       },
       {
         "id": "glibc:IBM891",
         "name": "IBM891",
         "source": "glibc",
-        "source_file": "/usr/share/i18n/charmaps/IBM891.gz"
+        "source_file": ".sources/glibc-charmaps/IBM891.gz"
       },
       {
         "id": "glibc:IBM903",
         "name": "IBM903",
         "source": "glibc",
-        "source_file": "/usr/share/i18n/charmaps/IBM903.gz"
+        "source_file": ".sources/glibc-charmaps/IBM903.gz"
       },
       {
         "id": "ucm:glibc-IBM891-2.1.2",
@@ -3262,7 +3262,7 @@
         "id": "python:ascii",
         "name": "python-ascii",
         "source": "python-encodings",
-        "source_file": "python3.11/encodings/ascii.py"
+        "source_file": "python3.13/encodings/ascii.py"
       },
       {
         "id": "std:us-ascii",
@@ -3283,7 +3283,7 @@
         "id": "glibc:IBM904",
         "name": "IBM904",
         "source": "glibc",
-        "source_file": "/usr/share/i18n/charmaps/IBM904.gz"
+        "source_file": ".sources/glibc-charmaps/IBM904.gz"
       },
       {
         "id": "ucm:glibc-IBM904-2.1.2",
@@ -3304,7 +3304,7 @@
         "id": "glibc:IBM905",
         "name": "IBM905",
         "source": "glibc",
-        "source_file": "/usr/share/i18n/charmaps/IBM905.gz"
+        "source_file": ".sources/glibc-charmaps/IBM905.gz"
       },
       {
         "id": "ucm:glibc-IBM905-2.1.2",
@@ -3325,7 +3325,7 @@
         "id": "glibc:IBM918",
         "name": "IBM918",
         "source": "glibc",
-        "source_file": "/usr/share/i18n/charmaps/IBM918.gz"
+        "source_file": ".sources/glibc-charmaps/IBM918.gz"
       },
       {
         "id": "ucm:glibc-IBM918-2.1.2",
@@ -3346,7 +3346,7 @@
         "id": "glibc:IEC_P27-1",
         "name": "IEC_P27-1",
         "source": "glibc",
-        "source_file": "/usr/share/i18n/charmaps/IEC_P27-1.gz"
+        "source_file": ".sources/glibc-charmaps/IEC_P27-1.gz"
       },
       {
         "id": "ucm:glibc-IEC_P27_1-2.1.2",
@@ -3367,7 +3367,7 @@
         "id": "glibc:INIS",
         "name": "INIS",
         "source": "glibc",
-        "source_file": "/usr/share/i18n/charmaps/INIS.gz"
+        "source_file": ".sources/glibc-charmaps/INIS.gz"
       },
       {
         "id": "ucm:glibc-INIS-2.1.2",
@@ -3388,7 +3388,7 @@
         "id": "glibc:INIS-8",
         "name": "INIS-8",
         "source": "glibc",
-        "source_file": "/usr/share/i18n/charmaps/INIS-8.gz"
+        "source_file": ".sources/glibc-charmaps/INIS-8.gz"
       },
       {
         "id": "ucm:glibc-INIS_8-2.1.2",
@@ -3409,7 +3409,7 @@
         "id": "glibc:INIS-CYRILLIC",
         "name": "INIS-CYRILLIC",
         "source": "glibc",
-        "source_file": "/usr/share/i18n/charmaps/INIS-CYRILLIC.gz"
+        "source_file": ".sources/glibc-charmaps/INIS-CYRILLIC.gz"
       },
       {
         "id": "ucm:glibc-INIS_CYRILLIC-2.1.2",
@@ -3430,7 +3430,7 @@
         "id": "glibc:ISO_10367-BOX",
         "name": "ISO_10367-BOX",
         "source": "glibc",
-        "source_file": "/usr/share/i18n/charmaps/ISO_10367-BOX.gz"
+        "source_file": ".sources/glibc-charmaps/ISO_10367-BOX.gz"
       },
       {
         "id": "ucm:glibc-ISO_10367_BOX-2.1.2",
@@ -3451,7 +3451,7 @@
         "id": "glibc:ISO_5427",
         "name": "ISO_5427",
         "source": "glibc",
-        "source_file": "/usr/share/i18n/charmaps/ISO_5427.gz"
+        "source_file": ".sources/glibc-charmaps/ISO_5427.gz"
       },
       {
         "id": "ucm:glibc-ISO_5427-2.1.2",
@@ -3472,7 +3472,7 @@
         "id": "glibc:ISO_5427-EXT",
         "name": "ISO_5427-EXT",
         "source": "glibc",
-        "source_file": "/usr/share/i18n/charmaps/ISO_5427-EXT.gz"
+        "source_file": ".sources/glibc-charmaps/ISO_5427-EXT.gz"
       },
       {
         "id": "ucm:glibc-ISO_5427_EXT-2.1.2",
@@ -3493,7 +3493,7 @@
         "id": "glibc:ISO_5428",
         "name": "ISO_5428",
         "source": "glibc",
-        "source_file": "/usr/share/i18n/charmaps/ISO_5428.gz"
+        "source_file": ".sources/glibc-charmaps/ISO_5428.gz"
       },
       {
         "id": "ucm:glibc-ISO_5428-2.3.3",
@@ -3514,7 +3514,7 @@
         "id": "glibc:ISO-8859-1",
         "name": "ISO-8859-1",
         "source": "glibc",
-        "source_file": "/usr/share/i18n/charmaps/ISO-8859-1.gz"
+        "source_file": ".sources/glibc-charmaps/ISO-8859-1.gz"
       },
       {
         "id": "ucm:glibc-ISO_8859_1-2.1.2",
@@ -3556,13 +3556,13 @@
         "id": "python:iso8859_1",
         "name": "python-iso8859_1",
         "source": "python-encodings",
-        "source_file": "python3.11/encodings/iso8859_1.py"
+        "source_file": "python3.13/encodings/iso8859_1.py"
       },
       {
         "id": "python:latin_1",
         "name": "python-latin_1",
         "source": "python-encodings",
-        "source_file": "python3.11/encodings/latin_1.py"
+        "source_file": "python3.13/encodings/latin_1.py"
       },
       {
         "id": "std:iso-8859-1",
@@ -3601,7 +3601,7 @@
         "id": "glibc:ISO-8859-10",
         "name": "ISO-8859-10",
         "source": "glibc",
-        "source_file": "/usr/share/i18n/charmaps/ISO-8859-10.gz"
+        "source_file": ".sources/glibc-charmaps/ISO-8859-10.gz"
       },
       {
         "id": "ucm:glibc-ISO_8859_10-2.1.2",
@@ -3631,7 +3631,7 @@
         "id": "python:iso8859_10",
         "name": "python-iso8859_10",
         "source": "python-encodings",
-        "source_file": "python3.11/encodings/iso8859_10.py"
+        "source_file": "python3.13/encodings/iso8859_10.py"
       },
       {
         "id": "unicode:ISO8859/8859-10",
@@ -3670,13 +3670,13 @@
         "id": "glibc:HP-THAI8",
         "name": "HP-THAI8",
         "source": "glibc",
-        "source_file": "/usr/share/i18n/charmaps/HP-THAI8.gz"
+        "source_file": ".sources/glibc-charmaps/HP-THAI8.gz"
       },
       {
         "id": "glibc:ISO-8859-11",
         "name": "ISO-8859-11",
         "source": "glibc",
-        "source_file": "/usr/share/i18n/charmaps/ISO-8859-11.gz"
+        "source_file": ".sources/glibc-charmaps/ISO-8859-11.gz"
       },
       {
         "id": "ucm:glibc-ISO_8859_11-2.1.2",
@@ -3700,7 +3700,7 @@
         "id": "python:iso8859_11",
         "name": "python-iso8859_11",
         "source": "python-encodings",
-        "source_file": "python3.11/encodings/iso8859_11.py"
+        "source_file": "python3.13/encodings/iso8859_11.py"
       },
       {
         "id": "unicode:ISO8859/8859-11",
@@ -3733,7 +3733,7 @@
         "id": "glibc:ISO-8859-13",
         "name": "ISO-8859-13",
         "source": "glibc",
-        "source_file": "/usr/share/i18n/charmaps/ISO-8859-13.gz"
+        "source_file": ".sources/glibc-charmaps/ISO-8859-13.gz"
       },
       {
         "id": "ucm:glibc-ISO_8859_13-2.3.3",
@@ -3775,7 +3775,7 @@
         "id": "python:iso8859_13",
         "name": "python-iso8859_13",
         "source": "python-encodings",
-        "source_file": "python3.11/encodings/iso8859_13.py"
+        "source_file": "python3.13/encodings/iso8859_13.py"
       },
       {
         "id": "unicode:ISO8859/8859-13",
@@ -3814,7 +3814,7 @@
         "id": "glibc:ISO-8859-14",
         "name": "ISO-8859-14",
         "source": "glibc",
-        "source_file": "/usr/share/i18n/charmaps/ISO-8859-14.gz"
+        "source_file": ".sources/glibc-charmaps/ISO-8859-14.gz"
       },
       {
         "id": "ucm:glibc-ISO_8859_14-2.1.2",
@@ -3838,7 +3838,7 @@
         "id": "python:iso8859_14",
         "name": "python-iso8859_14",
         "source": "python-encodings",
-        "source_file": "python3.11/encodings/iso8859_14.py"
+        "source_file": "python3.13/encodings/iso8859_14.py"
       },
       {
         "id": "unicode:ISO8859/8859-14",
@@ -3877,7 +3877,7 @@
         "id": "glibc:ISO-8859-15",
         "name": "ISO-8859-15",
         "source": "glibc",
-        "source_file": "/usr/share/i18n/charmaps/ISO-8859-15.gz"
+        "source_file": ".sources/glibc-charmaps/ISO-8859-15.gz"
       },
       {
         "id": "ucm:glibc-ISO_8859_15-2.1.2",
@@ -3907,7 +3907,7 @@
         "id": "python:iso8859_15",
         "name": "python-iso8859_15",
         "source": "python-encodings",
-        "source_file": "python3.11/encodings/iso8859_15.py"
+        "source_file": "python3.13/encodings/iso8859_15.py"
       },
       {
         "id": "unicode:ISO8859/8859-15",
@@ -3946,7 +3946,7 @@
         "id": "glibc:ISO-8859-16",
         "name": "ISO-8859-16",
         "source": "glibc",
-        "source_file": "/usr/share/i18n/charmaps/ISO-8859-16.gz"
+        "source_file": ".sources/glibc-charmaps/ISO-8859-16.gz"
       },
       {
         "id": "ucm:glibc-ISO_8859_16-2.3.3",
@@ -3976,7 +3976,7 @@
         "id": "python:iso8859_16",
         "name": "python-iso8859_16",
         "source": "python-encodings",
-        "source_file": "python3.11/encodings/iso8859_16.py"
+        "source_file": "python3.13/encodings/iso8859_16.py"
       },
       {
         "id": "unicode:ISO8859/8859-16",
@@ -4015,7 +4015,7 @@
         "id": "glibc:ISO-8859-2",
         "name": "ISO-8859-2",
         "source": "glibc",
-        "source_file": "/usr/share/i18n/charmaps/ISO-8859-2.gz"
+        "source_file": ".sources/glibc-charmaps/ISO-8859-2.gz"
       },
       {
         "id": "ucm:glibc-ISO_8859_2-2.1.2",
@@ -4063,7 +4063,7 @@
         "id": "python:iso8859_2",
         "name": "python-iso8859_2",
         "source": "python-encodings",
-        "source_file": "python3.11/encodings/iso8859_2.py"
+        "source_file": "python3.13/encodings/iso8859_2.py"
       },
       {
         "id": "unicode:ISO8859/8859-2",
@@ -4102,7 +4102,7 @@
         "id": "glibc:ISO-8859-3",
         "name": "ISO-8859-3",
         "source": "glibc",
-        "source_file": "/usr/share/i18n/charmaps/ISO-8859-3.gz"
+        "source_file": ".sources/glibc-charmaps/ISO-8859-3.gz"
       },
       {
         "id": "ucm:glibc-ISO_8859_3-2.1.2",
@@ -4144,7 +4144,7 @@
         "id": "python:iso8859_3",
         "name": "python-iso8859_3",
         "source": "python-encodings",
-        "source_file": "python3.11/encodings/iso8859_3.py"
+        "source_file": "python3.13/encodings/iso8859_3.py"
       },
       {
         "id": "unicode:ISO8859/8859-3",
@@ -4183,7 +4183,7 @@
         "id": "glibc:ISO-8859-4",
         "name": "ISO-8859-4",
         "source": "glibc",
-        "source_file": "/usr/share/i18n/charmaps/ISO-8859-4.gz"
+        "source_file": ".sources/glibc-charmaps/ISO-8859-4.gz"
       },
       {
         "id": "ucm:glibc-ISO_8859_4-2.1.2",
@@ -4225,7 +4225,7 @@
         "id": "python:iso8859_4",
         "name": "python-iso8859_4",
         "source": "python-encodings",
-        "source_file": "python3.11/encodings/iso8859_4.py"
+        "source_file": "python3.13/encodings/iso8859_4.py"
       },
       {
         "id": "unicode:ISO8859/8859-4",
@@ -4264,7 +4264,7 @@
         "id": "glibc:ISO-8859-5",
         "name": "ISO-8859-5",
         "source": "glibc",
-        "source_file": "/usr/share/i18n/charmaps/ISO-8859-5.gz"
+        "source_file": ".sources/glibc-charmaps/ISO-8859-5.gz"
       },
       {
         "id": "ucm:glibc-ISO_8859_5-2.1.2",
@@ -4312,7 +4312,7 @@
         "id": "python:iso8859_5",
         "name": "python-iso8859_5",
         "source": "python-encodings",
-        "source_file": "python3.11/encodings/iso8859_5.py"
+        "source_file": "python3.13/encodings/iso8859_5.py"
       },
       {
         "id": "unicode:ISO8859/8859-5",
@@ -4351,7 +4351,7 @@
         "id": "glibc:ISO-8859-6",
         "name": "ISO-8859-6",
         "source": "glibc",
-        "source_file": "/usr/share/i18n/charmaps/ISO-8859-6.gz"
+        "source_file": ".sources/glibc-charmaps/ISO-8859-6.gz"
       },
       {
         "id": "ucm:glibc-ISO_8859_6-2.1.2",
@@ -4393,7 +4393,7 @@
         "id": "python:iso8859_6",
         "name": "python-iso8859_6",
         "source": "python-encodings",
-        "source_file": "python3.11/encodings/iso8859_6.py"
+        "source_file": "python3.13/encodings/iso8859_6.py"
       },
       {
         "id": "unicode:ISO8859/8859-6",
@@ -4432,7 +4432,7 @@
         "id": "glibc:ISO-8859-7",
         "name": "ISO-8859-7",
         "source": "glibc",
-        "source_file": "/usr/share/i18n/charmaps/ISO-8859-7.gz"
+        "source_file": ".sources/glibc-charmaps/ISO-8859-7.gz"
       },
       {
         "id": "ucm:glibc-ISO_8859_7-2.3.3",
@@ -4462,7 +4462,7 @@
         "id": "python:iso8859_7",
         "name": "python-iso8859_7",
         "source": "python-encodings",
-        "source_file": "python3.11/encodings/iso8859_7.py"
+        "source_file": "python3.13/encodings/iso8859_7.py"
       },
       {
         "id": "unicode:ISO8859/8859-7",
@@ -4534,7 +4534,7 @@
         "id": "glibc:ISO-8859-8",
         "name": "ISO-8859-8",
         "source": "glibc",
-        "source_file": "/usr/share/i18n/charmaps/ISO-8859-8.gz"
+        "source_file": ".sources/glibc-charmaps/ISO-8859-8.gz"
       },
       {
         "id": "ucm:glibc-ISO_8859_8-2.3.3",
@@ -4558,7 +4558,7 @@
         "id": "python:iso8859_8",
         "name": "python-iso8859_8",
         "source": "python-encodings",
-        "source_file": "python3.11/encodings/iso8859_8.py"
+        "source_file": "python3.13/encodings/iso8859_8.py"
       },
       {
         "id": "unicode:ISO8859/8859-8",
@@ -4597,7 +4597,7 @@
         "id": "glibc:ISO-8859-9",
         "name": "ISO-8859-9",
         "source": "glibc",
-        "source_file": "/usr/share/i18n/charmaps/ISO-8859-9.gz"
+        "source_file": ".sources/glibc-charmaps/ISO-8859-9.gz"
       },
       {
         "id": "ucm:glibc-ISO_8859_9-2.1.2",
@@ -4639,7 +4639,7 @@
         "id": "python:iso8859_9",
         "name": "python-iso8859_9",
         "source": "python-encodings",
-        "source_file": "python3.11/encodings/iso8859_9.py"
+        "source_file": "python3.13/encodings/iso8859_9.py"
       },
       {
         "id": "unicode:ISO8859/8859-9",
@@ -4672,7 +4672,7 @@
         "id": "glibc:ISO-IR-197",
         "name": "ISO-IR-197",
         "source": "glibc",
-        "source_file": "/usr/share/i18n/charmaps/ISO-IR-197.gz"
+        "source_file": ".sources/glibc-charmaps/ISO-IR-197.gz"
       },
       {
         "id": "ucm:glibc-ISO_IR_197-2.1.2",
@@ -4693,7 +4693,7 @@
         "id": "glibc:ISO-IR-209",
         "name": "ISO-IR-209",
         "source": "glibc",
-        "source_file": "/usr/share/i18n/charmaps/ISO-IR-209.gz"
+        "source_file": ".sources/glibc-charmaps/ISO-IR-209.gz"
       },
       {
         "id": "ucm:glibc-ISO_IR_209-2.3.3",
@@ -4714,7 +4714,7 @@
         "id": "glibc:IT",
         "name": "IT",
         "source": "glibc",
-        "source_file": "/usr/share/i18n/charmaps/IT.gz"
+        "source_file": ".sources/glibc-charmaps/IT.gz"
       },
       {
         "id": "ucm:glibc-IT-2.3.3",
@@ -4735,7 +4735,7 @@
         "id": "glibc:JIS_C6220-1969-RO",
         "name": "JIS_C6220-1969-RO",
         "source": "glibc",
-        "source_file": "/usr/share/i18n/charmaps/JIS_C6220-1969-RO.gz"
+        "source_file": ".sources/glibc-charmaps/JIS_C6220-1969-RO.gz"
       },
       {
         "id": "ucm:glibc-JIS_C6220_1969_RO-2.3.3",
@@ -4756,7 +4756,7 @@
         "id": "glibc:JIS_C6229-1984-B",
         "name": "JIS_C6229-1984-B",
         "source": "glibc",
-        "source_file": "/usr/share/i18n/charmaps/JIS_C6229-1984-B.gz"
+        "source_file": ".sources/glibc-charmaps/JIS_C6229-1984-B.gz"
       },
       {
         "id": "ucm:glibc-JIS_C6229_1984_B-2.3.3",
@@ -4777,7 +4777,7 @@
         "id": "glibc:JUS_I.B1.002",
         "name": "JUS_I.B1.002",
         "source": "glibc",
-        "source_file": "/usr/share/i18n/charmaps/JUS_I.B1.002.gz"
+        "source_file": ".sources/glibc-charmaps/JUS_I.B1.002.gz"
       },
       {
         "id": "ucm:glibc-JUS_I.B1.002-2.3.3",
@@ -4798,7 +4798,7 @@
         "id": "glibc:KOI8-R",
         "name": "KOI8-R",
         "source": "glibc",
-        "source_file": "/usr/share/i18n/charmaps/KOI8-R.gz"
+        "source_file": ".sources/glibc-charmaps/KOI8-R.gz"
       },
       {
         "id": "ucm:glibc-KOI8_R-2.3.3",
@@ -4828,7 +4828,7 @@
         "id": "python:koi8_r",
         "name": "python-koi8_r",
         "source": "python-encodings",
-        "source_file": "python3.11/encodings/koi8_r.py"
+        "source_file": "python3.13/encodings/koi8_r.py"
       },
       {
         "id": "unicode:VENDORS/MISC/KOI8-R",
@@ -4855,7 +4855,7 @@
         "id": "glibc:KOI8-T",
         "name": "KOI8-T",
         "source": "glibc",
-        "source_file": "/usr/share/i18n/charmaps/KOI8-T.gz"
+        "source_file": ".sources/glibc-charmaps/KOI8-T.gz"
       },
       {
         "id": "ucm:glibc-KOI8_T-2.3.3",
@@ -4873,7 +4873,7 @@
         "id": "python:koi8_t",
         "name": "python-koi8_t",
         "source": "python-encodings",
-        "source_file": "python3.11/encodings/koi8_t.py"
+        "source_file": "python3.13/encodings/koi8_t.py"
       }
     ]
   },
@@ -4888,7 +4888,7 @@
         "id": "glibc:KOI8-U",
         "name": "KOI8-U",
         "source": "glibc",
-        "source_file": "/usr/share/i18n/charmaps/KOI8-U.gz"
+        "source_file": ".sources/glibc-charmaps/KOI8-U.gz"
       },
       {
         "id": "ucm:glibc-KOI8_U-2.3.3",
@@ -4906,7 +4906,7 @@
         "id": "python:koi8_u",
         "name": "python-koi8_u",
         "source": "python-encodings",
-        "source_file": "python3.11/encodings/koi8_u.py"
+        "source_file": "python3.13/encodings/koi8_u.py"
       },
       {
         "id": "unicode:VENDORS/MISC/KOI8-U",
@@ -4927,7 +4927,7 @@
         "id": "glibc:KOI-8",
         "name": "KOI-8",
         "source": "glibc",
-        "source_file": "/usr/share/i18n/charmaps/KOI-8.gz"
+        "source_file": ".sources/glibc-charmaps/KOI-8.gz"
       },
       {
         "id": "ucm:glibc-KOI_8-2.1.2",
@@ -4948,7 +4948,7 @@
         "id": "glibc:KSC5636",
         "name": "KSC5636",
         "source": "glibc",
-        "source_file": "/usr/share/i18n/charmaps/KSC5636.gz"
+        "source_file": ".sources/glibc-charmaps/KSC5636.gz"
       },
       {
         "id": "ucm:glibc-KSC5636-2.3.3",
@@ -4969,7 +4969,7 @@
         "id": "glibc:LATIN-GREEK",
         "name": "LATIN-GREEK",
         "source": "glibc",
-        "source_file": "/usr/share/i18n/charmaps/LATIN-GREEK.gz"
+        "source_file": ".sources/glibc-charmaps/LATIN-GREEK.gz"
       },
       {
         "id": "ucm:glibc-LATIN_GREEK-2.1.2",
@@ -4990,34 +4990,13 @@
         "id": "glibc:LATIN-GREEK-1",
         "name": "LATIN-GREEK-1",
         "source": "glibc",
-        "source_file": "/usr/share/i18n/charmaps/LATIN-GREEK-1.gz"
+        "source_file": ".sources/glibc-charmaps/LATIN-GREEK-1.gz"
       },
       {
         "id": "ucm:glibc-LATIN_GREEK_1-2.1.2",
         "name": "LATIN_GREEK_1",
         "source": "icu-data",
         "source_file": ".sources/icu-data/charset/data/ucm/glibc-LATIN_GREEK_1-2.1.2.ucm"
-      }
-    ]
-  },
-  {
-    "exact_sig": "9c8d2f3802170cc3",
-    "primary_id": "ucm:glibc-MACINTOSH-2.3.3",
-    "primary_name": "glibc-MACINTOSH-2.3.3",
-    "model_type": "SBCS_8BIT",
-    "count": 2,
-    "members": [
-      {
-        "id": "glibc:MACINTOSH",
-        "name": "MACINTOSH",
-        "source": "glibc",
-        "source_file": "/usr/share/i18n/charmaps/MACINTOSH.gz"
-      },
-      {
-        "id": "ucm:glibc-MACINTOSH-2.3.3",
-        "name": "glibc-MACINTOSH-2.3.3",
-        "source": "icu-data",
-        "source_file": ".sources/icu-data/charset/data/ucm/glibc-MACINTOSH-2.3.3.ucm"
       }
     ]
   },
@@ -5032,7 +5011,7 @@
         "id": "glibc:MAC-IS",
         "name": "MAC-IS",
         "source": "glibc",
-        "source_file": "/usr/share/i18n/charmaps/MAC-IS.gz"
+        "source_file": ".sources/glibc-charmaps/MAC-IS.gz"
       },
       {
         "id": "ucm:glibc-MAC_IS-2.1.2",
@@ -5053,7 +5032,7 @@
         "id": "glibc:MAC-SAMI",
         "name": "MAC-SAMI",
         "source": "glibc",
-        "source_file": "/usr/share/i18n/charmaps/MAC-SAMI.gz"
+        "source_file": ".sources/glibc-charmaps/MAC-SAMI.gz"
       },
       {
         "id": "ucm:glibc-MAC_SAMI-2.3.3",
@@ -5074,7 +5053,7 @@
         "id": "glibc:MAC-UK",
         "name": "MAC-UK",
         "source": "glibc",
-        "source_file": "/usr/share/i18n/charmaps/MAC-UK.gz"
+        "source_file": ".sources/glibc-charmaps/MAC-UK.gz"
       },
       {
         "id": "ucm:glibc-MAC_UK-2.1.2",
@@ -5091,6 +5070,27 @@
     ]
   },
   {
+    "exact_sig": "9c8d2f3802170cc3",
+    "primary_id": "ucm:glibc-MACINTOSH-2.3.3",
+    "primary_name": "glibc-MACINTOSH-2.3.3",
+    "model_type": "SBCS_8BIT",
+    "count": 2,
+    "members": [
+      {
+        "id": "glibc:MACINTOSH",
+        "name": "MACINTOSH",
+        "source": "glibc",
+        "source_file": ".sources/glibc-charmaps/MACINTOSH.gz"
+      },
+      {
+        "id": "ucm:glibc-MACINTOSH-2.3.3",
+        "name": "glibc-MACINTOSH-2.3.3",
+        "source": "icu-data",
+        "source_file": ".sources/icu-data/charset/data/ucm/glibc-MACINTOSH-2.3.3.ucm"
+      }
+    ]
+  },
+  {
     "exact_sig": "c1015250a5e9b732",
     "primary_id": "ucm:glibc-MSZ_7795.3-2.3.3",
     "primary_name": "glibc-MSZ_7795.3-2.3.3",
@@ -5101,7 +5101,7 @@
         "id": "glibc:MSZ_7795.3",
         "name": "MSZ_7795.3",
         "source": "glibc",
-        "source_file": "/usr/share/i18n/charmaps/MSZ_7795.3.gz"
+        "source_file": ".sources/glibc-charmaps/MSZ_7795.3.gz"
       },
       {
         "id": "ucm:glibc-MSZ_7795.3-2.3.3",
@@ -5122,7 +5122,7 @@
         "id": "glibc:NATS-DANO",
         "name": "NATS-DANO",
         "source": "glibc",
-        "source_file": "/usr/share/i18n/charmaps/NATS-DANO.gz"
+        "source_file": ".sources/glibc-charmaps/NATS-DANO.gz"
       },
       {
         "id": "ucm:glibc-NATS_DANO-2.1.2",
@@ -5143,7 +5143,7 @@
         "id": "glibc:NATS-SEFI",
         "name": "NATS-SEFI",
         "source": "glibc",
-        "source_file": "/usr/share/i18n/charmaps/NATS-SEFI.gz"
+        "source_file": ".sources/glibc-charmaps/NATS-SEFI.gz"
       },
       {
         "id": "ucm:glibc-NATS_SEFI-2.1.2",
@@ -5164,7 +5164,7 @@
         "id": "glibc:NC_NC00-10",
         "name": "NC_NC00-10",
         "source": "glibc",
-        "source_file": "/usr/share/i18n/charmaps/NC_NC00-10.gz"
+        "source_file": ".sources/glibc-charmaps/NC_NC00-10.gz"
       },
       {
         "id": "ucm:glibc-NC_NC00_10-2.3.3",
@@ -5185,7 +5185,7 @@
         "id": "glibc:NF_Z_62-010",
         "name": "NF_Z_62-010",
         "source": "glibc",
-        "source_file": "/usr/share/i18n/charmaps/NF_Z_62-010.gz"
+        "source_file": ".sources/glibc-charmaps/NF_Z_62-010.gz"
       },
       {
         "id": "ucm:glibc-NF_Z_62_010-2.3.3",
@@ -5206,7 +5206,7 @@
         "id": "glibc:NF_Z_62-010_1973",
         "name": "NF_Z_62-010_(1973)",
         "source": "glibc",
-        "source_file": "/usr/share/i18n/charmaps/NF_Z_62-010_1973.gz"
+        "source_file": ".sources/glibc-charmaps/NF_Z_62-010_1973.gz"
       },
       {
         "id": "ucm:glibc-NF_Z_62_010_1973-2.3.3",
@@ -5227,7 +5227,7 @@
         "id": "glibc:NS_4551-1",
         "name": "NS_4551-1",
         "source": "glibc",
-        "source_file": "/usr/share/i18n/charmaps/NS_4551-1.gz"
+        "source_file": ".sources/glibc-charmaps/NS_4551-1.gz"
       },
       {
         "id": "ucm:glibc-NS_4551_1-2.3.3",
@@ -5248,7 +5248,7 @@
         "id": "glibc:NS_4551-2",
         "name": "NS_4551-2",
         "source": "glibc",
-        "source_file": "/usr/share/i18n/charmaps/NS_4551-2.gz"
+        "source_file": ".sources/glibc-charmaps/NS_4551-2.gz"
       },
       {
         "id": "ucm:glibc-NS_4551_2-2.3.3",
@@ -5269,7 +5269,7 @@
         "id": "glibc:PT",
         "name": "PT",
         "source": "glibc",
-        "source_file": "/usr/share/i18n/charmaps/PT.gz"
+        "source_file": ".sources/glibc-charmaps/PT.gz"
       },
       {
         "id": "ucm:glibc-PT-2.3.3",
@@ -5290,7 +5290,7 @@
         "id": "glibc:PT154",
         "name": "PT154",
         "source": "glibc",
-        "source_file": "/usr/share/i18n/charmaps/PT154.gz"
+        "source_file": ".sources/glibc-charmaps/PT154.gz"
       },
       {
         "id": "ucm:glibc-PT154-2.3.3",
@@ -5302,7 +5302,7 @@
         "id": "python:ptcp154",
         "name": "python-ptcp154",
         "source": "python-encodings",
-        "source_file": "python3.11/encodings/ptcp154.py"
+        "source_file": "python3.13/encodings/ptcp154.py"
       }
     ]
   },
@@ -5317,7 +5317,7 @@
         "id": "glibc:PT2",
         "name": "PT2",
         "source": "glibc",
-        "source_file": "/usr/share/i18n/charmaps/PT2.gz"
+        "source_file": ".sources/glibc-charmaps/PT2.gz"
       },
       {
         "id": "ucm:glibc-PT2-2.3.3",
@@ -5338,7 +5338,7 @@
         "id": "glibc:RK1048",
         "name": "RK1048",
         "source": "glibc",
-        "source_file": "/usr/share/i18n/charmaps/RK1048.gz"
+        "source_file": ".sources/glibc-charmaps/RK1048.gz"
       },
       {
         "id": "ucm:glibc-RK1048-2.3.3",
@@ -5356,7 +5356,7 @@
         "id": "python:kz1048",
         "name": "python-kz1048",
         "source": "python-encodings",
-        "source_file": "python3.11/encodings/kz1048.py"
+        "source_file": "python3.13/encodings/kz1048.py"
       },
       {
         "id": "unicode:VENDORS/MISC/KZ1048",
@@ -5377,7 +5377,7 @@
         "id": "glibc:SEN_850200_B",
         "name": "SEN_850200_B",
         "source": "glibc",
-        "source_file": "/usr/share/i18n/charmaps/SEN_850200_B.gz"
+        "source_file": ".sources/glibc-charmaps/SEN_850200_B.gz"
       },
       {
         "id": "ucm:glibc-SEN_850200_B-2.3.3",
@@ -5398,7 +5398,7 @@
         "id": "glibc:SEN_850200_C",
         "name": "SEN_850200_C",
         "source": "glibc",
-        "source_file": "/usr/share/i18n/charmaps/SEN_850200_C.gz"
+        "source_file": ".sources/glibc-charmaps/SEN_850200_C.gz"
       },
       {
         "id": "ucm:glibc-SEN_850200_C-2.3.3",
@@ -5419,7 +5419,7 @@
         "id": "glibc:TIS-620",
         "name": "TIS-620",
         "source": "glibc",
-        "source_file": "/usr/share/i18n/charmaps/TIS-620.gz"
+        "source_file": ".sources/glibc-charmaps/TIS-620.gz"
       },
       {
         "id": "ucm:glibc-TIS_620-2.1.2",
@@ -5430,7 +5430,7 @@
     ]
   },
   {
-    "exact_sig": "625e68364dd2a89e",
+    "exact_sig": "f9ff9ca0f6ce2d88",
     "primary_id": "unicode:OBSOLETE/EASTASIA/KSC/KSC5601",
     "primary_name": "KSC5601",
     "model_type": "MBCS",
@@ -5451,17 +5451,17 @@
     ]
   },
   {
-    "exact_sig": "5e927ff83e194608",
-    "primary_id": "unicode:VENDORS/MICSFT/WINDOWS/CP949",
-    "primary_name": "CP949",
+    "exact_sig": "9dcc7dcf1d012e8c",
+    "primary_id": "whatwg:euc-kr",
+    "primary_name": "EUC-KR",
     "model_type": "MBCS",
-    "count": 4,
+    "count": 5,
     "members": [
       {
         "id": "glibc:CP949",
         "name": "CP949",
         "source": "glibc",
-        "source_file": "/usr/share/i18n/charmaps/CP949.gz"
+        "source_file": ".sources/glibc-charmaps/CP949.gz"
       },
       {
         "id": "ucm:glibc-UHC-2.3.3",
@@ -5480,6 +5480,12 @@
         "name": "CP949",
         "source": "unicode-mappings",
         "source_file": ".sources/unicode-mappings/VENDORS/MICSFT/WINDOWS/CP949.TXT"
+      },
+      {
+        "id": "whatwg:euc-kr",
+        "name": "EUC-KR",
+        "source": "whatwg",
+        "source_file": ".sources/whatwg/index-euc-kr.txt"
       }
     ]
   },
@@ -5494,7 +5500,7 @@
         "id": "glibc:VISCII",
         "name": "VISCII",
         "source": "glibc",
-        "source_file": "/usr/share/i18n/charmaps/VISCII.gz"
+        "source_file": ".sources/glibc-charmaps/VISCII.gz"
       },
       {
         "id": "ucm:glibc-VISCII-2.3.3",
@@ -5521,7 +5527,7 @@
         "id": "glibc:SAMI-WS2",
         "name": "WIN-SAMI-2",
         "source": "glibc",
-        "source_file": "/usr/share/i18n/charmaps/SAMI-WS2.gz"
+        "source_file": ".sources/glibc-charmaps/SAMI-WS2.gz"
       },
       {
         "id": "ucm:glibc-WIN_SAMI_2-2.3.3",
@@ -5560,7 +5566,7 @@
         "id": "python:cp1140",
         "name": "python-cp1140",
         "source": "python-encodings",
-        "source_file": "python3.11/encodings/cp1140.py"
+        "source_file": "python3.13/encodings/cp1140.py"
       }
     ]
   },
@@ -5818,7 +5824,7 @@
         "id": "glibc:CP1258",
         "name": "CP1258",
         "source": "glibc",
-        "source_file": "/usr/share/i18n/charmaps/CP1258.gz"
+        "source_file": ".sources/glibc-charmaps/CP1258.gz"
       },
       {
         "id": "ucm:hpux-cp1258-11.11",
@@ -5842,7 +5848,7 @@
         "id": "python:cp1258",
         "name": "python-cp1258",
         "source": "python-encodings",
-        "source_file": "python3.11/encodings/cp1258.py"
+        "source_file": "python3.13/encodings/cp1258.py"
       },
       {
         "id": "unicode:VENDORS/MICSFT/WINDOWS/CP1258",
@@ -5949,7 +5955,7 @@
     ]
   },
   {
-    "exact_sig": "350cf6fbd5c5af2b",
+    "exact_sig": "c5aac8d512c62d91",
     "primary_id": "ucm:ibm-4933_P100-1996",
     "primary_name": "ibm-4933_P100-1996",
     "model_type": "MBCS",
@@ -5970,7 +5976,7 @@
     ]
   },
   {
-    "exact_sig": "fa0ee6a36577c29c",
+    "exact_sig": "740b4c65d6f83807",
     "primary_id": "ucm:ibm-1363_P100-1997",
     "primary_name": "ibm-1363_P100-1997",
     "model_type": "MBCS",
@@ -5991,7 +5997,7 @@
     ]
   },
   {
-    "exact_sig": "f8f63111b74abf6f",
+    "exact_sig": "8d45fd00ab17afbe",
     "primary_id": "ucm:ibm-1363_P110-1999",
     "primary_name": "ibm-1363_P110-1999",
     "model_type": "MBCS",
@@ -6012,7 +6018,7 @@
     ]
   },
   {
-    "exact_sig": "86ea0f81ffe05508",
+    "exact_sig": "9e00a3a40997e6ac",
     "primary_id": "ucm:ibm-1385_P100-2005",
     "primary_name": "ibm-1385_P100-2005",
     "model_type": "MBCS",
@@ -6033,7 +6039,7 @@
     ]
   },
   {
-    "exact_sig": "b9aa97c02e3faada",
+    "exact_sig": "7204a92bc5239690",
     "primary_id": "ucm:ibm-1388_P110-2000",
     "primary_name": "ibm-1388_P110-2000",
     "model_type": "EBCDIC_STATEFUL",
@@ -6054,7 +6060,7 @@
     ]
   },
   {
-    "exact_sig": "fe108c83fad62734",
+    "exact_sig": "826929a787556b0d",
     "primary_id": "ucm:ibm-1390_P100-1999",
     "primary_name": "ibm-1390_P100-1999",
     "model_type": "EBCDIC_STATEFUL",
@@ -6075,7 +6081,7 @@
     ]
   },
   {
-    "exact_sig": "2c42711a7e8d4459",
+    "exact_sig": "68e1fa6c42a89e02",
     "primary_id": "ucm:ibm-1399_P100-1999",
     "primary_name": "ibm-1399_P100-1999",
     "model_type": "EBCDIC_STATEFUL",
@@ -6096,7 +6102,7 @@
     ]
   },
   {
-    "exact_sig": "f21493d77456963a",
+    "exact_sig": "12c877c22409bb09",
     "primary_id": "ucm:ibm-16684_P100-1999",
     "primary_name": "ibm-16684_P100-1999",
     "model_type": "MBCS",
@@ -6117,7 +6123,7 @@
     ]
   },
   {
-    "exact_sig": "6c07a3c4402fcb54",
+    "exact_sig": "d9ce9f5a2dcc0023",
     "primary_id": "ucm:ibm-300_P110-1997",
     "primary_name": "ibm-300_P110-1997",
     "model_type": "MBCS",
@@ -6138,7 +6144,7 @@
     ]
   },
   {
-    "exact_sig": "3519e452a465b37b",
+    "exact_sig": "7acbefc16c91378f",
     "primary_id": "ucm:ibm-301_P110-1997",
     "primary_name": "ibm-301_P110-1997",
     "model_type": "MBCS",
@@ -6159,7 +6165,7 @@
     ]
   },
   {
-    "exact_sig": "077c22934f5e1d46",
+    "exact_sig": "02dd9da81552efb7",
     "primary_id": "ucm:ibm-5050_P120-1999",
     "primary_name": "ibm-5050_P120-1999",
     "model_type": "MBCS",
@@ -6186,7 +6192,7 @@
     ]
   },
   {
-    "exact_sig": "318724a4fd79ff58",
+    "exact_sig": "ff3e164bfb3b1e21",
     "primary_id": "ucm:ibm-5050_P12A-1999",
     "primary_name": "ibm-5050_P12A-1999",
     "model_type": "MBCS",
@@ -6207,7 +6213,7 @@
     ]
   },
   {
-    "exact_sig": "2f9fd4c822b16ea1",
+    "exact_sig": "c50a97c8f554eb32",
     "primary_id": "ucm:ibm-837_P100-2011",
     "primary_name": "ibm-837_P100-2011",
     "model_type": "MBCS",
@@ -6228,7 +6234,7 @@
     ]
   },
   {
-    "exact_sig": "e86ffd8985678f9b",
+    "exact_sig": "7219be636830e67c",
     "primary_id": "ucm:ibm-930_P120-1999",
     "primary_name": "ibm-930_P120-1999",
     "model_type": "EBCDIC_STATEFUL",
@@ -6261,7 +6267,7 @@
     ]
   },
   {
-    "exact_sig": "5ee9f68a84b7f0ab",
+    "exact_sig": "24dd017902128b98",
     "primary_id": "ucm:ibm-931_P120-1999",
     "primary_name": "ibm-931_P120-1999",
     "model_type": "EBCDIC_STATEFUL",
@@ -6306,7 +6312,7 @@
     ]
   },
   {
-    "exact_sig": "bc4f6e6a82093c8b",
+    "exact_sig": "7c3cea017f778ab2",
     "primary_id": "ucm:ibm-939_P120_P12A-2005_U2",
     "primary_name": "ibm-939_P120_P12A-2005_U2",
     "model_type": "EBCDIC_STATEFUL",
@@ -6348,7 +6354,7 @@
     ]
   },
   {
-    "exact_sig": "c4e1933ced233e83",
+    "exact_sig": "a07e1a47689aafe7",
     "primary_id": "ucm:ibm-943_P130-1999",
     "primary_name": "ibm-943_P130-1999",
     "model_type": "MBCS",
@@ -6411,7 +6417,7 @@
     ]
   },
   {
-    "exact_sig": "a7e3111ff98d7fdc",
+    "exact_sig": "9ce23d0a12bbdbab",
     "primary_id": "ucm:java-Cp942-1.3_P",
     "primary_name": "java-Cp942-1.3_P",
     "model_type": "MBCS",
@@ -6438,7 +6444,7 @@
     ]
   },
   {
-    "exact_sig": "9a7f0999869da0bc",
+    "exact_sig": "69e5003675a82284",
     "primary_id": "ucm:ibm-932_P12A-1999",
     "primary_name": "ibm-932_P12A-1999",
     "model_type": "MBCS",
@@ -6459,7 +6465,7 @@
     ]
   },
   {
-    "exact_sig": "a2c7792b1ec49ad6",
+    "exact_sig": "0ed32cb8238f53ea",
     "primary_id": "ucm:ibm-932_P12A_P12A-2000_U2",
     "primary_name": "ibm-932_P12A_P12A-2000_U2",
     "model_type": "MBCS",
@@ -6480,7 +6486,7 @@
     ]
   },
   {
-    "exact_sig": "452a8fc540494246",
+    "exact_sig": "65bec186dd4a2a79",
     "primary_id": "ucm:ibm-941_P120-1996",
     "primary_name": "ibm-941_P120-1996",
     "model_type": "MBCS",
@@ -6546,7 +6552,7 @@
     ]
   },
   {
-    "exact_sig": "94c9b6e059b76b11",
+    "exact_sig": "0b805b974e2d86dd",
     "primary_id": "ucm:java-Big5-1.3_P",
     "primary_name": "java-Big5-1.3_P",
     "model_type": "MBCS",
@@ -6567,7 +6573,7 @@
     ]
   },
   {
-    "exact_sig": "836c541ccdb85ac1",
+    "exact_sig": "26f9e3bb00214157",
     "primary_id": "ucm:solaris-zh_TW_euc-2.7",
     "primary_name": "zh_TW_euc",
     "model_type": "MBCS",
@@ -6588,7 +6594,7 @@
     ]
   },
   {
-    "exact_sig": "3a6bd0964d21c942",
+    "exact_sig": "975849d2c4d83b80",
     "primary_id": "ucm:solaris-5601-2.7",
     "primary_name": "5601",
     "model_type": "MBCS",
@@ -6636,7 +6642,7 @@
     ]
   },
   {
-    "exact_sig": "1020bab9a5607dec",
+    "exact_sig": "62f5a0f312fd10ad",
     "primary_id": "ucm:windows-10008-2000",
     "primary_name": "windows-10008-2000",
     "model_type": "MBCS",
@@ -6667,7 +6673,7 @@
         "id": "glibc:MAC-CENTRALEUROPE",
         "name": "MAC_CENTRALEUROPE",
         "source": "glibc",
-        "source_file": "/usr/share/i18n/charmaps/MAC-CENTRALEUROPE.gz"
+        "source_file": ".sources/glibc-charmaps/MAC-CENTRALEUROPE.gz"
       },
       {
         "id": "ucm:windows-10029-2000",
@@ -6691,7 +6697,7 @@
         "id": "python:mac_latin2",
         "name": "python-mac_latin2",
         "source": "python-encodings",
-        "source_file": "python3.11/encodings/mac_latin2.py"
+        "source_file": "python3.13/encodings/mac_latin2.py"
       },
       {
         "id": "unicode:VENDORS/MICSFT/MAC/LATIN2",
@@ -6723,7 +6729,7 @@
     ]
   },
   {
-    "exact_sig": "f887d948c87a7688",
+    "exact_sig": "5fffc8a2f3db8d5d",
     "primary_id": "unicode:VENDORS/MICSFT/WindowsBestFit/bestfit936",
     "primary_name": "bestfit936",
     "model_type": "MBCS",
@@ -6750,7 +6756,7 @@
     ]
   },
   {
-    "exact_sig": "991e52a7fcadad88",
+    "exact_sig": "6821206dd30c181a",
     "primary_id": "unicode:VENDORS/MICSFT/WindowsBestFit/bestfit949",
     "primary_name": "bestfit949",
     "model_type": "MBCS",
@@ -6814,7 +6820,7 @@
         "id": "python:cp1026",
         "name": "python-cp1026",
         "source": "python-encodings",
-        "source_file": "python3.11/encodings/cp1026.py"
+        "source_file": "python3.13/encodings/cp1026.py"
       },
       {
         "id": "unicode:VENDORS/MICSFT/EBCDIC/CP1026",
@@ -6933,7 +6939,7 @@
     ]
   },
   {
-    "exact_sig": "bc11140b4d298b40",
+    "exact_sig": "1a80d7a4e67bcbed",
     "primary_id": "unicode:VENDORS/MICSFT/WINDOWS/CP936",
     "primary_name": "CP936",
     "model_type": "MBCS",
@@ -6943,7 +6949,7 @@
         "id": "glibc:GBK",
         "name": "GBK",
         "source": "glibc",
-        "source_file": "/usr/share/i18n/charmaps/GBK.gz"
+        "source_file": ".sources/glibc-charmaps/GBK.gz"
       },
       {
         "id": "jscodepage:CP936",
@@ -6997,7 +7003,7 @@
         "id": "python:cp424",
         "name": "python-cp424",
         "source": "python-encodings",
-        "source_file": "python3.11/encodings/cp424.py"
+        "source_file": "python3.13/encodings/cp424.py"
       },
       {
         "id": "unicode:VENDORS/MISC/CP424",
@@ -7024,7 +7030,7 @@
         "id": "python:cp856",
         "name": "python-cp856",
         "source": "python-encodings",
-        "source_file": "python3.11/encodings/cp856.py"
+        "source_file": "python3.13/encodings/cp856.py"
       },
       {
         "id": "unicode:VENDORS/MISC/CP856",
@@ -7035,7 +7041,7 @@
     ]
   },
   {
-    "exact_sig": "fe1e917d15d70b01",
+    "exact_sig": "25e97f7827e0869d",
     "primary_id": "glibc:T.101-G2",
     "primary_name": "T.101-G2",
     "model_type": "MBCS",
@@ -7045,13 +7051,13 @@
         "id": "glibc:ANSI_X3.110-1983",
         "name": "ANSI_X3.110-1983",
         "source": "glibc",
-        "source_file": "/usr/share/i18n/charmaps/ANSI_X3.110-1983.gz"
+        "source_file": ".sources/glibc-charmaps/ANSI_X3.110-1983.gz"
       },
       {
         "id": "glibc:T.101-G2",
         "name": "T.101-G2",
         "source": "glibc",
-        "source_file": "/usr/share/i18n/charmaps/T.101-G2.gz"
+        "source_file": ".sources/glibc-charmaps/T.101-G2.gz"
       }
     ]
   },
@@ -7066,7 +7072,7 @@
         "id": "glibc:ARMSCII-8",
         "name": "ARMSCII-8",
         "source": "glibc",
-        "source_file": "/usr/share/i18n/charmaps/ARMSCII-8.gz"
+        "source_file": ".sources/glibc-charmaps/ARMSCII-8.gz"
       },
       {
         "id": "libiconv:armscii_8",
@@ -7087,7 +7093,7 @@
         "id": "glibc:IBM1164",
         "name": "IBM1164",
         "source": "glibc",
-        "source_file": "/usr/share/i18n/charmaps/IBM1164.gz"
+        "source_file": ".sources/glibc-charmaps/IBM1164.gz"
       },
       {
         "id": "libiconv:ebcdic1164",
@@ -7108,7 +7114,7 @@
         "id": "glibc:IBM273",
         "name": "IBM273",
         "source": "glibc",
-        "source_file": "/usr/share/i18n/charmaps/IBM273.gz"
+        "source_file": ".sources/glibc-charmaps/IBM273.gz"
       },
       {
         "id": "libiconv:ebcdic273",
@@ -7129,7 +7135,7 @@
         "id": "glibc:IBM277",
         "name": "IBM277",
         "source": "glibc",
-        "source_file": "/usr/share/i18n/charmaps/IBM277.gz"
+        "source_file": ".sources/glibc-charmaps/IBM277.gz"
       },
       {
         "id": "libiconv:ebcdic277",
@@ -7150,7 +7156,7 @@
         "id": "glibc:IBM280",
         "name": "IBM280",
         "source": "glibc",
-        "source_file": "/usr/share/i18n/charmaps/IBM280.gz"
+        "source_file": ".sources/glibc-charmaps/IBM280.gz"
       },
       {
         "id": "libiconv:ebcdic280",
@@ -7171,7 +7177,7 @@
         "id": "glibc:IBM284",
         "name": "IBM284",
         "source": "glibc",
-        "source_file": "/usr/share/i18n/charmaps/IBM284.gz"
+        "source_file": ".sources/glibc-charmaps/IBM284.gz"
       },
       {
         "id": "libiconv:ebcdic284",
@@ -7192,7 +7198,7 @@
         "id": "glibc:IBM297",
         "name": "IBM297",
         "source": "glibc",
-        "source_file": "/usr/share/i18n/charmaps/IBM297.gz"
+        "source_file": ".sources/glibc-charmaps/IBM297.gz"
       },
       {
         "id": "libiconv:ebcdic297",
@@ -7213,7 +7219,7 @@
         "id": "glibc:IBM858",
         "name": "IBM858",
         "source": "glibc",
-        "source_file": "/usr/share/i18n/charmaps/IBM858.gz"
+        "source_file": ".sources/glibc-charmaps/IBM858.gz"
       },
       {
         "id": "jscodepage:CP858",
@@ -7225,7 +7231,7 @@
         "id": "python:cp858",
         "name": "python-cp858",
         "source": "python-encodings",
-        "source_file": "python3.11/encodings/cp858.py"
+        "source_file": "python3.13/encodings/cp858.py"
       }
     ]
   },
@@ -7240,7 +7246,7 @@
         "id": "glibc:NEXTSTEP",
         "name": "NEXTSTEP",
         "source": "glibc",
-        "source_file": "/usr/share/i18n/charmaps/NEXTSTEP.gz"
+        "source_file": ".sources/glibc-charmaps/NEXTSTEP.gz"
       },
       {
         "id": "libiconv:nextstep",
@@ -7293,7 +7299,7 @@
     ]
   },
   {
-    "exact_sig": "f81ac46630ef64a0",
+    "exact_sig": "17aa3da18520bafb",
     "primary_id": "jscodepage:CP10003",
     "primary_name": "CP10003",
     "model_type": "MBCS",
@@ -7320,7 +7326,7 @@
     ]
   },
   {
-    "exact_sig": "f8aa9a1750541268",
+    "exact_sig": "eefaef7ac5f9421d",
     "primary_id": "jscodepage:CP10008",
     "primary_name": "CP10008",
     "model_type": "MBCS",
@@ -7341,7 +7347,7 @@
     ]
   },
   {
-    "exact_sig": "023eca725c7f168d",
+    "exact_sig": "cfb8c94dc8041020",
     "primary_id": "jscodepage:CP50220",
     "primary_name": "CP50220",
     "model_type": "MBCS",
@@ -7368,7 +7374,7 @@
     ]
   },
   {
-    "exact_sig": "51e66f6cbd271049",
+    "exact_sig": "321fdaf643b54d79",
     "primary_id": "jscodepage:CP50227",
     "primary_name": "CP50227",
     "model_type": "MBCS",
@@ -7389,7 +7395,7 @@
     ]
   },
   {
-    "exact_sig": "a95fa521fdc62d39",
+    "exact_sig": "629b1ba812a4dada",
     "primary_id": "jscodepage:CP57003",
     "primary_name": "CP57003",
     "model_type": "MBCS",
@@ -7426,7 +7432,7 @@
         "id": "python:cp720",
         "name": "python-cp720",
         "source": "python-encodings",
-        "source_file": "python3.11/encodings/cp720.py"
+        "source_file": "python3.13/encodings/cp720.py"
       }
     ]
   },
@@ -7447,7 +7453,7 @@
         "id": "python:cp875",
         "name": "python-cp875",
         "source": "python-encodings",
-        "source_file": "python3.11/encodings/cp875.py"
+        "source_file": "python3.13/encodings/cp875.py"
       }
     ]
   },
@@ -7462,7 +7468,7 @@
         "id": "python:mac_roman",
         "name": "python-mac_roman",
         "source": "python-encodings",
-        "source_file": "python3.11/encodings/mac_roman.py"
+        "source_file": "python3.13/encodings/mac_roman.py"
       },
       {
         "id": "whatwg:macintosh",
@@ -7483,13 +7489,34 @@
         "id": "python:mac_cyrillic",
         "name": "python-mac_cyrillic",
         "source": "python-encodings",
-        "source_file": "python3.11/encodings/mac_cyrillic.py"
+        "source_file": "python3.13/encodings/mac_cyrillic.py"
       },
       {
         "id": "whatwg:x-mac-cyrillic",
         "name": "x-mac-cyrillic",
         "source": "whatwg",
         "source_file": ".sources/whatwg/index-x-mac-cyrillic.txt"
+      }
+    ]
+  },
+  {
+    "exact_sig": "ALGO:ISO-2022-JP",
+    "primary_id": "std:iso-2022-jp",
+    "primary_name": "ISO-2022-JP (RFC 1468)",
+    "model_type": "STATEFUL_7BIT",
+    "count": 2,
+    "members": [
+      {
+        "id": "std:iso-2022-jp",
+        "name": "ISO-2022-JP (RFC 1468)",
+        "source": "standard-algorithmic",
+        "source_file": "RFC 1468"
+      },
+      {
+        "id": "whatwg:iso-2022-jp",
+        "name": "ISO-2022-JP",
+        "source": "whatwg",
+        "source_file": ".sources/whatwg/index-jis0208.txt"
       }
     ]
   }

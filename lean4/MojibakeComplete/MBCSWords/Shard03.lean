@@ -8,8 +8,8 @@ open Mojibake.MBCSModel
 
 namespace MojibakeComplete.MBCSWords.Shard03
 
-def wordTable_333 : MBCSWordTable where
-  idx := 333
+def wordTable_336 : MBCSWordTable where
+  idx := 336
   mbCurMax := 2
   entries := [
     ⟨1, [0x00], 0x0, 0⟩,
@@ -422,10 +422,10 @@ def wordTable_333 : MBCSWordTable where
     ⟨53579, [0xCF, 0x7A], 0x17E, 0⟩
   ]
 
-theorem verify_words_333 : verifyWordTable wordTable_333 (MojibakeComplete.MBCSDefs1.mbcsSig_333) true = true := rfl
+theorem verify_words_336 : verifyWordTable wordTable_336 (MojibakeComplete.MBCSDefs1.mbcsSig_336) true = true := rfl
 
-def wordTable_334 : MBCSWordTable where
-  idx := 334
+def wordTable_337 : MBCSWordTable where
+  idx := 337
   mbCurMax := 2
   entries := [
     ⟨1, [0x00], 0x0, 0⟩,
@@ -842,10 +842,10 @@ def wordTable_334 : MBCSWordTable where
     ⟨53579, [0xCF, 0x7A], 0x17E, 0⟩
   ]
 
-theorem verify_words_334 : verifyWordTable wordTable_334 (MojibakeComplete.MBCSDefs1.mbcsSig_334) true = true := rfl
+theorem verify_words_337 : verifyWordTable wordTable_337 (MojibakeComplete.MBCSDefs2.mbcsSig_337) true = true := rfl
 
-def wordTable_335 : MBCSWordTable where
-  idx := 335
+def wordTable_338 : MBCSWordTable where
+  idx := 338
   mbCurMax := 2
   entries := [
     ⟨1, [0x00], 0x0, 0⟩,
@@ -1262,10 +1262,10 @@ def wordTable_335 : MBCSWordTable where
     ⟨53579, [0xCF, 0x7A], 0x17E, 0⟩
   ]
 
-theorem verify_words_335 : verifyWordTable wordTable_335 (MojibakeComplete.MBCSDefs2.mbcsSig_335) true = true := rfl
+theorem verify_words_338 : verifyWordTable wordTable_338 (MojibakeComplete.MBCSDefs2.mbcsSig_338) true = true := rfl
 
-def wordTable_357 : MBCSWordTable where
-  idx := 357
+def wordTable_361 : MBCSWordTable where
+  idx := 361
   mbCurMax := 2
   entries := [
     ⟨1, [0x00], 0x0, 0⟩,
@@ -1686,10 +1686,10 @@ def wordTable_357 : MBCSWordTable where
     ⟨53579, [0xCF, 0x7A], 0x17E, 0⟩
   ]
 
-theorem verify_words_357 : verifyWordTable wordTable_357 (MojibakeComplete.MBCSDefs2.mbcsSig_357) true = true := rfl
+theorem verify_words_361 : verifyWordTable wordTable_361 (MojibakeComplete.MBCSDefs2.mbcsSig_361) true = true := rfl
 
-def wordTable_358 : MBCSWordTable where
-  idx := 358
+def wordTable_362 : MBCSWordTable where
+  idx := 362
   mbCurMax := 2
   entries := [
     ⟨1, [0x00], 0x0, 0⟩,
@@ -2078,10 +2078,10 @@ def wordTable_358 : MBCSWordTable where
     ⟨53579, [0xCF, 0x7A], 0x17E, 0⟩
   ]
 
-theorem verify_words_358 : verifyWordTable wordTable_358 (MojibakeComplete.MBCSDefs2.mbcsSig_358) true = true := rfl
+theorem verify_words_362 : verifyWordTable wordTable_362 (MojibakeComplete.MBCSDefs2.mbcsSig_362) true = true := rfl
 
-def wordTable_359 : MBCSWordTable where
-  idx := 359
+def wordTable_363 : MBCSWordTable where
+  idx := 363
   mbCurMax := 2
   entries := [
     ⟨1, [0x00], 0x0, 0⟩,
@@ -2398,10 +2398,10 @@ def wordTable_359 : MBCSWordTable where
     ⟨31792, [0x7A, 0xB4], 0x1E93, 0⟩
   ]
 
-theorem verify_words_359 : verifyWordTable wordTable_359 (MojibakeComplete.MBCSDefs2.mbcsSig_359) true = true := rfl
+theorem verify_words_363 : verifyWordTable wordTable_363 (MojibakeComplete.MBCSDefs2.mbcsSig_363) true = true := rfl
 
-def wordTable_360 : MBCSWordTable where
-  idx := 360
+def wordTable_364 : MBCSWordTable where
+  idx := 364
   mbCurMax := 2
   entries := [
     ⟨1, [0x00], 0x0, 0⟩,
@@ -2599,10 +2599,10 @@ def wordTable_360 : MBCSWordTable where
     ⟨43347, [0xA7, 0xAA], 0xBCC, 0⟩
   ]
 
-theorem verify_words_360 : verifyWordTable wordTable_360 (MojibakeComplete.MBCSDefs2.mbcsSig_360) true = true := rfl
+theorem verify_words_364 : verifyWordTable wordTable_364 (MojibakeComplete.MBCSDefs2.mbcsSig_364) true = true := rfl
 
-def wordTable_362 : MBCSWordTable where
-  idx := 362
+def wordTable_366 : MBCSWordTable where
+  idx := 366
   mbCurMax := 2
   entries := [
     ⟨1, [0x00], 0x0, 0⟩,
@@ -3015,10 +3015,10 @@ def wordTable_362 : MBCSWordTable where
     ⟨53579, [0xCF, 0x7A], 0x17E, 0⟩
   ]
 
-theorem verify_words_362 : verifyWordTable wordTable_362 (MojibakeComplete.MBCSDefs2.mbcsSig_362) true = true := rfl
+theorem verify_words_366 : verifyWordTable wordTable_366 (MojibakeComplete.MBCSDefs2.mbcsSig_366) true = true := rfl
 
-def wordTable_376 : MBCSWordTable where
-  idx := 376
+def wordTable_381 : MBCSWordTable where
+  idx := 381
   mbCurMax := 2
   entries := [
     ⟨1, [0x00], 0x0, 0⟩,
@@ -3424,6 +3424,6 @@ def wordTable_376 : MBCSWordTable where
     ⟨53579, [0xCF, 0x7A], 0x17E, 0⟩
   ]
 
-theorem verify_words_376 : verifyWordTable wordTable_376 (MojibakeComplete.MBCSDefs2.mbcsSig_376) true = true := rfl
+theorem verify_words_381 : verifyWordTable wordTable_381 (MojibakeComplete.MBCSDefs2.mbcsSig_381) true = true := rfl
 
 end MojibakeComplete.MBCSWords.Shard03

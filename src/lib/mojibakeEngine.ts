@@ -90,6 +90,9 @@ export function cpDisplay(cp: number): string {
 export type CodecDriverKind =
   | 'sbcs'
   | 'utf8'
+  | 'cesu8'
+  | 'mutf8'
+  | 'gsm0338_unpacked'
   | 'utf16le'
   | 'utf16be'
   | 'utf32le'
@@ -102,27 +105,81 @@ export type CodecDriverKind =
   | 'cp50220'
   | 'gbk'
   | 'big5'
-  | 'euc_kr'
+  | 'cp949'
+  | 'cp50221'
+  | 'cp50222'
   | 'unsupported';
 
+export interface DriverInfo {
+  kind: CodecDriverKind;
+  approximate: boolean;
+  note?: string;
+}
+
+/**
+ * Driver assignment is by exact canonical ID only.  Substring matching used
+ * to silently substitute a different table (e.g. GB18030 -> GBK,
+ * emoji Shift_JIS -> CP932); anything not listed here is unsupported, and
+ * the few deliberate substitutions are flagged approximate so the UI can
+ * say so instead of presenting another encoding's behaviour as exact.
+ */
+const EXACT_DRIVERS: Record<string, CodecDriverKind> = {
+  'std:utf-8': 'utf8',
+  'std:cesu-8': 'cesu8',
+  'std:mutf-8': 'mutf8',
+  'std:utf-16le': 'utf16le',
+  'std:utf-16be': 'utf16be',
+  'std:utf-32le': 'utf32le',
+  'std:utf-32be': 'utf32be',
+  // Table source is Microsoft CP932.TXT itself.
+  'unicode:VENDORS/MICSFT/WINDOWS/CP932': 'cp932',
+  'jp:shift_jis-2004': 'sjis_2004',
+  'jp:euc-jis-2004': 'euc_jis_2004',
+  'std:iso-2022-jp': 'iso2022_jp',
+  'std:cp50220': 'cp50220',
+  'std:cp50221': 'cp50221',
+  'std:cp50222': 'cp50222',
+  // Table sources are Microsoft CP936.TXT / CP950.TXT / CP949.TXT.
+  'unicode:VENDORS/MICSFT/WINDOWS/CP936': 'gbk',
+  'unicode:VENDORS/MICSFT/WINDOWS/CP950': 'big5',
+  'unicode:VENDORS/MICSFT/WINDOWS/CP949': 'cp949',
+  // WHATWG euc-kr is exactly the CP949/UHC table (merged canonical).
+  'whatwg:euc-kr': 'cp949',
+};
+
+const APPROXIMATE_DRIVERS: Record<string, { kind: CodecDriverKind; note: string }> = {
+  'glibc:UTF-8': {
+    kind: 'utf8',
+    note: 'glibc UTF-8表（BMP＋補助面の語彙表）を厳密UTF-8ドライバで代用中',
+  },
+  'glibc:EUC-JP': {
+    kind: 'euc_jp',
+    note: 'JIS X 0208表で代用中（JIS X 0212のSS2等は未対応）',
+  },
+  'unicode:ETSI/GSM0338': {
+    kind: 'gsm0338_unpacked',
+    note: '未パックのセプテット列モデル（行列側と同じ近似。実機の7ビットパックとは別）',
+  },
+};
+
+export function resolveDriverInfo(charset: CanonicalCharset): DriverInfo {
+  if (charset.slots && charset.slots.length === 256) return { kind: 'sbcs', approximate: false };
+  const exact = EXACT_DRIVERS[charset.id];
+  if (exact) return { kind: exact, approximate: false };
+  const approx = APPROXIMATE_DRIVERS[charset.id];
+  if (approx) return { kind: approx.kind, approximate: true, note: approx.note };
+  return { kind: 'unsupported', approximate: false };
+}
+
 export function resolveDriver(charset: CanonicalCharset): CodecDriverKind {
-  if (charset.slots && charset.slots.length === 256) return 'sbcs';
-  const id = charset.id.toLowerCase();
-  if (id === 'std:utf-8' || id === 'glibc:utf-8' || id === 'std:mutf-8' || id === 'std:cesu-8') return 'utf8';
-  if (id === 'std:utf-16le') return 'utf16le';
-  if (id === 'std:utf-16be') return 'utf16be';
-  if (id === 'std:utf-32le') return 'utf32le';
-  if (id === 'std:utf-32be') return 'utf32be';
-  if (id.includes('cp932') || id.includes('shift_jis') && !id.includes('0213')) return 'cp932';
-  if (id.includes('sjis-2004') || id.includes('shift_jisx0213')) return 'sjis_2004';
-  if (id.includes('euc-jis-2004')) return 'euc_jis_2004';
-  if (id.includes('euc-jp') || id.includes('euc_jp') || id.includes('cp51932')) return 'euc_jp';
-  if (id === 'std:cp50220' || id === 'jscodepage:cp50220') return 'cp50220';
-  if (id.startsWith('std:iso-2022-jp') || id === 'std:cp50221' || id === 'std:cp50222') return 'iso2022_jp';
-  if (id.includes('gbk') || id.includes('cp936') || id.includes('gb18030')) return 'gbk';
-  if (id.includes('big5') || id.includes('cp950')) return 'big5';
-  if (id.includes('euc-kr') || id.includes('cp949') || id.includes('uhc')) return 'euc_kr';
-  return 'unsupported';
+  return resolveDriverInfo(charset).kind;
+}
+
+/** Codepoints of an SBCS slot (empty for a hole). */
+export function slotCps(slot: number | number[] | null | undefined): number[] {
+  if (slot === null || slot === undefined) return [];
+  if (Array.isArray(slot)) return slot.filter((cp) => cp >= 0);
+  return slot >= 0 ? [slot] : [];
 }
 
 function halfwidthKatakanaToFull(cp: number): number | null {
@@ -131,6 +188,54 @@ function halfwidthKatakanaToFull(cp: number): number | null {
   const ch = String.fromCodePoint(cp);
   const idx = hw.indexOf(ch);
   return idx >= 0 ? fw.charCodeAt(idx) : null;
+}
+
+/**
+ * UTF-8 / CESU-8 (UTR #26) / Modified UTF-8 (JVMS 4.4.7) encoding.
+ * CESU-8: BMP identical to UTF-8 (NUL = 0x00); supplementary characters
+ * are two 3-byte surrogate encodings, never a 4-byte sequence.
+ * MUTF-8: like CESU-8, except NUL is the overlong pair C0 80 and a raw
+ * 0x00 byte never appears.
+ */
+export function encodeUtf8Like(cp: number, kind: 'utf8' | 'cesu8' | 'mutf8'): number[] {
+  if (kind === 'mutf8' && cp === 0) return [0xc0, 0x80];
+  if (cp >= 0x10000 && kind !== 'utf8') {
+    const v = cp - 0x10000;
+    return [
+      ...encodeUtf8Like(0xd800 + (v >> 10), kind),
+      ...encodeUtf8Like(0xdc00 + (v & 0x3ff), kind),
+    ];
+  }
+  if (cp < 0x80) return [cp];
+  if (cp < 0x800) return [0xc0 | (cp >> 6), 0x80 | (cp & 0x3f)];
+  if (cp < 0x10000) return [0xe0 | (cp >> 12), 0x80 | ((cp >> 6) & 0x3f), 0x80 | (cp & 0x3f)];
+  return [
+    0xf0 | (cp >> 18),
+    0x80 | ((cp >> 12) & 0x3f),
+    0x80 | ((cp >> 6) & 0x3f),
+    0x80 | (cp & 0x3f),
+  ];
+}
+
+// GSM 03.38 default alphabet as unpacked septets (the matrix model's
+// approximation; real SMS packing into octets is a different byte stream).
+const GSM_BASIC =
+  '@\u00a3$\u00a5\u00e8\u00e9\u00f9\u00ec\u00f2\u00c7\n\u00d8\u00f8\r\u00c5\u00e5' +
+  '\u0394_\u03a6\u0393\u039b\u03a9\u03a0\u03a8\u03a3\u0398\u039e\u001b\u00c6\u00e6\u00df\u00c9' +
+  ' !"#\u00a4%&\'()*+,-./0123456789:;<=>?\u00a1' +
+  'ABCDEFGHIJKLMNOPQRSTUVWXYZ\u00c4\u00d6\u00d1\u00dc\u00a7\u00bf' +
+  'abcdefghijklmnopqrstuvwxyz\u00e4\u00f6\u00f1\u00fc\u00e0';
+const GSM_EXTENSION: Record<number, number> = {
+  0x0a: 0x000c, 0x14: 0x005e, 0x28: 0x007b, 0x29: 0x007d, 0x2f: 0x005c,
+  0x3c: 0x005b, 0x3d: 0x007e, 0x3e: 0x005d, 0x40: 0x007c, 0x65: 0x20ac,
+};
+const GSM_ENCODE = new Map<number, number[]>();
+for (let i = 0; i < GSM_BASIC.length; i++) {
+  if (i === 0x1b) continue; // escape prefix, not a character
+  GSM_ENCODE.set(GSM_BASIC.codePointAt(i)!, [i]);
+}
+for (const [septet, cp] of Object.entries(GSM_EXTENSION)) {
+  GSM_ENCODE.set(cp, [0x1b, Number(septet)]);
 }
 
 function encodeWithDriver(
@@ -156,30 +261,61 @@ function encodeWithDriver(
 
   if (driver === 'sbcs') {
     const slots = charset.slots!;
-    const rev = new Map<number, number>();
+    const flags = charset.slot_flags;
+    // Only |0 (roundtrip) slots are encoder output; |3 reverse-fallback
+    // slots decode but a canonical encoder never emits them.  Ascending
+    // byte order makes the smallest |0 byte the representative, matching
+    // the matrix model's primary-byte convention.
+    const rev = new Map<string, number>();
+    let maxSeq = 1;
     for (let b = 0; b < 256; b++) {
-      const cp = slots[b];
-      if (cp >= 0 && !rev.has(cp)) rev.set(cp, b);
+      if (flags && flags[b] !== 0) continue;
+      const seq = slotCps(slots[b]);
+      if (seq.length === 0) continue;
+      maxSeq = Math.max(maxSeq, seq.length);
+      const key = seq.join(',');
+      if (!rev.has(key)) rev.set(key, b);
     }
-    for (const ch of chars) {
-      const cp = ch.codePointAt(0)!;
-      const b = rev.get(cp);
-      if (b === undefined) {
-        unmapped.push(ch);
-      } else {
-        bytes.push(b);
-        cps.push(cp);
+    const inputCps = chars.map((ch) => ch.codePointAt(0)!);
+    for (let i = 0; i < inputCps.length; ) {
+      let matched = false;
+      for (let len = Math.min(maxSeq, inputCps.length - i); len >= 1; len--) {
+        const b = rev.get(inputCps.slice(i, i + len).join(','));
+        if (b !== undefined) {
+          bytes.push(b);
+          cps.push(...inputCps.slice(i, i + len));
+          i += len;
+          matched = true;
+          break;
+        }
+      }
+      if (!matched) {
+        unmapped.push(chars[i]);
+        i += 1;
       }
     }
     return { bytes, unmapped, cps, supported: true };
   }
 
-  if (driver === 'utf8') {
-    const enc = new TextEncoder();
+  if (driver === 'utf8' || driver === 'cesu8' || driver === 'mutf8') {
     for (const ch of chars) {
-      const u = enc.encode(ch);
-      for (const b of u) bytes.push(b);
-      cps.push(ch.codePointAt(0)!);
+      const cp = ch.codePointAt(0)!;
+      bytes.push(...encodeUtf8Like(cp, driver));
+      cps.push(cp);
+    }
+    return { bytes, unmapped, cps, supported: true };
+  }
+
+  if (driver === 'gsm0338_unpacked') {
+    for (const ch of chars) {
+      const cp = ch.codePointAt(0)!;
+      const septets = GSM_ENCODE.get(cp);
+      if (!septets) {
+        unmapped.push(ch);
+      } else {
+        bytes.push(...septets);
+        cps.push(cp);
+      }
     }
     return { bytes, unmapped, cps, supported: true };
   }
@@ -264,40 +400,61 @@ function encodeWithDriver(
     return { bytes, unmapped, cps, supported: true };
   }
 
-  if (driver === 'iso2022_jp' || driver === 'cp50220') {
+  if (
+    driver === 'iso2022_jp' ||
+    driver === 'cp50220' ||
+    driver === 'cp50221' ||
+    driver === 'cp50222'
+  ) {
     const tbl = getCompiledCjk('jis0208', cjk);
     if (!tbl) return { bytes: [], unmapped: [], cps: [], supported: false, reason: 'JIS0208テーブル未読込' };
-    let inJis = false;
+    type State = 'ascii' | 'jis' | 'katakana';
+    let state: State = 'ascii';
+    const toAscii = () => {
+      if (state === 'jis') bytes.push(0x1b, 0x28, 0x42);
+      else if (state === 'katakana' && driver === 'cp50221') bytes.push(0x1b, 0x28, 0x42);
+      else if (state === 'katakana' && driver === 'cp50222') bytes.push(0x0f); // SI
+      state = 'ascii';
+    };
     for (const ch of chars) {
       let cp = ch.codePointAt(0)!;
-      if (driver === 'cp50220' && cp >= 0xff61 && cp <= 0xff9f) {
+      const halfwidth = cp >= 0xff61 && cp <= 0xff9f;
+      if (driver === 'cp50220' && halfwidth) {
+        // CP50220 sends halfwidth katakana as JIS X 0208 fullwidth.
         cp = halfwidthKatakanaToFull(cp) ?? cp;
       }
-      if (cp <= 0x7f) {
-        if (inJis) {
-          bytes.push(0x1b, 0x28, 0x42);
-          inJis = false;
+      if (halfwidth && (driver === 'cp50221' || driver === 'cp50222')) {
+        if (state !== 'katakana') {
+          toAscii();
+          if (driver === 'cp50221') bytes.push(0x1b, 0x28, 0x49); // ESC ( I
+          else bytes.push(0x0e); // SO
+          state = 'katakana';
         }
+        bytes.push(cp - 0xff61 + 0x21);
+        cps.push(cp);
+      } else if (cp <= 0x7f) {
+        toAscii();
         bytes.push(cp);
         cps.push(cp);
       } else {
         const raw = tbl.encodeMap.get(cp);
         if (raw === undefined) unmapped.push(ch);
         else {
-          if (!inJis) {
+          if (state !== 'jis') {
+            toAscii();
             bytes.push(0x1b, 0x24, 0x42);
-            inJis = true;
+            state = 'jis';
           }
           bytes.push((raw >> 8) & 0x7f, raw & 0x7f);
           cps.push(cp);
         }
       }
     }
-    if (inJis) bytes.push(0x1b, 0x28, 0x42);
+    toAscii();
     return { bytes, unmapped, cps, supported: true };
   }
 
-  if (driver === 'gbk' || driver === 'big5' || driver === 'euc_kr') {
+  if (driver === 'gbk' || driver === 'big5' || driver === 'cp949') {
     const tbl = getCompiledCjk(driver, cjk);
     if (!tbl) return { bytes: [], unmapped: [], cps: [], supported: false, reason: `${driver}テーブル未読込` };
     for (const ch of chars) {
@@ -321,7 +478,8 @@ function encodeWithDriver(
 }
 
 interface DecodedToken {
-  cp: number | null; // null = decode error
+  cp: number | null; // null = decode error; first codepoint when cps has several
+  cps?: number[]; // full codepoint sequence (multi-codepoint SBCS slots)
   origBytes: number[];
   isCtrl: boolean;
 }
@@ -341,57 +499,112 @@ function decodeWithDriver(
   if (driver === 'sbcs') {
     const slots = charset.slots!;
     for (const b of bytes) {
-      const cp = slots[b];
-      if (cp === undefined || cp < 0) {
+      const seq = slotCps(slots[b]);
+      if (seq.length === 0) {
         tokens.push({ cp: null, origBytes: [b], isCtrl: false });
       } else {
-        tokens.push({ cp, origBytes: [b], isCtrl: isControlCp(cp) });
+        tokens.push({
+          cp: seq[0],
+          cps: seq,
+          origBytes: [b],
+          isCtrl: seq.length === 1 && isControlCp(seq[0]),
+        });
       }
     }
     return { tokens, supported: true };
   }
 
-  if (driver === 'utf8') {
+  if (driver === 'gsm0338_unpacked') {
     let i = 0;
+    while (i < bytes.length) {
+      const b = bytes[i];
+      if (b === 0x1b && i + 1 < bytes.length && GSM_EXTENSION[bytes[i + 1]] !== undefined) {
+        tokens.push({ cp: GSM_EXTENSION[bytes[i + 1]], origBytes: [b, bytes[i + 1]], isCtrl: false });
+        i += 2;
+      } else if (b < 0x80 && b !== 0x1b) {
+        const cp = GSM_BASIC.codePointAt(b)!;
+        tokens.push({ cp, origBytes: [b], isCtrl: isControlCp(cp) });
+        i += 1;
+      } else {
+        tokens.push({ cp: null, origBytes: [b], isCtrl: false });
+        i += 1;
+      }
+    }
+    return { tokens, supported: true };
+  }
+
+  if (driver === 'utf8' || driver === 'cesu8' || driver === 'mutf8') {
+    let i = 0;
+    const cont = (j: number) => j < bytes.length && (bytes[j] & 0xc0) === 0x80;
+    // Decode one 3-byte unit; returns codepoint (possibly a surrogate for
+    // CESU-8/MUTF-8) or null.  Overlong forms are invalid, except MUTF-8
+    // C0 80 which is handled before this is reached.
+    const threeByte = (j: number): number | null => {
+      const b1 = bytes[j];
+      const b2 = bytes[j + 1];
+      const b3 = bytes[j + 2];
+      if (b1 === 0xe0 && b2 < 0xa0) return null;
+      const cp = ((b1 & 0x0f) << 12) | ((b2 & 0x3f) << 6) | (b3 & 0x3f);
+      if (driver === 'utf8' && cp >= 0xd800 && cp <= 0xdfff) return null;
+      return cp;
+    };
     while (i < bytes.length) {
       const b1 = bytes[i];
       if (b1 < 0x80) {
-        tokens.push({ cp: b1, origBytes: [b1], isCtrl: isControlCp(b1) });
+        // MUTF-8 never contains a raw 0x00 byte.
+        const valid = !(driver === 'mutf8' && b1 === 0);
+        tokens.push({ cp: valid ? b1 : null, origBytes: [b1], isCtrl: valid && isControlCp(b1) });
         i += 1;
-      } else if (b1 >= 0xc2 && b1 <= 0xdf && i + 1 < bytes.length && (bytes[i + 1] & 0xc0) === 0x80) {
+      } else if (driver === 'mutf8' && b1 === 0xc0 && bytes[i + 1] === 0x80) {
+        tokens.push({ cp: 0, origBytes: [0xc0, 0x80], isCtrl: true });
+        i += 2;
+      } else if (b1 >= 0xc2 && b1 <= 0xdf && cont(i + 1)) {
         const cp = ((b1 & 0x1f) << 6) | (bytes[i + 1] & 0x3f);
         tokens.push({ cp, origBytes: [b1, bytes[i + 1]], isCtrl: isControlCp(cp) });
         i += 2;
-      } else if (
-        b1 >= 0xe0 &&
-        b1 <= 0xef &&
-        i + 2 < bytes.length &&
-        (bytes[i + 1] & 0xc0) === 0x80 &&
-        (bytes[i + 2] & 0xc0) === 0x80
-      ) {
-        const b2 = bytes[i + 1];
-        const b3 = bytes[i + 2];
-        const cp = ((b1 & 0x0f) << 12) | ((b2 & 0x3f) << 6) | (b3 & 0x3f);
-        const valid =
-          !(b1 === 0xe0 && b2 < 0xa0) && !(b1 === 0xed && b2 > 0x9f);
-        tokens.push({ cp: valid ? cp : null, origBytes: [b1, b2, b3], isCtrl: valid && isControlCp(cp) });
+      } else if (b1 >= 0xe0 && b1 <= 0xef && cont(i + 1) && cont(i + 2)) {
+        const cp = threeByte(i);
+        if (
+          cp !== null &&
+          cp >= 0xd800 &&
+          cp <= 0xdbff &&
+          driver !== 'utf8' &&
+          bytes[i + 3] === 0xed &&
+          cont(i + 4) &&
+          cont(i + 5)
+        ) {
+          const lo = threeByte(i + 3);
+          if (lo !== null && lo >= 0xdc00 && lo <= 0xdfff) {
+            const full = 0x10000 + ((cp - 0xd800) << 10) + (lo - 0xdc00);
+            tokens.push({ cp: full, origBytes: bytes.slice(i, i + 6), isCtrl: false });
+            i += 6;
+            continue;
+          }
+        }
+        // A lone surrogate is not a character in CESU-8/MUTF-8 either.
+        const valid = cp !== null && !(cp >= 0xd800 && cp <= 0xdfff);
+        tokens.push({
+          cp: valid ? cp : null,
+          origBytes: bytes.slice(i, i + 3),
+          isCtrl: valid && cp !== null && isControlCp(cp),
+        });
         i += 3;
       } else if (
+        driver === 'utf8' &&
         b1 >= 0xf0 &&
         b1 <= 0xf4 &&
-        i + 3 < bytes.length &&
-        (bytes[i + 1] & 0xc0) === 0x80 &&
-        (bytes[i + 2] & 0xc0) === 0x80 &&
-        (bytes[i + 3] & 0xc0) === 0x80
+        cont(i + 1) &&
+        cont(i + 2) &&
+        cont(i + 3)
       ) {
         const b2 = bytes[i + 1];
-        const b3 = bytes[i + 2];
-        const b4 = bytes[i + 3];
-        const cp = ((b1 & 0x07) << 18) | ((b2 & 0x3f) << 12) | ((b3 & 0x3f) << 6) | (b4 & 0x3f);
+        const cp =
+          ((b1 & 0x07) << 18) | ((b2 & 0x3f) << 12) | ((bytes[i + 2] & 0x3f) << 6) | (bytes[i + 3] & 0x3f);
         const valid = !(b1 === 0xf0 && b2 < 0x90) && !(b1 === 0xf4 && b2 > 0x8f);
-        tokens.push({ cp: valid ? cp : null, origBytes: [b1, b2, b3, b4], isCtrl: false });
+        tokens.push({ cp: valid ? cp : null, origBytes: bytes.slice(i, i + 4), isCtrl: false });
         i += 4;
       } else {
+        // Includes 4-byte leads in CESU-8/MUTF-8: illegal there.
         tokens.push({ cp: null, origBytes: [b1], isCtrl: false });
         i += 1;
       }
@@ -462,7 +675,11 @@ function decodeWithDriver(
       } else if (b1 >= 0xa1 && b1 <= 0xdf) {
         tokens.push({ cp: 0xff61 + (b1 - 0xa1), origBytes: [b1], isCtrl: false });
         i += 1;
-      } else if (((b1 >= 0x81 && b1 <= 0x9f) || (b1 >= 0xe0 && b1 <= 0xfc)) && i + 1 < bytes.length) {
+      } else if (
+        ((b1 >= 0x81 && b1 <= 0x9f) || (b1 >= 0xe0 && b1 <= 0xfc)) &&
+        i + 1 < bytes.length &&
+        ((bytes[i + 1] >= 0x40 && bytes[i + 1] <= 0x7e) || (bytes[i + 1] >= 0x80 && bytes[i + 1] <= 0xfc))
+      ) {
         const b2 = bytes[i + 1];
         const raw = (b1 << 8) | b2;
         const cp = tbl.decodeMap.get(raw) ?? null;
@@ -489,6 +706,15 @@ function decodeWithDriver(
         const b2 = bytes[i + 1];
         tokens.push({ cp: 0xff61 + (b2 - 0xa1), origBytes: [b1, b2], isCtrl: false });
         i += 2;
+      } else if (
+        b1 === 0x8f &&
+        i + 2 < bytes.length &&
+        bytes[i + 1] >= 0xa1 && bytes[i + 1] <= 0xfe &&
+        bytes[i + 2] >= 0xa1 && bytes[i + 2] <= 0xfe
+      ) {
+        // SS3 (JIS X 0212) is outside the bundled JIS X 0208 table.
+        tokens.push({ cp: null, origBytes: bytes.slice(i, i + 3), isCtrl: false });
+        i += 3;
       } else if (b1 >= 0xa1 && b1 <= 0xfe && i + 1 < bytes.length && bytes[i + 1] >= 0xa1 && bytes[i + 1] <= 0xfe) {
         const b2 = bytes[i + 1];
         const key = driver === 'euc_jp' ? ((b1 & 0x7f) << 8) | (b2 & 0x7f) : (b1 << 8) | b2;
@@ -503,25 +729,43 @@ function decodeWithDriver(
     return { tokens, supported: true };
   }
 
-  if (driver === 'iso2022_jp' || driver === 'cp50220') {
+  if (
+    driver === 'iso2022_jp' ||
+    driver === 'cp50220' ||
+    driver === 'cp50221' ||
+    driver === 'cp50222'
+  ) {
     const tbl = getCompiledCjk('jis0208', cjk);
     if (!tbl) return { tokens: [], supported: false, reason: 'JIS0208テーブル未読込' };
-    let inJis = false;
+    type State = 'ascii' | 'jis' | 'katakana';
+    let state: State = 'ascii';
     let i = 0;
     while (i < bytes.length) {
       const b1 = bytes[i];
       if (b1 === 0x1b && i + 2 < bytes.length && bytes[i + 1] === 0x24 && (bytes[i + 2] === 0x42 || bytes[i + 2] === 0x40)) {
-        inJis = true;
+        state = 'jis';
         i += 3;
       } else if (b1 === 0x1b && i + 2 < bytes.length && bytes[i + 1] === 0x28 && (bytes[i + 2] === 0x42 || bytes[i + 2] === 0x4a)) {
-        inJis = false;
+        state = 'ascii';
         i += 3;
-      } else if (inJis && b1 >= 0x21 && b1 <= 0x7e && i + 1 < bytes.length && bytes[i + 1] >= 0x21 && bytes[i + 1] <= 0x7e) {
+      } else if (b1 === 0x1b && i + 2 < bytes.length && bytes[i + 1] === 0x28 && bytes[i + 2] === 0x49) {
+        state = 'katakana'; // ESC ( I: JIS X 0201 katakana
+        i += 3;
+      } else if (b1 === 0x0e && driver !== 'iso2022_jp') {
+        state = 'katakana'; // SO invokes G1 katakana (CP50220/21/22 receive side)
+        i += 1;
+      } else if (b1 === 0x0f && driver !== 'iso2022_jp') {
+        state = 'ascii'; // SI
+        i += 1;
+      } else if (state === 'katakana' && b1 >= 0x21 && b1 <= 0x5f) {
+        tokens.push({ cp: 0xff61 + (b1 - 0x21), origBytes: [b1], isCtrl: false });
+        i += 1;
+      } else if (state === 'jis' && b1 >= 0x21 && b1 <= 0x7e && i + 1 < bytes.length && bytes[i + 1] >= 0x21 && bytes[i + 1] <= 0x7e) {
         const b2 = bytes[i + 1];
         const cp = tbl.decodeMap.get((b1 << 8) | b2) ?? null;
         tokens.push({ cp, origBytes: [b1, b2], isCtrl: false });
         i += 2;
-      } else if (!inJis && b1 < 0x80) {
+      } else if (state === 'ascii' && b1 < 0x80) {
         tokens.push({ cp: b1, origBytes: [b1], isCtrl: isControlCp(b1) });
         i += 1;
       } else {
@@ -532,16 +776,25 @@ function decodeWithDriver(
     return { tokens, supported: true };
   }
 
-  if (driver === 'gbk' || driver === 'big5' || driver === 'euc_kr') {
+  if (driver === 'gbk' || driver === 'big5' || driver === 'cp949') {
     const tbl = getCompiledCjk(driver, cjk);
     if (!tbl) return { tokens: [], supported: false, reason: `${driver}テーブル未読込` };
+    const trailOk = (b1: number, b2: number): boolean => {
+      if (driver === 'gbk') return b1 >= 0x81 && b1 <= 0xfe && b2 >= 0x40 && b2 <= 0xfe && b2 !== 0x7f;
+      if (driver === 'big5')
+        return b1 >= 0x81 && b1 <= 0xfe && ((b2 >= 0x40 && b2 <= 0x7e) || (b2 >= 0xa1 && b2 <= 0xfe));
+      return b1 >= 0x81 && b1 <= 0xfe && b2 >= 0x41 && b2 <= 0xfe; // cp949
+    };
     let i = 0;
     while (i < bytes.length) {
       const b1 = bytes[i];
       if (b1 < 0x80) {
         tokens.push({ cp: b1, origBytes: [b1], isCtrl: isControlCp(b1) });
         i += 1;
-      } else if (i + 1 < bytes.length) {
+      } else if (driver === 'gbk' && b1 === 0x80 && tbl.decodeMap.has(0x80)) {
+        tokens.push({ cp: tbl.decodeMap.get(0x80)!, origBytes: [b1], isCtrl: false });
+        i += 1;
+      } else if (i + 1 < bytes.length && trailOk(b1, bytes[i + 1])) {
         const b2 = bytes[i + 1];
         const cp = tbl.decodeMap.get((b1 << 8) | b2) ?? null;
         tokens.push({ cp, origBytes: [b1, b2], isCtrl: false });
@@ -622,8 +875,9 @@ export function runMojibakeSimulation(
       mojibakeText += '\uFFFD';
       decodedCpsForResave.push(0x3f); // '?' replacement on re-save
     } else {
-      mojibakeText += cpDisplay(tok.cp);
-      decodedCpsForResave.push(tok.cp);
+      const seq = tok.cps ?? [tok.cp];
+      mojibakeText += seq.map((c) => cpDisplay(c)).join('');
+      decodedCpsForResave.push(...seq);
     }
   }
 
@@ -637,7 +891,7 @@ export function runMojibakeSimulation(
   const recA = decodeWithDriver(resavedBytes, charsetA, cjk);
   let recoveredText = '';
   for (const tok of recA.tokens) {
-    recoveredText += tok.cp === null ? '\uFFFD' : cpDisplay(tok.cp);
+    recoveredText += tok.cp === null ? '\uFFFD' : (tok.cps ?? [tok.cp]).map((c) => cpDisplay(c)).join('');
   }
 
   const bytesEqual =
@@ -648,7 +902,7 @@ export function runMojibakeSimulation(
     .filter((ch) => !encA.unmapped.includes(ch))
     .join('');
   const expectedA = decodeWithDriver(origBytes, charsetA, cjk).tokens
-    .map((t) => (t.cp === null ? '' : cpDisplay(t.cp)))
+    .map((t) => (t.cp === null ? '' : (t.cps ?? [t.cp]).map((c) => cpDisplay(c)).join('')))
     .join('');
   const recoveredEqual = bytesEqual && recoveredText === expectedA;
 

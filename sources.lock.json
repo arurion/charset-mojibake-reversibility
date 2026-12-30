@@ -1,0 +1,92 @@
+{
+  "generated_by": "scripts/fetch_sources.py",
+  "sources": [
+    {
+      "name": "icu-data",
+      "version": "6eac2f4d349d9f4a0825103bb41845d8e5ab7add",
+      "url": "https://codeload.github.com/unicode-org/icu-data/tar.gz/6eac2f4d349d9f4a0825103bb41845d8e5ab7add",
+      "license": "Unicode-3.0 (ICU License; see THIRD_PARTY_NOTICES.md)",
+      "file_count": 1050,
+      "aggregate_sha256": "07a9fadb6cecd3eda01e00303a07f6b1ae023c8e688f712c7fff14699d3b80c3",
+      "archive_sha256": "83ec46052ec981d23405a2c721d991225121bc03c58b415abef6ad267a54afe2"
+    },
+    {
+      "name": "unicode-mappings",
+      "version": "unicode.org/Public/MAPPINGS (unversioned; hash-pinned in lock)",
+      "url": "https://www.unicode.org/Public/MAPPINGS/ (150 files; list in fetch_sources.py)",
+      "license": "Unicode-3.0 (Unicode License v3)",
+      "file_count": 150,
+      "aggregate_sha256": "b59156a7a1bbdec9dcee359462b642fe526fbb51d977cb892f69489ada1db788"
+    },
+    {
+      "name": "whatwg-encoding",
+      "version": "12e5ae955f719d0cbb597547af9e1c68b28db923",
+      "url": "https://codeload.github.com/whatwg/encoding/tar.gz/12e5ae955f719d0cbb597547af9e1c68b28db923",
+      "license": "CC-BY-4.0 (WHATWG IPR Policy; see THIRD_PARTY_NOTICES.md)",
+      "file_count": 35,
+      "aggregate_sha256": "5aefc9c7d9fbd1f349871f8f8b115ee5196bcc81193f78ed8450aba8dcc41ed4",
+      "archive_sha256": "ba67c02e66313954647d1c2dd0b93c9b7238bc49f45ab96792a8963bfcfe41e3"
+    },
+    {
+      "name": "unicode-emoji-sources",
+      "version": "unicode.org/Public/UNIDATA/EmojiSources.txt (unversioned; hash-pinned in lock)",
+      "url": "https://www.unicode.org/Public/UNIDATA/EmojiSources.txt",
+      "license": "Unicode-3.0 (Unicode License v3)",
+      "file_count": 1,
+      "aggregate_sha256": "78e1997409316c65e40f80aa8195895927d056eb2b22263b54668f4f7e96709e"
+    },
+    {
+      "name": "x0213",
+      "version": "x0213.org codetable jisx0213-2004-std (hash-pinned in lock)",
+      "url": "2 files under https://x0213.org/codetable/ (see fetch_sources.py)",
+      "license": "unknown (no license stated on x0213.org; see THIRD_PARTY_NOTICES.md)",
+      "file_count": 2,
+      "aggregate_sha256": "c0c7fb8f50e39dc67b31cbcc587208d8ddff446d256dac6ce020336b035244a2"
+    },
+    {
+      "name": "ariblib",
+      "version": "537f87ed37ae9b46055f2b69196a04c425aa7c75",
+      "url": "https://codeload.github.com/youzaka/ariblib/tar.gz/537f87ed37ae9b46055f2b69196a04c425aa7c75",
+      "license": "MIT",
+      "file_count": 1,
+      "aggregate_sha256": "bfb543fdcc7f82e9e56790b2e535266f6c0e163c20f5c8ba1949c3dac05db438",
+      "archive_sha256": "274c35c9d9b87670af6d23b96a1dc708fafd740c0419266fa7fb2b232c2cdbbd"
+    },
+    {
+      "name": "libiconv",
+      "version": "1.17",
+      "url": "https://ftp.gnu.org/gnu/libiconv/libiconv-1.17.tar.gz",
+      "license": "LGPL-2.1-or-later (library; some files GPL-3.0-or-later)",
+      "file_count": 282,
+      "aggregate_sha256": "3426785ad270cb96f8d157603f211496613dfe75a20b07f33259420ce1ba8f8b",
+      "archive_sha256": "8f74213b56238c85a50a5329f77e06198771e70dd9a739779f4c02f65d971313"
+    },
+    {
+      "name": "js-codepage",
+      "version": "d5f23335d5335ee7d241b6c9e7f2ea124a07f616",
+      "url": "https://codeload.github.com/SheetJS/js-codepage/tar.gz/d5f23335d5335ee7d241b6c9e7f2ea124a07f616",
+      "license": "Apache-2.0",
+      "file_count": 145,
+      "aggregate_sha256": "ea9db75faa9f3d0f4cf1c28a016623944d9336a5f6c588e4cb3abfcc022f7632",
+      "archive_sha256": "701a3c691fc5cb8d86ede89ddf3a3f563a12764f3fa006fb872a5b70ef226055"
+    },
+    {
+      "name": "jef4j",
+      "version": "eee7afad4b7fd37aaa9bf9eab11549d680e0c59d",
+      "url": "https://codeload.github.com/hidekatsu-izuno/jef4j/tar.gz/eee7afad4b7fd37aaa9bf9eab11549d680e0c59d",
+      "license": "Apache-2.0",
+      "file_count": 15,
+      "aggregate_sha256": "e50b761a6863a607ca1b01716cbe3bfcea02ff013ba3544d97720f318363e858",
+      "archive_sha256": "3a08e40d757f3dee887d3456eb51ea37e4aaac3261d9b60a988874710dc805b9"
+    },
+    {
+      "name": "glibc",
+      "version": "2.39",
+      "url": "https://ftp.gnu.org/gnu/glibc/glibc-2.39.tar.xz",
+      "license": "LGPL-2.1-or-later / GPL-2.0-or-later (see THIRD_PARTY_NOTICES.md)",
+      "file_count": 233,
+      "aggregate_sha256": "f35808ab7677452cc763c96c25e264fca57810d875c6e223487719511305506b",
+      "archive_sha256": "f77bd47cf8170c57365ae7bf86696c118adb3b120d3259c64c502d3dc1e2d926"
+    }
+  ]
+}

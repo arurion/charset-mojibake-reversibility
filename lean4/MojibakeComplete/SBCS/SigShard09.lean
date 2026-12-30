@@ -5,64 +5,9 @@ open Mojibake.FastSBCS
 
 namespace MojibakeComplete.SBCS.SigShard09
 
-def sig_620 : SBCSSig where
-  idx := 620
-  id := "ucm:ibm-1011_P100-1995"
-  selfRT := true
-  ctrlZero := false
-  ctrlId := 16
-  vout := ⟨0xFFFFFFFFFFFFFFFF, 0xFFFFFFFFFFFFFFFF, 0x0000000000000000, 0x0000000000000000⟩
-  rt := ⟨0xFFFFFFFFFFFFFFFF, 0xFFFFFFFFFFFFFFFF, 0x0000000000000000, 0x0000000000000000⟩
-  nc := ⟨0xFFFFFFFF00000000, 0x7FFFFFFFFFFFFFFF, 0x0000000000000000, 0x0000000000000000⟩
-  ctrl := ⟨0x00000000FFFFFFFF, 0x8000000000000000, 0x0000000000000000, 0x0000000000000000⟩
-
-def sig_621 : SBCSSig where
-  idx := 621
-  id := "ucm:ibm-1012_P100-1995"
-  selfRT := true
-  ctrlZero := false
-  ctrlId := 16
-  vout := ⟨0xFFFFFFFFFFFFFFFF, 0xFFFFFFFFFFFFFFFF, 0x0000000000000000, 0x0000000000000000⟩
-  rt := ⟨0xFFFFFFFFFFFFFFFF, 0xFFFFFFFFFFFFFFFF, 0x0000000000000000, 0x0000000000000000⟩
-  nc := ⟨0xFFFFFFFF00000000, 0x7FFFFFFFFFFFFFFF, 0x0000000000000000, 0x0000000000000000⟩
-  ctrl := ⟨0x00000000FFFFFFFF, 0x8000000000000000, 0x0000000000000000, 0x0000000000000000⟩
-
-def sig_622 : SBCSSig where
-  idx := 622
-  id := "ucm:ibm-1013_P100-1995"
-  selfRT := true
-  ctrlZero := false
-  ctrlId := 16
-  vout := ⟨0xFFFFFFFFFFFFFFFF, 0xFFFFFFFFFFFFFFFF, 0x0000000000000000, 0x0000000000000000⟩
-  rt := ⟨0xFFFFFFFFFFFFFFFF, 0xFFFFFFFFFFFFFFFF, 0x0000000000000000, 0x0000000000000000⟩
-  nc := ⟨0xFFFFFFFF00000000, 0x7FFFFFFFFFFFFFFF, 0x0000000000000000, 0x0000000000000000⟩
-  ctrl := ⟨0x00000000FFFFFFFF, 0x8000000000000000, 0x0000000000000000, 0x0000000000000000⟩
-
-def sig_623 : SBCSSig where
-  idx := 623
-  id := "ucm:ibm-1014_P100-1995"
-  selfRT := true
-  ctrlZero := false
-  ctrlId := 16
-  vout := ⟨0xFFFFFFFFFFFFFFFF, 0xFFFFFFFFFFFFFFFF, 0x0000000000000000, 0x0000000000000000⟩
-  rt := ⟨0xFFFFFFFFFFFFFFFF, 0xFFFFFFFFFFFFFFFF, 0x0000000000000000, 0x0000000000000000⟩
-  nc := ⟨0xFFFFFFFF00000000, 0x7FFFFFFFFFFFFFFF, 0x0000000000000000, 0x0000000000000000⟩
-  ctrl := ⟨0x00000000FFFFFFFF, 0x8000000000000000, 0x0000000000000000, 0x0000000000000000⟩
-
-def sig_624 : SBCSSig where
-  idx := 624
-  id := "ucm:ibm-1015_P100-1995"
-  selfRT := true
-  ctrlZero := false
-  ctrlId := 16
-  vout := ⟨0xFFFFFFFFFFFFFFFF, 0xFFFFFFFFFFFFFFFF, 0x0000000000000000, 0x0000000000000000⟩
-  rt := ⟨0xFFFFFFFFFFFFFFFF, 0xFFFFFFFFFFFFFFFF, 0x0000000000000000, 0x0000000000000000⟩
-  nc := ⟨0xFFFFFFFF00000000, 0x7FFFFFFFFFFFFFFF, 0x0000000000000000, 0x0000000000000000⟩
-  ctrl := ⟨0x00000000FFFFFFFF, 0x8000000000000000, 0x0000000000000000, 0x0000000000000000⟩
-
 def sig_625 : SBCSSig where
   idx := 625
-  id := "ucm:ibm-1016_P100-1995"
+  id := "ucm:ibm-1011_P100-1995"
   selfRT := true
   ctrlZero := false
   ctrlId := 16
@@ -73,7 +18,7 @@ def sig_625 : SBCSSig where
 
 def sig_626 : SBCSSig where
   idx := 626
-  id := "ucm:ibm-1017_P100-1995"
+  id := "ucm:ibm-1012_P100-1995"
   selfRT := true
   ctrlZero := false
   ctrlId := 16
@@ -84,7 +29,7 @@ def sig_626 : SBCSSig where
 
 def sig_627 : SBCSSig where
   idx := 627
-  id := "ucm:ibm-1018_P100-1995"
+  id := "ucm:ibm-1013_P100-1995"
   selfRT := true
   ctrlZero := false
   ctrlId := 16
@@ -95,7 +40,7 @@ def sig_627 : SBCSSig where
 
 def sig_628 : SBCSSig where
   idx := 628
-  id := "ucm:ibm-1019_P100-1995"
+  id := "ucm:ibm-1014_P100-1995"
   selfRT := true
   ctrlZero := false
   ctrlId := 16
@@ -106,7 +51,7 @@ def sig_628 : SBCSSig where
 
 def sig_629 : SBCSSig where
   idx := 629
-  id := "ucm:ibm-1020_P100-2003"
+  id := "ucm:ibm-1015_P100-1995"
   selfRT := true
   ctrlZero := false
   ctrlId := 16
@@ -117,7 +62,7 @@ def sig_629 : SBCSSig where
 
 def sig_630 : SBCSSig where
   idx := 630
-  id := "ucm:ibm-1021_P100-2003"
+  id := "ucm:ibm-1016_P100-1995"
   selfRT := true
   ctrlZero := false
   ctrlId := 16
@@ -128,7 +73,7 @@ def sig_630 : SBCSSig where
 
 def sig_631 : SBCSSig where
   idx := 631
-  id := "ucm:ibm-1023_P100-2003"
+  id := "ucm:ibm-1017_P100-1995"
   selfRT := true
   ctrlZero := false
   ctrlId := 16
@@ -139,10 +84,10 @@ def sig_631 : SBCSSig where
 
 def sig_632 : SBCSSig where
   idx := 632
-  id := "ucm:ibm-1088_P100-1995"
+  id := "ucm:ibm-1018_P100-1995"
   selfRT := true
   ctrlZero := false
-  ctrlId := 31
+  ctrlId := 16
   vout := ⟨0xFFFFFFFFFFFFFFFF, 0xFFFFFFFFFFFFFFFF, 0x0000000000000000, 0x0000000000000000⟩
   rt := ⟨0xFFFFFFFFFFFFFFFF, 0xFFFFFFFFFFFFFFFF, 0x0000000000000000, 0x0000000000000000⟩
   nc := ⟨0xFFFFFFFF00000000, 0x7FFFFFFFFFFFFFFF, 0x0000000000000000, 0x0000000000000000⟩
@@ -150,7 +95,7 @@ def sig_632 : SBCSSig where
 
 def sig_633 : SBCSSig where
   idx := 633
-  id := "ucm:ibm-1101_P100-2003"
+  id := "ucm:ibm-1019_P100-1995"
   selfRT := true
   ctrlZero := false
   ctrlId := 16
@@ -161,7 +106,7 @@ def sig_633 : SBCSSig where
 
 def sig_634 : SBCSSig where
   idx := 634
-  id := "ucm:ibm-1102_P100-2003"
+  id := "ucm:ibm-1020_P100-2003"
   selfRT := true
   ctrlZero := false
   ctrlId := 16
@@ -172,7 +117,7 @@ def sig_634 : SBCSSig where
 
 def sig_635 : SBCSSig where
   idx := 635
-  id := "ucm:ibm-1103_P100-2003"
+  id := "ucm:ibm-1021_P100-2003"
   selfRT := true
   ctrlZero := false
   ctrlId := 16
@@ -183,7 +128,7 @@ def sig_635 : SBCSSig where
 
 def sig_636 : SBCSSig where
   idx := 636
-  id := "ucm:ibm-1104_P100-2003"
+  id := "ucm:ibm-1023_P100-2003"
   selfRT := true
   ctrlZero := false
   ctrlId := 16
@@ -194,10 +139,10 @@ def sig_636 : SBCSSig where
 
 def sig_637 : SBCSSig where
   idx := 637
-  id := "ucm:ibm-1105_P100-2003"
+  id := "ucm:ibm-1088_P100-1995"
   selfRT := true
   ctrlZero := false
-  ctrlId := 16
+  ctrlId := 31
   vout := ⟨0xFFFFFFFFFFFFFFFF, 0xFFFFFFFFFFFFFFFF, 0x0000000000000000, 0x0000000000000000⟩
   rt := ⟨0xFFFFFFFFFFFFFFFF, 0xFFFFFFFFFFFFFFFF, 0x0000000000000000, 0x0000000000000000⟩
   nc := ⟨0xFFFFFFFF00000000, 0x7FFFFFFFFFFFFFFF, 0x0000000000000000, 0x0000000000000000⟩
@@ -205,7 +150,7 @@ def sig_637 : SBCSSig where
 
 def sig_638 : SBCSSig where
   idx := 638
-  id := "ucm:ibm-1106_P100-2003"
+  id := "ucm:ibm-1101_P100-2003"
   selfRT := true
   ctrlZero := false
   ctrlId := 16
@@ -216,7 +161,7 @@ def sig_638 : SBCSSig where
 
 def sig_639 : SBCSSig where
   idx := 639
-  id := "ucm:ibm-1107_P100-2003"
+  id := "ucm:ibm-1102_P100-2003"
   selfRT := true
   ctrlZero := false
   ctrlId := 16
@@ -227,10 +172,10 @@ def sig_639 : SBCSSig where
 
 def sig_640 : SBCSSig where
   idx := 640
-  id := "ucm:ibm-1114_P100-1995"
+  id := "ucm:ibm-1103_P100-2003"
   selfRT := true
   ctrlZero := false
-  ctrlId := 31
+  ctrlId := 16
   vout := ⟨0xFFFFFFFFFFFFFFFF, 0xFFFFFFFFFFFFFFFF, 0x0000000000000000, 0x0000000000000000⟩
   rt := ⟨0xFFFFFFFFFFFFFFFF, 0xFFFFFFFFFFFFFFFF, 0x0000000000000000, 0x0000000000000000⟩
   nc := ⟨0xFFFFFFFF00000000, 0x7FFFFFFFFFFFFFFF, 0x0000000000000000, 0x0000000000000000⟩
@@ -238,7 +183,7 @@ def sig_640 : SBCSSig where
 
 def sig_641 : SBCSSig where
   idx := 641
-  id := "ucm:ibm-367_P100-1995"
+  id := "ucm:ibm-1104_P100-2003"
   selfRT := true
   ctrlZero := false
   ctrlId := 16
@@ -249,7 +194,7 @@ def sig_641 : SBCSSig where
 
 def sig_642 : SBCSSig where
   idx := 642
-  id := "ucm:ibm-895_P100-1995"
+  id := "ucm:ibm-1105_P100-2003"
   selfRT := true
   ctrlZero := false
   ctrlId := 16
@@ -260,21 +205,21 @@ def sig_642 : SBCSSig where
 
 def sig_643 : SBCSSig where
   idx := 643
-  id := "ucm:ibm-896_P100-1995"
+  id := "ucm:ibm-1106_P100-2003"
   selfRT := true
   ctrlZero := false
   ctrlId := 16
-  vout := ⟨0xFFFFFFFFFFFFFFFF, 0x8000001FFFFFFFFF, 0x0000000000000000, 0x0000000000000000⟩
-  rt := ⟨0xFFFFFFFFFFFFFFFF, 0x8000001FFFFFFFFF, 0x0000000000000000, 0x0000000000000000⟩
-  nc := ⟨0xFFFFFFFF00000000, 0x0000001FFFFFFFFF, 0x0000000000000000, 0x0000000000000000⟩
+  vout := ⟨0xFFFFFFFFFFFFFFFF, 0xFFFFFFFFFFFFFFFF, 0x0000000000000000, 0x0000000000000000⟩
+  rt := ⟨0xFFFFFFFFFFFFFFFF, 0xFFFFFFFFFFFFFFFF, 0x0000000000000000, 0x0000000000000000⟩
+  nc := ⟨0xFFFFFFFF00000000, 0x7FFFFFFFFFFFFFFF, 0x0000000000000000, 0x0000000000000000⟩
   ctrl := ⟨0x00000000FFFFFFFF, 0x8000000000000000, 0x0000000000000000, 0x0000000000000000⟩
 
 def sig_644 : SBCSSig where
   idx := 644
-  id := "ucm:ibm-903_P100-1995"
+  id := "ucm:ibm-1107_P100-2003"
   selfRT := true
   ctrlZero := false
-  ctrlId := 31
+  ctrlId := 16
   vout := ⟨0xFFFFFFFFFFFFFFFF, 0xFFFFFFFFFFFFFFFF, 0x0000000000000000, 0x0000000000000000⟩
   rt := ⟨0xFFFFFFFFFFFFFFFF, 0xFFFFFFFFFFFFFFFF, 0x0000000000000000, 0x0000000000000000⟩
   nc := ⟨0xFFFFFFFF00000000, 0x7FFFFFFFFFFFFFFF, 0x0000000000000000, 0x0000000000000000⟩
@@ -282,7 +227,7 @@ def sig_644 : SBCSSig where
 
 def sig_645 : SBCSSig where
   idx := 645
-  id := "ucm:ibm-904_P100-1995"
+  id := "ucm:ibm-1114_P100-1995"
   selfRT := true
   ctrlZero := false
   ctrlId := 31
@@ -293,7 +238,7 @@ def sig_645 : SBCSSig where
 
 def sig_646 : SBCSSig where
   idx := 646
-  id := "ucm:ibm-9444_P100_P100-2005_MS"
+  id := "ucm:ibm-367_P100-1995"
   selfRT := true
   ctrlZero := false
   ctrlId := 16
@@ -304,7 +249,7 @@ def sig_646 : SBCSSig where
 
 def sig_647 : SBCSSig where
   idx := 647
-  id := "ucm:macos-1536-10.2"
+  id := "ucm:ibm-895_P100-1995"
   selfRT := true
   ctrlZero := false
   ctrlId := 16
@@ -315,21 +260,21 @@ def sig_647 : SBCSSig where
 
 def sig_648 : SBCSSig where
   idx := 648
-  id := "ucm:windows-20105-2000"
-  selfRT := true
-  ctrlZero := false
-  ctrlId := 28
-  vout := ⟨0xFFFFFFFFFFFFFFFF, 0xFFFFFFFFFFFFFFFF, 0x0000000000000000, 0x0000000000000000⟩
-  rt := ⟨0xFFFFFFFFFFFFFFFF, 0xFFFFFFFFFFFFFFFF, 0x0000000000000000, 0x0000000000000000⟩
-  nc := ⟨0xFFFFFFFF00000000, 0xFFFFFFFFFFFFFFFF, 0x0000000000000000, 0x0000000000000000⟩
-  ctrl := ⟨0x00000000FFFFFFFF, 0x0000000000000000, 0x0000000000000000, 0x0000000000000000⟩
-
-def sig_649 : SBCSSig where
-  idx := 649
-  id := "ucm:windows-20106-2000"
+  id := "ucm:ibm-896_P100-1995"
   selfRT := true
   ctrlZero := false
   ctrlId := 16
+  vout := ⟨0xFFFFFFFFFFFFFFFF, 0x8000001FFFFFFFFF, 0x0000000000000000, 0x0000000000000000⟩
+  rt := ⟨0xFFFFFFFFFFFFFFFF, 0x8000001FFFFFFFFF, 0x0000000000000000, 0x0000000000000000⟩
+  nc := ⟨0xFFFFFFFF00000000, 0x0000001FFFFFFFFF, 0x0000000000000000, 0x0000000000000000⟩
+  ctrl := ⟨0x00000000FFFFFFFF, 0x8000000000000000, 0x0000000000000000, 0x0000000000000000⟩
+
+def sig_649 : SBCSSig where
+  idx := 649
+  id := "ucm:ibm-903_P100-1995"
+  selfRT := true
+  ctrlZero := false
+  ctrlId := 31
   vout := ⟨0xFFFFFFFFFFFFFFFF, 0xFFFFFFFFFFFFFFFF, 0x0000000000000000, 0x0000000000000000⟩
   rt := ⟨0xFFFFFFFFFFFFFFFF, 0xFFFFFFFFFFFFFFFF, 0x0000000000000000, 0x0000000000000000⟩
   nc := ⟨0xFFFFFFFF00000000, 0x7FFFFFFFFFFFFFFF, 0x0000000000000000, 0x0000000000000000⟩
@@ -337,10 +282,10 @@ def sig_649 : SBCSSig where
 
 def sig_650 : SBCSSig where
   idx := 650
-  id := "ucm:windows-20107-2000"
+  id := "ucm:ibm-904_P100-1995"
   selfRT := true
   ctrlZero := false
-  ctrlId := 16
+  ctrlId := 31
   vout := ⟨0xFFFFFFFFFFFFFFFF, 0xFFFFFFFFFFFFFFFF, 0x0000000000000000, 0x0000000000000000⟩
   rt := ⟨0xFFFFFFFFFFFFFFFF, 0xFFFFFFFFFFFFFFFF, 0x0000000000000000, 0x0000000000000000⟩
   nc := ⟨0xFFFFFFFF00000000, 0x7FFFFFFFFFFFFFFF, 0x0000000000000000, 0x0000000000000000⟩
@@ -348,7 +293,7 @@ def sig_650 : SBCSSig where
 
 def sig_651 : SBCSSig where
   idx := 651
-  id := "ucm:windows-20108-2000"
+  id := "ucm:ibm-9444_P100_P100-2005_MS"
   selfRT := true
   ctrlZero := false
   ctrlId := 16
@@ -359,7 +304,7 @@ def sig_651 : SBCSSig where
 
 def sig_652 : SBCSSig where
   idx := 652
-  id := "ucm:windows-20127-2000"
+  id := "ucm:macos-1536-10.2"
   selfRT := true
   ctrlZero := false
   ctrlId := 16
@@ -370,6 +315,61 @@ def sig_652 : SBCSSig where
 
 def sig_653 : SBCSSig where
   idx := 653
+  id := "ucm:windows-20105-2000"
+  selfRT := true
+  ctrlZero := false
+  ctrlId := 28
+  vout := ⟨0xFFFFFFFFFFFFFFFF, 0xFFFFFFFFFFFFFFFF, 0x0000000000000000, 0x0000000000000000⟩
+  rt := ⟨0xFFFFFFFFFFFFFFFF, 0xFFFFFFFFFFFFFFFF, 0x0000000000000000, 0x0000000000000000⟩
+  nc := ⟨0xFFFFFFFF00000000, 0xFFFFFFFFFFFFFFFF, 0x0000000000000000, 0x0000000000000000⟩
+  ctrl := ⟨0x00000000FFFFFFFF, 0x0000000000000000, 0x0000000000000000, 0x0000000000000000⟩
+
+def sig_654 : SBCSSig where
+  idx := 654
+  id := "ucm:windows-20106-2000"
+  selfRT := true
+  ctrlZero := false
+  ctrlId := 16
+  vout := ⟨0xFFFFFFFFFFFFFFFF, 0xFFFFFFFFFFFFFFFF, 0x0000000000000000, 0x0000000000000000⟩
+  rt := ⟨0xFFFFFFFFFFFFFFFF, 0xFFFFFFFFFFFFFFFF, 0x0000000000000000, 0x0000000000000000⟩
+  nc := ⟨0xFFFFFFFF00000000, 0x7FFFFFFFFFFFFFFF, 0x0000000000000000, 0x0000000000000000⟩
+  ctrl := ⟨0x00000000FFFFFFFF, 0x8000000000000000, 0x0000000000000000, 0x0000000000000000⟩
+
+def sig_655 : SBCSSig where
+  idx := 655
+  id := "ucm:windows-20107-2000"
+  selfRT := true
+  ctrlZero := false
+  ctrlId := 16
+  vout := ⟨0xFFFFFFFFFFFFFFFF, 0xFFFFFFFFFFFFFFFF, 0x0000000000000000, 0x0000000000000000⟩
+  rt := ⟨0xFFFFFFFFFFFFFFFF, 0xFFFFFFFFFFFFFFFF, 0x0000000000000000, 0x0000000000000000⟩
+  nc := ⟨0xFFFFFFFF00000000, 0x7FFFFFFFFFFFFFFF, 0x0000000000000000, 0x0000000000000000⟩
+  ctrl := ⟨0x00000000FFFFFFFF, 0x8000000000000000, 0x0000000000000000, 0x0000000000000000⟩
+
+def sig_656 : SBCSSig where
+  idx := 656
+  id := "ucm:windows-20108-2000"
+  selfRT := true
+  ctrlZero := false
+  ctrlId := 16
+  vout := ⟨0xFFFFFFFFFFFFFFFF, 0xFFFFFFFFFFFFFFFF, 0x0000000000000000, 0x0000000000000000⟩
+  rt := ⟨0xFFFFFFFFFFFFFFFF, 0xFFFFFFFFFFFFFFFF, 0x0000000000000000, 0x0000000000000000⟩
+  nc := ⟨0xFFFFFFFF00000000, 0x7FFFFFFFFFFFFFFF, 0x0000000000000000, 0x0000000000000000⟩
+  ctrl := ⟨0x00000000FFFFFFFF, 0x8000000000000000, 0x0000000000000000, 0x0000000000000000⟩
+
+def sig_657 : SBCSSig where
+  idx := 657
+  id := "ucm:windows-20127-2000"
+  selfRT := true
+  ctrlZero := false
+  ctrlId := 16
+  vout := ⟨0xFFFFFFFFFFFFFFFF, 0xFFFFFFFFFFFFFFFF, 0x0000000000000000, 0x0000000000000000⟩
+  rt := ⟨0xFFFFFFFFFFFFFFFF, 0xFFFFFFFFFFFFFFFF, 0x0000000000000000, 0x0000000000000000⟩
+  nc := ⟨0xFFFFFFFF00000000, 0x7FFFFFFFFFFFFFFF, 0x0000000000000000, 0x0000000000000000⟩
+  ctrl := ⟨0x00000000FFFFFFFF, 0x8000000000000000, 0x0000000000000000, 0x0000000000000000⟩
+
+def sig_658 : SBCSSig where
+  idx := 658
   id := "unicode:ISO8859/8859-11"
   selfRT := true
   ctrlZero := false
@@ -379,8 +379,8 @@ def sig_653 : SBCSSig where
   nc := ⟨0xFFFFFFFF00000000, 0x7FFFFFFFFFFFFFFF, 0xFFFFFFFF00000000, 0x0FFFFFFF87FFFFFF⟩
   ctrl := ⟨0x00000000FFFFFFFF, 0x8000000000000000, 0x00000000FFFFFFFF, 0x0000000000000000⟩
 
-def sig_654 : SBCSSig where
-  idx := 654
+def sig_659 : SBCSSig where
+  idx := 659
   id := "unicode:ISO8859/DatedVersions/8859-7-1987a"
   selfRT := true
   ctrlZero := true
@@ -390,8 +390,8 @@ def sig_654 : SBCSSig where
   nc := ⟨0xFFFFFFFF00000000, 0x7FFFFFFFFFFFFFFF, 0xFFFFBBCF00000000, 0x7FFFFFFFFFFBFFFF⟩
   ctrl := ⟨0x0000000000000000, 0x0000000000000000, 0x0000000000000000, 0x0000000000000000⟩
 
-def sig_655 : SBCSSig where
-  idx := 655
+def sig_660 : SBCSSig where
+  idx := 660
   id := "unicode:ISO8859/DatedVersions/8859-7-1987b"
   selfRT := true
   ctrlZero := false
@@ -401,6 +401,6 @@ def sig_655 : SBCSSig where
   nc := ⟨0xFFFFFFFF00000000, 0x7FFFFFFFFFFFFFFF, 0xFFFFBBCF00000000, 0x7FFFFFFFFFFBFFFF⟩
   ctrl := ⟨0x00000000FFFFFFFF, 0x8000000000000000, 0x00000000FFFFFFFF, 0x0000000000000000⟩
 
-def shardSigs : List SBCSSig := [sig_620, sig_621, sig_622, sig_623, sig_624, sig_625, sig_626, sig_627, sig_628, sig_629, sig_630, sig_631, sig_632, sig_633, sig_634, sig_635, sig_636, sig_637, sig_638, sig_639, sig_640, sig_641, sig_642, sig_643, sig_644, sig_645, sig_646, sig_647, sig_648, sig_649, sig_650, sig_651, sig_652, sig_653, sig_654, sig_655]
+def shardSigs : List SBCSSig := [sig_625, sig_626, sig_627, sig_628, sig_629, sig_630, sig_631, sig_632, sig_633, sig_634, sig_635, sig_636, sig_637, sig_638, sig_639, sig_640, sig_641, sig_642, sig_643, sig_644, sig_645, sig_646, sig_647, sig_648, sig_649, sig_650, sig_651, sig_652, sig_653, sig_654, sig_655, sig_656, sig_657, sig_658, sig_659, sig_660]
 
 end MojibakeComplete.SBCS.SigShard09
