@@ -674,7 +674,7 @@ export const CompatibilityView: React.FC<CompatibilityViewProps> = ({
             </div>
 
             {/* Desktop Pair Deep-Compare Panel (>= lg) */}
-            <div className="hidden lg:block bg-white border border-slate-200 rounded p-4 space-y-4 sticky top-[100px]">
+            <div className="hidden lg:block bg-white border border-slate-200 rounded p-4 space-y-4 sticky top-[var(--sticky-header-h)]">
               <div className="text-xs font-semibold uppercase tracking-wider text-slate-600">
                 ペア詳細検証パネル
               </div>
@@ -750,7 +750,7 @@ export const CompatibilityView: React.FC<CompatibilityViewProps> = ({
             </div>
           ) : (
           <>
-          <div className="sticky top-[86px] md:top-[100px] z-20 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded px-3 py-2 flex flex-wrap items-center justify-between gap-2 shadow-sm">
+          <div className="sticky top-[var(--sticky-header-h)] z-20 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded px-3 py-2 flex flex-wrap items-center justify-between gap-2 shadow-sm">
             <span className="text-[11px] text-slate-500 dark:text-slate-400 font-mono tabular-nums" aria-live="polite">
               全{activeCliques.length.toLocaleString()}件中
               {Math.min(cliqueLimit, activeCliques.length).toLocaleString()}件表示

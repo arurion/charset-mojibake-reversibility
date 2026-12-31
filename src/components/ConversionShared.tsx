@@ -334,23 +334,48 @@ export function readSessionState<T>(key: string): Partial<T> | null {
  *   replaceState overwriting the entry back should return to), so the
  *   browser back button returns to the previous input/selection;
  * - popstate hands the restored query string to `onPopState`.
+ *
+ * Visited tabs stay mounted but hidden, so only the active tab may
+ * touch history: a hidden tab must not react to popstate meant for
+ * another tab, nor overwrite the visible tab's URL when its async
+ * loading finishes. History writes also preserve the existing
+ * history state (App's { tab, scrollY }) instead of passing null,
+ * which would erase the scroll position back should restore.
  */
 export function useHistorySync(opts: {
   query: string;
   sessionKey: string;
   sessionValue: unknown;
   enabled: boolean;
+  /** Whether this tab is the one currently shown. */
+  active: boolean;
+  /** This tab's `tab` query value, to ignore foreign popstate. */
+  tab: string;
   onPopState: (search: string) => void;
 }): void {
-  const { query, sessionKey, sessionValue, enabled } = opts;
+  const { query, sessionKey, sessionValue, enabled, active, tab } = opts;
   const onPopRef = useRef(opts.onPopState);
   onPopRef.current = opts.onPopState;
   const lastPushedRef = useRef<string | null>(null);
   const suppressPushUntilRef = useRef(0);
+  const prevActiveRef = useRef(active);
+  const activationSyncRef = useRef(false);
+
+  // Becoming visible again needs one normalization pass (below), not
+  // a push: the entry App just pushed for this tab is bare (?tab=…)
+  // and should be completed in place with this tab's saved query.
+  useEffect(() => {
+    if (active && !prevActiveRef.current) activationSyncRef.current = true;
+    prevActiveRef.current = active;
+  }, [active]);
 
   useEffect(() => {
-    if (typeof window === 'undefined') return;
+    if (typeof window === 'undefined' || !active) return;
     const onPopState = () => {
+      // Ignore entries for other tabs: App switches the active tab
+      // from the same event, but this listener still belongs to the
+      // previously shown tab at dispatch time.
+      if (new URLSearchParams(window.location.search).get('tab') !== tab) return;
       // The state applied from this popstate must not push a new entry.
       suppressPushUntilRef.current = Date.now() + 300;
       lastPushedRef.current = window.location.search;
@@ -358,7 +383,7 @@ export function useHistorySync(opts: {
     };
     window.addEventListener('popstate', onPopState);
     return () => window.removeEventListener('popstate', onPopState);
-  }, []);
+  }, [active, tab]);
 
   const sessionJson = JSON.stringify(sessionValue);
   useEffect(() => {
@@ -368,22 +393,49 @@ export function useHistorySync(opts: {
     } catch {
       // Storage full/blocked: URL sync below still applies.
     }
+    if (!active) return;
+    // Preserve App's { tab, scrollY } (and any other fields) instead
+    // of erasing it with null. On replace, keep the entry's saved
+    // scrollY; on push, record where the user currently is.
+    const mergedState = (forPush: boolean) => {
+      const cur: unknown = window.history.state;
+      const base = cur && typeof cur === 'object' ? (cur as Record<string, unknown>) : {};
+      const keepScroll = !forPush && base.tab === tab && typeof base.scrollY === 'number';
+      return { ...base, tab, scrollY: keepScroll ? base.scrollY : window.scrollY };
+    };
+    const replaceQuery = () => {
+      if (window.location.search !== query) {
+        window.history.replaceState(mergedState(false), '', `${window.location.pathname}${query}`);
+      }
+      lastPushedRef.current = query;
+    };
+    if (activationSyncRef.current) {
+      activationSyncRef.current = false;
+      const params = new URLSearchParams(window.location.search);
+      if (params.get('tab') !== tab) return;
+      const bare = ![...params.keys()].some((k) => k !== 'tab' && k !== 'a' && k !== 'b');
+      if (bare) {
+        // Tab-click / selection navigation entry: complete it in
+        // place with this tab's query, no extra back-button stop.
+        replaceQuery();
+      } else {
+        // Entry already carries this tab's state (back/forward):
+        // never overwrite it with the in-memory state.
+        suppressPushUntilRef.current = Date.now() + 300;
+        lastPushedRef.current = window.location.search;
+      }
+      return;
+    }
     if (lastPushedRef.current === null) {
       // First sync after mount only normalizes the URL (session restore /
       // deep link); it is not a user navigation, so no back-button stop.
-      if (window.location.search !== query) {
-        window.history.replaceState(null, '', `${window.location.pathname}${query}`);
-      }
-      lastPushedRef.current = query;
+      replaceQuery();
       return;
     }
     if (Date.now() < suppressPushUntilRef.current) {
       // State just applied from popstate: normalize in place, never push
       // (pushing here would destroy the forward history).
-      if (window.location.search !== query) {
-        window.history.replaceState(null, '', `${window.location.pathname}${query}`);
-      }
-      lastPushedRef.current = query;
+      replaceQuery();
       return;
     }
     if (query === lastPushedRef.current) return;
@@ -391,12 +443,14 @@ export function useHistorySync(opts: {
     // sealed history entry the back button should return to. Instead,
     // once changes settle, push exactly one entry with the new state.
     // sessionStorage above is already up to date for tab switches.
+    // The timer is cleared if the tab is hidden before it fires, and
+    // re-checks the visible tab before pushing.
     const timer = window.setTimeout(() => {
-      if (query !== lastPushedRef.current) {
-        window.history.pushState(null, '', `${window.location.pathname}${query}`);
-        lastPushedRef.current = query;
-      }
+      if (query === lastPushedRef.current) return;
+      if (new URLSearchParams(window.location.search).get('tab') !== tab) return;
+      window.history.pushState(mergedState(true), '', `${window.location.pathname}${query}`);
+      lastPushedRef.current = query;
     }, 900);
     return () => window.clearTimeout(timer);
-  }, [query, sessionKey, sessionJson, enabled]);
+  }, [query, sessionKey, sessionJson, enabled, active, tab]);
 }

@@ -26,6 +26,7 @@ interface SimulatorViewProps {
   matrixRows?: string[];
   initialAId?: string;
   initialBId?: string;
+  active: boolean;
 }
 
 interface SimPreset {
@@ -136,6 +137,7 @@ export const SimulatorView: React.FC<SimulatorViewProps> = ({
   matrixRows,
   initialAId,
   initialBId,
+  active,
 }) => {
   const supportedCharsets = useMemo(
     () => charsets.filter((c) => resolveDriver(c) !== 'unsupported'),
@@ -186,6 +188,8 @@ export const SimulatorView: React.FC<SimulatorViewProps> = ({
       propAId: initialAId, propBId: initialBId,
     } satisfies SimulatorSession,
     enabled: idSet.has(aId) && idSet.has(bId),
+    active,
+    tab: 'simulator',
     onPopState: (search) => {
       const next = parseGeneratorQuery(search);
       if (next.text !== undefined) setInputText(next.text);
@@ -514,7 +518,7 @@ export const SimulatorView: React.FC<SimulatorViewProps> = ({
               sticky bar at the top of the list, so they stay reachable
               however far the list is expanded/scrolled. */}
           <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded p-3.5 sm:p-4 space-y-3">
-            <div className="sticky top-[92px] md:top-[112px] z-10 -mx-1 px-1 py-1.5 bg-white/95 dark:bg-slate-900/95 backdrop-blur flex flex-wrap items-center gap-x-3 gap-y-1.5">
+            <div className="sticky top-[var(--sticky-header-h)] z-10 -mx-1 px-1 py-1.5 bg-white/95 dark:bg-slate-900/95 backdrop-blur flex flex-wrap items-center gap-x-3 gap-y-1.5">
               <div className="text-xs font-semibold uppercase tracking-wider text-slate-600 dark:text-slate-300">
                 バイトごとの変化（全{sim.byteDiffs.length.toLocaleString()}バイト）
               </div>

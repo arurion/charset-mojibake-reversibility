@@ -109,7 +109,7 @@ const COMMON_MAJOR_IDS = new Set([
 
 interface Candidate { a: ConverterEntry; b: ConverterEntry; text: string; cps: number[]; score: number; errors: number }
 
-export const GeneratorView: React.FC<{ charsets: CanonicalCharset[]; matrixRows?: string[]; standalone?: boolean }> = ({ matrixRows }) => {
+export const GeneratorView: React.FC<{ charsets: CanonicalCharset[]; matrixRows?: string[]; standalone?: boolean; active: boolean }> = ({ matrixRows, active }) => {
   // Initial state: URL wins, then the previous session (tab switch /
   // reload), then defaults. `a`/`b` are the same parameter names the
   // URL sync writes, so catalog / compatibility links seed selection.
@@ -204,6 +204,8 @@ export const GeneratorView: React.FC<{ charsets: CanonicalCharset[]; matrixRows?
     // Wait until both ids resolve to real entries; otherwise the fallback
     // entries would overwrite a supplied ?a=/?b= before validation runs.
     enabled: idsValid,
+    active,
+    tab: 'generator',
     onPopState: (search) => {
       const next = parseGeneratorPageQuery(search);
       if (next.text !== undefined) setText(next.text);

@@ -14,6 +14,16 @@
     --app-border: #e2e8f0;
     --app-border-strong: #cbd5e1;
     --app-accent: #0369a1;
+    /* 実測したstickyヘッダー高。配下のstickyバーはこの直下に付ける */
+    --sticky-header-h: 88px;
+  }
+
+  @media (min-width: 640px) {
+    :root { --sticky-header-h: 96px; }
+  }
+
+  @media (min-width: 768px) {
+    :root { --sticky-header-h: 99px; }
   }
 
   html.dark {

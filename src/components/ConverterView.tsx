@@ -28,6 +28,7 @@ import {
 interface ConverterViewProps {
   charsets: CanonicalCharset[];
   matrixRows?: string[];
+  active: boolean;
 }
 
 const needsAux = (e: ConverterEntry | undefined) =>
@@ -40,7 +41,7 @@ const PROGRESS_LABELS: ProgressLabels = {
 
 interface ConverterSession { text: string; aId: string; bId: string }
 
-export const ConverterView: React.FC<ConverterViewProps> = ({ charsets, matrixRows }) => {
+export const ConverterView: React.FC<ConverterViewProps> = ({ charsets, matrixRows, active }) => {
   const [index, setIndex] = useState<ConverterIndex | null>(null);
   const [indexError, setIndexError] = useState<string | null>(null);
   const [indexProgress, setIndexProgress] = useState<LoadProgress | null>(null);
@@ -125,6 +126,8 @@ export const ConverterView: React.FC<ConverterViewProps> = ({ charsets, matrixRo
     sessionKey: SESSION_KEY,
     sessionValue: { text: inputText, aId, bId } satisfies ConverterSession,
     enabled: idsValid,
+    active,
+    tab: 'converter',
     onPopState: (search) => {
       const next = parseConverterQuery(search);
       if (next.text !== undefined) setInputText(next.text);

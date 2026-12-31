@@ -175,9 +175,11 @@ export default function App() {
     setVisitedTabs((prev) => (prev.includes(tab) ? prev : [...prev, tab]));
     setActiveTabState(tab);
     const url = new URL(window.location.href);
+    // 前タブの text/mode/lang 等を残さない。残すと宛先タブが
+    // 自分の入力として読み取り、履歴エントリも汚染される。
+    // 宛先の状態は各タブの履歴同期がこの裸のエントリへ書き戻す。
+    url.search = '';
     url.searchParams.set('tab', tab);
-    url.searchParams.delete('a');
-    url.searchParams.delete('b');
     if (params?.a) url.searchParams.set('a', params.a);
     if (params?.b) url.searchParams.set('b', params.b);
     const state: HistoryState = { tab, scrollY: destScroll };
@@ -386,14 +388,15 @@ export default function App() {
               matrixRows={bundle.matrix_rows}
               initialAId={simAId}
               initialBId={simBId}
+              active={activeTab === 'simulator'}
             />
           );
         case 'converter':
-          return <ConverterView charsets={bundle.charsets} matrixRows={bundle.matrix_rows} />;
+          return <ConverterView charsets={bundle.charsets} matrixRows={bundle.matrix_rows} active={activeTab === 'converter'} />;
         case 'anomalies':
           return <AnomaliesAndLeanView data={anomaliesBundle} charsets={bundle.charsets} />;
         case 'generator':
-          return <GeneratorView charsets={bundle.charsets} matrixRows={bundle.matrix_rows} standalone />;
+          return <GeneratorView charsets={bundle.charsets} matrixRows={bundle.matrix_rows} standalone active={activeTab === 'generator'} />;
       }
     })();
     return (

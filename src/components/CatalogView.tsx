@@ -279,7 +279,7 @@ export const CatalogView: React.FC<CatalogViewProps> = ({
       </div>
 
       {/* 選択中1件の操作集約バー（一覧をスクロールしても逃げない） */}
-      <div className="sticky top-[86px] md:top-[100px] z-20 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded px-3 py-2.5 flex flex-wrap items-center gap-x-3 gap-y-2 shadow-sm">
+      <div className="sticky top-[var(--sticky-header-h)] z-20 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded px-3 py-2.5 flex flex-wrap items-center gap-x-3 gap-y-2 shadow-sm">
         <div className="min-w-0 flex-1 basis-48">
           <div className="text-[11px] font-medium text-slate-500 dark:text-slate-400">選択中（行をクリック／上下キーで変更）</div>
           {selected ? (
