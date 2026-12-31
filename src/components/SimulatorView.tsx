@@ -272,14 +272,14 @@ export const SimulatorView: React.FC<SimulatorViewProps> = ({
   return (
     <div className="space-y-4 sm:space-y-5">
       <div>
-        <h2 className="text-base font-bold text-stone-900 dark:text-stone-50">シミュレータ</h2>
+        <h2 className="text-base font-bold text-neutral-900 dark:text-neutral-50">シミュレータ</h2>
       </div>
       {/* Controls */}
-      <div className="bg-white dark:bg-stone-900 border border-stone-200 dark:border-stone-700 rounded-sm p-3.5 sm:p-4 space-y-4">
+      <div className="bg-white dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-700 rounded-sm p-3.5 sm:p-4 space-y-4">
         <div>
           <label
             htmlFor="simulator-input-text"
-            className="block text-xs font-semibold uppercase tracking-wider text-stone-600 dark:text-stone-300 mb-1.5"
+            className="block text-xs font-semibold uppercase tracking-wider text-neutral-600 dark:text-neutral-300 mb-1.5"
           >
             入力テキスト（元のデータ）
           </label>
@@ -288,21 +288,21 @@ export const SimulatorView: React.FC<SimulatorViewProps> = ({
             value={inputText}
             onChange={(e) => setInputText(e.target.value)}
             rows={2}
-            className="w-full px-3 py-2 text-sm border border-stone-300 dark:border-stone-600 rounded-sm font-mono bg-white dark:bg-stone-900 focus:outline-none focus:border-stone-500"
+            className="w-full px-3 py-2 text-sm border border-neutral-300 dark:border-neutral-600 rounded-sm font-mono bg-white dark:bg-neutral-900 focus:outline-none focus:border-neutral-500"
             placeholder="文字化けさせたい文字列を入力してください..."
           />
           <div className="flex flex-wrap gap-1.5 mt-1.5">
             <button
               type="button"
               onClick={() => sim && copyText('mojibake', sim.mojibakeText)}
-              className="px-2.5 py-1 text-xs rounded-sm border bg-stone-50 dark:bg-stone-800 border-stone-200 dark:border-stone-700 hover:bg-stone-100 dark:hover:bg-stone-700 inline-flex items-center gap-1"
+              className="px-2.5 py-1 text-xs rounded-sm border bg-neutral-50 dark:bg-neutral-800 border-neutral-200 dark:border-neutral-700 hover:bg-neutral-100 dark:hover:bg-neutral-700 inline-flex items-center gap-1"
             >
               <Copy className="w-3.5 h-3.5" /> {copied === 'mojibake' ? 'コピー済み' : '文字化け結果をコピー'}
             </button>
             <button
               type="button"
               onClick={() => sim && copyText('hex', formatHex(sim.originalBytes))}
-              className="px-2.5 py-1 text-xs rounded-sm border bg-stone-50 dark:bg-stone-800 border-stone-200 dark:border-stone-700 hover:bg-stone-100 dark:hover:bg-stone-700 inline-flex items-center gap-1"
+              className="px-2.5 py-1 text-xs rounded-sm border bg-neutral-50 dark:bg-neutral-800 border-neutral-200 dark:border-neutral-700 hover:bg-neutral-100 dark:hover:bg-neutral-700 inline-flex items-center gap-1"
             >
               <Copy className="w-3.5 h-3.5" /> {copied === 'hex' ? 'コピー済み' : 'バイト列（16進数）をコピー'}
             </button>
@@ -311,7 +311,7 @@ export const SimulatorView: React.FC<SimulatorViewProps> = ({
               onClick={() =>
                 copyText('url', `${window.location.origin}${window.location.pathname}${buildGeneratorQuery({ text: inputText, aId, bId })}`)
               }
-              className="px-2.5 py-1 text-xs rounded-sm border bg-stone-50 dark:bg-stone-800 border-stone-200 dark:border-stone-700 hover:bg-stone-100 dark:hover:bg-stone-700 inline-flex items-center gap-1"
+              className="px-2.5 py-1 text-xs rounded-sm border bg-neutral-50 dark:bg-neutral-800 border-neutral-200 dark:border-neutral-700 hover:bg-neutral-100 dark:hover:bg-neutral-700 inline-flex items-center gap-1"
             >
               <Link2 className="w-3.5 h-3.5" /> {copied === 'url' ? 'コピー済み' : '共有URLをコピー'}
             </button>
@@ -337,8 +337,8 @@ export const SimulatorView: React.FC<SimulatorViewProps> = ({
                     </div>
                   )}
                   {purposeA && (
-                    <div className="text-[11px] text-stone-600 dark:text-stone-300 leading-snug break-words">
-                      <span className="font-semibold text-stone-500 dark:text-stone-400">用途：</span>{purposeA}
+                    <div className="text-[11px] text-neutral-600 dark:text-neutral-300 leading-snug break-words">
+                      <span className="font-semibold text-neutral-500 dark:text-neutral-400">用途：</span>{purposeA}
                     </div>
                   )}
                 </>
@@ -355,7 +355,7 @@ export const SimulatorView: React.FC<SimulatorViewProps> = ({
               }}
               title="A と B を入れ替える"
               aria-label="A と B を入れ替える"
-              className="w-full md:w-auto py-1.5 px-3 md:p-2 border border-stone-300 dark:border-stone-600 rounded-sm hover:bg-stone-100 dark:hover:bg-stone-700 text-stone-700 dark:text-stone-200 inline-flex items-center justify-center gap-1.5 text-xs"
+              className="w-full md:w-auto py-1.5 px-3 md:p-2 border border-neutral-300 dark:border-neutral-600 rounded-sm hover:bg-neutral-100 dark:hover:bg-neutral-700 text-neutral-700 dark:text-neutral-200 inline-flex items-center justify-center gap-1.5 text-xs"
             >
               <RotateCcw className="w-4 h-4" />
               <span className="md:hidden">A ⇄ B 入替</span>
@@ -380,8 +380,8 @@ export const SimulatorView: React.FC<SimulatorViewProps> = ({
                     </div>
                   )}
                   {purposeB && (
-                    <div className="text-[11px] text-stone-600 dark:text-stone-300 leading-snug break-words">
-                      <span className="font-semibold text-stone-500 dark:text-stone-400">用途：</span>{purposeB}
+                    <div className="text-[11px] text-neutral-600 dark:text-neutral-300 leading-snug break-words">
+                      <span className="font-semibold text-neutral-500 dark:text-neutral-400">用途：</span>{purposeB}
                     </div>
                   )}
                 </>
@@ -397,7 +397,7 @@ export const SimulatorView: React.FC<SimulatorViewProps> = ({
 
       {/* Simulation Pipeline Output */}
       {!sim && (
-        <div className="bg-white dark:bg-stone-900 border border-stone-200 dark:border-stone-700 rounded-sm p-6 text-center text-sm text-stone-600 dark:text-stone-300">
+        <div className="bg-white dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-700 rounded-sm p-6 text-center text-sm text-neutral-600 dark:text-neutral-300">
           対応する文字コードがありません。シミュレーションを実行できません。
         </div>
       )}
@@ -452,11 +452,11 @@ export const SimulatorView: React.FC<SimulatorViewProps> = ({
                   </span>
                 ) },
             ]} />
-          <details className="border border-stone-200 dark:border-stone-700 rounded-sm">
-            <summary className="text-xs font-semibold text-stone-600 dark:text-stone-300 px-3 py-2.5 cursor-pointer rounded-sm focus:outline-none focus:ring-2 focus:ring-stone-500">
+          <details className="border border-neutral-200 dark:border-neutral-700 rounded-sm">
+            <summary className="text-xs font-semibold text-neutral-600 dark:text-neutral-300 px-3 py-2.5 cursor-pointer rounded-sm focus:outline-none focus:shadow-[0_0_0_2px_#111,0_0_0_5px_#ffed00]">
               記号で書くと（詳しい説明）
             </summary>
-            <p className="text-xs text-stone-600 dark:text-stone-300 leading-relaxed px-3 pb-3 font-mono break-words">
+            <p className="text-xs text-neutral-600 dark:text-neutral-300 leading-relaxed px-3 pb-3 font-mono break-words">
               1. 元バイト列 x ∈ L_out({charsetA.name}) ／ 2. 誤解釈テキスト dec_B(x) ／
               3. Bで上書き再保存 enc_B(dec_B(x)) ／ 4. Aで逆復元 dec_A(resave_B(x))
             </p>
@@ -465,12 +465,12 @@ export const SimulatorView: React.FC<SimulatorViewProps> = ({
           {/* Byte-by-byte inspection. The show-more controls live in a
               sticky bar at the top of the list, so they stay reachable
               however far the list is expanded/scrolled. */}
-          <div className="bg-white dark:bg-stone-900 border border-stone-200 dark:border-stone-700 rounded-sm p-3.5 sm:p-4 space-y-3">
-            <div className="sticky top-[var(--sticky-header-h)] z-10 -mx-1 px-1 py-1.5 bg-white dark:bg-stone-900 flex flex-wrap items-center gap-x-3 gap-y-1.5">
-              <div className="text-xs font-semibold uppercase tracking-wider text-stone-600 dark:text-stone-300">
+          <div className="bg-white dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-700 rounded-sm p-3.5 sm:p-4 space-y-3">
+            <div className="sticky top-[var(--sticky-header-h)] z-10 -mx-1 px-1 py-1.5 bg-white dark:bg-neutral-900 flex flex-wrap items-center gap-x-3 gap-y-1.5">
+              <div className="text-xs font-semibold uppercase tracking-wider text-neutral-600 dark:text-neutral-300">
                 バイトごとの変化（全{sim.byteDiffs.length.toLocaleString()}バイト）
               </div>
-              <div className="text-[11px] text-stone-500 dark:text-stone-400" aria-live="polite">
+              <div className="text-[11px] text-neutral-500 dark:text-neutral-400" aria-live="polite">
                 {Math.min(byteLimit, sim.byteDiffs.length).toLocaleString()}件表示中
               </div>
               <div className="flex gap-1.5 ml-auto">
@@ -478,7 +478,7 @@ export const SimulatorView: React.FC<SimulatorViewProps> = ({
                   <button
                     type="button"
                     onClick={() => setByteLimit((n) => n + 120)}
-                    className="px-2.5 py-1 text-xs rounded-sm border bg-stone-50 dark:bg-stone-800 border-stone-200 dark:border-stone-700 hover:bg-stone-100 dark:hover:bg-stone-700 focus:outline-none focus:ring-2 focus:ring-stone-500"
+                    className="px-2.5 py-1 text-xs rounded-sm border bg-neutral-50 dark:bg-neutral-800 border-neutral-200 dark:border-neutral-700 hover:bg-neutral-100 dark:hover:bg-neutral-700 focus:outline-none focus:shadow-[0_0_0_2px_#111,0_0_0_5px_#ffed00]"
                   >
                     もっと見る（残り{(sim.byteDiffs.length - byteLimit).toLocaleString()}件）
                   </button>
@@ -487,7 +487,7 @@ export const SimulatorView: React.FC<SimulatorViewProps> = ({
                   <button
                     type="button"
                     onClick={() => setByteLimit(120)}
-                    className="px-2.5 py-1 text-xs rounded-sm border bg-stone-50 dark:bg-stone-800 border-stone-200 dark:border-stone-700 hover:bg-stone-100 dark:hover:bg-stone-700 focus:outline-none focus:ring-2 focus:ring-stone-500"
+                    className="px-2.5 py-1 text-xs rounded-sm border bg-neutral-50 dark:bg-neutral-800 border-neutral-200 dark:border-neutral-700 hover:bg-neutral-100 dark:hover:bg-neutral-700 focus:outline-none focus:shadow-[0_0_0_2px_#111,0_0_0_5px_#ffed00]"
                   >
                     折りたたむ
                   </button>
@@ -514,7 +514,7 @@ export const SimulatorView: React.FC<SimulatorViewProps> = ({
             )}
 
             {sim.byteDiffs.length === 0 ? (
-              <div className="text-sm text-stone-600 dark:text-stone-300">該当するバイトがありません（入力が空です）。</div>
+              <div className="text-sm text-neutral-600 dark:text-neutral-300">該当するバイトがありません（入力が空です）。</div>
             ) : (
             <div className="grid grid-cols-3 sm:flex sm:flex-wrap gap-1.5 font-mono text-xs tabular-nums">
               {sim.byteDiffs.slice(0, byteLimit).map((d) => {
@@ -526,7 +526,7 @@ export const SimulatorView: React.FC<SimulatorViewProps> = ({
                       : 'bg-rose-50 dark:bg-rose-950 border-rose-300 dark:border-rose-700 text-rose-900 dark:text-rose-100';
                 return (
                   <div key={d.index} className={`border rounded-sm px-2 py-1 ${cls}`} title={d.note}>
-                    <div className="text-[10px] text-stone-500 dark:text-stone-400">{d.index}バイト目</div>
+                    <div className="text-[10px] text-neutral-500 dark:text-neutral-400">{d.index}バイト目</div>
                     <div className="font-semibold inline-flex items-center gap-1">
                       <span>{d.origByte >= 0 ? d.origByte.toString(16).toUpperCase().padStart(2, '0') : '--'}</span>
                       <ArrowRight className="w-3 h-3 opacity-60" />
@@ -543,16 +543,16 @@ export const SimulatorView: React.FC<SimulatorViewProps> = ({
           </div>
         </div>
       )}
-        <p className="text-xs text-stone-600 dark:text-stone-300 mt-0.5">
+        <p className="text-xs text-neutral-600 dark:text-neutral-300 mt-0.5">
           バイト列と、どこで壊れるかを1バイトずつ確認する画面です。
         </p>
       {/* Experiment Presets */}
-      <div className="bg-white dark:bg-stone-900 border border-stone-200 dark:border-stone-700 rounded-sm p-3.5 sm:p-4 space-y-2.5">
+      <div className="bg-white dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-700 rounded-sm p-3.5 sm:p-4 space-y-2.5">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-1">
-          <div className="text-xs font-semibold uppercase tracking-wider text-stone-600 dark:text-stone-300">
+          <div className="text-xs font-semibold uppercase tracking-wider text-neutral-600 dark:text-neutral-300">
             代表的な実験シナリオ（クリックで読み込み）
           </div>
-          <div className="text-[11px] sm:text-xs text-stone-500 dark:text-stone-400 font-mono">
+          <div className="text-[11px] sm:text-xs text-neutral-500 dark:text-neutral-400 font-mono">
             対応 {supportedCharsets.length} 規格 / 未対応 {charsets.length - supportedCharsets.length} 規格は選択不可
           </div>
         </div>
@@ -561,14 +561,14 @@ export const SimulatorView: React.FC<SimulatorViewProps> = ({
             <button
               type="button"
               onClick={() => suggestPair('safe')}
-              className="px-3 py-2 text-xs font-medium rounded-sm border bg-emerald-50 dark:bg-emerald-950 text-emerald-900 dark:text-emerald-100 border-emerald-200 dark:border-emerald-800 hover:bg-emerald-100 dark:hover:bg-emerald-900 inline-flex items-center gap-1 focus:outline-none focus:ring-2 focus:ring-stone-500"
+              className="px-3 py-2 text-xs font-medium rounded-sm border bg-emerald-50 dark:bg-emerald-950 text-emerald-900 dark:text-emerald-100 border-emerald-200 dark:border-emerald-800 hover:bg-emerald-100 dark:hover:bg-emerald-900 inline-flex items-center gap-1 focus:outline-none focus:shadow-[0_0_0_2px_#111,0_0_0_5px_#ffed00]"
             >
               <Dices className="w-3.5 h-3.5" /> ランダム抽選（レベル2以上）
             </button>
             <button
               type="button"
               onClick={() => suggestPair('danger')}
-              className="px-3 py-2 text-xs font-medium rounded-sm border bg-rose-50 dark:bg-rose-950 text-rose-900 dark:text-rose-100 border-rose-200 dark:border-rose-800 hover:bg-rose-100 dark:hover:bg-rose-900 inline-flex items-center gap-1 focus:outline-none focus:ring-2 focus:ring-stone-500"
+              className="px-3 py-2 text-xs font-medium rounded-sm border bg-rose-50 dark:bg-rose-950 text-rose-900 dark:text-rose-100 border-rose-200 dark:border-rose-800 hover:bg-rose-100 dark:hover:bg-rose-900 inline-flex items-center gap-1 focus:outline-none focus:shadow-[0_0_0_2px_#111,0_0_0_5px_#ffed00]"
             >
               <Dices className="w-3.5 h-3.5" /> ランダム抽選（レベル0）
             </button>
@@ -576,7 +576,7 @@ export const SimulatorView: React.FC<SimulatorViewProps> = ({
         )}
         {/* Scenarios are a candidate list: ruled grid cells with the
             explanation visible, not a wrap of pills with title-only notes. */}
-        <ul className="grid sm:grid-cols-2 lg:grid-cols-3 gap-px border border-stone-300 dark:border-stone-600 bg-stone-300 dark:bg-stone-600" aria-label="代表的な実験シナリオ">
+        <ul className="grid sm:grid-cols-2 lg:grid-cols-3 gap-px border border-neutral-300 dark:border-neutral-600 bg-neutral-300 dark:bg-neutral-600" aria-label="代表的な実験シナリオ">
           {SIM_PRESETS.map((p) => {
             const selected = aId === p.aId && bId === p.bId && inputText === p.text;
             return (
@@ -586,14 +586,14 @@ export const SimulatorView: React.FC<SimulatorViewProps> = ({
                   onClick={() => applyPreset(p)}
                   aria-label={`${p.label}：${p.note}`}
                   aria-pressed={selected}
-                  className={`w-full h-full px-2.5 py-2 break-words text-left focus:outline-none focus:ring-2 focus:ring-inset focus:ring-stone-500 ${
+                  className={`w-full h-full px-2.5 py-2 break-words text-left focus:outline-none focus:shadow-[inset_0_0_0_2px_#111,inset_0_0_0_5px_#ffed00] ${
                     selected
-                      ? 'bg-stone-800 text-white border-l-[3px] border-l-stone-500'
-                      : 'bg-white dark:bg-stone-900 text-stone-700 dark:text-stone-200 hover:bg-stone-50 dark:hover:bg-stone-800'
+                      ? 'bg-neutral-100 dark:bg-neutral-800 text-neutral-900 dark:text-neutral-50 shadow-[inset_6px_0_0_#ffed00]'
+                      : 'bg-white dark:bg-neutral-900 text-neutral-700 dark:text-neutral-200 hover:bg-neutral-50 dark:hover:bg-neutral-800'
                   }`}
                 >
                   <span className={`block text-xs ${selected ? 'font-bold' : 'font-medium'}`}>{p.label}</span>
-                  <span className={`block text-[11px] leading-snug mt-0.5 ${selected ? 'text-stone-300' : 'text-stone-500 dark:text-stone-400'}`}>{p.note}</span>
+                  <span className={`block text-[11px] leading-snug mt-0.5 ${selected ? 'text-neutral-700' : 'text-neutral-500 dark:text-neutral-400'}`}>{p.note}</span>
                 </button>
               </li>
             );

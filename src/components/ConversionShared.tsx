@@ -89,22 +89,22 @@ export function ProgressPanel({ progress, labels, cancelLabel, onCancel }: {
     ? Math.min(100, Math.floor((progress.done / progress.total) * 100))
     : null;
   return (
-    <div className="bg-white dark:bg-stone-900 border border-stone-200 dark:border-stone-700 rounded-sm p-4 space-y-2.5" aria-live="polite">
+    <div className="bg-white dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-700 rounded-sm p-4 space-y-2.5" aria-live="polite">
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <span className="text-sm text-stone-700 dark:text-stone-200 break-words min-w-0">
+        <span className="text-sm text-neutral-700 dark:text-neutral-200 break-words min-w-0">
           {progress ? describeProgress(progress, labels) : `${labels.download}…`}
         </span>
         {onCancel && (
           <button type="button" onClick={onCancel}
-            className="text-sm border border-stone-300 dark:border-stone-600 rounded-sm px-3 py-1.5 shrink-0 hover:bg-stone-50 dark:hover:bg-stone-800 focus:outline-none focus:ring-2 focus:ring-stone-500">
+            className="text-sm border border-neutral-300 dark:border-neutral-600 rounded-sm px-3 py-1.5 shrink-0 hover:bg-neutral-50 dark:hover:bg-neutral-800 focus:outline-none focus:shadow-[0_0_0_2px_#111,0_0_0_5px_#ffed00]">
             {cancelLabel}
           </button>
         )}
       </div>
-      <div className="h-2 rounded-sm bg-stone-200 dark:bg-stone-700 overflow-hidden" role="progressbar"
+      <div className="h-2 rounded-sm bg-neutral-200 dark:bg-neutral-700 overflow-hidden" role="progressbar"
         aria-valuemin={0} aria-valuemax={100} aria-valuenow={pct ?? undefined}
         aria-label={progress ? describeProgress(progress, labels) : labels.download}>
-        <div className={`h-full bg-stone-600 dark:bg-stone-300 transition-[width] duration-150 ${pct === null ? 'w-1/3 progress-indeterminate' : ''}`}
+        <div className={`h-full bg-neutral-600 dark:bg-neutral-300 transition-[width] duration-150 ${pct === null ? 'w-1/3 progress-indeterminate' : ''}`}
           style={pct === null ? undefined : { width: `${pct}%` }} />
       </div>
     </div>
@@ -123,7 +123,7 @@ export function VerdictBanner({ tone, children, aside }: {
     : tone === 'warn'
       ? 'bg-amber-50 dark:bg-amber-950 border-amber-300 dark:border-amber-800 text-amber-950 dark:text-amber-100'
       : tone === 'info'
-        ? 'bg-stone-100 dark:bg-stone-800 border-stone-300 dark:border-stone-600 text-stone-950 dark:text-stone-300'
+        ? 'bg-neutral-100 dark:bg-neutral-800 border-neutral-300 dark:border-neutral-600 text-neutral-950 dark:text-neutral-300'
         : 'bg-rose-50 dark:bg-rose-950 border-rose-300 dark:border-rose-800 text-rose-950 dark:text-rose-100';
   const Icon = tone === 'ok' ? CheckCircle2 : tone === 'warn' ? ShieldAlert : XCircle;
   return (
@@ -165,16 +165,16 @@ export function ConversionStages({ stages, copied, onCopy, copyLabel, copiedLabe
 }) {
   const detailed = density === 'detailed';
   const titleCls = detailed
-    ? 'text-xs font-semibold text-stone-600 dark:text-stone-300 uppercase tracking-wider'
+    ? 'text-xs font-semibold text-neutral-600 dark:text-neutral-300 uppercase tracking-wider'
     : density === 'compact'
-      ? 'text-xs font-semibold text-stone-700 dark:text-stone-200'
-      : 'text-sm font-semibold text-stone-800 dark:text-stone-100';
+      ? 'text-xs font-semibold text-neutral-700 dark:text-neutral-200'
+      : 'text-sm font-semibold text-neutral-800 dark:text-neutral-100';
   const textCls = large ? 'text-xl leading-relaxed' : density === 'compact' ? 'text-sm leading-relaxed' : 'text-base leading-relaxed';
   return (
     <div className={`grid grid-cols-1 ${detailed ? 'lg:grid-cols-2 gap-3 sm:gap-4' : 'md:grid-cols-2 gap-3'}`}>
       {stages.map((s, i) => (
         <section key={i} aria-label={s.title}
-          className={`bg-white dark:bg-stone-900 border border-stone-200 dark:border-stone-700 rounded-sm space-y-2 min-w-0 ${detailed ? 'p-3.5 sm:p-4' : density === 'compact' ? 'p-3.5' : 'p-4'}`}>
+          className={`bg-white dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-700 rounded-sm space-y-2 min-w-0 ${detailed ? 'p-3.5 sm:p-4' : density === 'compact' ? 'p-3.5' : 'p-4'}`}>
           <div className="flex items-center justify-between gap-2">
             <h3 className={`${titleCls} break-words min-w-0 flex flex-wrap items-center gap-x-2 gap-y-0.5`}>
               <span>{i + 1}. {s.title}</span>
@@ -182,15 +182,15 @@ export function ConversionStages({ stages, copied, onCopy, copyLabel, copiedLabe
             </h3>
             {s.copyLabel && s.copyValue !== undefined && (
               <button type="button" aria-label={`${s.title}: ${copyLabel}`} onClick={() => onCopy(s.copyLabel!, s.copyValue!)}
-                className="text-xs border border-stone-300 dark:border-stone-600 rounded-sm px-2 py-1 inline-flex items-center gap-1 shrink-0 hover:bg-stone-50 dark:hover:bg-stone-800 focus:outline-none focus:ring-2 focus:ring-stone-500">
+                className="text-xs border border-neutral-300 dark:border-neutral-600 rounded-sm px-2 py-1 inline-flex items-center gap-1 shrink-0 hover:bg-neutral-50 dark:hover:bg-neutral-800 focus:outline-none focus:shadow-[0_0_0_2px_#111,0_0_0_5px_#ffed00]">
                 <Copy className="w-3.5 h-3.5" aria-hidden />{copied === s.copyLabel ? copiedLabel : copyLabel}
               </button>
             )}
           </div>
           {s.kind === 'hex' ? (
             <div className={detailed
-              ? 'p-2.5 bg-stone-900 dark:bg-stone-950 text-stone-100 rounded-sm font-mono text-xs break-all tabular-nums leading-relaxed'
-              : `font-mono break-all leading-relaxed text-stone-800 dark:text-stone-100 ${density === 'compact' ? 'text-xs' : 'text-sm'}`}>
+              ? 'p-2.5 bg-neutral-900 dark:bg-[#1c1c1c] text-neutral-100 rounded-sm font-mono text-xs break-all tabular-nums leading-relaxed'
+              : `font-mono break-all leading-relaxed text-neutral-800 dark:text-neutral-100 ${density === 'compact' ? 'text-xs' : 'text-sm'}`}>
               {!s.bytes || s.bytes.length === 0 ? emptyLabel : s.bytes.map((b, j) => (
                 <span key={j} className={j === s.diffAt
                   ? 'bg-rose-200 dark:bg-rose-800 rounded-sm px-0.5 font-bold'
@@ -201,8 +201,8 @@ export function ConversionStages({ stages, copied, onCopy, copyLabel, copiedLabe
             </div>
           ) : (
             <div className={detailed
-              ? 'p-2.5 bg-stone-50 dark:bg-stone-800 border border-stone-200 dark:border-stone-700 rounded-sm font-mono text-sm text-stone-900 dark:text-stone-50 break-all whitespace-pre-wrap min-h-[42px]'
-              : `${textCls} break-all whitespace-pre-wrap text-stone-900 dark:text-stone-50`}>
+              ? 'p-2.5 bg-neutral-50 dark:bg-neutral-800 border border-neutral-200 dark:border-neutral-700 rounded-sm font-mono text-sm text-neutral-900 dark:text-neutral-50 break-all whitespace-pre-wrap min-h-[42px]'
+              : `${textCls} break-all whitespace-pre-wrap text-neutral-900 dark:text-neutral-50`}>
               {s.text ? s.text : emptyLabel}
             </div>
           )}
@@ -273,20 +273,20 @@ export function CharsetSelect({ label, items, value, onChange, searchPlaceholder
   const hiddenOptionCount = major ? major.options.length - visibleOptions.length : 0;
   return (
     <fieldset className="space-y-2 min-w-0 border-0 p-0 m-0">
-      <legend className="text-sm font-semibold text-stone-800 dark:text-stone-100 break-words">{label}</legend>
+      <legend className="text-sm font-semibold text-neutral-800 dark:text-neutral-100 break-words">{label}</legend>
       <div>
         <label htmlFor={searchId} className="sr-only">{`${label}: ${searchPlaceholder}`}</label>
         <input id={searchId} type="search" value={q} onChange={(ev) => setQ(ev.target.value)}
           placeholder={searchPlaceholder} aria-label={`${label}: ${searchPlaceholder}`}
-          className="w-full border border-stone-300 dark:border-stone-600 rounded-sm px-3 py-1.5 text-sm bg-white dark:bg-stone-900 text-stone-900 dark:text-stone-50 focus:outline-none focus:ring-2 focus:ring-stone-500" />
+          className="w-full border border-neutral-300 dark:border-neutral-600 rounded-sm px-3 py-1.5 text-sm bg-white dark:bg-neutral-900 text-neutral-900 dark:text-neutral-50 focus:outline-none focus:shadow-[0_0_0_2px_#111,0_0_0_5px_#ffed00]" />
       </div>
       <div>
         <label htmlFor={selectId} className="sr-only">{label}</label>
         <select id={selectId} aria-label={label} value={value} onChange={(ev) => onChange(ev.target.value)} size={1}
-          className={`w-full min-w-0 border border-stone-300 dark:border-stone-600 rounded-sm px-3 py-1.5 text-sm bg-white dark:bg-stone-900 text-stone-900 dark:text-stone-50 focus:outline-none focus:ring-2 focus:ring-stone-500 ${selectMono ? 'font-mono' : ''}`}>
+          className={`w-full min-w-0 border border-neutral-300 dark:border-neutral-600 rounded-sm px-3 py-1.5 text-sm bg-white dark:bg-neutral-900 text-neutral-900 dark:text-neutral-50 focus:outline-none focus:shadow-[0_0_0_2px_#111,0_0_0_5px_#ffed00] ${selectMono ? 'font-mono' : ''}`}>
           {options.map((e) => <option key={e.id} value={e.id}>{e.label}</option>)}
         </select>
-        <div className="text-xs text-stone-500 dark:text-stone-400 mt-1" aria-live="polite">
+        <div className="text-xs text-neutral-500 dark:text-neutral-400 mt-1" aria-live="polite">
           {showingText(options.length, total, selectedForced)}
         </div>
       </div>
@@ -298,24 +298,24 @@ export function CharsetSelect({ label, items, value, onChange, searchPlaceholder
               Major charsets are a fixed candidate set, so they are a
               ruled grid of cells (name + note), not a row of pills. */}
           <div className="flex flex-wrap items-center justify-between gap-2">
-            <span className="text-xs font-semibold text-stone-600 dark:text-stone-300">{major.label}</span>
+            <span className="text-xs font-semibold text-neutral-600 dark:text-neutral-300">{major.label}</span>
             {(hiddenOptionCount > 0 || majorExpanded) && (
               <button type="button" aria-expanded={majorExpanded} onClick={() => setMajorExpanded(!majorExpanded)}
-                className="px-2 py-1 text-xs rounded-sm border border-stone-300 dark:border-stone-600 bg-stone-50 dark:bg-stone-800 text-stone-800 dark:text-stone-200 hover:bg-stone-100 dark:hover:bg-stone-700 focus:outline-none focus:ring-2 focus:ring-stone-500">
+                className="px-2 py-1 text-xs rounded-sm border border-neutral-300 dark:border-neutral-600 bg-neutral-50 dark:bg-neutral-800 text-neutral-800 dark:text-neutral-200 hover:bg-neutral-100 dark:hover:bg-neutral-700 focus:outline-none focus:shadow-[0_0_0_2px_#111,0_0_0_5px_#ffed00]">
                 {majorExpanded ? major.showLessLabel : `${major.showMoreLabel} (+${hiddenOptionCount})`}
               </button>
             )}
           </div>
-          <div className="grid grid-cols-2 gap-px border border-stone-300 dark:border-stone-600 bg-stone-300 dark:bg-stone-600" role="group" aria-label={`${label}: ${major.label}`}>
+          <div className="grid grid-cols-2 gap-px border border-neutral-300 dark:border-neutral-600 bg-neutral-300 dark:bg-neutral-600" role="group" aria-label={`${label}: ${major.label}`}>
             {visibleOptions.map((c) => (
               <button key={c.id} type="button" onClick={() => onChange(c.id)} aria-pressed={value === c.id}
                 aria-label={c.ariaLabel}
-                className={`px-2.5 py-2 text-left break-words min-w-0 focus:outline-none focus:ring-2 focus:ring-inset focus:ring-stone-500 ${value === c.id
-                  ? 'bg-stone-800 text-white border-l-[3px] border-l-stone-500'
-                  : 'bg-white dark:bg-stone-900 text-stone-800 dark:text-stone-100 hover:bg-stone-50 dark:hover:bg-stone-800'}`}>
+                className={`px-2.5 py-2 text-left break-words min-w-0 focus:outline-none focus:shadow-[inset_0_0_0_2px_#111,inset_0_0_0_5px_#ffed00] ${value === c.id
+                  ? 'bg-neutral-100 dark:bg-neutral-800 text-neutral-900 dark:text-neutral-50 shadow-[inset_6px_0_0_#ffed00]'
+                  : 'bg-white dark:bg-neutral-900 text-neutral-800 dark:text-neutral-100 hover:bg-neutral-50 dark:hover:bg-neutral-800'}`}>
                 <span className={`block text-xs ${value === c.id ? 'font-bold' : 'font-medium'}`}>{c.label}</span>
                 {c.note && (
-                  <span className={`block text-[11px] mt-0.5 ${value === c.id ? 'text-stone-300' : 'text-stone-500 dark:text-stone-400'}`}>{c.note}</span>
+                  <span className={`block text-[11px] mt-0.5 ${value === c.id ? 'text-neutral-700' : 'text-neutral-500 dark:text-neutral-400'}`}>{c.note}</span>
                 )}
               </button>
             ))}

@@ -220,7 +220,7 @@ export const ConverterView: React.FC<ConverterViewProps> = ({ charsets, matrixRo
     searchText: `${e.id} ${e.name} ${e.source} ${e.aliases.join(' ')}`.toLowerCase(),
   })), [entries]);
   const entryMeta = (entry: ConverterEntry) => (
-    <div className="text-[11px] text-stone-500 dark:text-stone-400 font-mono break-all">
+    <div className="text-[11px] text-neutral-500 dark:text-neutral-400 font-mono break-all">
       {entry.model_type} · {entry.source} · 定義 {entry.defined_count.toLocaleString()}
       {entry.driver ? ` · 専用方式 ${entry.driver}` : ''}
       {entry.kind !== 'encoding' ? ` · ${entry.kind === 'charset-table' ? '文字集合表' : entry.kind === 'game-font-table' ? 'ゲームフォント表' : entry.kind === 'approx-model' ? '近似モデル' : entry.kind}` : ''}
@@ -233,10 +233,10 @@ export const ConverterView: React.FC<ConverterViewProps> = ({ charsets, matrixRo
     + (forced ? '（選択中の1件を含む）' : '')
     + (total === 0 ? '。該当する文字コードがありません' : '');
   const loadingPanel = tableCancelled ? (
-    <div className="bg-white dark:bg-stone-900 border border-stone-200 dark:border-stone-700 rounded-sm p-6 text-center space-y-3">
+    <div className="bg-white dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-700 rounded-sm p-6 text-center space-y-3">
       <p role="status" className="text-sm">読み込みを中止しました。</p>
       <button type="button" onClick={() => setTableRetry((n) => n + 1)}
-        className="px-4 py-2 bg-stone-800 text-white rounded-sm font-semibold text-sm focus:outline-none focus:ring-2 focus:ring-stone-500">
+        className="px-4 py-2 bg-black hover:bg-neutral-800 text-white border border-black dark:border-neutral-400 rounded-sm font-semibold text-sm focus:outline-none focus:shadow-[0_0_0_2px_#111,0_0_0_5px_#ffed00]">
         もう一度読み込む</button>
     </div>
   ) : (
@@ -258,10 +258,10 @@ export const ConverterView: React.FC<ConverterViewProps> = ({ charsets, matrixRo
   if (!index || !entryA || !entryB) {
     if (indexCancelled) {
       return (
-        <div className="bg-white dark:bg-stone-900 border border-stone-200 dark:border-stone-700 rounded-sm p-8 text-center space-y-3">
+        <div className="bg-white dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-700 rounded-sm p-8 text-center space-y-3">
           <p role="status" className="text-sm">読み込みを中止しました。</p>
           <button type="button" onClick={() => setIndexRetry((n) => n + 1)}
-            className="px-4 py-2 bg-stone-800 text-white rounded-sm font-semibold text-sm focus:outline-none focus:ring-2 focus:ring-stone-500">
+            className="px-4 py-2 bg-black hover:bg-neutral-800 text-white border border-black dark:border-neutral-400 rounded-sm font-semibold text-sm focus:outline-none focus:shadow-[0_0_0_2px_#111,0_0_0_5px_#ffed00]">
             もう一度読み込む</button>
         </div>
       );
@@ -274,10 +274,10 @@ export const ConverterView: React.FC<ConverterViewProps> = ({ charsets, matrixRo
 
   return (
     <div className="space-y-4">
-      <div className="bg-white dark:bg-stone-900 border border-stone-200 dark:border-stone-700 rounded-sm p-4 space-y-3">
+      <div className="bg-white dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-700 rounded-sm p-4 space-y-3">
         <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
-          <h2 className="text-base font-bold text-stone-900 dark:text-stone-50">全表相互変換</h2>
-          <span className="text-xs text-stone-500 dark:text-stone-400">
+          <h2 className="text-base font-bold text-neutral-900 dark:text-neutral-50">全表相互変換</h2>
+          <span className="text-xs text-neutral-500 dark:text-neutral-400">
             全{index.canonical_total.toLocaleString()}表中{' '}
             {index.exported.toLocaleString()}表対応
             {index.partial ? '（部分エクスポート）' : ''}
@@ -285,7 +285,7 @@ export const ConverterView: React.FC<ConverterViewProps> = ({ charsets, matrixRo
           </span>
         </div>
         <div className="space-y-1.5">
-          <label htmlFor="converter-input-text" className="text-xs font-semibold text-stone-700 dark:text-stone-200">
+          <label htmlFor="converter-input-text" className="text-xs font-semibold text-neutral-700 dark:text-neutral-200">
             入力テキスト（Aで書かれたつもり）
           </label>
           <textarea
@@ -293,7 +293,7 @@ export const ConverterView: React.FC<ConverterViewProps> = ({ charsets, matrixRo
             value={inputText}
             onChange={(ev) => setInputText(ev.target.value)}
             rows={3}
-            className="w-full border border-stone-300 dark:border-stone-600 rounded-sm px-2.5 py-1.5 text-sm bg-white dark:bg-stone-900"
+            className="w-full border border-neutral-300 dark:border-neutral-600 rounded-sm px-2.5 py-1.5 text-sm bg-white dark:bg-neutral-900"
           />
         </div>
         <div className="grid md:grid-cols-[1fr_auto_1fr] gap-3 items-start">
@@ -312,7 +312,7 @@ export const ConverterView: React.FC<ConverterViewProps> = ({ charsets, matrixRo
               setAId(entryB.id);
               setBId(entryA.id);
             }}
-            className="md:self-center border border-stone-300 dark:border-stone-600 rounded-sm px-2.5 py-1.5 text-xs hover:bg-stone-50 dark:hover:bg-stone-800 inline-flex items-center gap-1 justify-self-center"
+            className="md:self-center border border-neutral-300 dark:border-neutral-600 rounded-sm px-2.5 py-1.5 text-xs hover:bg-neutral-50 dark:hover:bg-neutral-800 inline-flex items-center gap-1 justify-self-center"
             title="AとBを入れ替え"
             aria-label="AとBを入れ替え"
           >
@@ -335,7 +335,7 @@ export const ConverterView: React.FC<ConverterViewProps> = ({ charsets, matrixRo
         )}
         <div className="flex flex-wrap items-center gap-2 text-xs">
           {level !== null && (
-            <span className="border border-stone-300 dark:border-stone-600 rounded-sm px-2 py-1 font-mono">
+            <span className="border border-neutral-300 dark:border-neutral-600 rounded-sm px-2 py-1 font-mono">
               可逆性レベル A→B: {level}
               {level === 0
                 ? '（壊れる入力が存在）'
@@ -358,7 +358,7 @@ export const ConverterView: React.FC<ConverterViewProps> = ({ charsets, matrixRo
                 })}`,
               )
             }
-            className="border border-stone-300 dark:border-stone-600 rounded-sm px-2 py-1 inline-flex items-center gap-1 hover:bg-stone-50 dark:hover:bg-stone-800"
+            className="border border-neutral-300 dark:border-neutral-600 rounded-sm px-2 py-1 inline-flex items-center gap-1 hover:bg-neutral-50 dark:hover:bg-neutral-800"
           >
             <Link2 className="w-3 h-3" />
             {copied === 'url' ? 'コピー済み' : '共有URLをコピー'}
@@ -408,11 +408,11 @@ export const ConverterView: React.FC<ConverterViewProps> = ({ charsets, matrixRo
                 note: result.recoverErrors > 0 ? errNote(`Aで読めないバイト ${result.recoverErrors}件を置換文字（U+FFFD）に置換`) : undefined,
                 copyLabel: 'recovered', copyValue: cpsToText(result.recoveredCps) },
             ]} />
-          <details className="border border-stone-200 dark:border-stone-700 rounded-sm">
-            <summary className="text-xs font-semibold text-stone-600 dark:text-stone-300 px-3 py-2.5 cursor-pointer rounded-sm focus:outline-none focus:ring-2 focus:ring-stone-500">
+          <details className="border border-neutral-200 dark:border-neutral-700 rounded-sm">
+            <summary className="text-xs font-semibold text-neutral-600 dark:text-neutral-300 px-3 py-2.5 cursor-pointer rounded-sm focus:outline-none focus:shadow-[0_0_0_2px_#111,0_0_0_5px_#ffed00]">
               変換仕様（詳細）
             </summary>
-            <p className="text-xs text-stone-600 dark:text-stone-300 leading-relaxed px-3 pb-3">
+            <p className="text-xs text-neutral-600 dark:text-neutral-300 leading-relaxed px-3 pb-3">
               表に無い文字は '?' に、読めないバイトは置換文字（U+FFFD）に置き換えて数えます。
               この画面の変換仕様では、符号化には往復語彙（|0）と符号化専用（|1/|4）の対応だけを使い、
               復号は最長一致です。状態遷移系（ISO-2022等）は専用ドライバで処理し、

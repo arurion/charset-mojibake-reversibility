@@ -6,14 +6,14 @@
 @layer base {
   :root {
     color-scheme: light;
-    --app-bg: #faf9f7;
+    --app-bg: #ffffff;
     --app-surface: #ffffff;
-    --app-surface-muted: #f5f4f1;
-    --app-text: #1c1917;
-    --app-text-muted: #57534e;
-    --app-border: #e7e2dc;
-    --app-border-strong: #d6d0c8;
-    --app-accent: #57534e;
+    --app-surface-muted: #f5f5f5;
+    --app-text: #111111;
+    --app-text-muted: #525252;
+    --app-border: #d4d4d4;
+    --app-border-strong: #a3a3a3;
+    --app-accent: #ffed00;
     /* 実測したstickyヘッダー高。配下のstickyバーはこの直下に付ける */
     --sticky-header-h: 88px;
   }
@@ -23,19 +23,19 @@
   }
 
   @media (min-width: 768px) {
-    :root { --sticky-header-h: 99px; }
+    :root { --sticky-header-h: 109px; }
   }
 
   html.dark {
     color-scheme: dark;
-    --app-bg: #171412;
-    --app-surface: #201d1a;
-    --app-surface-muted: #292524;
-    --app-text: #f5f5f4;
-    --app-text-muted: #d6d3d1;
-    --app-border: #3a3532;
-    --app-border-strong: #57534e;
-    --app-accent: #a8a29e;
+    --app-bg: #1c1c1c;
+    --app-surface: #242424;
+    --app-surface-muted: #303030;
+    --app-text: #f5f5f5;
+    --app-text-muted: #d4d4d4;
+    --app-border: #525252;
+    --app-border-strong: #737373;
+    --app-accent: #ffed00;
   }
 
   body {
@@ -49,10 +49,37 @@
   }
 
   :focus-visible {
-    outline: 2px solid var(--app-accent);
-    outline-offset: 2px;
+    outline: 2px solid #111111;
+    outline-offset: 1px;
+    box-shadow: 0 0 0 4px var(--app-accent);
+  }
+
+  /* 角丸は均一にしない: 操作部品は直角、面（カード等）は2px、ラジオは丸 */
+  button, input, select, textarea, summary {
+    border-radius: 0;
+  }
+  input[type='radio'], input[type='checkbox'] {
+    border-radius: 9999px;
+  }
+
+  /* 見出しの素朴な印は1階層（h2）だけ。蛍光黄は現在位置専用なので印には使わない */
+  h2::before {
+    content: '■ ';
+    color: #111111;
+  }
+  html.dark h2::before {
+    color: #f5f5f5;
+  }
+
+  ::selection {
+    background-color: var(--app-accent);
+    color: #000000;
   }
 }
+
+/* タブ列の横スクロールバーでヘッダー高が変わらないようにする（スクロール自体は可能） */
+.no-scrollbar { scrollbar-width: none; }
+.no-scrollbar::-webkit-scrollbar { display: none; }
 
 .tabular-nums {
   font-variant-numeric: tabular-nums;
@@ -71,14 +98,14 @@ html.dark body {
 
 /* 面 */
 html.dark .bg-white { background-color: var(--app-surface); }
-html.dark .bg-stone-50,
-html.dark .bg-stone-50\/90 { background-color: var(--app-surface-muted); }
-html.dark .bg-stone-100 { background-color: #44403c; }
-html.dark .bg-stone-200 { background-color: #57534e; }
-html.dark .hover\:bg-stone-50:hover,
-html.dark .hover\:bg-stone-50\/80:hover { background-color: #292524; }
-html.dark .hover\:bg-stone-100:hover { background-color: #44403c; }
-html.dark .hover\:bg-stone-200:hover { background-color: #57534e; }
+html.dark .bg-neutral-50,
+html.dark .bg-neutral-50\/90 { background-color: var(--app-surface-muted); }
+html.dark .bg-neutral-100 { background-color: #383838; }
+html.dark .bg-neutral-200 { background-color: #525252; }
+html.dark .hover\:bg-neutral-50:hover,
+html.dark .hover\:bg-neutral-50\/80:hover { background-color: #2a2a2a; }
+html.dark .hover\:bg-neutral-100:hover { background-color: #383838; }
+html.dark .hover\:bg-neutral-200:hover { background-color: #525252; }
 
 /* 状態色の淡い面は、暗い面＋明るい文字の組み合わせへ */
 html.dark .bg-teal-50,
@@ -95,13 +122,13 @@ html.dark .hover\:bg-rose-100:hover { background-color: #881337; }
 html.dark .bg-rose-200 { background-color: #881337; }
 
 /* 文字（明色前提の濃い文字を明るく。text-white はそのまま） */
-html.dark .text-stone-900,
-html.dark .text-stone-800 { color: #f5f5f4; }
-html.dark .text-stone-700 { color: #e7e5e4; }
-html.dark .text-stone-600 { color: #d6d3d1; }
-html.dark .text-stone-500 { color: #b8b2ab; }
-html.dark .text-stone-400 { color: #a8a29e; }
-html.dark .hover\:text-stone-900:hover { color: #ffffff; }
+html.dark .text-neutral-900,
+html.dark .text-neutral-800 { color: #f5f5f5; }
+html.dark .text-neutral-700 { color: #e5e5e5; }
+html.dark .text-neutral-600 { color: #d4d4d4; }
+html.dark .text-neutral-500 { color: #b5b5b5; }
+html.dark .text-neutral-400 { color: #a3a3a3; }
+html.dark .hover\:text-neutral-900:hover { color: #ffffff; }
 html.dark .text-teal-700,
 html.dark .text-teal-800,
 html.dark .text-teal-900,
@@ -120,11 +147,11 @@ html.dark .text-rose-900,
 html.dark .text-rose-950 { color: #e8a2ae; }
 
 /* 枠線・区切り */
-html.dark .border-stone-100,
-html.dark .border-stone-200 { border-color: var(--app-border); }
-html.dark .border-stone-300 { border-color: var(--app-border-strong); }
-html.dark .divide-stone-100 > :not([hidden]) ~ :not([hidden]),
-html.dark .divide-stone-200 > :not([hidden]) ~ :not([hidden]) { border-color: var(--app-border); }
+html.dark .border-neutral-100,
+html.dark .border-neutral-200 { border-color: var(--app-border); }
+html.dark .border-neutral-300 { border-color: var(--app-border-strong); }
+html.dark .divide-neutral-100 > :not([hidden]) ~ :not([hidden]),
+html.dark .divide-neutral-200 > :not([hidden]) ~ :not([hidden]) { border-color: var(--app-border); }
 html.dark .border-teal-200,
 html.dark .border-teal-300 { border-color: #115e59; }
 html.dark .hover\:border-teal-300:hover { border-color: #0f766e; }
@@ -144,10 +171,10 @@ html.dark textarea {
   border-color: var(--app-border-strong);
 }
 html.dark input::placeholder,
-html.dark textarea::placeholder { color: #a8a29e; }
+html.dark textarea::placeholder { color: #a3a3a3; }
 html.dark option { background-color: var(--app-surface); color: var(--app-text); }
 
-html.dark ::selection { background-color: #44403c; color: #f5f5f4; }
+html.dark ::selection { background-color: var(--app-accent); color: #000000; }
 
 /*
  * 不定形の進捗バー。animate-pulse は不透明度しか変わらず「動いていない」
