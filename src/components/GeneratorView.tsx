@@ -1,5 +1,5 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
-import { ArrowLeftRight, Dices, Link2, RotateCcw } from 'lucide-react';
+import { ArrowLeftRight, Dices, Link2 } from 'lucide-react';
 import type { CanonicalCharset } from '../types/charset';
 import {
   STATEFUL_DRIVERS, bytesToHex, cpsToText, cpsToVisible,
@@ -437,7 +437,7 @@ export const GeneratorView: React.FC<{ charsets: CanonicalCharset[]; matrixRows?
           {([['generate', t.generate], ['restore', t.restore]] as const).map(([m, label]) => (
             <button key={m} aria-pressed={mode === m} type="button" onClick={() => setMode(m)}
               className={`py-2 px-3 rounded-sm border text-sm sm:text-base font-semibold focus:outline-none ${mode === m ? 'bg-neutral-100 dark:bg-neutral-800 text-neutral-900 dark:text-neutral-50 border-black dark:border-neutral-100 tg-selected' : 'bg-white dark:bg-neutral-900 border-neutral-300 dark:border-neutral-600 hover:bg-neutral-50 dark:hover:bg-neutral-800'}`}>
-              {m === 'restore' ? <RotateCcw className="w-4 h-4 inline mr-1.5 -mt-0.5" aria-hidden /> : null}{label}
+              {label}
             </button>
           ))}
         </div>
