@@ -160,8 +160,10 @@ export function parseGeneratorPageQuery(search: string): Partial<GeneratorPageSt
   const p = new URLSearchParams(search.startsWith('?') ? search.slice(1) : search);
   const out: Partial<GeneratorPageState> = {};
   if (p.get('text') !== null) out.text = p.get('text')!;
-  if (p.get('a')) out.aId = p.get('a')!;
-  if (p.get('b')) out.bId = p.get('b')!;
+  // `a`/`b` double as the catalog / compatibility deep-link parameters and
+  // as the generator's own URL-sync parameters (same names, no conflict).
+  if (p.get('a')?.trim()) out.aId = p.get('a')!.trim();
+  if (p.get('b')?.trim()) out.bId = p.get('b')!.trim();
   if (p.get('mode') === 'restore' || p.get('mode') === 'generate') out.mode = p.get('mode') as 'restore';
   if (p.get('lang') === 'en' || p.get('lang') === 'ja') out.lang = p.get('lang') as 'en';
   return out;

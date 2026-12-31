@@ -8,6 +8,10 @@ interface CompatibilityViewProps {
   bundle: ExplorerBundle;
   initialCharsetId?: string;
   onSimulatePair: (aId: string, bId: string) => void;
+  /** ジェネレータへ遷移する（App側で ?tab=generator&a=<aId>&b=<bId> に同期） */
+  onGeneratePair: (aId: string, bId: string) => void;
+  /** 全表相互変換へ遷移する（App側で ?tab=converter&a=<aId>&b=<bId> に同期） */
+  onConvertPair: (aId: string, bId: string) => void;
 }
 
 const PRESETS = [
@@ -36,6 +40,8 @@ export const CompatibilityView: React.FC<CompatibilityViewProps> = ({
   bundle,
   initialCharsetId,
   onSimulatePair,
+  onGeneratePair,
+  onConvertPair,
 }) => {
   const { charsets, matrix_rows, bidir_clusters, mbcs_pair_reasons } = bundle;
 
@@ -69,23 +75,28 @@ export const CompatibilityView: React.FC<CompatibilityViewProps> = ({
   const [cliqueLevel, setCliqueLevel] = useState<'level3' | 'level2' | 'level1'>('level3');
   const [cliqueSearch, setCliqueSearch] = useState('');
 
+  // 一覧の表示件数（切り詰め時は「全N件中M件表示」＋もっと見るで増やす）
+  const [selectorLimit, setSelectorLimit] = useState(80);
+  const [partnerLimit, setPartnerLimit] = useState(150);
+  const [cliqueLimit, setCliqueLimit] = useState(60);
+  const [byteLimit, setByteLimit] = useState(80);
+
   const idxA = idToIdx.get(selectedId) ?? 0;
   const charsetA = charsets[idxA];
   const purposeA = purposeMap.get(charsetA.id) ?? null;
 
-  const matchingSelectors = useMemo(() => {
+  const matchingSelectorsAll = useMemo(() => {
     const q = charsetSearch.trim().toLowerCase();
-    if (!q) return charsets.slice(0, 80);
-    return charsets
-      .filter(
-        (c) =>
-          c.name.toLowerCase().includes(q) ||
-          c.id.toLowerCase().includes(q) ||
-          (purposeMap.get(c.id) ?? '').toLowerCase().includes(q) ||
-          c.aliases.some((a) => a.name.toLowerCase().includes(q))
-      )
-      .slice(0, 80);
+    if (!q) return charsets;
+    return charsets.filter(
+      (c) =>
+        c.name.toLowerCase().includes(q) ||
+        c.id.toLowerCase().includes(q) ||
+        (purposeMap.get(c.id) ?? '').toLowerCase().includes(q) ||
+        c.aliases.some((a) => a.name.toLowerCase().includes(q))
+    );
   }, [charsets, charsetSearch, purposeMap]);
+  const matchingSelectors = matchingSelectorsAll.slice(0, selectorLimit);
 
   const partnerStats = useMemo(() => {
     const rowA = matrix_rows[idxA] ?? '';
@@ -213,7 +224,7 @@ export const CompatibilityView: React.FC<CompatibilityViewProps> = ({
             {pairComparisonDetail.charsetB.id}
           </div>
           {bPurpose && (
-            <div className="mt-1 text-slate-700 leading-snug">
+            <div className="mt-1 text-slate-700 leading-snug break-words">
               <span className="font-semibold text-slate-500">相手用途:</span> {bPurpose}
             </div>
           )}
@@ -229,7 +240,7 @@ export const CompatibilityView: React.FC<CompatibilityViewProps> = ({
             </span>
           </div>
           {pairComparisonDetail.reasonAB && (
-            <div className="text-slate-700 font-mono text-[11px] break-words">
+            <div className="text-slate-700 font-mono text-[11px] [overflow-wrap:anywhere]">
               理由: {pairComparisonDetail.reasonAB[1]} — {pairComparisonDetail.reasonAB[2]}
             </div>
           )}
@@ -242,7 +253,7 @@ export const CompatibilityView: React.FC<CompatibilityViewProps> = ({
             </span>
           </div>
           {pairComparisonDetail.reasonBA && (
-            <div className="text-slate-700 font-mono text-[11px] break-words">
+            <div className="text-slate-700 font-mono text-[11px] [overflow-wrap:anywhere]">
               理由: {pairComparisonDetail.reasonBA[1]} — {pairComparisonDetail.reasonBA[2]}
             </div>
           )}
@@ -255,6 +266,22 @@ export const CompatibilityView: React.FC<CompatibilityViewProps> = ({
         >
           このペア (A → B) を文字化け実験室で試す
         </button>
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+          <button
+            type="button"
+            onClick={() => onGeneratePair(charsetA.id, pairComparisonDetail.charsetB.id)}
+            className="py-2.5 sm:py-2 px-3 border border-slate-300 bg-white hover:bg-slate-50 text-slate-800 font-medium rounded text-xs transition-colors"
+          >
+            ジェネレータで生成・復元
+          </button>
+          <button
+            type="button"
+            onClick={() => onConvertPair(charsetA.id, pairComparisonDetail.charsetB.id)}
+            className="py-2.5 sm:py-2 px-3 border border-slate-300 bg-white hover:bg-slate-50 text-slate-800 font-medium rounded text-xs transition-colors"
+          >
+            全表相互変換で過程確認
+          </button>
+        </div>
 
         {charsetA.slots && pairComparisonDetail.charsetB.slots && (
           <div>
@@ -266,18 +293,35 @@ export const CompatibilityView: React.FC<CompatibilityViewProps> = ({
                 <ShieldCheck className="w-4 h-4 shrink-0" /> 256バイト全領域で欠損・制御汚染なし
               </div>
             ) : (
+              <>
               <div className="max-h-56 overflow-y-auto border border-slate-200 rounded divide-y divide-slate-100 font-mono text-[11px] bg-white">
-                {pairComparisonDetail.byteFindings.slice(0, 80).map((f) => (
+                {pairComparisonDetail.byteFindings.slice(0, byteLimit).map((f) => (
                   <div key={f.byte} className="px-2.5 py-1.5 flex items-center justify-between gap-2">
                     <span className="font-semibold text-slate-900 shrink-0">
                       0x{f.byte.toString(16).toUpperCase().padStart(2, '0')} ({cpDisplay(f.aCp)})
                     </span>
-                    <span className="text-slate-600 truncate" title={f.issue}>
+                    <span className="text-slate-600 text-right break-words" title={f.issue}>
                       → {f.bCp >= 0 ? cpDisplay(f.bCp) : '⊥'} · {f.issue}
                     </span>
                   </div>
                 ))}
               </div>
+              <div className="flex flex-wrap items-center justify-between gap-2 mt-1.5">
+                <span className="text-[11px] text-slate-500 font-mono tabular-nums">
+                  全{pairComparisonDetail.byteFindings.length.toLocaleString()}件中
+                  {Math.min(byteLimit, pairComparisonDetail.byteFindings.length).toLocaleString()}件表示
+                </span>
+                {byteLimit < pairComparisonDetail.byteFindings.length && (
+                  <button
+                    type="button"
+                    onClick={() => setByteLimit((l) => l + 80)}
+                    className="px-2.5 py-1 text-[11px] border border-slate-300 rounded bg-white hover:bg-slate-100 text-slate-700"
+                  >
+                    もっと見る（+80件）
+                  </button>
+                )}
+              </div>
+              </>
             )}
           </div>
         )}
@@ -292,6 +336,7 @@ export const CompatibilityView: React.FC<CompatibilityViewProps> = ({
         <div className="grid grid-cols-1 sm:flex gap-2">
           <button
             type="button"
+            aria-pressed={subTab === 'lookup'}
             onClick={() => setSubTab('lookup')}
             className={`px-3 py-2 sm:py-1.5 text-xs sm:text-sm font-medium rounded border whitespace-nowrap ${
               subTab === 'lookup'
@@ -303,6 +348,7 @@ export const CompatibilityView: React.FC<CompatibilityViewProps> = ({
           </button>
           <button
             type="button"
+            aria-pressed={subTab === 'cliques'}
             onClick={() => setSubTab('cliques')}
             className={`px-3 py-2 sm:py-1.5 text-xs sm:text-sm font-medium rounded border whitespace-nowrap ${
               subTab === 'cliques'
@@ -330,41 +376,90 @@ export const CompatibilityView: React.FC<CompatibilityViewProps> = ({
                   <span className="text-xs font-mono text-slate-500 break-all">({charsetA.id})</span>
                 </div>
                 {purposeA && (
-                  <div className="mt-1 text-xs text-slate-700 leading-snug">
+                  <div className="mt-1 text-xs text-slate-700 leading-snug break-words">
                     <span className="font-semibold text-slate-500">用途:</span> {purposeA}
                   </div>
                 )}
               </div>
-              <div className="text-xs font-mono text-slate-600 tabular-nums shrink-0">
+              <div className="text-xs font-mono text-slate-600 tabular-nums shrink-0 break-all">
                 {charsetA.source} · {charsetA.model_type} · 定義 {charsetA.defined_count} · 穴 {charsetA.hole_count}
               </div>
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-2.5 sm:gap-3">
               <div className="relative">
+                <label htmlFor="compat-charset-search" className="sr-only">
+                  検証元文字コードAの候補を絞り込む
+                </label>
                 <Search className="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
                 <input
+                  id="compat-charset-search"
                   type="text"
                   value={charsetSearch}
-                  onChange={(e) => setCharsetSearch(e.target.value)}
+                  onChange={(e) => {
+                    setCharsetSearch(e.target.value);
+                    setSelectorLimit(80);
+                  }}
                   placeholder="Aの候補を絞り込む (例: UTF-8, タイ語, IBM)..."
                   className="w-full pl-9 pr-3 py-2 text-sm border border-slate-300 rounded focus:outline-none focus:border-sky-600"
                 />
               </div>
-              <select
-                value={selectedId}
-                onChange={(e) => {
-                  setSelectedId(e.target.value);
-                  setInspectedPartnerIdx(null);
-                }}
-                className="px-3 py-2 text-sm border border-slate-300 rounded bg-white text-slate-900 font-mono focus:outline-none focus:border-sky-600"
-              >
-                {matchingSelectors.map((c) => (
-                  <option key={c.id} value={c.id}>
-                    {c.name} [{c.id}]
-                  </option>
-                ))}
-              </select>
+              <div className="min-w-0">
+                <label htmlFor="compat-charset-select" className="sr-only">
+                  検証元文字コードAを選択
+                </label>
+                <select
+                  id="compat-charset-select"
+                  value={selectedId}
+                  onChange={(e) => {
+                    setSelectedId(e.target.value);
+                    setInspectedPartnerIdx(null);
+                    setPartnerLimit(150);
+                    setByteLimit(80);
+                  }}
+                  className="w-full min-w-0 px-3 py-2 text-sm border border-slate-300 rounded bg-white text-slate-900 font-mono focus:outline-none focus:border-sky-600"
+                >
+                  {matchingSelectors.map((c) => (
+                    <option key={c.id} value={c.id}>
+                      {c.name} [{c.id}]
+                    </option>
+                  ))}
+                </select>
+              </div>
+            </div>
+
+            <div className="flex flex-wrap items-center gap-2 text-[11px] text-slate-500">
+              {matchingSelectorsAll.length === 0 ? (
+                <>
+                  <span>候補がありません。検索語を変えるか、検索をクリアしてください。</span>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setCharsetSearch('');
+                      setSelectorLimit(80);
+                    }}
+                    className="px-2.5 py-1 border border-sky-200 bg-sky-50 hover:bg-sky-100 text-sky-800 rounded"
+                  >
+                    検索をクリア
+                  </button>
+                </>
+              ) : (
+                <>
+                  <span className="font-mono tabular-nums">
+                    候補 全{matchingSelectorsAll.length.toLocaleString()}件中
+                    {matchingSelectors.length.toLocaleString()}件表示
+                  </span>
+                  {selectorLimit < matchingSelectorsAll.length && (
+                    <button
+                      type="button"
+                      onClick={() => setSelectorLimit((l) => l + 80)}
+                      className="px-2.5 py-1 border border-slate-300 rounded bg-white hover:bg-slate-100 text-slate-700"
+                    >
+                      もっと見る（+80件）
+                    </button>
+                  )}
+                </>
+              )}
             </div>
 
             <div className="flex flex-wrap items-center gap-1.5 pt-1">
@@ -373,9 +468,12 @@ export const CompatibilityView: React.FC<CompatibilityViewProps> = ({
                 <button
                   key={p.id}
                   type="button"
+                  aria-pressed={selectedId === p.id}
                   onClick={() => {
                     setSelectedId(p.id);
                     setInspectedPartnerIdx(null);
+                    setPartnerLimit(150);
+                    setByteLimit(80);
                   }}
                   className={`px-2.5 py-1.5 sm:py-1 text-xs font-mono rounded border whitespace-nowrap ${
                     selectedId === p.id
@@ -438,7 +536,11 @@ export const CompatibilityView: React.FC<CompatibilityViewProps> = ({
                     <button
                       key={m.k}
                       type="button"
-                      onClick={() => setFilterMode(m.k as typeof filterMode)}
+                      aria-pressed={filterMode === m.k}
+                      onClick={() => {
+                        setFilterMode(m.k as typeof filterMode);
+                        setPartnerLimit(150);
+                      }}
                       className={`px-2.5 py-1.5 sm:py-1 text-xs font-medium rounded border whitespace-nowrap ${
                         filterMode === m.k
                           ? 'bg-sky-700 text-white border-sky-700'
@@ -449,47 +551,59 @@ export const CompatibilityView: React.FC<CompatibilityViewProps> = ({
                     </button>
                   ))}
                 </div>
+                <label htmlFor="compat-partner-query" className="sr-only">
+                  相手文字コードB・用途を検索
+                </label>
                 <input
+                  id="compat-partner-query"
                   type="text"
                   value={partnerQuery}
-                  onChange={(e) => setPartnerQuery(e.target.value)}
+                  onChange={(e) => {
+                    setPartnerQuery(e.target.value);
+                    setPartnerLimit(150);
+                  }}
                   placeholder="相手 B・用途を検索..."
                   className="px-2.5 py-1.5 text-xs border border-slate-300 rounded bg-white w-full sm:w-48 focus:outline-none focus:border-sky-600"
                 />
               </div>
 
               <div className="max-h-[560px] overflow-y-auto divide-y divide-slate-100">
-                {filteredPartners.slice(0, 150).map((row) => {
+                {filteredPartners.slice(0, partnerLimit).map((row) => {
                   const abBadge = levelBadge(row.ab);
                   const baBadge = levelBadge(row.ba);
                   const active = inspectedPartnerIdx === row.idx;
                   const bPurpose = purposeMap.get(row.charset.id);
                   return (
                     <div key={row.charset.id} className={active ? 'bg-sky-50/70' : ''}>
-                      <div
-                        onClick={() => setInspectedPartnerIdx(active ? null : row.idx)}
-                        className="px-3.5 py-2.5 cursor-pointer flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs hover:bg-slate-50/80 transition-colors"
+                      <button
+                        type="button"
+                        aria-expanded={active}
+                        onClick={() => {
+                          setInspectedPartnerIdx(active ? null : row.idx);
+                          setByteLimit(80);
+                        }}
+                        className="w-full text-left px-3.5 py-2.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs hover:bg-slate-50/80 transition-colors"
                       >
-                        <div className="min-w-0">
-                          <div className="font-medium text-slate-900 break-words">{row.charset.name}</div>
-                          <div className="font-mono text-slate-500 text-[11px] break-all">
+                        <span className="min-w-0">
+                          <span className="block font-medium text-slate-900 break-words">{row.charset.name}</span>
+                          <span className="block font-mono text-slate-500 text-[11px] break-all">
                             {row.charset.id} · {row.charset.model_type}
-                          </div>
+                          </span>
                           {bPurpose && (
-                            <div className="mt-0.5 text-[11px] text-slate-600 leading-snug">
+                            <span className="block mt-0.5 text-[11px] text-slate-600 leading-snug break-words">
                               用途: {bPurpose}
-                            </div>
+                            </span>
                           )}
-                        </div>
-                        <div className="flex items-center gap-2 font-mono shrink-0">
+                        </span>
+                        <span className="flex items-center gap-2 font-mono shrink-0">
                           <span className={`px-2 py-0.5 rounded border text-[11px] ${abBadge.cls}`}>
                             A→B: L{row.ab}
                           </span>
                           <span className={`px-2 py-0.5 rounded border text-[11px] ${baBadge.cls}`}>
                             B→A: L{row.ba}
                           </span>
-                        </div>
-                      </div>
+                        </span>
+                      </button>
 
                       {/* Mobile Inline Deep-Compare Expansion (< lg) */}
                       {active && (
@@ -501,9 +615,41 @@ export const CompatibilityView: React.FC<CompatibilityViewProps> = ({
                   );
                 })}
                 {filteredPartners.length === 0 && (
-                  <div className="p-8 text-center text-sm text-slate-500">該当するペアがありません。</div>
+                  <div className="p-8 text-center space-y-3">
+                    <p className="text-sm text-slate-500">
+                      該当するペアがありません。検索語や絞り込みを変えるか、条件をリセットしてください。
+                    </p>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setPartnerQuery('');
+                        setFilterMode('ALL_SAFE');
+                        setPartnerLimit(150);
+                      }}
+                      className="px-3 py-1.5 text-xs border border-sky-200 bg-sky-50 hover:bg-sky-100 text-sky-800 rounded"
+                    >
+                      検索条件をリセット
+                    </button>
+                  </div>
                 )}
               </div>
+              {filteredPartners.length > 0 && (
+                <div className="px-3.5 py-2.5 bg-slate-50 border-t border-slate-200 flex flex-wrap items-center justify-between gap-2">
+                  <span className="text-[11px] text-slate-500 font-mono tabular-nums">
+                    全{filteredPartners.length.toLocaleString()}件中
+                    {Math.min(partnerLimit, filteredPartners.length).toLocaleString()}件表示
+                  </span>
+                  {partnerLimit < filteredPartners.length && (
+                    <button
+                      type="button"
+                      onClick={() => setPartnerLimit((l) => l + 150)}
+                      className="px-2.5 py-1 text-[11px] border border-slate-300 rounded bg-white hover:bg-slate-100 text-slate-700"
+                    >
+                      もっと見る（+150件）
+                    </button>
+                  )}
+                </div>
+              )}
             </div>
 
             {/* Desktop Pair Deep-Compare Panel (>= lg) */}
@@ -534,7 +680,11 @@ export const CompatibilityView: React.FC<CompatibilityViewProps> = ({
                 <button
                   key={t.key}
                   type="button"
-                  onClick={() => setCliqueLevel(t.key as typeof cliqueLevel)}
+                  aria-pressed={cliqueLevel === t.key}
+                  onClick={() => {
+                    setCliqueLevel(t.key as typeof cliqueLevel);
+                    setCliqueLimit(60);
+                  }}
                   className={`px-3 py-1.5 text-xs font-medium rounded border whitespace-nowrap ${
                     cliqueLevel === t.key
                       ? 'bg-sky-700 text-white border-sky-700'
@@ -545,17 +695,42 @@ export const CompatibilityView: React.FC<CompatibilityViewProps> = ({
                 </button>
               ))}
             </div>
+            <label htmlFor="compat-clique-search" className="sr-only">
+              クラスタ内ID検索
+            </label>
             <input
+              id="compat-clique-search"
               type="text"
               value={cliqueSearch}
-              onChange={(e) => setCliqueSearch(e.target.value)}
+              onChange={(e) => {
+                setCliqueSearch(e.target.value);
+                setCliqueLimit(60);
+              }}
               placeholder="クラスタ内ID検索 (例: iso-8859, macintosh, ibm)..."
               className="px-3 py-1.5 text-xs border border-slate-300 rounded w-full md:w-64 focus:outline-none focus:border-sky-600"
             />
           </div>
 
+          {activeCliques.length === 0 ? (
+            <div className="bg-white border border-slate-200 rounded p-8 sm:p-12 text-center space-y-3">
+              <p className="text-sm text-slate-700">
+                条件に一致するクラスタがありません。検索語を変えるか、検索をクリアしてください。
+              </p>
+              <button
+                type="button"
+                onClick={() => {
+                  setCliqueSearch('');
+                  setCliqueLimit(60);
+                }}
+                className="px-3 py-1.5 text-xs border border-sky-200 bg-sky-50 hover:bg-sky-100 text-sky-800 rounded"
+              >
+                検索をクリア
+              </button>
+            </div>
+          ) : (
+          <>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
-            {activeCliques.slice(0, 60).map((group, idx) => (
+            {activeCliques.slice(0, cliqueLimit).map((group, idx) => (
               <div key={idx} className="bg-white border border-slate-200 rounded p-3.5 space-y-2">
                 <div className="flex flex-wrap items-center justify-between gap-1">
                   <span className="text-xs font-semibold text-slate-700 inline-flex items-center gap-1.5">
@@ -572,10 +747,18 @@ export const CompatibilityView: React.FC<CompatibilityViewProps> = ({
                       type="button"
                       onClick={() => {
                         setSelectedId(cid);
+                        setInspectedPartnerIdx(null);
+                        setPartnerLimit(150);
+                        setByteLimit(80);
                         setSubTab('lookup');
                       }}
                       title={purposeMap.get(cid) ?? cid}
-                      className="px-2 py-1 text-[11px] font-mono bg-slate-50 hover:bg-sky-50 border border-slate-200 hover:border-sky-300 rounded text-slate-800"
+                      aria-label={
+                        purposeMap.get(cid)
+                          ? `${cid}（用途: ${purposeMap.get(cid)}）を検証元Aに設定`
+                          : `${cid} を検証元Aに設定`
+                      }
+                      className="px-2 py-1 text-[11px] font-mono bg-slate-50 hover:bg-sky-50 border border-slate-200 hover:border-sky-300 rounded text-slate-800 break-all text-left"
                     >
                       {cid}
                     </button>
@@ -584,6 +767,23 @@ export const CompatibilityView: React.FC<CompatibilityViewProps> = ({
               </div>
             ))}
           </div>
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <span className="text-[11px] text-slate-500 font-mono tabular-nums">
+              全{activeCliques.length.toLocaleString()}件中
+              {Math.min(cliqueLimit, activeCliques.length).toLocaleString()}件表示
+            </span>
+            {cliqueLimit < activeCliques.length && (
+              <button
+                type="button"
+                onClick={() => setCliqueLimit((l) => l + 60)}
+                className="px-2.5 py-1 text-[11px] border border-slate-300 rounded bg-white hover:bg-slate-100 text-slate-700"
+              >
+                もっと見る（+60件）
+              </button>
+            )}
+          </div>
+          </>
+          )}
         </div>
       )}
     </div>

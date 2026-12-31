@@ -10,14 +10,25 @@ import { AnomaliesAndLeanView } from './components/AnomaliesAndLeanView';
 
 type TabKey = 'catalog' | 'compatibility' | 'simulator' | 'converter' | 'anomalies' | 'generator';
 
+const TAB_KEYS: TabKey[] = ['catalog', 'compatibility', 'generator', 'simulator', 'converter', 'anomalies'];
+
+function parseTabFromUrl(): TabKey {
+  if (typeof window === 'undefined') return 'catalog';
+  const tab = new URLSearchParams(window.location.search).get('tab');
+  return TAB_KEYS.includes(tab as TabKey) ? (tab as TabKey) : 'catalog';
+}
+
+// 変換系3タブの役割（実態: ジェネレータ/相互変換は全2,249表、シミュレータは対応1,669表）
+const TAB_ROLE_TEXT: Partial<Record<TabKey, string>> = {
+  generator: '文字化けジェネレータ：全2,249表で、文字化けの生成と復元（元のテキストへ戻す）を行います。',
+  simulator: 'シミュレータ：対応1,669表で、バイト列や欠損箇所まで含めた詳細な文字化け模擬を行います。',
+  converter: '全表相互変換：全2,249表で、A→Bの変換過程（バイト列と誤読結果）を確認します。',
+};
+
 const REPO_URL = 'https://github.com/arurion/charset-mojibake-reversibility';
 
 export default function App() {
-  const [activeTab, setActiveTab] = useState<TabKey>(() => {
-    if (typeof window === 'undefined') return 'catalog';
-    const tab = new URLSearchParams(window.location.search).get('tab');
-    return tab === 'simulator' || tab === 'compatibility' || tab === 'converter' || tab === 'anomalies' || tab === 'generator' ? tab : 'catalog';
-  });
+  const [activeTab, setActiveTabState] = useState<TabKey>(parseTabFromUrl);
   const [bundle, setBundle] = useState<ExplorerBundle | null>(null);
   const [cjkTables, setCjkTables] = useState<CjkTablesMap | null>(null);
   const [anomaliesBundle, setAnomaliesBundle] = useState<AnomaliesAndProofsBundle | null>(null);
@@ -29,6 +40,91 @@ export default function App() {
   const [showDataModal, setShowDataModal] = useState(false);
   const desktopNavRef = useRef<HTMLElement | null>(null);
   const mobileNavRef = useRef<HTMLElement | null>(null);
+  const modalCloseRef = useRef<HTMLButtonElement | null>(null);
+  const mainRef = useRef<HTMLElement | null>(null);
+  const prevTabRef = useRef<TabKey>(activeTab);
+
+  // タブ遷移でフォーカス先が消えた場合（単独シェル切替や行ボタンからの遷移）は main へ移す。
+  // フォーカスが残っている通常のタブ操作では奪わない。
+  useEffect(() => {
+    if (prevTabRef.current === activeTab) return;
+    prevTabRef.current = activeTab;
+    if (document.activeElement === document.body) {
+      mainRef.current?.focus();
+    }
+  }, [activeTab]);
+
+  // 全タブ共通の遷移: 状態とURL (?tab=、必要なら a=/b=) を replaceState で同期する。
+  // a/b を渡さない遷移では前回の a/b を残さない。
+  const setActiveTab = (tab: TabKey, params?: { a?: string; b?: string }) => {
+    setActiveTabState(tab);
+    if (typeof window === 'undefined') return;
+    const url = new URL(window.location.href);
+    url.searchParams.set('tab', tab);
+    url.searchParams.delete('a');
+    url.searchParams.delete('b');
+    if (params?.a) url.searchParams.set('a', params.a);
+    if (params?.b) url.searchParams.set('b', params.b);
+    window.history.replaceState(null, '', url);
+  };
+
+  // ブラウザの戻る/進む等でURLが変わったらタブも追従する
+  useEffect(() => {
+    const onPopState = () => setActiveTabState(parseTabFromUrl());
+    window.addEventListener('popstate', onPopState);
+    return () => window.removeEventListener('popstate', onPopState);
+  }, []);
+
+  // tab パラメータが無い/不正なURLで来たら、表示中タブに合わせて正規化する
+  useEffect(() => {
+    const tab = new URLSearchParams(window.location.search).get('tab');
+    if (!TAB_KEYS.includes(tab as TabKey)) {
+      const url = new URL(window.location.href);
+      url.searchParams.set('tab', 'catalog');
+      window.history.replaceState(null, '', url);
+    }
+  }, []);
+
+  // データモーダル: 開いたら閉じるボタンへフォーカス、Escapeで閉じ、閉じたら元の要素へ戻す
+  useEffect(() => {
+    if (!showDataModal) return;
+    const previouslyFocused =
+      document.activeElement instanceof HTMLElement ? document.activeElement : null;
+    modalCloseRef.current?.focus();
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setShowDataModal(false);
+    };
+    document.addEventListener('keydown', onKeyDown);
+    return () => {
+      document.removeEventListener('keydown', onKeyDown);
+      previouslyFocused?.focus();
+    };
+  }, [showDataModal]);
+
+  const navItems: Array<{ key: TabKey; label: string; shortLabel: string }> = [
+    { key: 'catalog', label: 'カタログ＆検索', shortLabel: 'カタログ' },
+    { key: 'compatibility', label: '相性チェッカー', shortLabel: '相性判定' },
+    { key: 'generator', label: '文字化けジェネレータ', shortLabel: '生成' },
+    { key: 'simulator', label: 'シミュレータ', shortLabel: '模擬' },
+    { key: 'converter', label: '全表相互変換', shortLabel: '相互変換' },
+    { key: 'anomalies', label: '特異ケースとLean 4', shortLabel: '珍種·Lean4' },
+  ];
+
+  // タブの左右/Home/Endキー移動（移動先をそのまま選択する自動アクティベーション）
+  const handleTabKeyDown = (e: React.KeyboardEvent<HTMLButtonElement>, index: number) => {
+    let next: number | null = null;
+    if (e.key === 'ArrowRight') next = (index + 1) % navItems.length;
+    else if (e.key === 'ArrowLeft') next = (index - 1 + navItems.length) % navItems.length;
+    else if (e.key === 'Home') next = 0;
+    else if (e.key === 'End') next = navItems.length - 1;
+    if (next === null) return;
+    e.preventDefault();
+    const tabs = e.currentTarget
+      .closest('[role="tablist"]')
+      ?.querySelectorAll<HTMLElement>('[role="tab"]');
+    tabs?.[next]?.focus();
+    setActiveTab(navItems[next].key);
+  };
 
   // 横スクロールするタブ列では、現在タブが隠れていたら見える位置まで寄せる
   useEffect(() => {
@@ -77,10 +173,17 @@ export default function App() {
         <header className="bg-white border-b border-slate-200">
           <div className="max-w-5xl mx-auto px-3 sm:px-6 h-11 flex items-center justify-between gap-3">
             <span className="text-sm font-bold tracking-tight">Mojibake Generator</span>
-            <a href="?tab=catalog" className="text-xs text-sky-700 hover:underline">検証ラボ全体へ / Full lab</a>
+            <button
+              type="button"
+              onClick={() => setActiveTab('catalog')}
+              className="text-xs text-sky-700 hover:underline"
+            >
+              検証ラボ全体へ / Full lab
+            </button>
           </div>
         </header>
-        <main className="flex-1 max-w-5xl w-full mx-auto px-3 sm:px-6 py-4 sm:py-6">
+        <main ref={mainRef} tabIndex={-1} className="flex-1 max-w-5xl w-full mx-auto px-3 sm:px-6 py-4 sm:py-6 focus:outline-none">
+          <p className="text-xs text-slate-600 mb-3">{TAB_ROLE_TEXT.generator}</p>
           {loadError ? (
             <div className="bg-rose-50 border border-rose-200 rounded p-5 text-sm text-rose-900">データ読込エラー: {loadError}</div>
           ) : !bundle ? (
@@ -95,15 +198,6 @@ export default function App() {
       </div>
     );
   }
-
-  const navItems: Array<{ key: TabKey; label: string; shortLabel: string }> = [
-    { key: 'catalog', label: 'カタログ＆検索', shortLabel: 'カタログ' },
-    { key: 'compatibility', label: '相性チェッカー', shortLabel: '相性判定' },
-    { key: 'generator', label: '文字化けジェネレータ', shortLabel: '生成' },
-    { key: 'simulator', label: 'シミュレータ', shortLabel: '模擬' },
-    { key: 'converter', label: '全表相互変換', shortLabel: '相互変換' },
-    { key: 'anomalies', label: '特異ケースとLean 4', shortLabel: '珍種·Lean4' },
-  ];
 
   return (
     <div className="min-h-screen flex flex-col bg-slate-50 text-slate-900">
@@ -131,13 +225,21 @@ export default function App() {
           </div>
 
           {/* Desktop Navigation（中間幅では列内だけ横スクロールし、ページは溢れさせない） */}
-          <nav ref={desktopNavRef} className="hidden md:flex items-center gap-1 overflow-x-auto pb-2.5 min-w-0">
-            {navItems.map((item) => (
+          <nav
+            ref={desktopNavRef}
+            role="tablist"
+            aria-label="メインメニュー"
+            className="hidden md:flex items-center gap-1 overflow-x-auto pb-2.5 min-w-0"
+          >
+            {navItems.map((item, index) => (
               <button
                 key={item.key}
                 type="button"
+                role="tab"
                 data-tab={item.key}
-                aria-current={activeTab === item.key ? 'page' : undefined}
+                aria-selected={activeTab === item.key}
+                tabIndex={activeTab === item.key ? 0 : -1}
+                onKeyDown={(e) => handleTabKeyDown(e, index)}
                 onClick={() => setActiveTab(item.key)}
                 className={`px-3 py-1.5 text-sm font-medium rounded whitespace-nowrap shrink-0 transition-colors ${
                   activeTab === item.key
@@ -152,13 +254,21 @@ export default function App() {
         </div>
 
         {/* Mobile Navigation Strip（横スクロール可。現在タブは上の effect で見える位置へ） */}
-        <nav ref={mobileNavRef} className="md:hidden border-t border-slate-100 flex overflow-x-auto bg-slate-50/90">
-          {navItems.map((item) => (
+        <nav
+          ref={mobileNavRef}
+          role="tablist"
+          aria-label="メインメニュー"
+          className="md:hidden border-t border-slate-100 flex overflow-x-auto bg-slate-50/90"
+        >
+          {navItems.map((item, index) => (
             <button
               key={item.key}
               type="button"
+              role="tab"
               data-tab={item.key}
-              aria-current={activeTab === item.key ? 'page' : undefined}
+              aria-selected={activeTab === item.key}
+              tabIndex={activeTab === item.key ? 0 : -1}
+              onKeyDown={(e) => handleTabKeyDown(e, index)}
               onClick={() => setActiveTab(item.key)}
               className={`flex-1 shrink-0 py-2.5 px-3 text-xs font-medium text-center border-b-2 whitespace-nowrap transition-colors ${
                 activeTab === item.key
@@ -173,7 +283,10 @@ export default function App() {
       </header>
 
       {/* Main Content */}
-      <main className="flex-1 max-w-7xl w-full min-w-0 mx-auto px-3 sm:px-6 py-4 sm:py-6">
+      <main ref={mainRef} tabIndex={-1} className="flex-1 max-w-7xl w-full min-w-0 mx-auto px-3 sm:px-6 py-4 sm:py-6 focus:outline-none">
+        {TAB_ROLE_TEXT[activeTab] && (
+          <p className="text-xs text-slate-600 mb-3">{TAB_ROLE_TEXT[activeTab]}</p>
+        )}
         {loadError ? (
           <div className="bg-rose-50 border border-rose-200 rounded p-5 text-sm text-rose-900">
             データ読込エラー: {loadError}
@@ -201,6 +314,8 @@ export default function App() {
                   setSimAId(cid);
                   setActiveTab('simulator');
                 }}
+                onSelectForGenerator={(cid) => setActiveTab('generator', { a: cid })}
+                onSelectForConverter={(cid) => setActiveTab('converter', { a: cid })}
               />
             )}
             {activeTab === 'compatibility' && (
@@ -212,6 +327,8 @@ export default function App() {
                   setSimBId(bId);
                   setActiveTab('simulator');
                 }}
+                onGeneratePair={(aId, bId) => setActiveTab('generator', { a: aId, b: bId })}
+                onConvertPair={(aId, bId) => setActiveTab('converter', { a: aId, b: bId })}
               />
             )}
             {activeTab === 'simulator' && (
@@ -249,12 +366,23 @@ export default function App() {
 
       {/* Data & Repo Modal */}
       {showDataModal && (
-        <div className="fixed inset-0 z-50 bg-slate-900/50 flex items-center justify-center p-3 sm:p-4">
-          <div className="bg-white border border-slate-200 rounded shadow-xl max-w-xl w-full max-h-[90vh] flex flex-col overflow-hidden">
+        <div
+          className="fixed inset-0 z-50 bg-slate-900/50 flex items-center justify-center p-3 sm:p-4"
+          onClick={() => setShowDataModal(false)}
+        >
+          <div
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="data-modal-title"
+            onClick={(e) => e.stopPropagation()}
+            className="bg-white border border-slate-200 rounded shadow-xl max-w-xl w-full max-h-[90vh] flex flex-col overflow-hidden"
+          >
             <div className="px-4 sm:px-5 py-3.5 border-b border-slate-200 bg-slate-50 flex items-center justify-between">
-              <div className="font-semibold text-sm text-slate-900">データセット ＆ リポジトリ情報</div>
+              <div id="data-modal-title" className="font-semibold text-sm text-slate-900">データセット ＆ リポジトリ情報</div>
               <button
+                ref={modalCloseRef}
                 type="button"
+                aria-label="閉じる"
                 onClick={() => setShowDataModal(false)}
                 className="p-1.5 rounded hover:bg-slate-200 text-slate-600"
               >

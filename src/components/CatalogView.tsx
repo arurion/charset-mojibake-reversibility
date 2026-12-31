@@ -1,4 +1,4 @@
-import React, { useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { Search, Grid3X3, Layers, AlertTriangle, X, CheckCircle2 } from 'lucide-react';
 import type { AnalysisStats, CanonicalCharset, ModelType } from '../types/charset';
 import { cpDisplay, isControlCp, controlName, slotCps } from '../lib/mojibakeEngine';
@@ -9,6 +9,10 @@ interface CatalogViewProps {
   charsets: CanonicalCharset[];
   onSelectForCheck: (charsetId: string) => void;
   onSelectForSim: (charsetId: string) => void;
+  /** ジェネレータへ遷移する（App側で ?tab=generator&a=<id> に同期） */
+  onSelectForGenerator: (charsetId: string) => void;
+  /** 全表相互変換へ遷移する（App側で ?tab=converter&a=<id> に同期） */
+  onSelectForConverter: (charsetId: string) => void;
 }
 
 const MODEL_LABELS: Record<ModelType, string> = {
@@ -28,6 +32,8 @@ export const CatalogView: React.FC<CatalogViewProps> = ({
   charsets,
   onSelectForCheck,
   onSelectForSim,
+  onSelectForGenerator,
+  onSelectForConverter,
 }) => {
   const [query, setQuery] = useState('');
   const [sourceFilter, setSourceFilter] = useState<string>('ALL');
@@ -79,6 +85,32 @@ export const CatalogView: React.FC<CatalogViewProps> = ({
   const pageItems = filtered.slice(safePage * pageSize, (safePage + 1) * pageSize);
 
   const inspectedPurpose = inspected ? purposeMap.get(inspected.id) ?? null : null;
+
+  const resetFilters = () => {
+    setQuery('');
+    setSourceFilter('ALL');
+    setModelFilter('ALL');
+    setAnomalyFilter('ALL');
+    setPage(0);
+  };
+
+  // 詳細モーダル: 開いたら閉じるボタンへフォーカス、Escapeで閉じ、閉じたら元の要素へ戻す
+  const inspectorCloseRef = useRef<HTMLButtonElement | null>(null);
+  const inspectedId = inspected?.id ?? null;
+  useEffect(() => {
+    if (!inspectedId) return;
+    const previouslyFocused =
+      document.activeElement instanceof HTMLElement ? document.activeElement : null;
+    inspectorCloseRef.current?.focus();
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setInspected(null);
+    };
+    document.addEventListener('keydown', onKeyDown);
+    return () => {
+      document.removeEventListener('keydown', onKeyDown);
+      previouslyFocused?.focus();
+    };
+  }, [inspectedId]);
 
   const levelCounts = [0, 1, 2, 3].map((lv) => stats.pair_counts_directed[String(lv)] ?? 0);
   const directedPairTotal = levelCounts.reduce((a, b) => a + b, 0);
@@ -143,6 +175,7 @@ export const CatalogView: React.FC<CatalogViewProps> = ({
             <Search className="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
             <input
               type="text"
+              aria-label="文字コード名・ID・用途で検索"
               value={query}
               onChange={(e) => {
                 setQuery(e.target.value);
@@ -153,6 +186,7 @@ export const CatalogView: React.FC<CatalogViewProps> = ({
             />
           </div>
           <select
+            aria-label="情報源で絞り込む"
             value={sourceFilter}
             onChange={(e) => {
               setSourceFilter(e.target.value);
@@ -168,6 +202,7 @@ export const CatalogView: React.FC<CatalogViewProps> = ({
             ))}
           </select>
           <select
+            aria-label="構造モデルで絞り込む"
             value={modelFilter}
             onChange={(e) => {
               setModelFilter(e.target.value);
@@ -198,6 +233,7 @@ export const CatalogView: React.FC<CatalogViewProps> = ({
               <button
                 key={item.key}
                 type="button"
+                aria-pressed={anomalyFilter === item.key}
                 onClick={() => {
                   setAnomalyFilter(item.key);
                   setPage(0);
@@ -220,6 +256,20 @@ export const CatalogView: React.FC<CatalogViewProps> = ({
 
       {/* Responsive Catalog List: Cards on Mobile, Table on Desktop */}
       <div className="bg-white border border-slate-200 rounded overflow-hidden min-w-0 max-w-full">
+        {filtered.length === 0 && (
+          <div className="p-8 sm:p-12 text-center space-y-3">
+            <p className="text-sm text-slate-700">
+              条件に一致する文字コードがありません。検索語や絞り込み条件を変えるか、条件をリセットしてください。
+            </p>
+            <button
+              type="button"
+              onClick={resetFilters}
+              className="px-3 py-1.5 text-xs border border-sky-200 bg-sky-50 hover:bg-sky-100 text-sky-800 rounded"
+            >
+              検索条件をリセット
+            </button>
+          </div>
+        )}
         {/* Mobile Card Layout (< md) */}
         <div className="md:hidden divide-y divide-slate-200">
           {pageItems.map((c) => {
@@ -236,7 +286,7 @@ export const CatalogView: React.FC<CatalogViewProps> = ({
                       )}
                     </div>
                     {purpose && (
-                      <div className="mt-1 text-xs text-slate-700 leading-snug">
+                      <div className="mt-1 text-xs text-slate-700 leading-snug break-words">
                         <span className="font-semibold text-slate-500">用途:</span> {purpose}
                       </div>
                     )}
@@ -244,7 +294,7 @@ export const CatalogView: React.FC<CatalogViewProps> = ({
                 </div>
 
                 <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-[11px] font-mono text-slate-600 tabular-nums pt-0.5">
-                  <span>{c.source} · {MODEL_LABELS[c.model_type] ?? c.model_type}</span>
+                  <span className="break-all">{c.source} · {MODEL_LABELS[c.model_type] ?? c.model_type}</span>
                   <span>定義 {c.defined_count.toLocaleString()}</span>
                   <span className={c.hole_count > 0 ? 'text-amber-700 font-semibold' : ''}>穴 {c.hole_count}</span>
                   <span>C0/C1: {c.c0_count}/{c.c1_count}</span>
@@ -270,7 +320,7 @@ export const CatalogView: React.FC<CatalogViewProps> = ({
                     {c.ctrl_zero && <span className="text-slate-600">· 制御ゼロ</span>}
                   </div>
 
-                  <div className="flex items-center gap-1.5 shrink-0">
+                  <div className="flex flex-wrap items-center justify-end gap-1.5 shrink-0">
                     <button
                       type="button"
                       onClick={() => setInspected(c)}
@@ -287,10 +337,28 @@ export const CatalogView: React.FC<CatalogViewProps> = ({
                     </button>
                     <button
                       type="button"
+                      onClick={() => onSelectForGenerator(c.id)}
+                      aria-label={`${c.name} をジェネレータで開く`}
+                      title="この文字コードをAとしてジェネレータで開く"
+                      className="px-2.5 py-1.5 text-xs border border-slate-200 bg-slate-50 hover:bg-slate-100 text-slate-800 rounded"
+                    >
+                      生成
+                    </button>
+                    <button
+                      type="button"
                       onClick={() => onSelectForSim(c.id)}
                       className="px-2.5 py-1.5 text-xs border border-slate-200 bg-slate-50 hover:bg-slate-100 text-slate-800 rounded"
                     >
                       実験
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => onSelectForConverter(c.id)}
+                      aria-label={`${c.name} を全表相互変換で開く`}
+                      title="この文字コードをAとして全表相互変換で開く"
+                      className="px-2.5 py-1.5 text-xs border border-slate-200 bg-slate-50 hover:bg-slate-100 text-slate-800 rounded"
+                    >
+                      変換
                     </button>
                   </div>
                 </div>
@@ -320,14 +388,14 @@ export const CatalogView: React.FC<CatalogViewProps> = ({
                   <tr key={c.id} className="hover:bg-slate-50/80 transition-colors">
                     <td className="py-2.5 px-3 align-top max-w-md min-w-[220px]">
                       <div className="font-medium text-slate-900 break-words">{c.name}</div>
-                      <div className="text-xs font-mono text-slate-500">
+                      <div className="text-xs font-mono text-slate-500 break-all">
                         {c.id}
                         {c.alias_count > 1 && (
                           <span className="ml-2 text-sky-700">· 同値別名 {c.alias_count}件</span>
                         )}
                       </div>
                       {purpose && (
-                        <div className="mt-0.5 text-xs text-slate-700 leading-snug">
+                        <div className="mt-0.5 text-xs text-slate-700 leading-snug break-words">
                           <span className="text-slate-500 font-medium">用途:</span> {purpose}
                         </div>
                       )}
@@ -336,7 +404,7 @@ export const CatalogView: React.FC<CatalogViewProps> = ({
                       <div className="text-xs font-mono text-slate-700 [overflow-wrap:anywhere]">
                         {c.source} · {MODEL_LABELS[c.model_type] ?? c.model_type}
                       </div>
-                      <div className="text-[11px] text-slate-500 font-mono tabular-nums">
+                      <div className="text-[11px] text-slate-500 font-mono tabular-nums break-all">
                         {c.charset_family} · {c.mb_cur_min}–{c.mb_cur_max}B
                       </div>
                     </td>
@@ -390,10 +458,28 @@ export const CatalogView: React.FC<CatalogViewProps> = ({
                         </button>
                         <button
                           type="button"
+                          onClick={() => onSelectForGenerator(c.id)}
+                          aria-label={`${c.name} をジェネレータで開く`}
+                          title="この文字コードをAとしてジェネレータで開く"
+                          className="px-2 py-1 text-xs border border-slate-200 bg-slate-50 hover:bg-slate-100 text-slate-800 rounded"
+                        >
+                          生成
+                        </button>
+                        <button
+                          type="button"
                           onClick={() => onSelectForSim(c.id)}
                           className="px-2 py-1 text-xs border border-slate-200 bg-slate-50 hover:bg-slate-100 text-slate-800 rounded"
                         >
                           実験
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => onSelectForConverter(c.id)}
+                          aria-label={`${c.name} を全表相互変換で開く`}
+                          title="この文字コードをAとして全表相互変換で開く"
+                          className="px-2 py-1 text-xs border border-slate-200 bg-slate-50 hover:bg-slate-100 text-slate-800 rounded"
+                        >
+                          変換
                         </button>
                       </div>
                     </td>
@@ -405,6 +491,7 @@ export const CatalogView: React.FC<CatalogViewProps> = ({
         </div>
 
         {/* Pagination */}
+        {filtered.length > 0 && (
         <div className="px-3 sm:px-4 py-3 bg-slate-50 border-t border-slate-200 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-600">
           <div className="font-mono tabular-nums">
             ページ {safePage + 1} / {totalPages}
@@ -428,12 +515,22 @@ export const CatalogView: React.FC<CatalogViewProps> = ({
             </button>
           </div>
         </div>
+        )}
       </div>
 
       {/* Inspector Modal for 256-byte grid & Aliases */}
       {inspected && (
-        <div className="fixed inset-0 z-50 bg-slate-900/50 flex items-center justify-center p-2.5 sm:p-4">
-          <div className="bg-white border border-slate-200 rounded shadow-xl max-w-4xl w-full max-h-[92vh] flex flex-col overflow-hidden">
+        <div
+          className="fixed inset-0 z-50 bg-slate-900/50 flex items-center justify-center p-2.5 sm:p-4"
+          onClick={() => setInspected(null)}
+        >
+          <div
+            role="dialog"
+            aria-modal="true"
+            aria-label={`${inspected.name} の詳細`}
+            onClick={(e) => e.stopPropagation()}
+            className="bg-white border border-slate-200 rounded shadow-xl max-w-4xl w-full max-h-[92vh] flex flex-col overflow-hidden"
+          >
             <div className="px-4 sm:px-5 py-3.5 border-b border-slate-200 flex items-start justify-between gap-3 bg-slate-50">
               <div className="min-w-0">
                 <div className="text-base font-semibold text-slate-900 break-words">{inspected.name}</div>
@@ -441,13 +538,15 @@ export const CatalogView: React.FC<CatalogViewProps> = ({
                   {inspected.id} · {inspected.source} · {inspected.model_type} · sig={inspected.decode_sig}
                 </div>
                 {inspectedPurpose && (
-                  <div className="mt-1 text-xs text-slate-800">
+                  <div className="mt-1 text-xs text-slate-800 break-words">
                     <span className="font-semibold text-slate-500">用途:</span> {inspectedPurpose}
                   </div>
                 )}
               </div>
               <button
+                ref={inspectorCloseRef}
                 type="button"
+                aria-label="閉じる"
                 onClick={() => setInspected(null)}
                 className="p-1.5 rounded hover:bg-slate-200 text-slate-600 shrink-0"
               >
@@ -492,8 +591,8 @@ export const CatalogView: React.FC<CatalogViewProps> = ({
                 <div className="border border-slate-200 rounded divide-y divide-slate-100 max-h-40 overflow-y-auto text-xs">
                   {inspected.aliases.map((al) => (
                     <div key={al.id} className="px-3 py-1.5 flex flex-col sm:flex-row sm:items-center justify-between gap-0.5 sm:gap-3">
-                      <span className="font-mono font-medium text-slate-800">{al.name}</span>
-                      <span className="font-mono text-slate-500 text-[11px] truncate">
+                      <span className="font-mono font-medium text-slate-800 break-all">{al.name}</span>
+                      <span className="font-mono text-slate-500 text-[11px] break-all">
                         {al.source} · {al.source_file}
                       </span>
                     </div>
@@ -529,10 +628,13 @@ export const CatalogView: React.FC<CatalogViewProps> = ({
                       else if (isCtrl) cellCls = 'bg-sky-50 text-sky-800 border-sky-200';
                       const hex = byteVal.toString(16).toUpperCase().padStart(2, '0');
                       const uStr = isHole ? 'UNMAPPED' : seq.map((c) => `U+${c.toString(16).toUpperCase().padStart(4, '0')}`).join(' ');
+                      const cellLabel = `Byte 0x${hex} → ${uStr} (${isCtrl ? controlName(cp) : cpDisplay(cp)})`;
                       return (
                         <div
                           key={byteVal}
-                          title={`Byte 0x${hex} → ${uStr} (${isCtrl ? controlName(cp) : cpDisplay(cp)})`}
+                          title={cellLabel}
+                          aria-label={cellLabel}
+                          tabIndex={0}
                           className={`border rounded-[2px] py-1 px-0.5 leading-tight ${cellCls}`}
                         >
                           <div className="text-[9px] text-slate-400">{hex}</div>

@@ -188,23 +188,25 @@ export const SimulatorView: React.FC<SimulatorViewProps> = ({
   const purposeA = charsetA ? getCharsetPurpose(charsetA) : null;
   const purposeB = charsetB ? getCharsetPurpose(charsetB) : null;
 
-  const optsA = useMemo(() => {
-    const q = filterA.trim().toLowerCase();
+  const makeOpts = (filter: string, selected: CanonicalCharset | undefined) => {
+    const q = filter.trim().toLowerCase();
     const list = q
       ? supportedCharsets.filter((c) => c.name.toLowerCase().includes(q) || c.id.toLowerCase().includes(q))
       : supportedCharsets;
-    if (charsetA && !list.some((c) => c.id === charsetA.id)) return [charsetA, ...list.slice(0, 79)];
-    return list.slice(0, 80);
-  }, [supportedCharsets, filterA, charsetA]);
+    if (selected && !list.slice(0, 80).some((c) => c.id === selected.id)) {
+      return { options: [selected, ...list.slice(0, 79)], total: list.length, selectedForced: true };
+    }
+    return { options: list.slice(0, 80), total: list.length, selectedForced: false };
+  };
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  const optsA = useMemo(() => makeOpts(filterA, charsetA), [supportedCharsets, filterA, charsetA]);
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  const optsB = useMemo(() => makeOpts(filterB, charsetB), [supportedCharsets, filterB, charsetB]);
 
-  const optsB = useMemo(() => {
-    const q = filterB.trim().toLowerCase();
-    const list = q
-      ? supportedCharsets.filter((c) => c.name.toLowerCase().includes(q) || c.id.toLowerCase().includes(q))
-      : supportedCharsets;
-    if (charsetB && !list.some((c) => c.id === charsetB.id)) return [charsetB, ...list.slice(0, 79)];
-    return list.slice(0, 80);
-  }, [supportedCharsets, filterB, charsetB]);
+  const [byteLimit, setByteLimit] = useState(120);
+  useEffect(() => {
+    setByteLimit(120);
+  }, [inputText, aId, bId]);
 
   const sim = useMemo(() => {
     if (!charsetA || !charsetB) return null;
@@ -276,7 +278,9 @@ export const SimulatorView: React.FC<SimulatorViewProps> = ({
               type="button"
               onClick={() => applyPreset(p)}
               title={p.note}
-              className={`px-2.5 py-1.5 sm:py-1 text-xs font-medium rounded border transition-colors ${
+              aria-label={`${p.label}：${p.note}`}
+              aria-pressed={aId === p.aId && bId === p.bId && inputText === p.text}
+              className={`px-2.5 py-1.5 sm:py-1 text-xs font-medium rounded border transition-colors max-w-full break-words text-left ${
                 aId === p.aId && bId === p.bId && inputText === p.text
                   ? 'bg-sky-700 text-white border-sky-700'
                   : 'bg-slate-50 text-slate-700 border-slate-200 hover:bg-slate-100'
@@ -291,10 +295,14 @@ export const SimulatorView: React.FC<SimulatorViewProps> = ({
       {/* Controls */}
       <div className="bg-white border border-slate-200 rounded p-3.5 sm:p-4 space-y-4">
         <div>
-          <label className="block text-xs font-semibold uppercase tracking-wider text-slate-600 mb-1.5">
+          <label
+            htmlFor="simulator-input-text"
+            className="block text-xs font-semibold uppercase tracking-wider text-slate-600 mb-1.5"
+          >
             入力テキスト (元のデータ)
           </label>
           <textarea
+            id="simulator-input-text"
             value={inputText}
             onChange={(e) => setInputText(e.target.value)}
             rows={2}
@@ -330,8 +338,12 @@ export const SimulatorView: React.FC<SimulatorViewProps> = ({
 
         <div className="grid grid-cols-1 md:grid-cols-11 gap-3 items-start">
           <div className="md:col-span-5 space-y-1.5">
-            <label className="block text-xs font-semibold text-slate-700">元文字コード A (出力側)</label>
+            <label htmlFor="simulator-select-a" className="block text-xs font-semibold text-slate-700">
+              元文字コード A (出力側)
+            </label>
             <input
+              id="simulator-filter-a"
+              aria-label="元文字コード Aを検索"
               type="text"
               value={filterA}
               onChange={(e) => setFilterA(e.target.value)}
@@ -339,23 +351,30 @@ export const SimulatorView: React.FC<SimulatorViewProps> = ({
               className="w-full px-2.5 py-1.5 sm:py-1 text-xs border border-slate-300 rounded focus:outline-none focus:border-sky-600"
             />
             <select
+              id="simulator-select-a"
               value={aId}
               onChange={(e) => setAId(e.target.value)}
-              className="w-full px-2.5 py-2 text-xs font-mono border border-slate-300 rounded bg-white focus:outline-none focus:border-sky-600"
+              className="w-full min-w-0 px-2.5 py-2 text-xs font-mono border border-slate-300 rounded bg-white focus:outline-none focus:border-sky-600"
             >
-              {optsA.map((c) => (
+              {optsA.options.map((c) => (
                 <option key={c.id} value={c.id}>
                   {c.name} [{c.id}]
                 </option>
               ))}
             </select>
+            <div className="text-[11px] text-slate-500" aria-live="polite">
+              全{optsA.total.toLocaleString()}件中{optsA.options.length.toLocaleString()}件表示
+              {optsA.total > optsA.options.length ? '（検索で絞り込めます）' : ''}
+              {optsA.selectedForced ? '（選択中の1件を含む）' : ''}
+              {optsA.total === 0 ? '。該当する文字コードがありません' : ''}
+            </div>
             {driverA?.approximate && (
-              <div className="text-[11px] text-amber-800 bg-amber-50 border border-amber-200 rounded px-2 py-1">
+              <div className="text-[11px] text-amber-800 bg-amber-50 border border-amber-200 rounded px-2 py-1 break-words">
                 近似表で代用中: {driverA.note}
               </div>
             )}
             {purposeA && (
-              <div className="text-[11px] text-slate-600 leading-snug pt-0.5">
+              <div className="text-[11px] text-slate-600 leading-snug pt-0.5 break-words">
                 <span className="font-semibold text-slate-500">用途:</span> {purposeA}
               </div>
             )}
@@ -369,6 +388,7 @@ export const SimulatorView: React.FC<SimulatorViewProps> = ({
                 setBId(aId);
               }}
               title="A と B を入れ替える"
+              aria-label="A と B を入れ替える"
               className="w-full md:w-auto py-1.5 px-3 md:p-2 border border-slate-300 rounded hover:bg-slate-100 text-slate-700 inline-flex items-center justify-center gap-1.5 text-xs"
             >
               <RotateCcw className="w-4 h-4" />
@@ -377,8 +397,12 @@ export const SimulatorView: React.FC<SimulatorViewProps> = ({
           </div>
 
           <div className="md:col-span-5 space-y-1.5">
-            <label className="block text-xs font-semibold text-slate-700">誤解釈＆上書き保存 B</label>
+            <label htmlFor="simulator-select-b" className="block text-xs font-semibold text-slate-700">
+              誤解釈＆上書き保存 B
+            </label>
             <input
+              id="simulator-filter-b"
+              aria-label="誤解釈＆上書き保存 Bを検索"
               type="text"
               value={filterB}
               onChange={(e) => setFilterB(e.target.value)}
@@ -386,23 +410,30 @@ export const SimulatorView: React.FC<SimulatorViewProps> = ({
               className="w-full px-2.5 py-1.5 sm:py-1 text-xs border border-slate-300 rounded focus:outline-none focus:border-sky-600"
             />
             <select
+              id="simulator-select-b"
               value={bId}
               onChange={(e) => setBId(e.target.value)}
-              className="w-full px-2.5 py-2 text-xs font-mono border border-slate-300 rounded bg-white focus:outline-none focus:border-sky-600"
+              className="w-full min-w-0 px-2.5 py-2 text-xs font-mono border border-slate-300 rounded bg-white focus:outline-none focus:border-sky-600"
             >
-              {optsB.map((c) => (
+              {optsB.options.map((c) => (
                 <option key={c.id} value={c.id}>
                   {c.name} [{c.id}]
                 </option>
               ))}
             </select>
+            <div className="text-[11px] text-slate-500" aria-live="polite">
+              全{optsB.total.toLocaleString()}件中{optsB.options.length.toLocaleString()}件表示
+              {optsB.total > optsB.options.length ? '（検索で絞り込めます）' : ''}
+              {optsB.selectedForced ? '（選択中の1件を含む）' : ''}
+              {optsB.total === 0 ? '。該当する文字コードがありません' : ''}
+            </div>
             {driverB?.approximate && (
-              <div className="text-[11px] text-amber-800 bg-amber-50 border border-amber-200 rounded px-2 py-1">
+              <div className="text-[11px] text-amber-800 bg-amber-50 border border-amber-200 rounded px-2 py-1 break-words">
                 近似表で代用中: {driverB.note}
               </div>
             )}
             {purposeB && (
-              <div className="text-[11px] text-slate-600 leading-snug pt-0.5">
+              <div className="text-[11px] text-slate-600 leading-snug pt-0.5 break-words">
                 <span className="font-semibold text-slate-500">用途:</span> {purposeB}
               </div>
             )}
@@ -411,6 +442,11 @@ export const SimulatorView: React.FC<SimulatorViewProps> = ({
       </div>
 
       {/* Simulation Pipeline Output */}
+      {!sim && (
+        <div className="bg-white border border-slate-200 rounded p-6 text-center text-sm text-slate-600">
+          対応する文字コードがありません。シミュレーションを実行できません。
+        </div>
+      )}
       {sim && (
         <div className="space-y-4">
           {/* Verdict Banner */}
@@ -479,7 +515,7 @@ export const SimulatorView: React.FC<SimulatorViewProps> = ({
             </div>
 
             <div className="bg-white border border-slate-200 rounded p-3.5 sm:p-4 space-y-2">
-              <div className="text-xs font-semibold text-slate-600 uppercase tracking-wider">
+              <div className="text-xs font-semibold text-slate-600 uppercase tracking-wider break-words">
                 Step 2 · 誤解釈テキスト dec_B(x) [文字化け表示]
               </div>
               <div className="p-2.5 bg-slate-50 border border-slate-200 rounded font-mono text-sm text-slate-900 break-all min-h-[42px]">
@@ -488,7 +524,7 @@ export const SimulatorView: React.FC<SimulatorViewProps> = ({
             </div>
 
             <div className="bg-white border border-slate-200 rounded p-3.5 sm:p-4 space-y-2">
-              <div className="text-xs font-semibold text-slate-600 uppercase tracking-wider">
+              <div className="text-xs font-semibold text-slate-600 uppercase tracking-wider break-words">
                 Step 3 · Bで上書き再保存 enc_B(dec_B(x))
               </div>
               <div className="p-2.5 bg-slate-900 text-slate-100 rounded font-mono text-xs break-all tabular-nums">
@@ -517,7 +553,12 @@ export const SimulatorView: React.FC<SimulatorViewProps> = ({
               </div>
               {(sim.c0Corruptions.length > 0 || sim.c1Corruptions.length > 0) && (
                 <div className="text-xs font-mono text-amber-800 break-words">
-                  制御汚染検出:
+                  制御汚染検出（全
+                  {(sim.c0Corruptions.length + sim.c1Corruptions.length).toLocaleString()}件中
+                  {(
+                    Math.min(4, sim.c0Corruptions.length) + Math.min(4, sim.c1Corruptions.length)
+                  ).toLocaleString()}
+                  件表示）:
                   {sim.c0Corruptions
                     .slice(0, 4)
                     .map((c) => ` [idx=${c.index}: 0x${c.byte.toString(16).toUpperCase()}→${controlName(c.newCp)}]`)
@@ -530,8 +571,15 @@ export const SimulatorView: React.FC<SimulatorViewProps> = ({
               )}
             </div>
 
+            <div className="text-[11px] text-slate-500" aria-live="polite">
+              全{sim.byteDiffs.length.toLocaleString()}件中
+              {Math.min(byteLimit, sim.byteDiffs.length).toLocaleString()}件表示
+            </div>
+            {sim.byteDiffs.length === 0 ? (
+              <div className="text-sm text-slate-600">該当するバイトがありません（入力が空です）。</div>
+            ) : (
             <div className="grid grid-cols-3 sm:flex sm:flex-wrap gap-1.5 font-mono text-xs tabular-nums">
-              {sim.byteDiffs.slice(0, 120).map((d) => {
+              {sim.byteDiffs.slice(0, byteLimit).map((d) => {
                 const cls =
                   d.status === 'match'
                     ? 'bg-emerald-50 border-emerald-200 text-emerald-900'
@@ -548,11 +596,30 @@ export const SimulatorView: React.FC<SimulatorViewProps> = ({
                         {d.resavedByte !== null ? d.resavedByte.toString(16).toUpperCase().padStart(2, '0') : '⊥'}
                       </span>
                     </div>
-                    <div className="text-[10px] truncate">{d.note}</div>
+                    <div className="text-[10px] break-words">{d.note}</div>
                   </div>
                 );
               })}
             </div>
+            )}
+            {sim.byteDiffs.length > byteLimit && (
+              <button
+                type="button"
+                onClick={() => setByteLimit((n) => n + 120)}
+                className="px-2.5 py-1 text-xs rounded border bg-slate-50 border-slate-200 hover:bg-slate-100"
+              >
+                もっと見る（残り{(sim.byteDiffs.length - byteLimit).toLocaleString()}件）
+              </button>
+            )}
+            {byteLimit > 120 && sim.byteDiffs.length > 120 && (
+              <button
+                type="button"
+                onClick={() => setByteLimit(120)}
+                className="px-2.5 py-1 text-xs rounded border bg-slate-50 border-slate-200 hover:bg-slate-100 ml-1.5"
+              >
+                折りたたむ
+              </button>
+            )}
           </div>
         </div>
       )}

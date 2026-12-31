@@ -14,6 +14,14 @@ export const AnomaliesAndLeanView: React.FC<AnomaliesAndLeanViewProps> = ({ data
     'c0' | 'ctrl_zero' | 'hybrid_c1' | 'self_unsafe' | 'spec_drift'
   >('c0');
   const [selectedFileIdx, setSelectedFileIdx] = useState(0);
+  const [expandedSamples, setExpandedSamples] = useState<ReadonlySet<string>>(new Set());
+  const toggleSample = (id: string) =>
+    setExpandedSamples((prev) => {
+      const next = new Set(prev);
+      if (next.has(id)) next.delete(id);
+      else next.add(id);
+      return next;
+    });
 
   const purposeById = useMemo(() => {
     const m = new Map<string, string | null>();
@@ -45,6 +53,7 @@ export const AnomaliesAndLeanView: React.FC<AnomaliesAndLeanViewProps> = ({ data
           <button
             type="button"
             onClick={() => setSubTab('anomalies')}
+            aria-pressed={subTab === 'anomalies'}
             className={`px-3 py-2 sm:py-1.5 text-xs sm:text-sm font-medium rounded border sm:whitespace-nowrap break-words ${
               subTab === 'anomalies'
                 ? 'bg-sky-700 text-white border-sky-700'
@@ -56,6 +65,7 @@ export const AnomaliesAndLeanView: React.FC<AnomaliesAndLeanViewProps> = ({ data
           <button
             type="button"
             onClick={() => setSubTab('lean')}
+            aria-pressed={subTab === 'lean'}
             className={`px-3 py-2 sm:py-1.5 text-xs sm:text-sm font-medium rounded border sm:whitespace-nowrap break-words ${
               subTab === 'lean'
                 ? 'bg-sky-700 text-white border-sky-700'
@@ -110,17 +120,18 @@ export const AnomaliesAndLeanView: React.FC<AnomaliesAndLeanViewProps> = ({ data
                 key={card.key}
                 type="button"
                 onClick={() => setAnomalySection(card.key as typeof anomalySection)}
+                aria-pressed={anomalySection === card.key}
                 className={`text-left border rounded p-3 transition-colors ${
                   anomalySection === card.key
                     ? 'bg-sky-50 border-sky-600'
                     : 'bg-white border-slate-200 hover:bg-slate-50'
                 }`}
               >
-                <div className="text-xs font-medium text-slate-600">{card.title}</div>
+                <div className="text-xs font-medium text-slate-600 break-words">{card.title}</div>
                 <div className="mt-1 text-xl font-semibold font-mono tabular-nums text-slate-900">
                   {card.count}
                 </div>
-                <div className="text-[11px] text-slate-500 mt-0.5">{card.desc}</div>
+                <div className="text-[11px] text-slate-500 mt-0.5 break-words">{card.desc}</div>
               </button>
             ))}
           </div>
@@ -135,7 +146,14 @@ export const AnomaliesAndLeanView: React.FC<AnomaliesAndLeanViewProps> = ({ data
                   ASCIIでNUL(0x00)・STX(0x02)・HT(0x09)等に相当するバイト位置へ可視文字を配置するため、他コードで解釈すると改行/区切り/文字列終端として誤動作する危険性（条件2違反）を持ちます。代表例：VISCII、ETSI GSM 03.38、8点点字 ISO_11548-1、Apple Keyboard、DOS CP437/850。
                 </p>
               </div>
-              <div className="md:hidden divide-y divide-slate-100 text-xs">
+              <div className="px-3.5 sm:px-4 py-2 text-[11px] text-slate-500 border-b border-slate-100" aria-live="polite">
+                全{anomalies.summary_counts.c0_hijackers.toLocaleString()}件中{anomalies.c0_hijackers.length.toLocaleString()}件表示
+                {anomalies.c0_hijackers.length < anomalies.summary_counts.c0_hijackers ? '（抜粋）' : ''}
+              </div>
+              {anomalies.c0_hijackers.length === 0 && (
+                <div className="p-4 text-sm text-slate-600">該当する文字コードがありません。</div>
+              )}
+              <div className={anomalies.c0_hijackers.length === 0 ? 'hidden' : 'md:hidden divide-y divide-slate-100 text-xs'}>
                 {anomalies.c0_hijackers.map((item) => {
                   const p = getPurpose(item.id, item.name);
                   return (
@@ -156,15 +174,34 @@ export const AnomaliesAndLeanView: React.FC<AnomaliesAndLeanViewProps> = ({ data
                       )}
                       <div className="font-mono text-[11px] text-slate-800 pt-1 break-all">
                         {item.sample
-                          .slice(0, 6)
+                          .slice(0, expandedSamples.has(item.id) ? item.sample.length : 6)
                           .map((b) => `0x${b.toString(16).toUpperCase().padStart(2, '0')}`)
                           .join(' · ')}
+                        <span className="text-slate-500">
+                          {' '}
+                          （全{item.count.toLocaleString()}箇所中
+                          {Math.min(
+                            expandedSamples.has(item.id) ? item.sample.length : 6,
+                            item.sample.length,
+                          ).toLocaleString()}
+                          件表示）
+                        </span>
+                        {item.sample.length > 6 && (
+                          <button
+                            type="button"
+                            onClick={() => toggleSample(item.id)}
+                            aria-expanded={expandedSamples.has(item.id)}
+                            className="ml-1.5 px-1.5 py-0.5 border border-slate-300 rounded hover:bg-slate-50 font-sans"
+                          >
+                            {expandedSamples.has(item.id) ? '閉じる' : 'もっと見る'}
+                          </button>
+                        )}
                       </div>
                     </div>
                   );
                 })}
               </div>
-              <div className="hidden md:block overflow-x-auto">
+              <div className={anomalies.c0_hijackers.length === 0 ? 'hidden' : 'hidden md:block overflow-x-auto'}>
                 <table className="w-full text-left border-collapse text-xs">
                   <thead>
                     <tr className="bg-slate-50 border-b border-slate-200 text-slate-600">
@@ -180,19 +217,38 @@ export const AnomaliesAndLeanView: React.FC<AnomaliesAndLeanViewProps> = ({ data
                       return (
                         <tr key={item.id} className="hover:bg-slate-50">
                           <td className="py-2 px-3">
-                            <div className="font-semibold text-slate-900">{item.name}</div>
-                            <div className="text-[11px] text-slate-500">{item.id}</div>
-                            {p && <div className="font-sans text-slate-700 mt-0.5">用途: {p}</div>}
+                            <div className="font-semibold text-slate-900 break-words">{item.name}</div>
+                            <div className="text-[11px] text-slate-500 break-all">{item.id}</div>
+                            {p && <div className="font-sans text-slate-700 mt-0.5 break-words">用途: {p}</div>}
                           </td>
-                          <td className="py-2 px-3 text-slate-600">{item.source}</td>
+                          <td className="py-2 px-3 text-slate-600 break-words">{item.source}</td>
                           <td className="py-2 px-3 text-right font-semibold text-amber-700 tabular-nums">
                             {item.count}
                           </td>
-                          <td className="py-2 px-3 text-slate-800">
+                          <td className="py-2 px-3 text-slate-800 break-all">
                             {item.sample
-                              .slice(0, 6)
+                              .slice(0, expandedSamples.has(item.id) ? item.sample.length : 6)
                               .map((b) => `0x${b.toString(16).toUpperCase().padStart(2, '0')}`)
                               .join(' · ')}
+                            <span className="text-slate-500">
+                              {' '}
+                              （全{item.count.toLocaleString()}箇所中
+                              {Math.min(
+                                expandedSamples.has(item.id) ? item.sample.length : 6,
+                                item.sample.length,
+                              ).toLocaleString()}
+                              件表示）
+                            </span>
+                            {item.sample.length > 6 && (
+                              <button
+                                type="button"
+                                onClick={() => toggleSample(item.id)}
+                                aria-expanded={expandedSamples.has(item.id)}
+                                className="ml-1.5 px-1.5 py-0.5 border border-slate-300 rounded hover:bg-slate-50 font-sans whitespace-nowrap"
+                              >
+                                {expandedSamples.has(item.id) ? '閉じる' : 'もっと見る'}
+                              </button>
+                            )}
                           </td>
                         </tr>
                       );
@@ -213,16 +269,23 @@ export const AnomaliesAndLeanView: React.FC<AnomaliesAndLeanViewProps> = ({ data
                   JIS X 0208、JIS X 0212、BIG5、KSC5601、ARIB STD-B24、メインフレームDBCS (FUJITSU_JEF, HITACHI_KEIS78/83, NEC_JIPS)、8点点字 ISO_11548-1 等は定義内にCc制御文字を含みません。制御文字ゼロ同士であれば条件3の「両者とも制御文字を持たない」定義を満たしえます。
                 </p>
               </div>
-              <div className="md:hidden divide-y divide-slate-100 text-xs">
+              <div className="px-3.5 sm:px-4 py-2 text-[11px] text-slate-500 border-b border-slate-100" aria-live="polite">
+                全{anomalies.summary_counts.ctrl_zeros.toLocaleString()}件中{anomalies.ctrl_zeros.length.toLocaleString()}件表示
+                {anomalies.ctrl_zeros.length < anomalies.summary_counts.ctrl_zeros ? '（抜粋）' : ''}
+              </div>
+              {anomalies.ctrl_zeros.length === 0 && (
+                <div className="p-4 text-sm text-slate-600">該当する文字コードがありません。</div>
+              )}
+              <div className={anomalies.ctrl_zeros.length === 0 ? 'hidden' : 'md:hidden divide-y divide-slate-100 text-xs'}>
                 {anomalies.ctrl_zeros.map((item) => {
                   const p = getPurpose(item.id, item.name);
                   return (
                     <div key={item.id} className="p-3.5 space-y-1">
-                      <div className="font-mono font-semibold text-slate-900">{item.name}</div>
+                      <div className="font-mono font-semibold text-slate-900 break-words">{item.name}</div>
                       <div className="font-mono text-[11px] text-slate-500 break-all">
                         {item.id} · {item.source} · {item.model_type}
                       </div>
-                      {p && <div className="text-slate-700">用途: {p}</div>}
+                      {p && <div className="text-slate-700 break-words">用途: {p}</div>}
                       <div className="font-mono text-[11px] text-slate-600 tabular-nums">
                         定義 {item.defined_count.toLocaleString()} · 穴 {item.hole_count}
                       </div>
@@ -230,7 +293,7 @@ export const AnomaliesAndLeanView: React.FC<AnomaliesAndLeanViewProps> = ({ data
                   );
                 })}
               </div>
-              <div className="hidden md:block overflow-x-auto">
+              <div className={anomalies.ctrl_zeros.length === 0 ? 'hidden' : 'hidden md:block overflow-x-auto'}>
                 <table className="w-full text-left border-collapse text-xs">
                   <thead>
                     <tr className="bg-slate-50 border-b border-slate-200 text-slate-600">
@@ -247,12 +310,12 @@ export const AnomaliesAndLeanView: React.FC<AnomaliesAndLeanViewProps> = ({ data
                       return (
                         <tr key={item.id} className="hover:bg-slate-50">
                           <td className="py-2 px-3">
-                            <div className="font-semibold text-slate-900">{item.name}</div>
-                            <div className="text-[11px] text-slate-500">{item.id}</div>
-                            {p && <div className="font-sans text-slate-700 mt-0.5">用途: {p}</div>}
+                            <div className="font-semibold text-slate-900 break-words">{item.name}</div>
+                            <div className="text-[11px] text-slate-500 break-all">{item.id}</div>
+                            {p && <div className="font-sans text-slate-700 mt-0.5 break-words">用途: {p}</div>}
                           </td>
-                          <td className="py-2 px-3 text-slate-600">{item.source}</td>
-                          <td className="py-2 px-3 text-slate-600">{item.model_type}</td>
+                          <td className="py-2 px-3 text-slate-600 break-words">{item.source}</td>
+                          <td className="py-2 px-3 text-slate-600 break-words">{item.model_type}</td>
                           <td className="py-2 px-3 text-right tabular-nums">{item.defined_count.toLocaleString()}</td>
                           <td className="py-2 px-3 text-right tabular-nums text-slate-500">{item.hole_count}</td>
                         </tr>
@@ -274,16 +337,23 @@ export const AnomaliesAndLeanView: React.FC<AnomaliesAndLeanViewProps> = ({ data
                   例：ブラウザ標準 WHATWG Windows-1252 は 27個の図形文字（€, ‚, ƒ 等）と 5個のC1制御文字（0x81, 0x8D, 0x8F, 0x90, 0x9D）を混在させます。純粋なISO-8859系(C1=32)とも完全図形C1(MacRoman/KOI8-R, C1=0)とも衝突します。
                 </p>
               </div>
-              <div className="md:hidden divide-y divide-slate-100 text-xs">
+              <div className="px-3.5 sm:px-4 py-2 text-[11px] text-slate-500 border-b border-slate-100" aria-live="polite">
+                全{anomalies.summary_counts.hybrid_c1.toLocaleString()}件中{anomalies.hybrid_c1.length.toLocaleString()}件表示
+                {anomalies.hybrid_c1.length < anomalies.summary_counts.hybrid_c1 ? '（抜粋）' : ''}
+              </div>
+              {anomalies.hybrid_c1.length === 0 && (
+                <div className="p-4 text-sm text-slate-600">該当する文字コードがありません。</div>
+              )}
+              <div className={anomalies.hybrid_c1.length === 0 ? 'hidden' : 'md:hidden divide-y divide-slate-100 text-xs'}>
                 {anomalies.hybrid_c1.map((item) => {
                   const p = getPurpose(item.id, item.name);
                   return (
                     <div key={item.id} className="p-3.5 space-y-1">
-                      <div className="font-mono font-semibold text-slate-900">{item.name}</div>
+                      <div className="font-mono font-semibold text-slate-900 break-words">{item.name}</div>
                       <div className="font-mono text-[11px] text-slate-500 break-all">
                         {item.id} · {item.source}
                       </div>
-                      {p && <div className="text-slate-700">用途: {p}</div>}
+                      {p && <div className="text-slate-700 break-words">用途: {p}</div>}
                       <div className="font-mono text-[11px] tabular-nums flex gap-3 pt-0.5">
                         <span className="text-sky-700">C1制御 {item.c1_count}</span>
                         <span className="text-emerald-700">C1図形 {item.c1_graphic_count}</span>
@@ -293,7 +363,7 @@ export const AnomaliesAndLeanView: React.FC<AnomaliesAndLeanViewProps> = ({ data
                   );
                 })}
               </div>
-              <div className="hidden md:block overflow-x-auto">
+              <div className={anomalies.hybrid_c1.length === 0 ? 'hidden' : 'hidden md:block overflow-x-auto'}>
                 <table className="w-full text-left border-collapse text-xs">
                   <thead>
                     <tr className="bg-slate-50 border-b border-slate-200 text-slate-600">
@@ -310,11 +380,11 @@ export const AnomaliesAndLeanView: React.FC<AnomaliesAndLeanViewProps> = ({ data
                       return (
                         <tr key={item.id} className="hover:bg-slate-50">
                           <td className="py-2 px-3">
-                            <div className="font-semibold text-slate-900">{item.name}</div>
-                            <div className="text-[11px] text-slate-500">{item.id}</div>
-                            {p && <div className="font-sans text-slate-700 mt-0.5">用途: {p}</div>}
+                            <div className="font-semibold text-slate-900 break-words">{item.name}</div>
+                            <div className="text-[11px] text-slate-500 break-all">{item.id}</div>
+                            {p && <div className="font-sans text-slate-700 mt-0.5 break-words">用途: {p}</div>}
                           </td>
-                          <td className="py-2 px-3 text-slate-600">{item.source}</td>
+                          <td className="py-2 px-3 text-slate-600 break-words">{item.source}</td>
                           <td className="py-2 px-3 text-right tabular-nums text-sky-700">{item.c1_count}</td>
                           <td className="py-2 px-3 text-right tabular-nums text-emerald-700">
                             {item.c1_graphic_count}
@@ -339,16 +409,23 @@ export const AnomaliesAndLeanView: React.FC<AnomaliesAndLeanViewProps> = ({ data
                   .ucm の |1（エンコード時フォールバック）や |3（デコード専用重複）、あるいは半角カナの全角畳み込み（CP50220）、IBM拡張文字/NEC選定IBM拡張文字重複（CP932）、メインフレーム外字の重複定義（FUJITSU_JEF 1,770件）により、他コードへ化けさせなくても「デコード→即保存」でバイト表現が変化・欠損します。
                 </p>
               </div>
-              <div className="md:hidden divide-y divide-slate-100 text-xs">
+              <div className="px-3.5 sm:px-4 py-2 text-[11px] text-slate-500 border-b border-slate-100" aria-live="polite">
+                全{anomalies.summary_counts.self_unsafe.toLocaleString()}件中{anomalies.self_unsafe.length.toLocaleString()}件表示
+                {anomalies.self_unsafe.length < anomalies.summary_counts.self_unsafe ? '（抜粋）' : ''}
+              </div>
+              {anomalies.self_unsafe.length === 0 && (
+                <div className="p-4 text-sm text-slate-600">該当する文字コードがありません。</div>
+              )}
+              <div className={anomalies.self_unsafe.length === 0 ? 'hidden' : 'md:hidden divide-y divide-slate-100 text-xs'}>
                 {anomalies.self_unsafe.map((item) => {
                   const p = getPurpose(item.id, item.name);
                   return (
                     <div key={item.id} className="p-3.5 space-y-1">
-                      <div className="font-mono font-semibold text-slate-900">{item.name}</div>
+                      <div className="font-mono font-semibold text-slate-900 break-words">{item.name}</div>
                       <div className="font-mono text-[11px] text-slate-500 break-all">
                         {item.id} · {item.model_type}
                       </div>
-                      {p && <div className="text-slate-700">用途: {p}</div>}
+                      {p && <div className="text-slate-700 break-words">用途: {p}</div>}
                       <div className="font-mono text-[11px] tabular-nums flex gap-3 pt-0.5">
                         <span className="text-amber-700">|1: {item.fallback_count}</span>
                         <span className="text-rose-700">|3: {item.rev_fallback_count}</span>
@@ -358,7 +435,7 @@ export const AnomaliesAndLeanView: React.FC<AnomaliesAndLeanViewProps> = ({ data
                   );
                 })}
               </div>
-              <div className="hidden md:block overflow-x-auto">
+              <div className={anomalies.self_unsafe.length === 0 ? 'hidden' : 'hidden md:block overflow-x-auto'}>
                 <table className="w-full text-left border-collapse text-xs">
                   <thead>
                     <tr className="bg-slate-50 border-b border-slate-200 text-slate-600">
@@ -375,11 +452,11 @@ export const AnomaliesAndLeanView: React.FC<AnomaliesAndLeanViewProps> = ({ data
                       return (
                         <tr key={item.id} className="hover:bg-slate-50">
                           <td className="py-2 px-3">
-                            <div className="font-semibold text-slate-900">{item.name}</div>
-                            <div className="text-[11px] text-slate-500">{item.id}</div>
-                            {p && <div className="font-sans text-slate-700 mt-0.5">用途: {p}</div>}
+                            <div className="font-semibold text-slate-900 break-words">{item.name}</div>
+                            <div className="text-[11px] text-slate-500 break-all">{item.id}</div>
+                            {p && <div className="font-sans text-slate-700 mt-0.5 break-words">用途: {p}</div>}
                           </td>
-                          <td className="py-2 px-3 text-slate-600">{item.model_type}</td>
+                          <td className="py-2 px-3 text-slate-600 break-words">{item.model_type}</td>
                           <td className="py-2 px-3 text-right tabular-nums text-amber-700">{item.fallback_count}</td>
                           <td className="py-2 px-3 text-right tabular-nums text-rose-700">{item.rev_fallback_count}</td>
                           <td className="py-2 px-3 text-right tabular-nums text-rose-800 font-semibold">
@@ -396,9 +473,10 @@ export const AnomaliesAndLeanView: React.FC<AnomaliesAndLeanViewProps> = ({ data
 
           {anomalySection === 'spec_drift' && (
             <div className="bg-white border border-slate-200 rounded p-4 sm:p-5 space-y-4 text-xs leading-relaxed text-slate-700">
-              <h3 className="text-sm font-semibold text-slate-900">
+              <h3 className="text-sm font-semibold text-slate-900 break-words">
                 同一名称・同一規格でありながら情報源によってテーブル実体が乖離する典型事例
               </h3>
+              <div className="text-[11px] text-slate-500">全4件中4件表示</div>
               <div className="grid grid-cols-1 md:grid-cols-2 gap-3 sm:gap-4">
                 <div className="border border-slate-200 rounded p-3.5 space-y-1.5">
                   <div className="font-semibold text-slate-900 font-mono">1. Windows-1252 (CP1252) の 3〜4分裂</div>
@@ -451,13 +529,18 @@ export const AnomaliesAndLeanView: React.FC<AnomaliesAndLeanViewProps> = ({ data
               </span>
             </div>
             <div className="divide-y divide-slate-100 text-xs">
+              {lean_proofs.theorems.length === 0 && (
+                <div className="px-3.5 sm:px-4 py-3 text-sm text-slate-600">
+                  該当する定理がありません。
+                </div>
+              )}
               {lean_proofs.theorems.map((t) => (
                 <div key={t.name} className="px-3.5 sm:px-4 py-2.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
                   <div className="min-w-0">
                     <div className="font-mono font-semibold text-sky-900 break-all">{t.name}</div>
-                    <div className="text-slate-600 mt-0.5 leading-relaxed">{t.summary}</div>
+                    <div className="text-slate-600 mt-0.5 leading-relaxed break-words">{t.summary}</div>
                   </div>
-                  <span className="px-2 py-0.5 border border-slate-200 bg-slate-50 rounded font-mono text-[11px] text-slate-700 self-start sm:self-center whitespace-nowrap shrink-0">
+                  <span className="px-2 py-0.5 border border-slate-200 bg-slate-50 rounded font-mono text-[11px] text-slate-700 self-start sm:self-center break-words max-w-full">
                     {t.category}
                   </span>
                 </div>
@@ -469,13 +552,17 @@ export const AnomaliesAndLeanView: React.FC<AnomaliesAndLeanViewProps> = ({ data
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
             <div className="bg-white border border-slate-200 rounded overflow-hidden flex flex-col">
               <div className="p-3 bg-slate-50 border-b border-slate-200 flex flex-wrap items-center justify-between gap-2">
-                <span className="text-xs font-semibold text-slate-700 inline-flex items-center gap-1.5">
+                <label
+                  htmlFor="lean-file-select"
+                  className="text-xs font-semibold text-slate-700 inline-flex items-center gap-1.5"
+                >
                   <FileCode2 className="w-4 h-4 text-sky-700" /> Lean 4 証明コード
-                </span>
+                </label>
                 <select
+                  id="lean-file-select"
                   value={selectedFileIdx}
                   onChange={(e) => setSelectedFileIdx(Number(e.target.value))}
-                  className="px-2.5 py-1 text-xs font-mono border border-slate-300 rounded bg-white w-full sm:w-auto"
+                  className="px-2.5 py-1 text-xs font-mono border border-slate-300 rounded bg-white w-full sm:w-auto min-w-0 max-w-full"
                 >
                   {lean_proofs.files.map((f, i) => (
                     <option key={f.path} value={i}>
@@ -485,7 +572,7 @@ export const AnomaliesAndLeanView: React.FC<AnomaliesAndLeanViewProps> = ({ data
                 </select>
               </div>
               <pre className="p-3.5 sm:p-4 bg-slate-900 text-slate-100 text-[11px] font-mono overflow-auto max-h-[360px] lg:max-h-[540px] leading-relaxed">
-                {activeFile?.content ?? ''}
+                {activeFile?.content ?? '該当する証明ファイルがありません。'}
               </pre>
             </div>
 
@@ -497,7 +584,7 @@ export const AnomaliesAndLeanView: React.FC<AnomaliesAndLeanViewProps> = ({ data
                 <span className="text-[11px] font-mono text-slate-500">0 sorry</span>
               </div>
               <pre className="p-3.5 sm:p-4 bg-slate-950 text-emerald-200 text-[11px] font-mono overflow-auto max-h-[360px] lg:max-h-[540px] leading-relaxed whitespace-pre-wrap break-words">
-                {lean_proofs.proof_log}
+                {lean_proofs.proof_log || 'ログがありません。'}
               </pre>
             </div>
           </div>

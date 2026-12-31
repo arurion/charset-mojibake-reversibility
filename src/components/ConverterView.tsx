@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useRef, useState } from 'react';
+import React, { useEffect, useId, useMemo, useRef, useState } from 'react';
 import { ArrowRight, CheckCircle2, Copy, Link2, XCircle } from 'lucide-react';
 import type { CanonicalCharset } from '../types/charset';
 import {
@@ -72,8 +72,11 @@ function CharsetPicker({
   onChange: (id: string) => void;
 }) {
   const [filter, setFilter] = useState('');
+  const uid = useId();
+  const searchId = `${uid}-search`;
+  const selectId = `${uid}-select`;
   const selected = entries.find((e) => e.id === value);
-  const options = useMemo(() => {
+  const { options, total, selectedForced } = useMemo(() => {
     const q = filter.trim().toLowerCase();
     const list = q
       ? entries.filter(
@@ -86,14 +89,22 @@ function CharsetPicker({
       : entries;
     const head = list.slice(0, 80);
     if (selected && !head.some((e) => e.id === selected.id)) {
-      return [selected, ...head.slice(0, 79)];
+      return {
+        options: [selected, ...head.slice(0, 79)],
+        total: list.length,
+        selectedForced: true,
+      };
     }
-    return head;
+    return { options: head, total: list.length, selectedForced: false };
   }, [entries, filter, selected]);
   return (
     <div className="space-y-1.5 min-w-0">
-      <label className="text-xs font-semibold text-slate-700">{label}</label>
+      <label htmlFor={selectId} className="text-xs font-semibold text-slate-700 break-words">
+        {label}
+      </label>
       <input
+        id={searchId}
+        aria-label={`${label}を名前・ID・出典で検索`}
         type="search"
         value={filter}
         onChange={(ev) => setFilter(ev.target.value)}
@@ -101,9 +112,10 @@ function CharsetPicker({
         className="w-full border border-slate-300 rounded px-2.5 py-1.5 text-sm bg-white"
       />
       <select
+        id={selectId}
         value={value}
         onChange={(ev) => onChange(ev.target.value)}
-        className="w-full border border-slate-300 rounded px-2.5 py-1.5 text-sm bg-white font-mono"
+        className="w-full min-w-0 border border-slate-300 rounded px-2.5 py-1.5 text-sm bg-white font-mono"
       >
         {options.map((e) => (
           <option key={e.id} value={e.id}>
@@ -111,6 +123,12 @@ function CharsetPicker({
           </option>
         ))}
       </select>
+      <div className="text-[11px] text-slate-500" aria-live="polite">
+        全{total.toLocaleString()}件中{options.length.toLocaleString()}件表示
+        {total > options.length ? '（検索で絞り込めます）' : ''}
+        {selectedForced ? '（選択中の1件を含む）' : ''}
+        {total === 0 ? '。該当する文字コードがありません' : ''}
+      </div>
       {selected && (
         <div className="text-[11px] text-slate-500 font-mono break-all">
           {selected.model_type} · {selected.source} · 定義 {selected.defined_count.toLocaleString()}
@@ -137,6 +155,7 @@ export const ConverterView: React.FC<ConverterViewProps> = ({ charsets, matrixRo
   const [aux, setAux] = useState<AuxTables | null>(null);
   const [loadError, setLoadError] = useState<string | null>(null);
   const [copied, setCopied] = useState<string | null>(null);
+  const [urlNotice, setUrlNotice] = useState<string | null>(null);
   const copyTimer = useRef<number | undefined>(undefined);
 
   useEffect(() => {
@@ -169,14 +188,58 @@ export const ConverterView: React.FC<ConverterViewProps> = ({ charsets, matrixRo
     entries.find((e) => e.id === bId) ?? entries[1] ?? entries[0];
 
   // Keep ids valid once the index arrives (defaults may not exist).
+  // Initial ?a=<id>&b=<id> (e.g. linked from another tab) is read into
+  // aId/bId above; if such an id has no converter table, say so instead
+  // of silently swapping it when the URL is re-synced below.
   useEffect(() => {
     if (!index || entries.length === 0) return;
+    const missing = [urlState.aId, urlState.bId].filter(
+      (id): id is string => !!id && !entries.some((e) => e.id === id),
+    );
+    if (missing.length > 0) {
+      setUrlNotice(
+        `URLで指定された文字コード（${missing.join('、')}）は変換表にないため、別の表に置き換えました。`,
+      );
+    }
     if (!entries.some((e) => e.id === aId)) setAId(entries[0].id);
     if (!entries.some((e) => e.id === bId)) {
       setBId((entries[1] ?? entries[0]).id);
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [index]);
+
+  // Follow ?a=&b=&text= changes that arrive while mounted (back/forward
+  // or a link from another tab that only pushes a new URL). The sync
+  // effect below uses replaceState, so this cannot loop.
+  useEffect(() => {
+    if (typeof window === 'undefined') return;
+    const onPopState = () => {
+      const next = parseConverterQuery(window.location.search);
+      if (next.text !== undefined) setInputText(next.text);
+      const missing: string[] = [];
+      if (next.aId) {
+        if (entries.length === 0 || entries.some((e) => e.id === next.aId)) {
+          setAId(next.aId);
+        } else {
+          missing.push(next.aId);
+        }
+      }
+      if (next.bId) {
+        if (entries.length === 0 || entries.some((e) => e.id === next.bId)) {
+          setBId(next.bId);
+        } else {
+          missing.push(next.bId);
+        }
+      }
+      setUrlNotice(
+        missing.length > 0
+          ? `URLで指定された文字コード（${missing.join('、')}）は変換表にないため、現在の表のままにしました。`
+          : null,
+      );
+    };
+    window.addEventListener('popstate', onPopState);
+    return () => window.removeEventListener('popstate', onPopState);
+  }, [entries]);
 
   useEffect(() => {
     if (typeof window === 'undefined' || !entryA || !entryB) return;
@@ -293,7 +356,7 @@ export const ConverterView: React.FC<ConverterViewProps> = ({ charsets, matrixRo
   ) => (
     <div className="bg-white border border-slate-200 rounded p-3.5 space-y-2 min-w-0">
       <div className="flex items-center justify-between gap-2">
-        <div className="text-xs font-semibold text-slate-700">
+        <div className="text-xs font-semibold text-slate-700 break-words min-w-0">
           {n}. {title}
         </div>
         {copyLabel && copyValue !== undefined && (
@@ -343,23 +406,48 @@ export const ConverterView: React.FC<ConverterViewProps> = ({ charsets, matrixRo
           </span>
         </div>
         <div className="grid md:grid-cols-[1fr_auto_1fr] gap-3 items-start">
-          <CharsetPicker label="A: 元の文字コード" entries={entries} value={entryA.id} onChange={setAId} />
+          <CharsetPicker
+            label="A: 元の文字コード"
+            entries={entries}
+            value={entryA.id}
+            onChange={(id) => {
+              setUrlNotice(null);
+              setAId(id);
+            }}
+          />
           <button
             type="button"
             onClick={() => {
               setAId(entryB.id);
               setBId(entryA.id);
             }}
-            className="mt-7 border border-slate-300 rounded px-2.5 py-1.5 text-xs hover:bg-slate-50 inline-flex items-center gap-1 justify-self-center"
+            className="md:mt-7 border border-slate-300 rounded px-2.5 py-1.5 text-xs hover:bg-slate-50 inline-flex items-center gap-1 justify-self-center"
             title="AとBを入れ替え"
+            aria-label="AとBを入れ替え"
           >
             <ArrowRight className="w-3.5 h-3.5" /> 入替
           </button>
-          <CharsetPicker label="B: 誤読する文字コード" entries={entries} value={entryB.id} onChange={setBId} />
+          <CharsetPicker
+            label="B: 誤読する文字コード"
+            entries={entries}
+            value={entryB.id}
+            onChange={(id) => {
+              setUrlNotice(null);
+              setBId(id);
+            }}
+          />
         </div>
+        {urlNotice && (
+          <div className="text-xs text-amber-700 break-words" role="status">
+            {urlNotice}
+          </div>
+        )}
         <div className="space-y-1.5">
-          <label className="text-xs font-semibold text-slate-700">入力テキスト（Aで書かれたつもり）</label>
+          <label htmlFor="converter-input-text" className="text-xs font-semibold text-slate-700">
+            入力テキスト（Aで書かれたつもり）
+          </label>
           <textarea
+            id="converter-input-text"
             value={inputText}
             onChange={(ev) => setInputText(ev.target.value)}
             rows={3}
