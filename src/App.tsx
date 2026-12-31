@@ -65,7 +65,20 @@ export default function App() {
   const [cjkTables, setCjkTables] = useState<CjkTablesMap | null>(null);
   const [anomaliesBundle, setAnomaliesBundle] = useState<AnomaliesAndProofsBundle | null>(null);
   const [loadError, setLoadError] = useState<string | null>(null);
-  const [loadProgress, setLoadProgress] = useState<{loaded:number;total:number|null;phase:string}|null>(null);
+  // 読込進捗は「ダウンロード（通信量）」と「展開（ブラウザ内作業）」を分けて持つ。
+  // 圧縮転送では通信量は約1.1MBでも展開後は17.4MBになるため、同じ数字列に
+  // 混ぜると大量に通信しているように見えてしまう。
+  const [loadProgress, setLoadProgress] = useState<{
+    subject: string;
+    stage: 'download' | 'expand' | 'parse';
+    /** バー用バイト数（圧縮転送時は展開済み量、非圧縮時は受信量） */
+    loaded: number;
+    total: number | null;
+    /** 圧縮後の通信量（Content-Length）。分からない場合はnull */
+    wireTotal: number | null;
+    /** 圧縮転送でブラウザが展開済みの量。通信量ではない */
+    expanded: number | null;
+  } | null>(null);
   const [loadAttempt, setLoadAttempt] = useState(0);
   const loadAbortRef = useRef<AbortController | null>(null);
 
@@ -305,19 +318,23 @@ export default function App() {
     const controller = new AbortController();
     loadAbortRef.current = controller;
     let cancelled = false;
-    async function fetchJsonWithProgress<T>(url: string, phase: string): Promise<T> {
+    async function fetchJsonWithProgress<T>(url: string, subject: string): Promise<T> {
       const res = await fetch(url, { signal: controller.signal });
       if (!res.ok) throw new Error(`${url} HTTP ${res.status}`);
       // Content-Encoding (gzip/br等) がある場合、Content-Length は圧縮後の
-      // 転送サイズだが reader が返すのは展開後のバイト列なので、両者を
-      // 比べると「14.6 MB / 1.2 MB」のような分子>分母になる。展開後サイズは
-      // ヘッダからは分からないため、その場合は分母不明として受信量のみ出す。
+      // 通信量だが reader が返すのは展開後のバイト列。両者を同じ進捗に
+      // 混ぜると「14.6 MB / 1.2 MB」になるうえ、展開後の大きな数字が
+      // 通信量に見えてしまう。そこでダウンロードは通信量（約1.1MB）で、
+      // 展開はブラウザ内作業として分けて表示する。展開後サイズは
+      // ヘッダからは分からないため、展開側に分母は付けない。
       const encoding = res.headers.get('content-encoding')?.toLowerCase();
       const wireCompressed = !!encoding && encoding !== 'identity';
       const totalHeader = Number(res.headers.get('content-length'));
-      const total = !wireCompressed && Number.isFinite(totalHeader) && totalHeader > 0 ? totalHeader : null;
+      const headerBytes = Number.isFinite(totalHeader) && totalHeader > 0 ? totalHeader : null;
+      const wireTotal = wireCompressed ? headerBytes : null;
+      const total = wireCompressed ? null : headerBytes;
       if (!res.body) {
-        setLoadProgress({ loaded: 0, total, phase });
+        setLoadProgress({ subject, stage: 'download', loaded: 0, total, wireTotal, expanded: wireCompressed ? 0 : null });
         return await res.json() as T;
       }
       const reader = res.body.getReader();
@@ -329,14 +346,23 @@ export default function App() {
         if (done) break;
         if (value) { chunks.push(value); loaded += value.byteLength; }
         // 表示上の分子は分母を超えさせない（ヘッダが実サイズと食い違う場合の保険）
-        setLoadProgress({ loaded: total ? Math.min(loaded, total) : loaded, total, phase });
+        setLoadProgress({
+          subject, stage: 'download',
+          loaded: total ? Math.min(loaded, total) : loaded,
+          total, wireTotal, expanded: wireCompressed ? loaded : null,
+        });
         // 大きな読込でも画面が固まらないよう定期的に描画へ譲る
         if (performance.now() - lastYield > 16) {
           await new Promise((r) => setTimeout(r, 0));
           lastYield = performance.now();
         }
       }
-      setLoadProgress({ loaded, total: total ?? loaded, phase: '読み取ったデータを開いています' });
+      if (wireCompressed) {
+        // 展開完了を独立フェーズとして一度見せてから読み取りへ移る
+        setLoadProgress({ subject, stage: 'expand', loaded, total: loaded, wireTotal, expanded: loaded });
+        await new Promise((r) => setTimeout(r, 0));
+      }
+      setLoadProgress({ subject, stage: 'parse', loaded, total: loaded, wireTotal, expanded: wireCompressed ? loaded : null });
       await new Promise((r) => setTimeout(r, 0));
       const buf = new Uint8Array(loaded);
       let off = 0;
@@ -346,11 +372,11 @@ export default function App() {
     async function loadAll() {
       try {
         setLoadError(null);
-        const mainData = await fetchJsonWithProgress<ExplorerBundle>('./data/explorer_bundle.json', '検証データをダウンロードしています');
+        const mainData = await fetchJsonWithProgress<ExplorerBundle>('./data/explorer_bundle.json', '検証データ');
         if (!cancelled) setBundle(mainData);
         const [cjk, anom] = await Promise.all([
-          fetchJsonWithProgress<CjkTablesMap>('./data/simulator_cjk_tables.json', '追加の変換表をダウンロードしています').catch(() => null),
-          fetchJsonWithProgress<AnomaliesAndProofsBundle>('./data/anomalies_and_proofs.json', '特異ケースのデータをダウンロードしています').catch(() => null),
+          fetchJsonWithProgress<CjkTablesMap>('./data/simulator_cjk_tables.json', '追加の変換表').catch(() => null),
+          fetchJsonWithProgress<AnomaliesAndProofsBundle>('./data/anomalies_and_proofs.json', '特異ケースのデータ').catch(() => null),
         ]);
         if (cjk && !cancelled) setCjkTables(cjk);
         if (anom && !cancelled) setAnomaliesBundle(anom);
@@ -553,9 +579,51 @@ export default function App() {
             )}
             {loadProgress && (
               <div className="max-w-md mx-auto space-y-2 pt-2">
-                <div className="text-xs text-slate-600 dark:text-slate-300" aria-live="polite">
-                  {loadProgress.phase}
-                  {loadProgress.total ? `：${(Math.min(loadProgress.loaded, loadProgress.total)/1048576).toFixed(1)} MB / ${(loadProgress.total/1048576).toFixed(1)} MB（${Math.min(100, Math.round(loadProgress.loaded/loadProgress.total*100))}%）` : `：${(loadProgress.loaded/1048576).toFixed(1)} MB`}
+                <div className="text-xs text-slate-600 dark:text-slate-300 space-y-1" aria-live="polite">
+                  {(() => {
+                    const mb = (n: number) => (n / 1048576).toFixed(1);
+                    const p = loadProgress;
+                    if (p.stage === 'download') {
+                      return (
+                        <>
+                          <div>
+                            {p.wireTotal
+                              ? `${p.subject}をダウンロードしています（通信量 約${mb(p.wireTotal)} MB）`
+                              : p.expanded !== null
+                                ? `${p.subject}をダウンロードしています（圧縮転送）`
+                                : p.total
+                                  ? `${p.subject}をダウンロードしています：${mb(Math.min(p.loaded, p.total))} MB / ${mb(p.total)} MB（${Math.min(100, Math.round(p.loaded / p.total * 100))}%）`
+                                  : `${p.subject}をダウンロードしています：${mb(p.loaded)} MB`}
+                          </div>
+                          {p.expanded !== null && (
+                            <div className="text-slate-500 dark:text-slate-400">
+                              ブラウザ内で展開中：{mb(p.expanded)} MB まで展開済み（この分は通信していません）
+                            </div>
+                          )}
+                        </>
+                      );
+                    }
+                    if (p.stage === 'expand') {
+                      return (
+                        <>
+                          <div>{p.subject}を展開しています：{mb(p.loaded)} MB / {mb(p.loaded)} MB（100%）</div>
+                          {p.wireTotal && (
+                            <div className="text-slate-500 dark:text-slate-400">通信量は約{mb(p.wireTotal)} MBでした</div>
+                          )}
+                        </>
+                      );
+                    }
+                    return (
+                      <>
+                        <div>{p.subject}を読み取っています…</div>
+                        {p.expanded !== null && p.wireTotal && (
+                          <div className="text-slate-500 dark:text-slate-400">
+                            展開後 {mb(p.expanded)} MB（通信量は約{mb(p.wireTotal)} MB）
+                          </div>
+                        )}
+                      </>
+                    );
+                  })()}
                 </div>
                 <div className="h-2 bg-slate-200 dark:bg-slate-700 rounded overflow-hidden" role="progressbar" aria-valuemin={0} aria-valuemax={100} aria-valuenow={loadProgress.total ? Math.min(100, Math.round(loadProgress.loaded/loadProgress.total*100)) : undefined}>
                   <div className={`h-full bg-sky-600 transition-[width] ${loadProgress.total ? '' : 'animate-pulse'}`} style={{width: loadProgress.total ? `${Math.min(100, loadProgress.loaded/loadProgress.total*100)}%` : '30%'}} />

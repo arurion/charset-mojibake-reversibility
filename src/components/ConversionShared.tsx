@@ -43,6 +43,8 @@ export interface ProgressLabels {
   parse: string;
   compile: string;
   search: string;
+  /** Prefix for estimated sizes, e.g. 約 / "approx. ". */
+  approx: string;
 }
 
 function formatBytes(n: number): string {
@@ -56,10 +58,16 @@ export function describeProgress(p: LoadProgress, labels: ProgressLabels): strin
   const phase = labels[p.phase];
   const subject = p.label ? `${p.label}：` : '';
   if (p.total !== null && p.total > 0) {
+    const approx = p.approx ? labels.approx : '';
+    // Estimated total with no measurable progress yet: show the size
+    // alone instead of a stuck-looking "0 B / 約X（0%）".
+    if (p.approx && p.done <= 0) {
+      return `${subject}${phase}… ${approx}${formatBytes(p.total)}`;
+    }
     const pct = Math.min(100, Math.floor((p.done / p.total) * 100));
     const shownDone = Math.min(p.done, p.total);
     const counts = p.unit === 'bytes'
-      ? `${formatBytes(shownDone)} / ${formatBytes(p.total)}`
+      ? `${approx}${formatBytes(shownDone)} / ${approx}${formatBytes(p.total)}`
       : `${shownDone.toLocaleString()} / ${p.total.toLocaleString()}件`;
     return `${subject}${phase}… ${counts}（${pct}%）`;
   }
@@ -77,6 +85,7 @@ export function ProgressPanel({ progress, labels, cancelLabel, onCancel }: {
   onCancel?: () => void;
 }) {
   const pct = progress && progress.total !== null && progress.total > 0
+    && !(progress.approx && progress.done <= 0)
     ? Math.min(100, Math.floor((progress.done / progress.total) * 100))
     : null;
   return (

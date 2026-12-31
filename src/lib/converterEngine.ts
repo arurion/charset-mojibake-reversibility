@@ -174,6 +174,12 @@ export interface LoadProgress {
   /** Null when the total is not known up front (gzip expansion). */
   total: number | null;
   unit: 'count' | 'bytes';
+  /**
+   * True when done/total are estimates. Download progress under
+   * Content-Encoding is estimated on the compressed (wire) size, so the
+   * numbers stay at transfer scale instead of decompressed scale.
+   */
+  approx?: boolean;
 }
 
 export interface LoadOptions {
@@ -1202,15 +1208,18 @@ export async function fetchJsonWithProgress(
     return data;
   }
   const contentLength = Number(res.headers.get('content-length')) || null;
-  // With Content-Encoding the browser hands us decompressed bytes while
-  // Content-Length / expectedCompressedBytes describe the wire size, so
-  // the comparable total is the decompressed size (expectedBytes) — or
-  // unknown when that is not known. Without it, reader bytes are the
-  // wire bytes and the compressed size is the right denominator.
+  // Download progress is always shown at wire (transfer) scale so users
+  // can see the actual traffic: raw .gz bodies are counted directly,
+  // while under Content-Encoding the browser hands us decompressed
+  // bytes, so wire progress is estimated from the decompressed
+  // fraction (done stays 0 = "about <total>" when the raw size is not
+  // known). The decompressed scale only appears in the expand phase,
+  // which is local work, not traffic.
   const encoding = res.headers.get('content-encoding')?.toLowerCase();
   const wireCompressed = !!encoding && encoding !== 'identity';
+  const wireTotal = contentLength ?? opts.expectedCompressedBytes ?? null;
   const downloadTotal = wireCompressed
-    ? (opts.expectedBytes ?? null)
+    ? wireTotal
     : (opts.expectedCompressedBytes ?? contentLength);
   const reader = res.body.getReader();
   const chunks: Uint8Array[] = [];
@@ -1223,11 +1232,21 @@ export async function fetchJsonWithProgress(
       if (value) {
         downloaded += value.byteLength;
         chunks.push(value);
-        opts.onProgress?.({
-          phase: 'download', label,
-          done: downloadTotal ? Math.min(downloaded, downloadTotal) : downloaded,
-          total: downloadTotal, unit: 'bytes',
-        });
+        if (wireCompressed) {
+          const est = wireTotal && opts.expectedBytes
+            ? Math.min(wireTotal, (wireTotal * downloaded) / opts.expectedBytes)
+            : 0;
+          opts.onProgress?.({
+            phase: 'download', label, done: est, total: wireTotal,
+            unit: 'bytes', approx: true,
+          });
+        } else {
+          opts.onProgress?.({
+            phase: 'download', label,
+            done: downloadTotal ? Math.min(downloaded, downloadTotal) : downloaded,
+            total: downloadTotal, unit: 'bytes',
+          });
+        }
       }
     }
   } catch (err) {
@@ -1269,13 +1288,23 @@ export async function fetchJsonWithProgress(
     parts.push(decoder.decode());
     text = parts.join('');
   } else {
+    if (wireCompressed) {
+      // The browser expanded while downloading; report the expanded
+      // size once, as its own phase, separate from the transfer size.
+      opts.onProgress?.({
+        phase: 'expand', label, done: downloaded, total: downloaded, unit: 'bytes',
+      });
+      await yieldToBrowser();
+    }
     const decoder = new TextDecoder();
     text = chunks.map((c) => decoder.decode(c, { stream: true })).join('')
       + decoder.decode();
   }
   throwIfAborted(opts.signal);
+  // No byte counts here: the expanded size was already shown in the
+  // expand phase, and repeating it next to "parsing" reads as traffic.
   opts.onProgress?.({
-    phase: 'parse', label, done: text.length, total: text.length, unit: 'bytes',
+    phase: 'parse', label, done: 0, total: null, unit: 'bytes',
   });
   // Let the "parsing" progress paint before JSON.parse blocks briefly.
   await yieldToBrowser();

@@ -60,7 +60,7 @@ const T = {
     cancel: '中止', retry: 'もう一度読み込む', loadCancelled: '読み込みを中止しました。',
     searchCancelled: '候補探しを中止しました。途中までに見つかった候補を表示しています。',
     indexLabel: '変換表の一覧', auxLabel: '補助表',
-    phaseDownload: 'ダウンロード中', phaseExpand: '圧縮を展開中', phaseParse: '読み取り中',
+    phaseDownload: 'ダウンロード中（通信量）', phaseExpand: '圧縮を展開中（通信量ではありません）', phaseApprox: '約', phaseParse: '読み取り中',
     phaseCompile: '変換表を準備中', phaseSearch: '組み合わせを確認中',
     urlMissing: 'URLで指定された文字コード（{ids}）は変換表にないため、現在の表のままにしました。',
   },
@@ -93,7 +93,7 @@ const T = {
     cancel: 'Cancel', retry: 'Load again', loadCancelled: 'Loading was cancelled.',
     searchCancelled: 'Search cancelled. Showing candidates found so far.',
     indexLabel: 'Charset index', auxLabel: 'Auxiliary tables',
-    phaseDownload: 'downloading', phaseExpand: 'expanding', phaseParse: 'parsing',
+    phaseDownload: 'downloading (transfer size)', phaseExpand: 'expanding in your browser (not transfer)', phaseApprox: 'approx. ', phaseParse: 'parsing',
     phaseCompile: 'preparing table', phaseSearch: 'checking combinations',
     urlMissing: 'The charset in the URL ({ids}) is not in the tables, so the current selection was kept.',
   },
@@ -160,7 +160,7 @@ export const GeneratorView: React.FC<{ charsets: CanonicalCharset[]; matrixRows?
   useEffect(() => { onLangChange?.(lang); }, [lang, onLangChange]);
   const progressLabels: ProgressLabels = {
     download: t.phaseDownload, expand: t.phaseExpand, parse: t.phaseParse,
-    compile: t.phaseCompile, search: t.phaseSearch,
+    compile: t.phaseCompile, search: t.phaseSearch, approx: t.phaseApprox,
   };
   const activeFilterCount = (filter.level !== null ? 1 : 0) + (filter.kind !== 'all' ? 1 : 0)
     + (filter.model !== 'all' ? 1 : 0) + (filter.family !== 'all' ? 1 : 0);

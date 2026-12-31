@@ -35,8 +35,8 @@ const needsAux = (e: ConverterEntry | undefined) =>
   !!e?.driver && STATEFUL_DRIVERS.has(e.driver);
 const SESSION_KEY = 'charset-lab:converter';
 const PROGRESS_LABELS: ProgressLabels = {
-  download: 'ダウンロード中', expand: '圧縮を展開中', parse: '読み取り中',
-  compile: '変換表を準備中', search: '確認中',
+  download: 'ダウンロード中（通信量）', expand: '圧縮を展開中（通信量ではありません）', parse: '読み取り中',
+  compile: '変換表を準備中', search: '確認中', approx: '約',
 };
 
 interface ConverterSession { text: string; aId: string; bId: string }
