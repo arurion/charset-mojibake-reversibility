@@ -163,18 +163,15 @@ export function ConversionStages({ stages, copied, onCopy, copyLabel, copiedLabe
   /** comfortable = Generator, compact = Converter, detailed = Simulator */
   density?: 'comfortable' | 'compact' | 'detailed';
 }) {
-  const detailed = density === 'detailed';
-  const titleCls = detailed
-    ? 'text-xs font-semibold text-neutral-600 dark:text-neutral-300 uppercase tracking-wider'
-    : density === 'compact'
-      ? 'text-xs font-semibold text-neutral-700 dark:text-neutral-200'
-      : 'text-sm font-semibold text-neutral-800 dark:text-neutral-100';
-  const textCls = large ? 'text-xl leading-relaxed' : density === 'compact' ? 'text-sm leading-relaxed' : 'text-base leading-relaxed';
+  // 4工程UIは3画面で統一する（densityは互換のため受けるが見た目は変えない）
+  void density;
+  const titleCls = 'text-sm font-semibold text-neutral-800 dark:text-neutral-100';
+  const textCls = large ? 'text-xl leading-relaxed' : 'text-base leading-relaxed';
   return (
-    <div className={`grid grid-cols-1 ${detailed ? 'lg:grid-cols-2 gap-3 sm:gap-4' : 'md:grid-cols-2 gap-3'}`}>
+    <div className={'grid grid-cols-1 md:grid-cols-2 gap-3'}>
       {stages.map((s, i) => (
         <section key={i} aria-label={s.title}
-          className={`bg-white dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-700 rounded-sm space-y-2 min-w-0 ${detailed ? 'p-3.5 sm:p-4' : density === 'compact' ? 'p-3.5' : 'p-4'}`}>
+          className={'bg-white dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-700 rounded-sm space-y-2 min-w-0 p-4'}>
           <div className="flex items-center justify-between gap-2">
             <h3 className={`${titleCls} break-words min-w-0 flex flex-wrap items-center gap-x-2 gap-y-0.5`}>
               <span>{i + 1}. {s.title}</span>
@@ -188,9 +185,7 @@ export function ConversionStages({ stages, copied, onCopy, copyLabel, copiedLabe
             )}
           </div>
           {s.kind === 'hex' ? (
-            <div className={detailed
-              ? 'p-2.5 bg-neutral-900 dark:bg-neutral-900 text-neutral-100 rounded-sm font-mono text-xs break-all tabular-nums leading-relaxed'
-              : `font-mono break-all leading-relaxed text-neutral-800 dark:text-neutral-100 ${density === 'compact' ? 'text-xs' : 'text-sm'}`}>
+            <div className="p-2.5 bg-neutral-900 dark:bg-neutral-900 text-neutral-100 rounded-sm font-mono text-sm break-all tabular-nums leading-relaxed">
               {!s.bytes || s.bytes.length === 0 ? emptyLabel : s.bytes.map((b, j) => (
                 <span key={j} className={j === s.diffAt
                   ? 'bg-rose-200 dark:bg-rose-800 rounded-sm px-0.5 font-bold'
@@ -200,9 +195,7 @@ export function ConversionStages({ stages, copied, onCopy, copyLabel, copiedLabe
               ))}
             </div>
           ) : (
-            <div className={detailed
-              ? 'p-2.5 bg-neutral-50 dark:bg-neutral-800 border border-neutral-200 dark:border-neutral-700 rounded-sm font-mono text-sm text-neutral-900 dark:text-neutral-50 break-all whitespace-pre-wrap min-h-[42px]'
-              : `${textCls} break-all whitespace-pre-wrap text-neutral-900 dark:text-neutral-50`}>
+            <div className={`p-2.5 bg-neutral-50 dark:bg-neutral-800 border border-neutral-200 dark:border-neutral-700 rounded-sm font-mono ${textCls} text-neutral-900 dark:text-neutral-50 break-all whitespace-pre-wrap min-h-[44px]`}>
               {s.text ? s.text : emptyLabel}
             </div>
           )}

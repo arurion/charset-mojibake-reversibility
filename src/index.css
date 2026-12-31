@@ -754,3 +754,177 @@ main table { font-size: 0.9rem; }
   header .site-nav-item-mobile { font-size: 0.72rem; padding-inline: 0.42rem; }
   .site-nav-mobile { padding-inline: 0.25rem; gap: 0.08rem; }
 }
+
+/*
+ * Gemini検証指摘の修正（ui13）。
+ * 読めること > 質感（tinted-glass優先順位）: スクロールで裏文字が
+ * 透けて競合する面は、規定レンジ内の前面alpha＋blur上限6pxまで上げる。
+ */
+header.site-header {
+  background-color: rgb(var(--glass-tint) / 0.54);
+  -webkit-backdrop-filter: blur(6px) saturate(135%) brightness(var(--mat-ambient));
+  backdrop-filter: blur(6px) saturate(135%) brightness(var(--mat-ambient));
+}
+html.dark header.site-header { background-color: rgb(var(--glass-tint) / 0.58); }
+.site-nav-wrap, .site-nav-mobile {
+  background-color: rgb(var(--glass-tint) / 0.38);
+}
+main .sticky {
+  background-color: rgb(var(--glass-tint) / 0.58) !important;
+  -webkit-backdrop-filter: blur(6px) saturate(135%) brightness(var(--mat-ambient));
+  backdrop-filter: blur(6px) saturate(135%) brightness(var(--mat-ambient));
+}
+html.dark main .sticky { background-color: rgb(var(--glass-tint) / 0.60) !important; }
+main .sticky.p-4 { background-color: rgb(var(--glass-tint) / 0.54) !important; }
+html.glass-off header.site-header, html.glass-off main .sticky, html.glass-off main .sticky.p-4 {
+  background-color: color-mix(in srgb, rgb(var(--glass-tint)) 54%, rgb(var(--surface-base)));
+}
+/* ヘッダー高を詰め、360pxでも上部占有を抑える（タップ44pxは維持） */
+:root { --sticky-header-h: 106px; }
+.site-header-inner { min-height: 0; padding-block: 0.35rem; }
+header .site-util-btn { min-height: 44px; }
+header .site-nav-item { min-height: 44px; margin-block: 0.2rem; }
+@media (max-width: 767px) {
+  :root { --sticky-header-h: 102px; }
+  .site-header-inner { padding: 0.3rem 0.6rem; column-gap: 0.5rem; flex-wrap: nowrap; }
+  .site-brand { flex: 1 1 auto; overflow: hidden; }
+  .site-brand-name { font-size: 0.92rem; overflow: hidden; text-overflow: ellipsis; }
+  .site-utilities { flex-wrap: nowrap; gap: 0.25rem; }
+  header .site-util-btn { padding-inline: 0.45rem; font-size: 0.72rem; }
+  .site-nav-mobile { padding-inline: 0.2rem; gap: 0.1rem; overflow-x: visible; }
+  header .site-nav-item-mobile {
+    flex: 1 1 0; min-width: 0; font-size: 0.68rem;
+    padding-inline: 0.15rem; margin-block: 0.15rem; white-space: nowrap;
+  }
+  /* 選択中バーは1行に収め、ヘッダーと合わせて画面上部を塞がない */
+  main .sticky { padding: 0.35rem 0.5rem; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
+  main .sticky::-webkit-scrollbar { display: none; }
+  main .sticky > * { flex-shrink: 0; }
+  main .sticky > div:first-child { flex: 1 1 6rem; min-width: 5rem; }
+}
+/* 768pxでもナビ6項目が切れない字級・余白 */
+@media (min-width: 768px) and (max-width: 1023px) {
+  .site-nav { padding-inline: 0.4rem; gap: 0.05rem; overflow-x: visible; }
+  header .site-nav-item { font-size: 0.8rem; padding-inline: 0.5rem; }
+  .site-brand-meta { display: none; }
+}
+/* 左端の基準統一: ヘッダー・ナビ・本文シート・フッターを同じ幅・余白に */
+.site-header-inner, .site-nav, .site-footer-inner {
+  width: min(calc(100% - 1.5rem), 80rem);
+  padding-inline: clamp(0.85rem, 2.5vw, 1.5rem);
+}
+.site-header-inner-narrow { width: min(calc(100% - 1.5rem), 72rem); }
+.tg-content-narrow { --content-max: 72rem; }
+@media (max-width: 639px) {
+  .site-header-inner, .site-nav, .site-footer-inner, .site-header-inner-narrow {
+    width: calc(100% - 1rem); padding-inline: 0.7rem;
+  }
+  .site-nav-mobile { width: 100%; padding-inline: 0.2rem; }
+}
+/* 単独ジェネレータ: 本体と高さ・幅の急変を緩める */
+header.site-header:not(.sticky) .site-header-inner { min-height: 3.1rem; align-items: center; }
+/* main全体を囲むフォーカス枠を出さない（タブ遷移時のプログラム的focus） */
+main:focus, main:focus-visible { outline: none !important; }
+/* 入力欄の色統一: .bg-white の詳細度で青ガラス化していた入力を白面へ */
+main input, main select, main textarea,
+.tg-dialog-body input, .tg-dialog-body select, .tg-dialog-body textarea,
+input.bg-white, select.bg-white, textarea.bg-white {
+  background-color: rgb(255 255 255 / 0.88);
+  color: var(--text);
+}
+html.dark main input, html.dark main select, html.dark main textarea,
+html.dark .tg-dialog-body input, html.dark .tg-dialog-body select, html.dark .tg-dialog-body textarea,
+html.dark input.bg-white, html.dark select.bg-white, html.dark textarea.bg-white {
+  background-color: rgb(10 24 44 / 0.88);
+  color: var(--text);
+}
+main input[type='checkbox'], main input[type='radio'] { background-color: transparent; }
+/* ダーク意味色: -700系の未置換をトークンへ（トークン自体がダーク別調整） */
+.text-emerald-700 { color: var(--sem-ok-text); }
+.text-amber-700 { color: var(--sem-warn-text); }
+.text-rose-700 { color: var(--sem-bad-text); }
+.text-teal-700 { color: var(--sem-info-text); }
+.bg-emerald-100 { background-color: var(--sem-ok-bg); }
+.bg-rose-200 { background-color: var(--sem-bad-edge); }
+html.dark .dark\:bg-emerald-950 { background-color: var(--sem-ok-bg); }
+html.dark .dark\:bg-amber-950 { background-color: var(--sem-warn-bg); }
+html.dark .dark\:bg-rose-950 { background-color: var(--sem-bad-bg); }
+html.dark .dark\:bg-teal-950 { background-color: var(--sem-info-bg); }
+html.dark .dark\:border-emerald-800, html.dark .dark\:border-emerald-700 { border-color: var(--sem-ok-edge); }
+html.dark .dark\:border-amber-800, html.dark .dark\:border-amber-700 { border-color: var(--sem-warn-edge); }
+html.dark .dark\:border-rose-800, html.dark .dark\:border-rose-700 { border-color: var(--sem-bad-edge); }
+html.dark .dark\:text-emerald-100, html.dark .dark\:text-emerald-200, html.dark .dark\:text-emerald-300 { color: var(--sem-ok-text); }
+html.dark .dark\:text-amber-100, html.dark .dark\:text-amber-200, html.dark .dark\:text-amber-300 { color: var(--sem-warn-text); }
+html.dark .dark\:text-rose-100, html.dark .dark\:text-rose-200, html.dark .dark\:text-rose-300 { color: var(--sem-bad-text); }
+html.dark .dark\:text-teal-100, html.dark .dark\:text-teal-200, html.dark .dark\:text-teal-300 { color: var(--sem-info-text); }
+html.dark .dark\:bg-emerald-900 { background-color: var(--sem-ok-bg); }
+html.dark .dark\:bg-rose-900, html.dark .dark\:bg-rose-800 { background-color: var(--sem-bad-bg); }
+html.dark .dark\:hover\:bg-emerald-900:hover { background-color: var(--sem-ok-edge); }
+html.dark .dark\:hover\:bg-rose-900:hover { background-color: var(--sem-bad-edge); }
+/* h2帯は本文の節見出しだけ。フッター・小見出しには付けず、左縦棒も除去 */
+main h2 { box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.5); }
+html.dark main h2 { box-shadow: inset 0 1px 0 rgb(200 228 255 / 0.2); }
+footer h2, main h2.text-sm, main h2.text-xs {
+  background-color: transparent; box-shadow: none; padding: 0;
+}
+/* 現在地の光沢ステップ線を緩める（硬い49/51%の段差をやめる） */
+.tg-selected {
+  background: linear-gradient(180deg,
+    rgb(240 248 255 / 0.82) 0%,
+    rgb(202 229 255 / 0.68) 55%,
+    rgb(198 228 255 / 0.78) 100%) !important;
+}
+html.dark .tg-selected {
+  background: linear-gradient(180deg,
+    rgb(70 140 230 / 0.44) 0%,
+    rgb(50 110 200 / 0.38) 55%,
+    rgb(55 120 215 / 0.44) 100%) !important;
+}
+/* モーダル: 裏透けを抑え、縁を立てる */
+.tg-scrim { background: rgb(10 30 64 / 0.42); }
+.tg-dialog {
+  background-color: rgb(var(--glass-tint) / 0.58);
+  -webkit-backdrop-filter: blur(6px) saturate(135%) brightness(var(--mat-ambient));
+  backdrop-filter: blur(6px) saturate(135%) brightness(var(--mat-ambient));
+  box-shadow: var(--highlight), 0 0 0 1px var(--edge), var(--shadow-3);
+}
+.tg-dialog-body { background-color: rgb(var(--content-tint) / 0.90); }
+html.dark .tg-dialog-body { background-color: rgb(var(--content-tint) / 0.92); }
+html.glass-off .tg-dialog-body {
+  background-color: color-mix(in srgb, rgb(var(--content-tint)) 90%, rgb(var(--surface-base)));
+}
+/* カタログ表: 768pxで列が潰れない配分 */
+main table.catalog-table { table-layout: fixed; width: 100%; }
+main thead th, main tbody td { overflow-wrap: anywhere; }
+main table.catalog-table th:nth-child(1), main table.catalog-table td:nth-child(1) { width: 32%; }
+main table.catalog-table th:nth-child(2), main table.catalog-table td:nth-child(2) { width: 19%; }
+main table.catalog-table th:nth-child(3), main table.catalog-table td:nth-child(3) { width: 11%; }
+main table.catalog-table th:nth-child(4), main table.catalog-table td:nth-child(4) { width: 7%; }
+main table.catalog-table th:nth-child(5), main table.catalog-table td:nth-child(5) { width: 12%; }
+main table.catalog-table th:nth-child(6), main table.catalog-table td:nth-child(6) { width: 19%; }
+main table td { min-width: 0 !important; }
+/* タップ領域44px */
+main button, footer button, .tg-dialog-body button, main summary, main label[for] { min-height: 44px; }
+main button { display: inline-flex; align-items: center; }
+main [role='button'] { min-height: 44px; }
+main input[type='checkbox'], main input[type='radio'] { width: 1.25rem; height: 1.25rem; min-height: 0; }
+/* ui13追加修正: 詳細度・ボタン内レイアウト・見出し折り返し */
+main input.bg-white, main select.bg-white, main textarea.bg-white,
+main input.dark\:bg-neutral-900, main select.dark\:bg-neutral-900, main textarea.dark\:bg-neutral-900 {
+  background-color: rgb(255 255 255 / 0.88);
+}
+html.dark main input.bg-white, html.dark main select.bg-white, html.dark main textarea.bg-white,
+html.dark main input.dark\:bg-neutral-900, html.dark main select.dark\:bg-neutral-900, html.dark main textarea.dark\:bg-neutral-900 {
+  background-color: rgb(10 24 44 / 0.88);
+}
+main button { display: revert; }
+main table.catalog-table th { white-space: normal !important; overflow-wrap: anywhere; }
+@media (max-width: 767px) {
+  main .sticky button { padding-inline: 0.45rem; font-size: 0.72rem; }
+  main .sticky > div:first-child { flex-basis: 4.5rem; min-width: 4rem; }
+}
+main input.bg-white, main select.bg-white, main textarea.bg-white,
+main input.dark\:bg-neutral-900, main select.dark\:bg-neutral-900, main textarea.dark\:bg-neutral-900 {
+  background-color: rgb(255 255 255 / 0.96);
+}
+main .sticky button { white-space: nowrap; }

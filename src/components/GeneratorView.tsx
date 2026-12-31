@@ -44,7 +44,7 @@ const T = {
     tryRestore: '主要コードの組み合わせで復元候補を探す', searching: '候補を探しています…',
     candidates: '復元候補（推定）', score: 'もっともらしさ', errors: 'エラー数', useThis: 'この候補を使う',
     noCandidates: '復元候補は見つかりませんでした。入力テキストを確認するか、区分フィルタを解除して再検索してください。',
-    loading: '変換表を読み込み中…', empty: '(空)', unmapped: '無い文字', decodeErr: '読めないバイト',
+    loading: '変換表を読み込み中…', empty: '（空）', unmapped: '無い文字', decodeErr: '読めないバイト',
     stage1: 'Aで符号化（バイト列）', stage2: 'Bで読む（文字化け）', stage3: 'Bで保存し直す（バイト列）', stage4: 'Aで読み直す（復元）',
     okMsg: 'この入力ではバイト列が完全に戻ります', ngMsg: 'この入力ではバイト列が変わります',
     firstDiff: '最初の相違', byteAt: 'バイト目', recoveredSame: '復元テキストは入力と一致', recoveredDiff: '復元テキストは入力と不一致',
@@ -109,7 +109,7 @@ const COMMON_MAJOR_IDS = new Set([
 
 interface Candidate { a: ConverterEntry; b: ConverterEntry; text: string; cps: number[]; score: number; errors: number }
 
-export const GeneratorView: React.FC<{ charsets: CanonicalCharset[]; matrixRows?: string[]; standalone?: boolean; active: boolean; onLangChange?: (lang: 'ja' | 'en') => void }> = ({ matrixRows, active, onLangChange }) => {
+export const GeneratorView: React.FC<{ charsets: CanonicalCharset[]; matrixRows?: string[]; standalone?: boolean; active: boolean; onLangChange?: (lang: 'ja' | 'en') => void }> = ({ matrixRows, standalone, active, onLangChange }) => {
   // Initial state: URL wins, then the previous session (tab switch /
   // reload), then defaults. `a`/`b` are the same parameter names the
   // URL sync writes, so catalog / compatibility links seed selection.
@@ -117,7 +117,7 @@ export const GeneratorView: React.FC<{ charsets: CanonicalCharset[]; matrixRows?
   const session = useMemo(() => (typeof window !== 'undefined' ? readSessionState<GeneratorSession>(SESSION_KEY) : null), []);
   const [lang, setLang] = useState<'ja' | 'en'>(() => resolveGeneratorLang(
     url.lang ?? (session?.lang === 'ja' || session?.lang === 'en' ? session.lang : undefined),
-    typeof navigator !== 'undefined' ? [...(navigator.languages ?? []), navigator.language] : [],
+    standalone && typeof navigator !== 'undefined' ? [...(navigator.languages ?? []), navigator.language] : [],
   ));
   const [mode, setMode] = useState<'generate' | 'restore'>(
     url.mode ?? (session?.mode === 'restore' ? 'restore' : 'generate'));

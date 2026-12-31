@@ -440,7 +440,7 @@ export const SimulatorView: React.FC<SimulatorViewProps> = ({
           </VerdictBanner>
 
           <ConversionStages copied={copied} onCopy={copyText} copyLabel="コピー" copiedLabel="コピー済み"
-            emptyLabel="(空)" density="detailed" stages={[
+            emptyLabel="（空）" density="detailed" stages={[
               { title: `A（${charsetA.name}）で保存したバイト列`, kind: 'hex', bytes: sim.originalBytes },
               { title: `B（${charsetB.name}）で読んだ表示（文字化け）`, kind: 'text', text: sim.mojibakeText },
               { title: `B（${charsetB.name}）で保存し直したバイト列`, kind: 'hex', bytes: sim.resavedBytes,

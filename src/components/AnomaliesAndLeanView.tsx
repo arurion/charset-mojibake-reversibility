@@ -263,7 +263,7 @@ export const AnomaliesAndLeanView: React.FC<AnomaliesAndLeanViewProps> = ({ data
             <div className="bg-white border border-neutral-200 rounded-sm overflow-hidden">
               <div className="p-3.5 sm:p-4 border-b border-neutral-200 bg-neutral-50">
                 <h3 className="text-sm font-semibold text-neutral-900">
-                  制御文字を一切持たない文字コード（{anomalies.summary_counts.ctrl_zeros}件)
+                  制御文字を一切持たない文字コード（{anomalies.summary_counts.ctrl_zeros}件）
                 </h3>
                 <p className="text-xs text-neutral-600 mt-1 leading-relaxed">
                   JIS X 0208、JIS X 0212、BIG5、KSC5601、ARIB STD-B24、メインフレームDBCS (FUJITSU_JEF, HITACHI_KEIS78/83, NEC_JIPS)、8点点字 ISO_11548-1 等は定義内に制御文字を含みません。制御文字ゼロ同士であれば条件3の「両者とも制御文字を持たない」定義を満たしえます。
@@ -331,7 +331,7 @@ export const AnomaliesAndLeanView: React.FC<AnomaliesAndLeanViewProps> = ({ data
             <div className="bg-white border border-neutral-200 rounded-sm overflow-hidden">
               <div className="p-3.5 sm:p-4 border-b border-neutral-200 bg-neutral-50">
                 <h3 className="text-sm font-semibold text-neutral-900">
-                  C1領域に図形文字と制御文字が混在（0x80–0x9F · {anomalies.summary_counts.hybrid_c1}件)
+                  C1領域に図形文字と制御文字が混在（0x80–0x9F · {anomalies.summary_counts.hybrid_c1}件）
                 </h3>
                 <p className="text-xs text-neutral-600 mt-1 leading-relaxed">
                   例：ブラウザ標準 WHATWG Windows-1252 は 27個の図形文字（€, ‚, ƒ 等）と 5個のC1制御文字（0x81, 0x8D, 0x8F, 0x90, 0x9D）を混在させます。純粋なISO-8859系(C1=32)とも完全図形C1(MacRoman/KOI8-R, C1=0)とも衝突します。
@@ -403,7 +403,7 @@ export const AnomaliesAndLeanView: React.FC<AnomaliesAndLeanViewProps> = ({ data
             <div className="bg-white border border-neutral-200 rounded-sm overflow-hidden">
               <div className="p-3.5 sm:p-4 border-b border-neutral-200 bg-neutral-50">
                 <h3 className="text-sm font-semibold text-neutral-900">
-                  単一文字コード内での自己往復欠損 (A = B でさえ元バイトに戻らない · {anomalies.summary_counts.self_unsafe}件)
+                  単一文字コード内での自己往復欠損（A = B でさえ元バイトに戻らない・{anomalies.summary_counts.self_unsafe}件）
                 </h3>
                 <p className="text-xs text-neutral-600 mt-1 leading-relaxed">
                   保存時に別の文字へ置き換わる定義や、読み取り専用の重複定義、半角カナの全角への畳み込み（CP50220）、拡張文字の重複（CP932）、メインフレーム外字の重複定義（FUJITSU_JEF 1,770件）により、他の文字コードへ化けさせなくても「読み取り→即保存」だけでバイト列が変化・欠損します。

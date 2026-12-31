@@ -291,7 +291,7 @@ export const CompatibilityView: React.FC<CompatibilityViewProps> = ({
           onClick={() => onSimulatePair(charsetA.id, pairComparisonDetail.charsetB.id)}
           className="w-full py-2.5 sm:py-2 px-3 bg-black hover:bg-neutral-800 text-white border border-black dark:border-neutral-400 font-medium rounded-sm text-xs transition-colors"
         >
-          このペア (A → B) をシミュレータで試す
+          このペア（A → B）をシミュレータで試す
         </button>
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
           <button
@@ -313,7 +313,7 @@ export const CompatibilityView: React.FC<CompatibilityViewProps> = ({
         {charsetA.slots && pairComparisonDetail.charsetB.slots && (
           <div>
             <div className="font-semibold text-neutral-700 mb-1.5">
-              A → B で問題になるバイト ({pairComparisonDetail.byteFindings.length}件)
+              A → B で問題になるバイト ({pairComparisonDetail.byteFindings.length}件）
             </div>
             {pairComparisonDetail.byteFindings.length === 0 ? (
               <div className="p-2.5 bg-emerald-50 border border-emerald-200 rounded-sm text-emerald-800 inline-flex items-center gap-1.5 w-full">
@@ -371,7 +371,7 @@ export const CompatibilityView: React.FC<CompatibilityViewProps> = ({
                 : 'bg-white dark:bg-neutral-900 text-neutral-700 dark:text-neutral-200 font-medium hover:bg-neutral-50 dark:hover:bg-neutral-800'
             }`}
           >
-            ペア可逆性判定 (A → B)
+            ペア可逆性判定（A → B）
           </button>
           <button
             type="button"
@@ -418,7 +418,7 @@ export const CompatibilityView: React.FC<CompatibilityViewProps> = ({
                 <label htmlFor="compat-charset-search" className="sr-only">
                   検証元文字コードAの候補を絞り込む
                 </label>
-                <Search className="w-4 h-4 text-neutral-400 absolute left-3 top-1/2 -tranneutral-y-1/2 pointer-events-none" />
+                <Search className="w-4 h-4 text-neutral-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
                 <input
                   id="compat-charset-search"
                   type="text"
@@ -427,7 +427,7 @@ export const CompatibilityView: React.FC<CompatibilityViewProps> = ({
                     setCharsetSearch(e.target.value);
                     setSelectorLimit(80);
                   }}
-                  placeholder="Aの候補を絞り込む (例: UTF-8, タイ語, IBM)..."
+                  placeholder="Aの候補を絞り込む（例：UTF-8、タイ語、IBM）…"
                   className="w-full pl-9 pr-3 py-2 text-sm border border-neutral-300 rounded-sm focus:outline-none focus:border-neutral-500"
                 />
               </div>
@@ -518,6 +518,39 @@ export const CompatibilityView: React.FC<CompatibilityViewProps> = ({
             </div>
           </div>
 
+          {/* Partner Breakdown KPI */}
+          <div className="grid grid-cols-2 sm:grid-cols-5 gap-2">
+            <div className="bg-white border border-neutral-200 rounded-sm p-3">
+              <div className="text-[11px] text-neutral-500">双方向・完全一致</div>
+              <div className="text-base font-semibold text-neutral-900 font-mono tabular-nums">
+                {partnerStats.bidir3}
+              </div>
+            </div>
+            <div className="bg-white border border-neutral-200 rounded-sm p-3">
+              <div className="text-[11px] text-neutral-500">双方向・レベル1〜2</div>
+              <div className="text-base font-semibold text-neutral-900 font-mono tabular-nums">
+                {partnerStats.bidir2 + partnerStats.bidir1}
+              </div>
+            </div>
+            <div className="bg-white border border-neutral-200 rounded-sm p-3">
+              <div className="text-[11px] text-neutral-500">A→Bのみ可逆</div>
+              <div className="text-base font-semibold text-neutral-900 font-mono tabular-nums">
+                {partnerStats.oneWayOut}
+              </div>
+            </div>
+            <div className="bg-white border border-neutral-200 rounded-sm p-3">
+              <div className="text-[11px] text-neutral-500">B→Aのみ可逆</div>
+              <div className="text-base font-semibold text-neutral-800 font-mono tabular-nums">
+                {partnerStats.oneWayIn}
+              </div>
+            </div>
+            <div className="bg-white border border-neutral-200 rounded-sm p-3 col-span-2 sm:col-span-1">
+              <div className="text-[11px] text-neutral-500">互いに欠ける</div>
+              <div className="text-base font-semibold text-neutral-900 font-mono tabular-nums">
+                {partnerStats.broken}
+              </div>
+            </div>
+          </div>
           <div className="grid grid-cols-1 lg:grid-cols-3 gap-4 items-start">
             {/* Partner List */}
             <div className="lg:col-span-2 min-w-0 bg-white dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-700 rounded-sm overflow-hidden">
@@ -576,7 +609,7 @@ export const CompatibilityView: React.FC<CompatibilityViewProps> = ({
                     setPartnerQuery(e.target.value);
                     setPartnerLimit(150);
                   }}
-                  placeholder="相手 B・用途を検索..."
+                  placeholder="相手B・用途を検索…"
                   className="px-2.5 py-1.5 text-xs border border-neutral-300 rounded-sm bg-white w-full sm:w-64 focus:outline-none focus:border-neutral-500"
                 />
               </div>
@@ -660,46 +693,12 @@ export const CompatibilityView: React.FC<CompatibilityViewProps> = ({
               {pairComparisonDetail ? (
                 renderDetailCardContent()
               ) : (
-                <div className="py-12 text-center text-xs text-neutral-500">
+                <div className="py-6 text-center text-xs text-neutral-500 space-y-2">
                   左の一覧から相手文字コード B をクリックすると、具体的な欠損バイト位置や制御文字衝突の内訳を表示します。
                 </div>
               )}
             </div>
           </div>
-          {/* Partner Breakdown KPI */}
-          <div className="grid grid-cols-2 sm:grid-cols-5 gap-2.5 sm:gap-3">
-            <div className="bg-white border border-neutral-200 rounded-sm p-3">
-              <div className="text-[11px] text-neutral-500">双方向・完全一致</div>
-              <div className="text-xl font-semibold text-neutral-900 font-mono tabular-nums">
-                {partnerStats.bidir3}
-              </div>
-            </div>
-            <div className="bg-white border border-neutral-200 rounded-sm p-3">
-              <div className="text-[11px] text-neutral-500">双方向・レベル1〜2</div>
-              <div className="text-xl font-semibold text-neutral-900 font-mono tabular-nums">
-                {partnerStats.bidir2 + partnerStats.bidir1}
-              </div>
-            </div>
-            <div className="bg-white border border-neutral-200 rounded-sm p-3">
-              <div className="text-[11px] text-neutral-500">A→Bのみ可逆</div>
-              <div className="text-xl font-semibold text-neutral-900 font-mono tabular-nums">
-                {partnerStats.oneWayOut}
-              </div>
-            </div>
-            <div className="bg-white border border-neutral-200 rounded-sm p-3">
-              <div className="text-[11px] text-neutral-500">B→Aのみ可逆</div>
-              <div className="text-xl font-semibold text-neutral-800 font-mono tabular-nums">
-                {partnerStats.oneWayIn}
-              </div>
-            </div>
-            <div className="bg-white border border-neutral-200 rounded-sm p-3 col-span-2 sm:col-span-1">
-              <div className="text-[11px] text-neutral-500">互いに欠ける</div>
-              <div className="text-xl font-semibold text-neutral-900 font-mono tabular-nums">
-                {partnerStats.broken}
-              </div>
-            </div>
-          </div>
-
         </div>
       ) : (
         /* Bidirectional Cliques Tab */
@@ -707,9 +706,9 @@ export const CompatibilityView: React.FC<CompatibilityViewProps> = ({
           <div className="bg-white border border-neutral-200 rounded-sm p-3.5 sm:p-4 flex flex-col md:flex-row md:items-center justify-between gap-3">
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-px border border-neutral-300 dark:border-neutral-600 bg-neutral-300 dark:bg-neutral-600 flex-1" role="group" aria-label="組み合わせの可逆性レベル">
               {[
-                { key: 'level3', label: `制御文字まで完全一致 (${bidir_clusters.level3.length}組)` },
-                { key: 'level2', label: `制御文字に化けない (${bidir_clusters.level2.length}組)` },
-                { key: 'level1', label: `戻せるのみ (${bidir_clusters.level1.length}組)` },
+                { key: 'level3', label: `制御文字まで完全一致（${bidir_clusters.level3.length}組）` },
+                { key: 'level2', label: `制御文字に化けない（${bidir_clusters.level2.length}組）` },
+                { key: 'level1', label: `戻せるのみ（${bidir_clusters.level1.length}組）` },
               ].map((t) => (
                 <button
                   key={t.key}
@@ -740,7 +739,7 @@ export const CompatibilityView: React.FC<CompatibilityViewProps> = ({
                 setCliqueSearch(e.target.value);
                 setCliqueLimit(60);
               }}
-              placeholder="組み合わせ内のID検索 (例: iso-8859, macintosh, ibm)..."
+              placeholder="組み合わせ内のID検索（例：iso-8859、macintosh、ibm）…"
               className="px-3 py-1.5 text-xs border border-neutral-300 rounded-sm w-full md:w-64 focus:outline-none focus:border-neutral-500"
             />
           </div>
@@ -786,7 +785,7 @@ export const CompatibilityView: React.FC<CompatibilityViewProps> = ({
                     <Layers className="w-3.5 h-3.5 text-neutral-700" /> 組み合わせ #{idx + 1}
                   </span>
                   <span className="text-xs font-mono text-neutral-500 tabular-nums">
-                    サイズ {group.length} ({group.length * (group.length - 1)} 有向ペア)
+                    サイズ {group.length}（{group.length * (group.length - 1)} 有向ペア）
                   </span>
                 </div>
                 {/* Members are candidates for A: a scrollable row list

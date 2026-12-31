@@ -392,7 +392,7 @@ export const ConverterView: React.FC<ConverterViewProps> = ({ charsets, matrixRo
           </VerdictBanner>
 
           <ConversionStages copied={copied} onCopy={copyText} copyLabel="コピー" copiedLabel="コピー済み"
-            emptyLabel="(空)" density="compact" stages={[
+            emptyLabel="（空）" density="compact" stages={[
               { title: `A（${entryA.name}）でバイト列にする`, kind: 'hex', bytes: result.originalBytes,
                 note: result.unmappedInput.length > 0 ? errNote(
                   `Aに無い文字 ${result.unmappedInput.length}件を '?' に置換: `

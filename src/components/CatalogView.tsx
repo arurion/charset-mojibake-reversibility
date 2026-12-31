@@ -144,9 +144,9 @@ export const CatalogView: React.FC<CatalogViewProps> = ({
     <div className="space-y-4 sm:space-y-6 min-w-0">
       {/* Filter Bar */}
       <div className="bg-white border border-neutral-200 rounded-sm p-3 sm:p-4 space-y-3">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-2.5 sm:gap-3">
-          <div className="relative md:col-span-2 min-w-0">
-            <Search className="w-4 h-4 text-neutral-400 absolute left-3 top-1/2 -tranneutral-y-1/2 pointer-events-none" />
+        <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-5 gap-2.5 sm:gap-3">
+          <div className="relative sm:col-span-2 xl:col-span-2 min-w-0">
+            <Search className="w-4 h-4 text-neutral-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
             <input
               type="text"
               aria-label="文字コード名・ID・用途で検索"
@@ -347,7 +347,7 @@ export const CatalogView: React.FC<CatalogViewProps> = ({
 
         {/* Desktop Table Layout (>= md) */}
         <div className="hidden md:block overflow-x-auto max-w-full" data-catalog-rows>
-          <table className="w-full min-w-[620px] text-left border-collapse">
+          <table className="catalog-table w-full min-w-[620px] text-left border-collapse">
             <thead>
               <tr className="bg-neutral-50 border-b border-neutral-200 text-[11px] font-semibold uppercase tracking-wider text-neutral-600">
                 <th className="py-2.5 px-3">代表名 / ID / 用途</th>
