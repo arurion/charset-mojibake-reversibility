@@ -4,10 +4,11 @@ import type { AnomaliesAndProofsBundle, CjkTablesMap, ExplorerBundle } from './t
 import { CatalogView } from './components/CatalogView';
 import { CompatibilityView } from './components/CompatibilityView';
 import { SimulatorView } from './components/SimulatorView';
+import { GeneratorView } from './components/GeneratorView';
 import { ConverterView } from './components/ConverterView';
 import { AnomaliesAndLeanView } from './components/AnomaliesAndLeanView';
 
-type TabKey = 'catalog' | 'compatibility' | 'simulator' | 'converter' | 'anomalies';
+type TabKey = 'catalog' | 'compatibility' | 'simulator' | 'converter' | 'anomalies' | 'generator';
 
 const REPO_URL = 'https://github.com/arurion/charset-mojibake-reversibility';
 
@@ -15,7 +16,7 @@ export default function App() {
   const [activeTab, setActiveTab] = useState<TabKey>(() => {
     if (typeof window === 'undefined') return 'catalog';
     const tab = new URLSearchParams(window.location.search).get('tab');
-    return tab === 'simulator' || tab === 'compatibility' || tab === 'converter' || tab === 'anomalies' ? tab : 'catalog';
+    return tab === 'simulator' || tab === 'compatibility' || tab === 'converter' || tab === 'anomalies' || tab === 'generator' ? tab : 'catalog';
   });
   const [bundle, setBundle] = useState<ExplorerBundle | null>(null);
   const [cjkTables, setCjkTables] = useState<CjkTablesMap | null>(null);
@@ -52,10 +53,36 @@ export default function App() {
     };
   }, []);
 
+  if (activeTab === 'generator') {
+    return (
+      <div className="min-h-screen flex flex-col bg-slate-50 text-slate-900">
+        <header className="bg-white border-b border-slate-200">
+          <div className="max-w-5xl mx-auto px-3 sm:px-6 h-11 flex items-center justify-between gap-3">
+            <span className="text-sm font-bold tracking-tight">Mojibake Generator</span>
+            <a href="?tab=catalog" className="text-xs text-sky-700 hover:underline">検証ラボ全体へ / Full lab</a>
+          </div>
+        </header>
+        <main className="flex-1 max-w-5xl w-full mx-auto px-3 sm:px-6 py-4 sm:py-6">
+          {loadError ? (
+            <div className="bg-rose-50 border border-rose-200 rounded p-5 text-sm text-rose-900">データ読込エラー: {loadError}</div>
+          ) : !bundle ? (
+            <div className="bg-white border border-slate-200 rounded p-8 text-center text-sm" aria-live="polite">読込中… / Loading…</div>
+          ) : (
+            <GeneratorView charsets={bundle.charsets} matrixRows={bundle.matrix_rows} standalone />
+          )}
+        </main>
+        <footer className="border-t border-slate-200 bg-white py-3 px-3 text-xs text-slate-500 text-center">
+          Mojibake Reversibility Project · <a className="text-sky-700 hover:underline" href={REPO_URL} target="_blank" rel="noreferrer">GitHub</a>
+        </footer>
+      </div>
+    );
+  }
+
   const navItems: Array<{ key: TabKey; label: string; shortLabel: string }> = [
     { key: 'catalog', label: 'カタログ＆検索', shortLabel: 'カタログ' },
     { key: 'compatibility', label: '相性チェッカー', shortLabel: '相性判定' },
-    { key: 'simulator', label: '文字化けジェネレータ', shortLabel: '生成' },
+    { key: 'generator', label: '文字化けジェネレータ', shortLabel: '生成' },
+    { key: 'simulator', label: 'シミュレータ', shortLabel: '模擬' },
     { key: 'converter', label: '全表相互変換', shortLabel: '相互変換' },
     { key: 'anomalies', label: '特異ケースとLean 4', shortLabel: '珍種·Lean4' },
   ];
@@ -106,7 +133,7 @@ export default function App() {
         </div>
 
         {/* Mobile Navigation Strip */}
-        <nav className="md:hidden border-t border-slate-100 grid grid-cols-5 bg-slate-50/90">
+        <nav className="md:hidden border-t border-slate-100 grid grid-cols-6 bg-slate-50/90">
           {navItems.map((item) => (
             <button
               key={item.key}

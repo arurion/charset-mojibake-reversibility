@@ -1,11 +1,15 @@
-# 文字コード文字化け可逆性・安全性 網羅検証プロジェクト
+# 文字コード文字化け可逆性・安全性 検証プロジェクト（収録2,249表）
 
 **公開Webエクスプローラー（GitHub Pages）:**  
 https://arurion.github.io/charset-mojibake-reversibility/
 
 公的規格・実装・レトロ機・放送/字幕・ゲームフォント表など40系統のマッピングテーブル（**3,961規格 → 実体同一統合後 2,249正規化エンコーディング**）を収集し、「文字コード $A$ の正当なバイト列を誤って文字コード $B$ としてデコードし、そのまま $B$ で上書き再保存した際に元のデータへ復元できるか」を **2,249 × 2,249 = 5,058,001 ペア**（対角を除く非同一ペアは5,055,752）について判定したプロジェクトです。非同一ペアの内訳は Level 0 が3,329,139件（65.85%）、Level 1 が878,780件（17.38%）、Level 2 が569,792件（11.27%）、Level 3 が278,041件（5.50%）で、片方向のみ安全なペアは1,371,991件です。
 
-**Lean 4 (v4.16.0)** カーネル検証（0 `sorry` / 0 `native_decide`）は、全表拡張前の**旧1,210正規化エンコーディング**に対するものです。現在の2,249規格の行列はPython判定であり、Lean証明の対象外です。Lean検証の範囲と限界は `REPORT.md` 6.2節に明記しています。
+> **判定方法とLean証明の範囲（重要）:** 現在の**2,249規格・5,058,001ペアの行列はPython判定**（`scripts/analyze_all.py`）です。これは推測やヒューリスティックではなく、収録表の語彙集合に対する正確な分割判定（Aの正規出力語彙がすべてBの主語彙へ分割できるかの全語彙走査＋制御条件の評価）ですが、定理証明ではありません。**Lean 4 (v4.16.0)** カーネル検証（0 `sorry` / 0 `native_decide`）は、全表拡張前の**旧1,210正規化エンコーディング**（現行集合のサブセット）に対するもので、現行2,249表はLean証明の対象外です。Lean検証の範囲と限界は `REPORT.md` 6.2節に明記しています。
+
+収録範囲は下記40系統から取得できた3,961規格（統合後2,249表）であり、存在するすべての文字コードの網羅ではありません。未収録・対象外の主なもの: TRONコード（多面構成）、UTF-EBCDIC、SCSU、BOCU-1、UTF-1、ISO-2022各変種の一部、recodeのsurface（HTML/LaTeX等のエスケープ表現）、Adobe CMap（code→CID）、TeX fontenc、Morse符号、機械可読表が見つからなかった携帯絵文字（e-mobile/e-access、Disney Mobile、Astel dot-i、Openwave/WAP）。ゲームフォント表は著名タイトルの厳選11件です。詳細は `REPORT.md` 2.1節の除外・未収録リストを参照してください。
+
+kind別（`encoding` 2,126表のみ）のサブ行列では、非同一4,517,750ペア中 Level 0 が2,920,670件（64.65%）、Level 1 が833,815件（18.46%）、Level 2 が493,651件（10.93%）、Level 3 が269,614件（5.97%）、片方向のみ安全なペアは1,242,508件、双方向クラスタはL1=193（最大570）/ L2=214（最大222）/ L3=210（最大201）です（`scripts/audit_breakdowns.py`、`data/audit_breakdowns.json`）。
 
 出典は `icu-data` 1,050、`kreativekorp-charsets` 849、`glibc` 231、`gnu-recode` 170、`libiconv` 168（全変換をprobingで表生成）、`openjdk` 152、`unicode-mappings` 150、`js-codepage` 145、`gnu-emacs` 140、`.NET`（`dotnet-runtime`）126、`microsoft-codepages` 111、`perl-encode` 103、`kermit` 91、`ruby` 81、`python-encodings` 71、`php-mbstring` 48、`postgresql` 39、`whatwg` 35、`mysql` 34、`mariadb` 33、`zvbi-teletext` 26、`standard-algorithmic` 22、その他（Adobe PDF符号化、CEA-608、点字、携帯絵文字、X68000、ポケモン等のゲームフォント表など）です。各出典の版固定は `sources.lock.json`、ライセンスと取り込み形態は `THIRD_PARTY_NOTICES.md` に記載しています。ライセンス明示のない出典（KreativeKorp、Microsoft配布zip等）は、表ファイル自体を再配布せず、取得スクリプトで `.sources/` に取得してバイト↔Unicodeの対応事実のみを抽出しています。ゲームフォント表は機種標準が存在せず全タイトル網羅は不可能なため、著名タイトルの厳選（`kind: game-font-table`、11件）です。
 
@@ -32,7 +36,7 @@ https://arurion.github.io/charset-mojibake-reversibility/
   - `MojibakeComplete/` — 旧1,210正規化規格のシグネチャとカテゴリ別集計のカーネル検証モジュール群（129ファイル、`CompleteAudit.lean` を含む）
   - `PROOF_LOG.txt` / `summary.json` — `lake build`・`mojibake_verify`・`#print axioms` 実機検証ログ
 - `scripts/` — 収集ソース解析・全ペア検証・Leanモジュール生成・テーブル生成スクリプト
-- `REPORT.md` — 網羅検証結果・特異ケース・Lean 4形式証明の詳細分析レポート
+- `REPORT.md` — 検証結果・特異ケース・Lean 4形式証明の詳細分析レポート
 
 ## 再現方法
 

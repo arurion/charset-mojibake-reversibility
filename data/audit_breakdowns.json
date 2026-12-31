@@ -1,0 +1,253 @@
+{
+  "kind_submatrices": {
+    "approx-model": {
+      "tables": 4,
+      "directed_pairs": 16,
+      "off_diagonal_pairs": 12,
+      "level_counts_off_diagonal": {
+        "0": 10,
+        "1": 0,
+        "2": 0,
+        "3": 2
+      },
+      "level_shares_off_diagonal_pct": {
+        "0": 83.33,
+        "1": 0.0,
+        "2": 0.0,
+        "3": 16.67
+      },
+      "diagonal": {
+        "0": 1,
+        "3": 3
+      },
+      "one_way_pairs": 2,
+      "bidir_clusters": {
+        "level1": {
+          "count": 0,
+          "max_size": 0
+        },
+        "level2": {
+          "count": 0,
+          "max_size": 0
+        },
+        "level3": {
+          "count": 0,
+          "max_size": 0
+        }
+      }
+    },
+    "charset-table": {
+      "tables": 108,
+      "directed_pairs": 11664,
+      "off_diagonal_pairs": 11556,
+      "level_counts_off_diagonal": {
+        "0": 11277,
+        "1": 0,
+        "2": 0,
+        "3": 279
+      },
+      "level_shares_off_diagonal_pct": {
+        "0": 97.59,
+        "1": 0.0,
+        "2": 0.0,
+        "3": 2.41
+      },
+      "diagonal": {
+        "0": 31,
+        "3": 77
+      },
+      "one_way_pairs": 243,
+      "bidir_clusters": {
+        "level1": {
+          "count": 6,
+          "max_size": 4
+        },
+        "level2": {
+          "count": 6,
+          "max_size": 4
+        },
+        "level3": {
+          "count": 6,
+          "max_size": 4
+        }
+      }
+    },
+    "encoding": {
+      "tables": 2126,
+      "directed_pairs": 4519876,
+      "off_diagonal_pairs": 4517750,
+      "level_counts_off_diagonal": {
+        "0": 2920670,
+        "1": 833815,
+        "2": 493651,
+        "3": 269614
+      },
+      "level_shares_off_diagonal_pct": {
+        "0": 64.65,
+        "1": 18.46,
+        "2": 10.93,
+        "3": 5.97
+      },
+      "diagonal": {
+        "0": 546,
+        "3": 1580
+      },
+      "one_way_pairs": 1242508,
+      "bidir_clusters": {
+        "level1": {
+          "count": 193,
+          "max_size": 570
+        },
+        "level2": {
+          "count": 214,
+          "max_size": 222
+        },
+        "level3": {
+          "count": 210,
+          "max_size": 201
+        }
+      }
+    },
+    "game-font-table": {
+      "tables": 11,
+      "directed_pairs": 121,
+      "off_diagonal_pairs": 110,
+      "level_counts_off_diagonal": {
+        "0": 107,
+        "1": 0,
+        "2": 0,
+        "3": 3
+      },
+      "level_shares_off_diagonal_pct": {
+        "0": 97.27,
+        "1": 0.0,
+        "2": 0.0,
+        "3": 2.73
+      },
+      "diagonal": {
+        "0": 1,
+        "3": 10
+      },
+      "one_way_pairs": 1,
+      "bidir_clusters": {
+        "level1": {
+          "count": 1,
+          "max_size": 2
+        },
+        "level2": {
+          "count": 1,
+          "max_size": 2
+        },
+        "level3": {
+          "count": 1,
+          "max_size": 2
+        }
+      }
+    },
+    "ALL": {
+      "tables": 2249,
+      "directed_pairs": 5058001,
+      "off_diagonal_pairs": 5055752,
+      "level_counts_off_diagonal": {
+        "0": 3329139,
+        "1": 878780,
+        "2": 569792,
+        "3": 278041
+      },
+      "level_shares_off_diagonal_pct": {
+        "0": 65.85,
+        "1": 17.38,
+        "2": 11.27,
+        "3": 5.5
+      },
+      "diagonal": {
+        "0": 579,
+        "3": 1670
+      },
+      "one_way_pairs": 1371991,
+      "bidir_clusters": {
+        "level1": {
+          "count": 204,
+          "max_size": 570
+        },
+        "level2": {
+          "count": 225,
+          "max_size": 222
+        },
+        "level3": {
+          "count": 221,
+          "max_size": 201
+        }
+      }
+    }
+  },
+  "diagonal_l0_causes": {
+    "diagonal_l0_total": 579,
+    "primary_partition": {
+      "many_to_one_only": 26,
+      "both_many_to_one_and_decode_only": 534,
+      "decode_only_only": 18,
+      "neither_flag_special_case": 1
+    },
+    "non_exclusive_flags": {
+      "many_to_one_duplicate_mapping": 560,
+      "ctrl_zero_charset_table_like": 101,
+      "decode_only_|3_present": 552,
+      "encode_only_fallback_present": 355,
+      "has_holes": 107
+    },
+    "by_kind": {
+      "charset-table": 31,
+      "encoding": 546,
+      "approx-model": 1,
+      "game-font-table": 1
+    },
+    "by_model_type": {
+      "EBCDIC_DBCS": 14,
+      "EBCDIC_SBCS": 80,
+      "EBCDIC_STATEFUL": 19,
+      "ISO2022_ARIB": 1,
+      "MBCS": 232,
+      "SBCS_7BIT": 33,
+      "SBCS_8BIT": 199,
+      "STATEFUL_7BIT": 1
+    },
+    "by_source_top": {
+      "kreativekorp-charsets": 185,
+      "icu-data": 113,
+      "js-codepage": 44,
+      "microsoft-codepages": 35,
+      "openjdk": 32,
+      "kermit": 23,
+      "ruby": 18,
+      "dotnet-runtime": 17,
+      "libiconv": 16,
+      "php-mbstring": 14,
+      "unicode-mappings": 12,
+      "perl-encode": 10,
+      "mariadb": 7,
+      "perl-encode-hanextra": 7,
+      "ghostpdl-pcl-symbol-sets": 7
+    },
+    "neither_flag_ids": [
+      "std:cp50220"
+    ],
+    "parser_suspicion_heuristics": {
+      "defined_count_lt_32": [
+        "kreative:x-bcd",
+        "kermit:wy-graphics-3"
+      ],
+      "decode_only_majority": [
+        "jscodepage:CP50220",
+        "jscodepage:CP50225",
+        "whatwg:gbk",
+        "kermit:sni-blanks",
+        "kermit:wy-graphics-normal",
+        "kreative:x-trs80-coco",
+        "kreative:x-trs80-coco-video",
+        "kreative:x-trs80-coco-t1-video",
+        "kreative:x-trs80-coco-sg6-video"
+      ]
+    }
+  }
+}

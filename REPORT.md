@@ -1,4 +1,4 @@
-# 文字コード文字化け可逆性・データ安全性 網羅検証レポート
+# 文字コード文字化け可逆性・データ安全性 検証レポート（収録2,249表）
 
 **インタラクティブ検証サイト（GitHub Pages）:**  
 https://arurion.github.io/charset-mojibake-reversibility/
@@ -7,7 +7,7 @@ https://arurion.github.io/charset-mojibake-reversibility/
 
 ## 1. エグゼクティブ・サマリー
 
-文字コード $A$ で符号化された正当なバイト列 $x \in L_{\text{out}}(A)$ を、受信側やエディタが誤って別の文字コード $B$ としてデコードし、そのまま $B$ で上書き保存（$y = \text{enc}_B(\text{dec}_B(x))$）した場合に、元のデータへ復元できるかどうかを **40系統・計3,961規格** の実測マッピングテーブルおよびDFAモデルを用いて網羅検証した。
+文字コード $A$ で符号化された正当なバイト列 $x \in L_{\text{out}}(A)$ を、受信側やエディタが誤って別の文字コード $B$ としてデコードし、そのまま $B$ で上書き保存（$y = \text{enc}_B(\text{dec}_B(x))$）した場合に、元のデータへ復元できるかどうかを **40系統・計3,961規格** の実測マッピングテーブルおよびDFAモデルを用いて検証した（収録範囲は2.1節、未収録・対象外も同節に明記する。存在するすべての文字コードの網羅ではない）。
 
 * **収集生テーブル数:** **3,961** 規格（`icu-data` 1,050, `kreativekorp-charsets` 849, `glibc` 231, `gnu-recode` 170, `libiconv` 168, `openjdk` 152, `unicode-mappings` 150, `js-codepage` 145, `gnu-emacs` 140, `dotnet-runtime` 126, `microsoft-codepages` 111, `perl-encode` 103, `kermit` 91, `ruby` 81, `python-encodings` 71, `php-mbstring` 48, `postgresql` 39, `whatwg` 35, `mysql` 34, `mariadb` 33, `zvbi-teletext` 26, `standard-algorithmic` 22, `perl-encode-hanextra` 16, `ghostpdl-pcl-symbol-sets` 14, `jef4j` 14, `adobe-pdf-encodings` 6, `libcaption-cea608` 6, `pret-pokemon-charmaps` 6, `liblouis-braille` 4, `perl-encode-jis2k` 4, `unicode-emoji-sources` 3, `bulbapedia-pokemon-ja` 2, `ebsrc-earthbound-mother2` 2, `ff6-char-tables` 2, `x0213.org` 2, `ariblib` 1, `encode-jp-mobile-airh` 1, `iana-amiga-1251` 1, `rfc1456-viqr` 1, `stdkmd-x68000-charcode` 1）
 * **実体統合後の正規化エンコーディング数:** **2,249** 規格（デコード写像ベースでは **1,891** 種、完全実体一致による統合グループ **589** 組。`kind` 内訳は encoding 2,126 / charset-table 108 / game-font-table 11 / approx-model 4）
@@ -73,7 +73,7 @@ https://arurion.github.io/charset-mojibake-reversibility/
 
 各出典の版固定（コミット/タグ/ハッシュ）は `sources.lock.json`、ライセンスと取り込み形態は `THIRD_PARTY_NOTICES.md` に記載する。ライセンス明示のない出典は表ファイルを再配布せず、取得スクリプトで `.sources/` に取得してバイト↔Unicodeの対応事実のみを抽出している。
 
-除外・厳選の明記: ゲームフォント表は機種標準が存在せず全タイトル網羅は不可能なため著名タイトルの厳選（`game-font-table` 11件）である。recodeのsurface（HTML/LaTeX等のエスケープ表現）、Adobe CMap（code→CIDで別モデル）、TeX fontenc（スロット→glyph）、Morse符号（可変長信号）は byte↔Unicode 表ではないため対象外である。e-mobile/e-access、Disney Mobile、Astel dot-i、Openwave/WAP絵文字は機械可読なコード表が見つからなかったため未収録である。
+除外・厳選・未収録の明記: ゲームフォント表は機種標準が存在せず全タイトル網羅は不可能なため著名タイトルの厳選（`game-font-table` 11件）である。recodeのsurface（HTML/LaTeX等のエスケープ表現）、Adobe CMap（code→CIDで別モデル）、TeX fontenc（スロット→glyph）、Morse符号（可変長信号）は byte↔Unicode 表ではないため対象外である。e-mobile/e-access、Disney Mobile、Astel dot-i、Openwave/WAP絵文字は機械可読なコード表が見つからなかったため未収録である。加えて、TRONコード（多面構成）、UTF-EBCDIC、SCSU、BOCU-1、UTF-1 は未収録であり、ISO-2022系も収録は代表変種（JP系・KR・CN・HZ・UTF-7系等）に限る。JIS X 0213は面1・面2の表およびEUC-JISX0213/Shift_JISX0213等の実装表として、CNS 11643は面1〜7の文字集合表として収録しているが、面区点全域を単一エンコーディングとして扱うモデルではない。EBCDIC各国変種はICU/Microsoft/.NET等の実装表の範囲で収録しており、実機ごとの差異の全数ではない。
 
 ### 2.2 構造モデル別の内訳（2,249正規化規格）
 
@@ -137,6 +137,37 @@ https://arurion.github.io/charset-mojibake-reversibility/
 #### Level 2（条件1+2）および Level 1（条件1のみ）の拡大
 * **Level 2（225クラスタ、最大222規格）:** 制御文字の位置一致を緩和すると、たとえば EBCDIC 内で `NL`/`LF` の位置が異なる変種同士や、C0内の一部文字定義が異なる7ビット群が統合され、最大222規格のクリークが出現する。
 * **Level 1（204クラスタ、最大570規格）:** 制御汚染を許容すると、穴のない全単射群（EBCDIC系を含む）が最大570規格の単一クリークを形成する。ただし ISO-8859 と Windows-1252 の間は、相互に C1 領域の図形↔制御入れ替わりが起きるため条件 2 には達しない。
+
+### 4.2.1 kind別サブ行列集計
+
+`approx-model`（4件）・`charset-table`（108件）・`game-font-table`（11件）を除く純粋な `encoding` 2,126表のみのサブ行列（`scripts/audit_breakdowns.py` で公表行列から再計算、`data/audit_breakdowns.json`）は次の通りである。全表集計との差は小さく、異質データの混入が全体統計を大きく歪めてはいない。
+
+| 対象 | 表数 | 非同一ペア | L0 | L1 | L2 | L3 | 片方向のみ安全 | 双方向クラスタ L1/L2/L3（最大） |
+| :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | :--- |
+| 全表 | 2,249 | 5,055,752 | 3,329,139 (65.85%) | 878,780 (17.38%) | 569,792 (11.27%) | 278,041 (5.50%) | 1,371,991 | 204 (570) / 225 (222) / 221 (201) |
+| `encoding` のみ | 2,126 | 4,517,750 | 2,920,670 (64.65%) | 833,815 (18.46%) | 493,651 (10.93%) | 269,614 (5.97%) | 1,242,508 | 193 (570) / 214 (222) / 210 (201) |
+| `charset-table` のみ | 108 | 11,556 | 11,277 (97.59%) | 0 | 0 | 279 (2.41%) | 243 | 6 (4) / 6 (4) / 6 (4) |
+| `game-font-table` のみ | 11 | 110 | 107 (97.27%) | 0 | 0 | 3 (2.73%) | 1 | 1 (2) / 1 (2) / 1 (2) |
+| `approx-model` のみ | 4 | 12 | 10 (83.33%) | 0 | 0 | 2 (16.67%) | 2 | 0 / 0 / 0 |
+
+クラスタ数は双方向隣接グラフの連結成分に対する貪欲クリーク分割（サイズ2以上）であり、全表集計と同じ規約である。
+
+### 4.2.2 対角L0（自己往復不可579件）の要因別分類
+
+対角Level 0は579件（25.7%）である。自己往復不可の判定条件は「多対一の重複マッピングがある」または「定義語彙に `|0`（往復）でないもの（主に `|3` 復号専用）がある」ことであり、canonicalデータの集計フィールドから次のように分類できる（`data/audit_breakdowns.json`）。
+
+| 要因（主分類、排他） | 件数 |
+| :--- | ---: |
+| 多対一の重複マッピングと復号専用（\|3）の両方 | 534 |
+| 多対一の重複マッピングのみ | 26 |
+| 復号専用（\|3）のみ | 18 |
+| どちらでもない特殊ケース | 1（`std:cp50220`: 半角カナ→全角カナ正規化） |
+
+非排他フラグでは、多対一あり560件、復号専用あり552件、符号化専用フォールバック（\|1/\|4）あり355件、未定義穴あり107件、制御文字ゼロ（文字集合表型）101件である。kind別では `encoding` 546件、`charset-table` 31件、`approx-model` 1件、`game-font-table` 1件であり、自己往復不可は異質データだけの現象ではなく、実装表自体に含まれる重複マッピング（例: CP932のIBM拡張とNEC選定IBM拡張の重複）と復号専用エントリ（例: WHATWG Big5のHKSCS復号専用、best-fit復号）が主因である。
+
+パーサー不備の疑いとして分けて挙げるもの（不備と断定はしない）: 定義数が32未満の2件（`kreative:x-bcd`、`kermit:wy-graphics-3`。断片表の可能性）、復号専用が定義の過半を占める9件（`jscodepage:CP50220`、`jscodepage:CP50225`、`whatwg:gbk`、`kermit:sni-blanks`、`kermit:wy-graphics-normal`、`kreative:x-trs80-coco` 系4件）。`whatwg:gbk` はGB18030の4バイト範囲を復号専用として持つ仕様通りの形であり、残りは出典表の性質か抽出範囲の問題か、個別確認が残る。
+
+実コーデック突き合わせ（`scripts/bruteforce_check.py`、現行データで再実行）: Python実コーデックに対応付けできる83規格・6,806ペアについて、BMP全文字＋連結チャンク＋補助面サンプルのコーパスで検証し、Level 1以上のペアが実コーデックで反証されたもの0件、Level 0でコーパス内に証拠が見つからなかったもの0件であった。対象はPythonコーデック対応分のみであり、全2,249表の実機検証ではない。
 
 ### 4.3 一方向のみ安全なペア（1,371,991ペアの代表例）
 
