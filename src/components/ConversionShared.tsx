@@ -57,9 +57,10 @@ export function describeProgress(p: LoadProgress, labels: ProgressLabels): strin
   const subject = p.label ? `${p.label}：` : '';
   if (p.total !== null && p.total > 0) {
     const pct = Math.min(100, Math.floor((p.done / p.total) * 100));
+    const shownDone = Math.min(p.done, p.total);
     const counts = p.unit === 'bytes'
-      ? `${formatBytes(p.done)} / ${formatBytes(p.total)}`
-      : `${p.done.toLocaleString()} / ${p.total.toLocaleString()}件`;
+      ? `${formatBytes(shownDone)} / ${formatBytes(p.total)}`
+      : `${shownDone.toLocaleString()} / ${p.total.toLocaleString()}件`;
     return `${subject}${phase}… ${counts}（${pct}%）`;
   }
   if (p.done > 0) {

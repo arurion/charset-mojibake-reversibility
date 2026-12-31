@@ -308,8 +308,14 @@ export default function App() {
     async function fetchJsonWithProgress<T>(url: string, phase: string): Promise<T> {
       const res = await fetch(url, { signal: controller.signal });
       if (!res.ok) throw new Error(`${url} HTTP ${res.status}`);
+      // Content-Encoding (gzip/br等) がある場合、Content-Length は圧縮後の
+      // 転送サイズだが reader が返すのは展開後のバイト列なので、両者を
+      // 比べると「14.6 MB / 1.2 MB」のような分子>分母になる。展開後サイズは
+      // ヘッダからは分からないため、その場合は分母不明として受信量のみ出す。
+      const encoding = res.headers.get('content-encoding')?.toLowerCase();
+      const wireCompressed = !!encoding && encoding !== 'identity';
       const totalHeader = Number(res.headers.get('content-length'));
-      const total = Number.isFinite(totalHeader) && totalHeader > 0 ? totalHeader : null;
+      const total = !wireCompressed && Number.isFinite(totalHeader) && totalHeader > 0 ? totalHeader : null;
       if (!res.body) {
         setLoadProgress({ loaded: 0, total, phase });
         return await res.json() as T;
@@ -322,7 +328,8 @@ export default function App() {
         const { done, value } = await reader.read();
         if (done) break;
         if (value) { chunks.push(value); loaded += value.byteLength; }
-        setLoadProgress({ loaded, total, phase });
+        // 表示上の分子は分母を超えさせない（ヘッダが実サイズと食い違う場合の保険）
+        setLoadProgress({ loaded: total ? Math.min(loaded, total) : loaded, total, phase });
         // 大きな読込でも画面が固まらないよう定期的に描画へ譲る
         if (performance.now() - lastYield > 16) {
           await new Promise((r) => setTimeout(r, 0));
@@ -548,10 +555,10 @@ export default function App() {
               <div className="max-w-md mx-auto space-y-2 pt-2">
                 <div className="text-xs text-slate-600 dark:text-slate-300" aria-live="polite">
                   {loadProgress.phase}
-                  {loadProgress.total ? `：${(loadProgress.loaded/1048576).toFixed(1)} MB / ${(loadProgress.total/1048576).toFixed(1)} MB（${Math.min(100, Math.round(loadProgress.loaded/loadProgress.total*100))}%）` : `：${(loadProgress.loaded/1048576).toFixed(1)} MB`}
+                  {loadProgress.total ? `：${(Math.min(loadProgress.loaded, loadProgress.total)/1048576).toFixed(1)} MB / ${(loadProgress.total/1048576).toFixed(1)} MB（${Math.min(100, Math.round(loadProgress.loaded/loadProgress.total*100))}%）` : `：${(loadProgress.loaded/1048576).toFixed(1)} MB`}
                 </div>
                 <div className="h-2 bg-slate-200 dark:bg-slate-700 rounded overflow-hidden" role="progressbar" aria-valuemin={0} aria-valuemax={100} aria-valuenow={loadProgress.total ? Math.min(100, Math.round(loadProgress.loaded/loadProgress.total*100)) : undefined}>
-                  <div className="h-full bg-sky-600 transition-[width]" style={{width: loadProgress.total ? `${Math.min(100, loadProgress.loaded/loadProgress.total*100)}%` : '30%'}} />
+                  <div className={`h-full bg-sky-600 transition-[width] ${loadProgress.total ? '' : 'animate-pulse'}`} style={{width: loadProgress.total ? `${Math.min(100, loadProgress.loaded/loadProgress.total*100)}%` : '30%'}} />
                 </div>
                 <button type="button" onClick={() => loadAbortRef.current?.abort()} className="px-3 py-1.5 border border-slate-300 dark:border-slate-600 rounded text-xs hover:bg-slate-50 dark:hover:bg-slate-800">読み込みを中止</button>
               </div>

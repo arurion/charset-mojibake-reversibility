@@ -1202,7 +1202,16 @@ export async function fetchJsonWithProgress(
     return data;
   }
   const contentLength = Number(res.headers.get('content-length')) || null;
-  const downloadTotal = opts.expectedCompressedBytes ?? contentLength;
+  // With Content-Encoding the browser hands us decompressed bytes while
+  // Content-Length / expectedCompressedBytes describe the wire size, so
+  // the comparable total is the decompressed size (expectedBytes) — or
+  // unknown when that is not known. Without it, reader bytes are the
+  // wire bytes and the compressed size is the right denominator.
+  const encoding = res.headers.get('content-encoding')?.toLowerCase();
+  const wireCompressed = !!encoding && encoding !== 'identity';
+  const downloadTotal = wireCompressed
+    ? (opts.expectedBytes ?? null)
+    : (opts.expectedCompressedBytes ?? contentLength);
   const reader = res.body.getReader();
   const chunks: Uint8Array[] = [];
   let downloaded = 0;
@@ -1215,7 +1224,9 @@ export async function fetchJsonWithProgress(
         downloaded += value.byteLength;
         chunks.push(value);
         opts.onProgress?.({
-          phase: 'download', label, done: downloaded, total: downloadTotal, unit: 'bytes',
+          phase: 'download', label,
+          done: downloadTotal ? Math.min(downloaded, downloadTotal) : downloaded,
+          total: downloadTotal, unit: 'bytes',
         });
       }
     }
@@ -1245,7 +1256,8 @@ export async function fetchJsonWithProgress(
           expanded += value.byteLength;
           parts.push(decoder.decode(value, { stream: true }));
           opts.onProgress?.({
-            phase: 'expand', label, done: expanded,
+            phase: 'expand', label,
+            done: opts.expectedBytes ? Math.min(expanded, opts.expectedBytes) : expanded,
             total: opts.expectedBytes ?? null, unit: 'bytes',
           });
         }
