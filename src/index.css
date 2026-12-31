@@ -1033,3 +1033,91 @@ html:has(header.site-header:not(.sticky)) { --sticky-header-h: 56px; }
 @media (max-width: 767px) {
   html:has(header.site-header:not(.sticky)) { --sticky-header-h: 54px; }
 }
+
+/*
+ * 選択中囲みの統一（ui16）。
+ * 旧形状は「要素自身のborder（有無が場所で違う）＋内側白1px全周＋
+ * 外側水色1px影＋落ち影」の重なりで、隣接要素やoverflow:hiddenに
+ * 外側影が覆われる箇所では線が欠け、二重・三重枠でガタガタに見えた。
+ * 枠は要素の実border 1本（水色）に統一し、白ハイライトは上端1pxだけ。
+ * 実borderは隣接要素に覆われず、角丸にもそのまま沿う。
+ */
+.tg-selected {
+  position: relative;
+  z-index: 1;
+  border: 1px solid rgb(var(--accent-active) / 0.85) !important;
+  border-radius: var(--radius-row) !important;
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.90) !important;
+}
+html.dark .tg-selected {
+  border-color: rgb(var(--accent-active) / 0.90) !important;
+  box-shadow: inset 0 1px 0 rgb(200 228 255 / 0.45) !important;
+}
+/* 候補格子・セグメントの非選択側にも透明borderを持たせ、
+   選択・ホバーで寸法と文字位置がずれないようにする */
+main [role='group'].grid > button,
+main ul.grid.gap-px > li > button {
+  border: 1px solid transparent;
+}
+main [role='group'].grid > button:hover,
+main ul.grid.gap-px > li > button:hover {
+  border-color: rgb(var(--accent-hover) / 0.72);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.85);
+}
+html.dark main [role='group'].grid > button:hover,
+html.dark main ul.grid.gap-px > li > button:hover {
+  border-color: rgb(var(--accent-hover) / 0.65);
+  box-shadow: inset 0 1px 0 rgb(200 228 255 / 0.35);
+}
+main [role='group'].grid > button.tg-selected:hover,
+main ul.grid.gap-px > li > button.tg-selected:hover {
+  border-color: rgb(var(--accent-active) / 0.85);
+}
+/* 言語切替は連結セグメント: 内側の角は直角にし、外側だけ容器の角丸で切る */
+main [role='group'][aria-label='Language / 言語'] > button {
+  border: 1px solid transparent;
+  border-radius: 0 !important;
+}
+main [role='group'][aria-label='Language / 言語'] > button.tg-selected {
+  border-color: rgb(var(--accent-active) / 0.85) !important;
+  border-radius: 0 !important;
+}
+/* 表の行: trの影はセル境界で途切れるため、枠はtdの実borderで描く */
+main table.catalog-table td { border-top: 1px solid transparent; }
+main table.catalog-table td:first-child { border-left: 1px solid transparent; }
+main table.catalog-table td:last-child { border-right: 1px solid transparent; }
+main table.catalog-table tr.tg-selected {
+  border: 0 !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+}
+main table.catalog-table tr.tg-selected > td {
+  border-top: 1px solid rgb(var(--accent-active) / 0.85);
+  border-bottom: 1px solid rgb(var(--accent-active) / 0.85);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.90);
+}
+main table.catalog-table tr.tg-selected > td:first-child {
+  border-left: 1px solid rgb(var(--accent-active) / 0.85);
+}
+main table.catalog-table tr.tg-selected > td:last-child {
+  border-right: 1px solid rgb(var(--accent-active) / 0.85);
+}
+html.dark main table.catalog-table tr.tg-selected > td {
+  box-shadow: inset 0 1px 0 rgb(200 228 255 / 0.45);
+}
+/* 表のcollapsed border競合では前行の下罫線が選択行の上罫線に勝つため、
+   上下の水色線はtd内側の影で描き、セル間で途切れさせない */
+main table.catalog-table tr.tg-selected > td {
+  border-top-color: transparent;
+  border-bottom-color: transparent;
+  box-shadow:
+    inset 0 1px 0 rgb(var(--accent-active) / 0.85),
+    inset 0 2px 0 rgb(255 255 255 / 0.90),
+    inset 0 -1px 0 rgb(var(--accent-active) / 0.85);
+}
+html.dark main table.catalog-table tr.tg-selected > td {
+  box-shadow:
+    inset 0 1px 0 rgb(var(--accent-active) / 0.90),
+    inset 0 2px 0 rgb(200 228 255 / 0.45),
+    inset 0 -1px 0 rgb(var(--accent-active) / 0.90);
+}

@@ -290,7 +290,7 @@ export const CatalogView: React.FC<CatalogViewProps> = ({
                 aria-label={`${c.name} を選択`}
                 onClick={() => setSelectedId(c.id)}
                 onKeyDown={(e) => handleRowKeyDown(e, c)}
-                className={`p-3.5 space-y-2 cursor-pointer ${isSelected ? 'bg-neutral-100 dark:bg-neutral-800 tg-selected' : 'hover:bg-neutral-50 dark:hover:bg-neutral-800'}`}
+                className={`p-3.5 space-y-2 cursor-pointer border border-transparent ${isSelected ? 'bg-neutral-100 dark:bg-neutral-800 tg-selected' : 'hover:bg-neutral-50 dark:hover:bg-neutral-800'}`}
               >
                 <div className="flex items-start justify-between gap-2">
                   <div className="min-w-0">

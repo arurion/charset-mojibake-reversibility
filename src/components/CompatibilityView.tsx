@@ -621,7 +621,7 @@ export const CompatibilityView: React.FC<CompatibilityViewProps> = ({
                   const active = inspectedPartnerIdx === row.idx;
                   const bPurpose = purposeMap.get(row.charset.id);
                   return (
-                    <div key={row.charset.id} className={active ? 'bg-neutral-100 dark:bg-neutral-800 tg-selected' : ''}>
+                    <div key={row.charset.id} className={active ? 'bg-neutral-100 dark:bg-neutral-800 border border-transparent tg-selected' : 'border border-transparent'}>
                       <button
                         type="button"
                         aria-expanded={active}
