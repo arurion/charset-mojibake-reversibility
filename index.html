@@ -3,6 +3,20 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" media="(prefers-color-scheme: light)" content="#ffffff" />
+    <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#020617" />
+    <script>
+      // 描画前にテーマを決めてちらつきを防ぐ（保存済み選択 > OS設定）
+      (function () {
+        var stored = null;
+        try { stored = window.localStorage.getItem('charset-mojibake-theme'); } catch (e) {}
+        var dark = stored === 'dark' || (stored !== 'light' && window.matchMedia('(prefers-color-scheme: dark)').matches);
+        document.documentElement.classList.toggle('dark', dark);
+        document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+        document.documentElement.style.colorScheme = dark ? 'dark' : 'light';
+      })();
+    </script>
     <title>Mojibake Reversibility Lab — 文字コード文字化け可逆性・形式証明エクスプローラー</title>
     <meta name="description" content="40系統・3,961規格（統合後2,249表）の変換テーブルを収集し、5,058,001ペアの文字化け可逆性・制御文字安全性をPython判定で検証する研究データビューア。Lean 4形式証明は旧1,210表が対象。" />
     <meta property="og:title" content="Mojibake Reversibility Lab — 文字コード文字化け可逆性・形式証明" />
@@ -13,7 +27,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&family=Noto+Sans+JP:wght@400;500;600;700&display=swap" rel="stylesheet" />
   </head>
-  <body class="bg-slate-50 text-slate-900 antialiased selection:bg-sky-100 selection:text-sky-900">
+  <body class="bg-slate-50 text-slate-900 antialiased selection:bg-sky-100 selection:text-sky-900 dark:bg-slate-950 dark:text-slate-100 dark:selection:bg-sky-900 dark:selection:text-sky-50">
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>

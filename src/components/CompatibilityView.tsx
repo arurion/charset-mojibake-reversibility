@@ -30,11 +30,25 @@ const PRESETS = [
 ];
 
 function levelBadge(lv: number) {
-  if (lv === 3) return { text: '[L3] 制御含め完全一致', cls: 'text-emerald-700 bg-emerald-50 border-emerald-200' };
-  if (lv === 2) return { text: '[L2] 条件1+2安全', cls: 'text-sky-700 bg-sky-50 border-sky-200' };
-  if (lv === 1) return { text: '[L1] 条件1可逆のみ', cls: 'text-amber-700 bg-amber-50 border-amber-200' };
-  return { text: '[L0] 欠損・破綻', cls: 'text-rose-700 bg-rose-50 border-rose-200' };
+  if (lv === 3) return { text: '完全一致（制御文字まで）', cls: 'text-emerald-700 bg-emerald-50 border-emerald-200' };
+  if (lv === 2) return { text: '安全（制御文字も壊れない）', cls: 'text-sky-700 bg-sky-50 border-sky-200' };
+  if (lv === 1) return { text: '戻せるが制御文字に注意', cls: 'text-amber-700 bg-amber-50 border-amber-200' };
+  return { text: '欠ける・壊れる', cls: 'text-rose-700 bg-rose-50 border-rose-200' };
 }
+
+// 画面に出す仕組み名は平易に（元の分類名は詳細の折りたたみへ）
+const MODEL_LABELS: Record<string, string> = {
+  SBCS_8BIT: '1バイト文字（8ビット）',
+  SBCS_7BIT: '1バイト文字（7ビット）',
+  EBCDIC_SBCS: 'EBCDIC系 1バイト文字',
+  MBCS: '可変長マルチバイト',
+  STATEFUL_7BIT: '切替式 7ビット',
+  UTF: 'Unicode（UTF）',
+  EBCDIC_DBCS: 'EBCDIC系 2バイト文字',
+  EBCDIC_STATEFUL: 'EBCDIC系 切替式',
+  ISO2022_ARIB: '放送用（ARIB）',
+};
+const modelLabel = (t: string) => MODEL_LABELS[t] ?? t;
 
 export const CompatibilityView: React.FC<CompatibilityViewProps> = ({
   bundle,
@@ -190,13 +204,13 @@ export const CompatibilityView: React.FC<CompatibilityViewProps> = ({
         const bFlag = charsetB.slot_flags?.[b] ?? 0;
         if (aSeq.length === 0) continue;
         if (bSeq.length === 0) {
-          byteFindings.push({ byte: b, aCp, bCp, issue: 'B未定義穴(デコードエラー)' });
+          byteFindings.push({ byte: b, aCp, bCp, issue: '相手側に未定義（読めない）' });
         } else if (bFlag !== 0 || (bEncCounts.get(bSeq.join(',')) ?? 0) > 1) {
-          byteFindings.push({ byte: b, aCp, bCp, issue: 'B多対一/フォールバック合流' });
+          byteFindings.push({ byte: b, aCp, bCp, issue: '相手側で同じ文字に合流（戻せない）' });
         } else if (!isControlCp(aCp) && isControlCp(bCp)) {
-          byteFindings.push({ byte: b, aCp, bCp, issue: `非制御→制御文字(${controlName(bCp)})` });
+          byteFindings.push({ byte: b, aCp, bCp, issue: `見える文字が制御文字(${controlName(bCp)})になる` });
         } else if (isControlCp(aCp) !== isControlCp(bCp) || (isControlCp(aCp) && aCp !== bCp)) {
-          byteFindings.push({ byte: b, aCp, bCp, issue: '制御文字の位置・意味不一致' });
+          byteFindings.push({ byte: b, aCp, bCp, issue: '制御文字の位置・意味がずれる' });
         }
       }
     }
@@ -240,9 +254,12 @@ export const CompatibilityView: React.FC<CompatibilityViewProps> = ({
             </span>
           </div>
           {pairComparisonDetail.reasonAB && (
-            <div className="text-slate-700 font-mono text-[11px] [overflow-wrap:anywhere]">
-              理由: {pairComparisonDetail.reasonAB[1]} — {pairComparisonDetail.reasonAB[2]}
-            </div>
+            <details className="text-[11px] text-slate-600 dark:text-slate-300">
+              <summary className="cursor-pointer text-slate-500 dark:text-slate-400">判定理由の詳細</summary>
+              <div className="mt-1 font-mono [overflow-wrap:anywhere]">
+                {pairComparisonDetail.reasonAB[1]} — {pairComparisonDetail.reasonAB[2]}
+              </div>
+            </details>
           )}
           <div className="flex flex-wrap items-center justify-between gap-1 pt-1.5 border-t border-slate-200">
             <span className="font-mono text-slate-600 inline-flex items-center gap-1">
@@ -253,9 +270,12 @@ export const CompatibilityView: React.FC<CompatibilityViewProps> = ({
             </span>
           </div>
           {pairComparisonDetail.reasonBA && (
-            <div className="text-slate-700 font-mono text-[11px] [overflow-wrap:anywhere]">
-              理由: {pairComparisonDetail.reasonBA[1]} — {pairComparisonDetail.reasonBA[2]}
-            </div>
+            <details className="text-[11px] text-slate-600 dark:text-slate-300">
+              <summary className="cursor-pointer text-slate-500 dark:text-slate-400">判定理由の詳細</summary>
+              <div className="mt-1 font-mono [overflow-wrap:anywhere]">
+                {pairComparisonDetail.reasonBA[1]} — {pairComparisonDetail.reasonBA[2]}
+              </div>
+            </details>
           )}
         </div>
 
@@ -286,14 +306,29 @@ export const CompatibilityView: React.FC<CompatibilityViewProps> = ({
         {charsetA.slots && pairComparisonDetail.charsetB.slots && (
           <div>
             <div className="font-semibold text-slate-700 mb-1.5">
-              A → B バイト差分・衝突箇所 ({pairComparisonDetail.byteFindings.length}件)
+              A → B で問題になるバイト ({pairComparisonDetail.byteFindings.length}件)
             </div>
             {pairComparisonDetail.byteFindings.length === 0 ? (
               <div className="p-2.5 bg-emerald-50 border border-emerald-200 rounded text-emerald-800 inline-flex items-center gap-1.5 w-full">
-                <ShieldCheck className="w-4 h-4 shrink-0" /> 256バイト全領域で欠損・制御汚染なし
+                <ShieldCheck className="w-4 h-4 shrink-0" /> 256バイトすべてで欠けも制御文字の混入もありません
               </div>
             ) : (
               <>
+              <div className="flex flex-wrap items-center justify-between gap-2 mb-1.5">
+                <span className="text-[11px] text-slate-500 dark:text-slate-400 font-mono tabular-nums">
+                  全{pairComparisonDetail.byteFindings.length.toLocaleString()}件中
+                  {Math.min(byteLimit, pairComparisonDetail.byteFindings.length).toLocaleString()}件表示
+                </span>
+                {byteLimit < pairComparisonDetail.byteFindings.length && (
+                  <button
+                    type="button"
+                    onClick={() => setByteLimit((l) => l + 80)}
+                    className="px-2.5 py-1 text-[11px] border border-slate-300 dark:border-slate-600 rounded bg-white dark:bg-slate-900 hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-100"
+                  >
+                    もっと見る（+80件）
+                  </button>
+                )}
+              </div>
               <div className="max-h-56 overflow-y-auto border border-slate-200 rounded divide-y divide-slate-100 font-mono text-[11px] bg-white">
                 {pairComparisonDetail.byteFindings.slice(0, byteLimit).map((f) => (
                   <div key={f.byte} className="px-2.5 py-1.5 flex items-center justify-between gap-2">
@@ -305,21 +340,6 @@ export const CompatibilityView: React.FC<CompatibilityViewProps> = ({
                     </span>
                   </div>
                 ))}
-              </div>
-              <div className="flex flex-wrap items-center justify-between gap-2 mt-1.5">
-                <span className="text-[11px] text-slate-500 font-mono tabular-nums">
-                  全{pairComparisonDetail.byteFindings.length.toLocaleString()}件中
-                  {Math.min(byteLimit, pairComparisonDetail.byteFindings.length).toLocaleString()}件表示
-                </span>
-                {byteLimit < pairComparisonDetail.byteFindings.length && (
-                  <button
-                    type="button"
-                    onClick={() => setByteLimit((l) => l + 80)}
-                    className="px-2.5 py-1 text-[11px] border border-slate-300 rounded bg-white hover:bg-slate-100 text-slate-700"
-                  >
-                    もっと見る（+80件）
-                  </button>
-                )}
               </div>
               </>
             )}
@@ -356,11 +376,11 @@ export const CompatibilityView: React.FC<CompatibilityViewProps> = ({
                 : 'bg-white text-slate-700 border-slate-200 hover:bg-slate-50'
             }`}
           >
-            完全双方向同値クラスタ ({bidir_clusters.level3.length} / {bidir_clusters.level2.length} / {bidir_clusters.level1.length})
+            互いに完全に戻せる組み合わせ ({bidir_clusters.level3.length} / {bidir_clusters.level2.length} / {bidir_clusters.level1.length})
           </button>
         </div>
         <div className="text-[11px] sm:text-xs text-slate-500 font-mono">
-          判定: L3(制御一致) · L2(制御安全) · L1(可逆のみ) · L0(欠損)
+          判定の見方: 完全一致 ＞ 安全 ＞ 戻せるが注意 ＞ 欠ける
         </div>
       </div>
 
@@ -382,7 +402,7 @@ export const CompatibilityView: React.FC<CompatibilityViewProps> = ({
                 )}
               </div>
               <div className="text-xs font-mono text-slate-600 tabular-nums shrink-0 break-all">
-                {charsetA.source} · {charsetA.model_type} · 定義 {charsetA.defined_count} · 穴 {charsetA.hole_count}
+                {charsetA.source} · {modelLabel(charsetA.model_type)} · 定義 {charsetA.defined_count} · 未定義 {charsetA.hole_count}
               </div>
             </div>
 
@@ -490,13 +510,13 @@ export const CompatibilityView: React.FC<CompatibilityViewProps> = ({
           {/* Partner Breakdown KPI */}
           <div className="grid grid-cols-2 sm:grid-cols-5 gap-2.5 sm:gap-3">
             <div className="bg-white border border-slate-200 rounded p-3">
-              <div className="text-[11px] text-slate-500">双方向 L3 (完全安全)</div>
+              <div className="text-[11px] text-slate-500">双方向・完全一致</div>
               <div className="text-xl font-semibold text-emerald-700 font-mono tabular-nums">
                 {partnerStats.bidir3}
               </div>
             </div>
             <div className="bg-white border border-slate-200 rounded p-3">
-              <div className="text-[11px] text-slate-500">双方向 L2+L1</div>
+              <div className="text-[11px] text-slate-500">双方向・安全／注意</div>
               <div className="text-xl font-semibold text-sky-700 font-mono tabular-nums">
                 {partnerStats.bidir2 + partnerStats.bidir1}
               </div>
@@ -514,7 +534,7 @@ export const CompatibilityView: React.FC<CompatibilityViewProps> = ({
               </div>
             </div>
             <div className="bg-white border border-slate-200 rounded p-3 col-span-2 sm:col-span-1">
-              <div className="text-[11px] text-slate-500">相互破綻 (0/0)</div>
+              <div className="text-[11px] text-slate-500">互いに欠ける</div>
               <div className="text-xl font-semibold text-rose-700 font-mono tabular-nums">
                 {partnerStats.broken}
               </div>
@@ -523,7 +543,7 @@ export const CompatibilityView: React.FC<CompatibilityViewProps> = ({
 
           <div className="grid grid-cols-1 lg:grid-cols-3 gap-4 items-start">
             {/* Partner List */}
-            <div className="lg:col-span-2 bg-white border border-slate-200 rounded overflow-hidden">
+            <div className="lg:col-span-2 min-w-0 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded overflow-hidden">
               <div className="p-3 bg-slate-50 border-b border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
                 <div className="flex flex-wrap gap-1.5">
                   {[
@@ -554,6 +574,21 @@ export const CompatibilityView: React.FC<CompatibilityViewProps> = ({
                 <label htmlFor="compat-partner-query" className="sr-only">
                   相手文字コードB・用途を検索
                 </label>
+                <div className="flex flex-wrap items-center gap-2 shrink-0">
+                  <span className="text-[11px] text-slate-500 dark:text-slate-400 font-mono tabular-nums" aria-live="polite">
+                    全{filteredPartners.length.toLocaleString()}件中
+                    {Math.min(partnerLimit, filteredPartners.length).toLocaleString()}件表示
+                  </span>
+                  {partnerLimit < filteredPartners.length && (
+                    <button
+                      type="button"
+                      onClick={() => setPartnerLimit((l) => l + 150)}
+                      className="px-2.5 py-1.5 text-[11px] border border-slate-300 dark:border-slate-600 rounded bg-white dark:bg-slate-900 hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-100 whitespace-nowrap"
+                    >
+                      もっと見る（+150件）
+                    </button>
+                  )}
+                </div>
                 <input
                   id="compat-partner-query"
                   type="text"
@@ -574,7 +609,7 @@ export const CompatibilityView: React.FC<CompatibilityViewProps> = ({
                   const active = inspectedPartnerIdx === row.idx;
                   const bPurpose = purposeMap.get(row.charset.id);
                   return (
-                    <div key={row.charset.id} className={active ? 'bg-sky-50/70' : ''}>
+                    <div key={row.charset.id} className={active ? 'bg-sky-50 dark:bg-sky-950 shadow-[inset_3px_0_0_#0369a1]' : ''}>
                       <button
                         type="button"
                         aria-expanded={active}
@@ -585,9 +620,12 @@ export const CompatibilityView: React.FC<CompatibilityViewProps> = ({
                         className="w-full text-left px-3.5 py-2.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs hover:bg-slate-50/80 transition-colors"
                       >
                         <span className="min-w-0">
-                          <span className="block font-medium text-slate-900 break-words">{row.charset.name}</span>
+                          <span className="block font-medium text-slate-900 dark:text-slate-50 break-words">
+                            {row.charset.name}
+                            {active && <span className="ml-2 align-middle text-[10px] font-semibold px-1.5 py-0.5 rounded bg-sky-700 text-white">選択中</span>}
+                          </span>
                           <span className="block font-mono text-slate-500 text-[11px] break-all">
-                            {row.charset.id} · {row.charset.model_type}
+                            {row.charset.id} · {modelLabel(row.charset.model_type)}
                           </span>
                           {bPurpose && (
                             <span className="block mt-0.5 text-[11px] text-slate-600 leading-snug break-words">
@@ -595,12 +633,12 @@ export const CompatibilityView: React.FC<CompatibilityViewProps> = ({
                             </span>
                           )}
                         </span>
-                        <span className="flex items-center gap-2 font-mono shrink-0">
-                          <span className={`px-2 py-0.5 rounded border text-[11px] ${abBadge.cls}`}>
-                            A→B: L{row.ab}
+                        <span className="flex flex-wrap items-center gap-1.5 shrink-0 max-w-full">
+                          <span className={`px-2 py-0.5 rounded border text-[11px] break-words ${abBadge.cls}`}>
+                            A→B: {levelBadge(row.ab).text}
                           </span>
-                          <span className={`px-2 py-0.5 rounded border text-[11px] ${baBadge.cls}`}>
-                            B→A: L{row.ba}
+                          <span className={`px-2 py-0.5 rounded border text-[11px] break-words ${baBadge.cls}`}>
+                            B→A: {levelBadge(row.ba).text}
                           </span>
                         </span>
                       </button>
@@ -633,27 +671,10 @@ export const CompatibilityView: React.FC<CompatibilityViewProps> = ({
                   </div>
                 )}
               </div>
-              {filteredPartners.length > 0 && (
-                <div className="px-3.5 py-2.5 bg-slate-50 border-t border-slate-200 flex flex-wrap items-center justify-between gap-2">
-                  <span className="text-[11px] text-slate-500 font-mono tabular-nums">
-                    全{filteredPartners.length.toLocaleString()}件中
-                    {Math.min(partnerLimit, filteredPartners.length).toLocaleString()}件表示
-                  </span>
-                  {partnerLimit < filteredPartners.length && (
-                    <button
-                      type="button"
-                      onClick={() => setPartnerLimit((l) => l + 150)}
-                      className="px-2.5 py-1 text-[11px] border border-slate-300 rounded bg-white hover:bg-slate-100 text-slate-700"
-                    >
-                      もっと見る（+150件）
-                    </button>
-                  )}
-                </div>
-              )}
             </div>
 
             {/* Desktop Pair Deep-Compare Panel (>= lg) */}
-            <div className="hidden lg:block bg-white border border-slate-200 rounded p-4 space-y-4 sticky top-20">
+            <div className="hidden lg:block bg-white border border-slate-200 rounded p-4 space-y-4 sticky top-[100px]">
               <div className="text-xs font-semibold uppercase tracking-wider text-slate-600">
                 ペア詳細検証パネル
               </div>
@@ -673,9 +694,9 @@ export const CompatibilityView: React.FC<CompatibilityViewProps> = ({
           <div className="bg-white border border-slate-200 rounded p-3.5 sm:p-4 flex flex-col md:flex-row md:items-center justify-between gap-3">
             <div className="flex flex-wrap gap-1.5 sm:gap-2">
               {[
-                { key: 'level3', label: `Level 3: 制御完全一致 (${bidir_clusters.level3.length}組)` },
-                { key: 'level2', label: `Level 2: 制御安全 (${bidir_clusters.level2.length}組)` },
-                { key: 'level1', label: `Level 1: 可逆のみ (${bidir_clusters.level1.length}組)` },
+                { key: 'level3', label: `制御文字まで完全一致 (${bidir_clusters.level3.length}組)` },
+                { key: 'level2', label: `制御文字も安全 (${bidir_clusters.level2.length}組)` },
+                { key: 'level1', label: `戻せるのみ (${bidir_clusters.level1.length}組)` },
               ].map((t) => (
                 <button
                   key={t.key}
@@ -696,7 +717,7 @@ export const CompatibilityView: React.FC<CompatibilityViewProps> = ({
               ))}
             </div>
             <label htmlFor="compat-clique-search" className="sr-only">
-              クラスタ内ID検索
+              組み合わせ内のID検索
             </label>
             <input
               id="compat-clique-search"
@@ -706,7 +727,7 @@ export const CompatibilityView: React.FC<CompatibilityViewProps> = ({
                 setCliqueSearch(e.target.value);
                 setCliqueLimit(60);
               }}
-              placeholder="クラスタ内ID検索 (例: iso-8859, macintosh, ibm)..."
+              placeholder="組み合わせ内のID検索 (例: iso-8859, macintosh, ibm)..."
               className="px-3 py-1.5 text-xs border border-slate-300 rounded w-full md:w-64 focus:outline-none focus:border-sky-600"
             />
           </div>
@@ -714,7 +735,7 @@ export const CompatibilityView: React.FC<CompatibilityViewProps> = ({
           {activeCliques.length === 0 ? (
             <div className="bg-white border border-slate-200 rounded p-8 sm:p-12 text-center space-y-3">
               <p className="text-sm text-slate-700">
-                条件に一致するクラスタがありません。検索語を変えるか、検索をクリアしてください。
+                条件に一致する組み合わせがありません。検索語を変えるか、検索をクリアしてください。
               </p>
               <button
                 type="button"
@@ -729,12 +750,27 @@ export const CompatibilityView: React.FC<CompatibilityViewProps> = ({
             </div>
           ) : (
           <>
+          <div className="sticky top-[86px] md:top-[100px] z-20 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded px-3 py-2 flex flex-wrap items-center justify-between gap-2 shadow-sm">
+            <span className="text-[11px] text-slate-500 dark:text-slate-400 font-mono tabular-nums" aria-live="polite">
+              全{activeCliques.length.toLocaleString()}件中
+              {Math.min(cliqueLimit, activeCliques.length).toLocaleString()}件表示
+            </span>
+            {cliqueLimit < activeCliques.length && (
+              <button
+                type="button"
+                onClick={() => setCliqueLimit((l) => l + 60)}
+                className="px-2.5 py-1.5 text-[11px] border border-slate-300 dark:border-slate-600 rounded bg-white dark:bg-slate-900 hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-100"
+              >
+                もっと見る（+60件）
+              </button>
+            )}
+          </div>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
             {activeCliques.slice(0, cliqueLimit).map((group, idx) => (
               <div key={idx} className="bg-white border border-slate-200 rounded p-3.5 space-y-2">
                 <div className="flex flex-wrap items-center justify-between gap-1">
                   <span className="text-xs font-semibold text-slate-700 inline-flex items-center gap-1.5">
-                    <Layers className="w-3.5 h-3.5 text-sky-700" /> 完全クリーク #{idx + 1}
+                    <Layers className="w-3.5 h-3.5 text-sky-700" /> 組み合わせ #{idx + 1}
                   </span>
                   <span className="text-xs font-mono text-slate-500 tabular-nums">
                     サイズ {group.length} ({group.length * (group.length - 1)} 有向ペア安全)
@@ -766,21 +802,6 @@ export const CompatibilityView: React.FC<CompatibilityViewProps> = ({
                 </div>
               </div>
             ))}
-          </div>
-          <div className="flex flex-wrap items-center justify-between gap-2">
-            <span className="text-[11px] text-slate-500 font-mono tabular-nums">
-              全{activeCliques.length.toLocaleString()}件中
-              {Math.min(cliqueLimit, activeCliques.length).toLocaleString()}件表示
-            </span>
-            {cliqueLimit < activeCliques.length && (
-              <button
-                type="button"
-                onClick={() => setCliqueLimit((l) => l + 60)}
-                className="px-2.5 py-1 text-[11px] border border-slate-300 rounded bg-white hover:bg-slate-100 text-slate-700"
-              >
-                もっと見る（+60件）
-              </button>
-            )}
           </div>
           </>
           )}

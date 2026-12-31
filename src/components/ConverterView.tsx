@@ -1,186 +1,94 @@
-import React, { useEffect, useId, useMemo, useRef, useState } from 'react';
-import { ArrowRight, CheckCircle2, Copy, Link2, XCircle } from 'lucide-react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
+import { ArrowRight, Link2 } from 'lucide-react';
 import type { CanonicalCharset } from '../types/charset';
 import {
   STATEFUL_DRIVERS,
   buildConverterQuery,
   bytesToHex,
-  compileAux,
-  compileTable,
   cpsToText,
   cpsToVisible,
+  isAbortError,
+  loadConverterAux,
+  loadConverterIndex,
+  loadConverterTable,
   parseConverterQuery,
   runConversion,
   type AuxTables,
-  type CompiledTable,
   type ConverterEntry,
   type ConverterIndex,
+  type LoadProgress,
   type ResolvedCharset,
-  type TableData,
 } from '../lib/converterEngine';
+import {
+  CharsetSelect, ConversionStages, ProgressPanel, VerdictBanner,
+  readSessionState, useCopyFeedback, useHistorySync,
+  type CharsetOptionItem, type ProgressLabels,
+} from './ConversionShared';
 
 interface ConverterViewProps {
   charsets: CanonicalCharset[];
   matrixRows?: string[];
 }
 
-async function fetchJsonGz(url: string): Promise<unknown> {
-  const res = await fetch(url);
-  if (!res.ok) throw new Error(`${url} HTTP ${res.status}`);
-  if (!url.endsWith('.gz')) return res.json();
-  if (typeof DecompressionStream === 'undefined') {
-    throw new Error('このブラウザは gzip 展開 (DecompressionStream) に対応していません');
-  }
-  const stream = res.body!.pipeThrough(new DecompressionStream('gzip'));
-  return new Response(stream).json();
-}
-
-const tableCache = new Map<string, Promise<CompiledTable>>();
-function loadTable(entry: ConverterEntry): Promise<CompiledTable> {
-  let p = tableCache.get(entry.id);
-  if (!p) {
-    p = fetchJsonGz(`./converter/${entry.file}`).then((raw) =>
-      compileTable(raw as TableData),
-    );
-    tableCache.set(entry.id, p);
-  }
-  return p;
-}
-
-let auxPromise: Promise<AuxTables> | null = null;
-function loadAux(index: ConverterIndex): Promise<AuxTables> {
-  if (!auxPromise) {
-    auxPromise = fetchJsonGz(`./converter/${index.aux!.file}`).then((raw) =>
-      compileAux(raw as Record<string, TableData>),
-    );
-  }
-  return auxPromise;
-}
-
 const needsAux = (e: ConverterEntry | undefined) =>
   !!e?.driver && STATEFUL_DRIVERS.has(e.driver);
+const SESSION_KEY = 'charset-lab:converter';
+const PROGRESS_LABELS: ProgressLabels = {
+  download: 'ダウンロード中', expand: '圧縮を展開中', parse: '読み取り中',
+  compile: '変換表を準備中', search: '確認中',
+};
 
-function CharsetPicker({
-  label,
-  entries,
-  value,
-  onChange,
-}: {
-  label: string;
-  entries: ConverterEntry[];
-  value: string;
-  onChange: (id: string) => void;
-}) {
-  const [filter, setFilter] = useState('');
-  const uid = useId();
-  const searchId = `${uid}-search`;
-  const selectId = `${uid}-select`;
-  const selected = entries.find((e) => e.id === value);
-  const { options, total, selectedForced } = useMemo(() => {
-    const q = filter.trim().toLowerCase();
-    const list = q
-      ? entries.filter(
-          (e) =>
-            e.id.toLowerCase().includes(q) ||
-            e.name.toLowerCase().includes(q) ||
-            e.source.toLowerCase().includes(q) ||
-            e.aliases.some((a) => a.toLowerCase().includes(q)),
-        )
-      : entries;
-    const head = list.slice(0, 80);
-    if (selected && !head.some((e) => e.id === selected.id)) {
-      return {
-        options: [selected, ...head.slice(0, 79)],
-        total: list.length,
-        selectedForced: true,
-      };
-    }
-    return { options: head, total: list.length, selectedForced: false };
-  }, [entries, filter, selected]);
-  return (
-    <div className="space-y-1.5 min-w-0">
-      <label htmlFor={selectId} className="text-xs font-semibold text-slate-700 break-words">
-        {label}
-      </label>
-      <input
-        id={searchId}
-        aria-label={`${label}を名前・ID・出典で検索`}
-        type="search"
-        value={filter}
-        onChange={(ev) => setFilter(ev.target.value)}
-        placeholder="名前・ID・出典で検索"
-        className="w-full border border-slate-300 rounded px-2.5 py-1.5 text-sm bg-white"
-      />
-      <select
-        id={selectId}
-        value={value}
-        onChange={(ev) => onChange(ev.target.value)}
-        className="w-full min-w-0 border border-slate-300 rounded px-2.5 py-1.5 text-sm bg-white font-mono"
-      >
-        {options.map((e) => (
-          <option key={e.id} value={e.id}>
-            {e.name} ({e.id})
-          </option>
-        ))}
-      </select>
-      <div className="text-[11px] text-slate-500" aria-live="polite">
-        全{total.toLocaleString()}件中{options.length.toLocaleString()}件表示
-        {total > options.length ? '（検索で絞り込めます）' : ''}
-        {selectedForced ? '（選択中の1件を含む）' : ''}
-        {total === 0 ? '。該当する文字コードがありません' : ''}
-      </div>
-      {selected && (
-        <div className="text-[11px] text-slate-500 font-mono break-all">
-          {selected.model_type} · {selected.source} · 定義 {selected.defined_count.toLocaleString()}
-          {selected.driver ? ` · ドライバ ${selected.driver}` : ''}
-          {selected.kind !== 'encoding' ? ` · ${selected.kind}` : ''}
-          {selected.aliases.length > 1 ? ` · 別名 ${selected.aliases.length}件` : ''}
-        </div>
-      )}
-    </div>
-  );
-}
+interface ConverterSession { text: string; aId: string; bId: string }
 
 export const ConverterView: React.FC<ConverterViewProps> = ({ charsets, matrixRows }) => {
   const [index, setIndex] = useState<ConverterIndex | null>(null);
   const [indexError, setIndexError] = useState<string | null>(null);
+  const [indexProgress, setIndexProgress] = useState<LoadProgress | null>(null);
+  const [indexCancelled, setIndexCancelled] = useState(false);
+  const [indexRetry, setIndexRetry] = useState(0);
+  const indexAbortRef = useRef<AbortController | null>(null);
+  // Initial state: URL wins, then the previous session, then defaults.
   const urlState = useMemo(
     () => (typeof window !== 'undefined' ? parseConverterQuery(window.location.search) : {}),
     [],
   );
-  const [inputText, setInputText] = useState(urlState.text ?? 'こんにちは世界');
-  const [aId, setAId] = useState(urlState.aId ?? 'std:utf-8');
-  const [bId, setBId] = useState(urlState.bId ?? 'unicode:VENDORS/MICSFT/WINDOWS/CP932');
+  const session = useMemo(
+    () => (typeof window !== 'undefined' ? readSessionState<ConverterSession>(SESSION_KEY) : null),
+    [],
+  );
+  const [inputText, setInputText] = useState(
+    urlState.text ?? (typeof session?.text === 'string' ? session.text : 'こんにちは世界'));
+  const [aId, setAId] = useState(
+    urlState.aId ?? (typeof session?.aId === 'string' ? session.aId : 'std:utf-8'));
+  const [bId, setBId] = useState(
+    urlState.bId ?? (typeof session?.bId === 'string' ? session.bId : 'unicode:VENDORS/MICSFT/WINDOWS/CP932'));
   const [resolved, setResolved] = useState<Record<string, ResolvedCharset>>({});
   const [aux, setAux] = useState<AuxTables | null>(null);
   const [loadError, setLoadError] = useState<string | null>(null);
-  const [copied, setCopied] = useState<string | null>(null);
+  const [tableProgress, setTableProgress] = useState<LoadProgress | null>(null);
+  const [tableCancelled, setTableCancelled] = useState(false);
+  const [tableRetry, setTableRetry] = useState(0);
+  const tableAbortRef = useRef<AbortController | null>(null);
+  const [copied, copyText] = useCopyFeedback();
   const [urlNotice, setUrlNotice] = useState<string | null>(null);
-  const copyTimer = useRef<number | undefined>(undefined);
 
   useEffect(() => {
-    let cancelled = false;
-    fetch('./converter/index.json')
-      .then((res) => {
-        if (!res.ok) throw new Error(`converter/index.json HTTP ${res.status}`);
-        return res.json();
-      })
-      .then((data: ConverterIndex) => {
-        if (!cancelled) setIndex(data);
-      })
+    let ignore = false;
+    const controller = new AbortController();
+    indexAbortRef.current = controller;
+    setIndexCancelled(false); setIndexError(null);
+    loadConverterIndex({
+      signal: controller.signal, onProgress: setIndexProgress, label: '変換表の一覧',
+    }).then((data) => { if (!ignore) { setIndex(data); setIndexProgress(null); } })
       .catch((err) => {
-        if (!cancelled) {
-          setIndexError(
-            err instanceof Error
-              ? err.message
-              : '変換表インデックスの読込に失敗しました',
-          );
-        }
+        if (ignore) return;
+        if (isAbortError(err)) setIndexCancelled(true);
+        else setIndexError(err instanceof Error ? err.message : '変換表インデックスの読込に失敗しました');
       });
-    return () => {
-      cancelled = true;
-    };
-  }, []);
+    // Do not abort on unmount: the shared cache keeps the load for the
+    // next visit. Only the cancel button aborts.
+    return () => { ignore = true; };
+  }, [indexRetry]);
 
   const entries = useMemo(() => index?.entries ?? [], [index]);
   const entryA = entries.find((e) => e.id === aId) ?? entries[0];
@@ -208,79 +116,70 @@ export const ConverterView: React.FC<ConverterViewProps> = ({ charsets, matrixRo
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [index]);
 
-  // Follow ?a=&b=&text= changes that arrive while mounted (back/forward
-  // or a link from another tab that only pushes a new URL). The sync
-  // effect below uses replaceState, so this cannot loop.
-  useEffect(() => {
-    if (typeof window === 'undefined') return;
-    const onPopState = () => {
-      const next = parseConverterQuery(window.location.search);
+  const idsValid = !!entryA && !!entryB
+    && entries.some((e) => e.id === aId) && entries.some((e) => e.id === bId);
+  useHistorySync({
+    query: entryA && entryB
+      ? buildConverterQuery({ text: inputText, aId: entryA.id, bId: entryB.id })
+      : '',
+    sessionKey: SESSION_KEY,
+    sessionValue: { text: inputText, aId, bId } satisfies ConverterSession,
+    enabled: idsValid,
+    onPopState: (search) => {
+      const next = parseConverterQuery(search);
       if (next.text !== undefined) setInputText(next.text);
       const missing: string[] = [];
       if (next.aId) {
-        if (entries.length === 0 || entries.some((e) => e.id === next.aId)) {
-          setAId(next.aId);
-        } else {
-          missing.push(next.aId);
-        }
+        if (entries.length === 0 || entries.some((e) => e.id === next.aId)) setAId(next.aId);
+        else missing.push(next.aId);
       }
       if (next.bId) {
-        if (entries.length === 0 || entries.some((e) => e.id === next.bId)) {
-          setBId(next.bId);
-        } else {
-          missing.push(next.bId);
-        }
+        if (entries.length === 0 || entries.some((e) => e.id === next.bId)) setBId(next.bId);
+        else missing.push(next.bId);
       }
       setUrlNotice(
         missing.length > 0
           ? `URLで指定された文字コード（${missing.join('、')}）は変換表にないため、現在の表のままにしました。`
           : null,
       );
-    };
-    window.addEventListener('popstate', onPopState);
-    return () => window.removeEventListener('popstate', onPopState);
-  }, [entries]);
+    },
+  });
 
-  useEffect(() => {
-    if (typeof window === 'undefined' || !entryA || !entryB) return;
-    const q = buildConverterQuery({ text: inputText, aId: entryA.id, bId: entryB.id });
-    window.history.replaceState(null, '', `${window.location.pathname}${q}`);
-  }, [inputText, entryA, entryB]);
-
-  // Lazy-load the selected tables (and aux for stateful drivers).
+  // Lazy-load the selected tables (and aux for stateful drivers),
+  // chunked with progress; the cancel button aborts the download.
   useEffect(() => {
     if (!index || !entryA || !entryB) return;
-    let cancelled = false;
-    setLoadError(null);
-    const jobs: Array<Promise<void>> = [];
-    for (const entry of [entryA, entryB]) {
-      if (entry.driver || resolved[entry.id]) continue;
-      jobs.push(
-        loadTable(entry).then((table) => {
-          if (!cancelled) {
-            setResolved((prev) => ({ ...prev, [entry.id]: { entry, table } }));
-          }
-        }),
-      );
-    }
-    if ((needsAux(entryA) || needsAux(entryB)) && !aux && index.aux) {
-      jobs.push(
-        loadAux(index).then((loaded) => {
-          if (!cancelled) setAux(loaded);
-        }),
-      );
-    }
-    Promise.all(jobs).catch((err) => {
-      if (!cancelled) {
-        setLoadError(err instanceof Error ? err.message : '変換表の読込に失敗しました');
+    const needTable = [entryA, entryB].some((e) => !e.driver && !resolved[e.id]);
+    const needAux = (needsAux(entryA) || needsAux(entryB)) && !aux && !!index.aux;
+    if (!needTable && !needAux) return;
+    let ignore = false;
+    const controller = new AbortController();
+    tableAbortRef.current = controller;
+    setLoadError(null); setTableCancelled(false);
+    (async () => {
+      for (const entry of [entryA, entryB]) {
+        if (entry.driver || resolved[entry.id]) continue;
+        const table = await loadConverterTable(entry, {
+          signal: controller.signal, onProgress: setTableProgress,
+        });
+        if (!ignore) setResolved((prev) => ({ ...prev, [entry.id]: { entry, table } }));
       }
+      if (needAux) {
+        const loaded = await loadConverterAux(index, {
+          signal: controller.signal, onProgress: setTableProgress, label: '補助表',
+        });
+        if (!ignore) setAux(loaded);
+      }
+      if (!ignore) setTableProgress(null);
+    })().catch((err) => {
+      if (ignore) return;
+      if (isAbortError(err)) setTableCancelled(true);
+      else setLoadError(err instanceof Error ? err.message : '変換表の読込に失敗しました');
     });
-    return () => {
-      cancelled = true;
-    };
-    // resolved/aux are outputs of this effect; entry ids drive it.
+    return () => { ignore = true; };
+    // resolved/aux are outputs of this effect; entry ids + retry drive it.
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [index, entryA?.id, entryB?.id]);
+  }, [index, entryA?.id, entryB?.id, tableRetry]);
 
   const rcA: ResolvedCharset | null = entryA
     ? entryA.driver
@@ -312,25 +211,39 @@ export const ConverterView: React.FC<ConverterViewProps> = ({ charsets, matrixRo
     return ch === '' ? null : Number(ch);
   }, [matrixRows, charsets, entryA, entryB]);
 
-  const copyText = async (label: string, value: string) => {
-    try {
-      await navigator.clipboard.writeText(value);
-    } catch {
-      const ta = document.createElement('textarea');
-      ta.value = value;
-      document.body.appendChild(ta);
-      ta.select();
-      document.execCommand('copy');
-      ta.remove();
-    }
-    setCopied(label);
-    window.clearTimeout(copyTimer.current);
-    copyTimer.current = window.setTimeout(() => setCopied(null), 1600);
-  };
+  const pickerItems: CharsetOptionItem[] = useMemo(() => entries.map((e) => ({
+    id: e.id,
+    label: `${e.name} (${e.id})`,
+    searchText: `${e.id} ${e.name} ${e.source} ${e.aliases.join(' ')}`.toLowerCase(),
+  })), [entries]);
+  const entryMeta = (entry: ConverterEntry) => (
+    <div className="text-[11px] text-slate-500 dark:text-slate-400 font-mono break-all">
+      {entry.model_type} · {entry.source} · 定義 {entry.defined_count.toLocaleString()}
+      {entry.driver ? ` · 専用方式 ${entry.driver}` : ''}
+      {entry.kind !== 'encoding' ? ` · ${entry.kind === 'charset-table' ? '文字集合表' : entry.kind === 'game-font-table' ? 'ゲームフォント表' : entry.kind === 'approx-model' ? '近似モデル' : entry.kind}` : ''}
+      {entry.aliases.length > 1 ? ` · 別名 ${entry.aliases.length}件` : ''}
+    </div>
+  );
+  const showingText = (shown: number, total: number, forced: boolean) =>
+    `全${total.toLocaleString()}件中${shown.toLocaleString()}件表示`
+    + (total > shown ? '（検索で絞り込めます）' : '')
+    + (forced ? '（選択中の1件を含む）' : '')
+    + (total === 0 ? '。該当する文字コードがありません' : '');
+  const loadingPanel = tableCancelled ? (
+    <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded p-6 text-center space-y-3">
+      <p role="status" className="text-sm">読み込みを中止しました。</p>
+      <button type="button" onClick={() => setTableRetry((n) => n + 1)}
+        className="px-4 py-2 bg-sky-700 text-white rounded font-semibold text-sm focus:outline-none focus:ring-2 focus:ring-sky-600">
+        もう一度読み込む</button>
+    </div>
+  ) : (
+    <ProgressPanel progress={tableProgress} labels={PROGRESS_LABELS} cancelLabel="中止"
+      onCancel={() => tableAbortRef.current?.abort()} />
+  );
 
   if (indexError) {
     return (
-      <div className="bg-rose-50 border border-rose-200 rounded p-5 text-sm text-rose-900 space-y-1">
+      <div className="bg-rose-50 dark:bg-rose-950 border border-rose-200 dark:border-rose-800 rounded p-5 text-sm text-rose-900 dark:text-rose-100 space-y-1">
         <div>変換表インデックスを読めませんでした: {indexError}</div>
         <div className="text-xs">
           データ生成後に <code className="font-mono">python3 scripts/export_converter_data.py</code>{' '}
@@ -340,80 +253,43 @@ export const ConverterView: React.FC<ConverterViewProps> = ({ charsets, matrixRo
     );
   }
   if (!index || !entryA || !entryB) {
-    return (
-      <div className="bg-white border border-slate-200 rounded p-8 text-center text-sm text-slate-600">
-        変換表インデックスを読込中...
-      </div>
-    );
+    if (indexCancelled) {
+      return (
+        <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded p-8 text-center space-y-3">
+          <p role="status" className="text-sm">読み込みを中止しました。</p>
+          <button type="button" onClick={() => setIndexRetry((n) => n + 1)}
+            className="px-4 py-2 bg-sky-700 text-white rounded font-semibold text-sm focus:outline-none focus:ring-2 focus:ring-sky-600">
+            もう一度読み込む</button>
+        </div>
+      );
+    }
+    return <ProgressPanel progress={indexProgress} labels={PROGRESS_LABELS} cancelLabel="中止"
+      onCancel={() => indexAbortRef.current?.abort()} />;
   }
 
-  const stage = (
-    n: number,
-    title: string,
-    body: React.ReactNode,
-    copyLabel?: string,
-    copyValue?: string,
-  ) => (
-    <div className="bg-white border border-slate-200 rounded p-3.5 space-y-2 min-w-0">
-      <div className="flex items-center justify-between gap-2">
-        <div className="text-xs font-semibold text-slate-700 break-words min-w-0">
-          {n}. {title}
-        </div>
-        {copyLabel && copyValue !== undefined && (
-          <button
-            type="button"
-            onClick={() => copyText(copyLabel, copyValue)}
-            className="text-[11px] border border-slate-300 rounded px-2 py-0.5 inline-flex items-center gap-1 hover:bg-slate-50"
-          >
-            <Copy className="w-3 h-3" />
-            {copied === copyLabel ? 'コピー済み' : 'コピー'}
-          </button>
-        )}
-      </div>
-      {body}
-    </div>
-  );
-
-  const hexBlock = (bytes: number[], diffAt = -1) => (
-    <div className="font-mono text-xs break-all leading-relaxed text-slate-800">
-      {bytes.length === 0
-        ? '(空)'
-        : bytes.map((b, i) => (
-            <span key={i} className={i === diffAt ? 'bg-rose-200 rounded px-0.5' : ''}>
-              {b.toString(16).toUpperCase().padStart(2, '0')}
-              {i + 1 < bytes.length ? ' ' : ''}
-            </span>
-          ))}
-    </div>
-  );
-
-  const textBlock = (cps: number[]) => (
-    <div className="text-sm break-all whitespace-pre-wrap leading-relaxed text-slate-900">
-      {cps.length === 0 ? '(空)' : cpsToVisible(cps)}
-    </div>
-  );
+  const errNote = (msg: string) => <div className="text-xs text-rose-700 dark:text-rose-300">{msg}</div>;
 
   return (
     <div className="space-y-4">
-      <div className="bg-white border border-slate-200 rounded p-4 space-y-3">
+      <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded p-4 space-y-3">
         <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
-          <h2 className="text-base font-bold text-slate-900">全表相互変換</h2>
-          <span className="text-xs text-slate-500">
-            canonical {index.canonical_total.toLocaleString()}表中{' '}
+          <h2 className="text-base font-bold text-slate-900 dark:text-slate-50">全表相互変換</h2>
+          <span className="text-xs text-slate-500 dark:text-slate-400">
+            ここは変換の過程を確認する画面です。全{index.canonical_total.toLocaleString()}表中{' '}
             {index.exported.toLocaleString()}表対応
             {index.partial ? '（部分エクスポート）' : ''}
             {index.missing_count > 0 ? ` · 未対応 ${index.missing_count}表` : ''}
           </span>
         </div>
         <div className="grid md:grid-cols-[1fr_auto_1fr] gap-3 items-start">
-          <CharsetPicker
+          <CharsetSelect
             label="A: 元の文字コード"
-            entries={entries}
+            items={pickerItems}
             value={entryA.id}
-            onChange={(id) => {
-              setUrlNotice(null);
-              setAId(id);
-            }}
+            onChange={(id) => { setUrlNotice(null); setAId(id); }}
+            searchPlaceholder="名前・ID・出典で検索"
+            showingText={showingText}
+            selectedMeta={entryMeta(entryA)}
           />
           <button
             type="button"
@@ -421,29 +297,29 @@ export const ConverterView: React.FC<ConverterViewProps> = ({ charsets, matrixRo
               setAId(entryB.id);
               setBId(entryA.id);
             }}
-            className="md:mt-7 border border-slate-300 rounded px-2.5 py-1.5 text-xs hover:bg-slate-50 inline-flex items-center gap-1 justify-self-center"
+            className="md:mt-7 border border-slate-300 dark:border-slate-600 rounded px-2.5 py-1.5 text-xs hover:bg-slate-50 dark:hover:bg-slate-800 inline-flex items-center gap-1 justify-self-center"
             title="AとBを入れ替え"
             aria-label="AとBを入れ替え"
           >
             <ArrowRight className="w-3.5 h-3.5" /> 入替
           </button>
-          <CharsetPicker
+          <CharsetSelect
             label="B: 誤読する文字コード"
-            entries={entries}
+            items={pickerItems}
             value={entryB.id}
-            onChange={(id) => {
-              setUrlNotice(null);
-              setBId(id);
-            }}
+            onChange={(id) => { setUrlNotice(null); setBId(id); }}
+            searchPlaceholder="名前・ID・出典で検索"
+            showingText={showingText}
+            selectedMeta={entryMeta(entryB)}
           />
         </div>
         {urlNotice && (
-          <div className="text-xs text-amber-700 break-words" role="status">
+          <div className="text-xs text-amber-700 dark:text-amber-300 break-words" role="status">
             {urlNotice}
           </div>
         )}
         <div className="space-y-1.5">
-          <label htmlFor="converter-input-text" className="text-xs font-semibold text-slate-700">
+          <label htmlFor="converter-input-text" className="text-xs font-semibold text-slate-700 dark:text-slate-200">
             入力テキスト（Aで書かれたつもり）
           </label>
           <textarea
@@ -451,13 +327,13 @@ export const ConverterView: React.FC<ConverterViewProps> = ({ charsets, matrixRo
             value={inputText}
             onChange={(ev) => setInputText(ev.target.value)}
             rows={3}
-            className="w-full border border-slate-300 rounded px-2.5 py-1.5 text-sm bg-white"
+            className="w-full border border-slate-300 dark:border-slate-600 rounded px-2.5 py-1.5 text-sm bg-white dark:bg-slate-900"
           />
         </div>
         <div className="flex flex-wrap items-center gap-2 text-xs">
           {level !== null && (
-            <span className="border border-slate-300 rounded px-2 py-1 font-mono">
-              行列 Level A→B: {level}
+            <span className="border border-slate-300 dark:border-slate-600 rounded px-2 py-1 font-mono">
+              安全性レベル A→B: {level}
               {level === 0
                 ? '（壊れる入力が存在）'
                 : level === 1
@@ -479,13 +355,13 @@ export const ConverterView: React.FC<ConverterViewProps> = ({ charsets, matrixRo
                 })}`,
               )
             }
-            className="border border-slate-300 rounded px-2 py-1 inline-flex items-center gap-1 hover:bg-slate-50"
+            className="border border-slate-300 dark:border-slate-600 rounded px-2 py-1 inline-flex items-center gap-1 hover:bg-slate-50 dark:hover:bg-slate-800"
           >
             <Link2 className="w-3 h-3" />
             {copied === 'url' ? 'コピー済み' : '共有URLをコピー'}
           </button>
           {(entryA.kind !== 'encoding' || entryB.kind !== 'encoding') && (
-            <span className="text-amber-700">
+            <span className="text-amber-700 dark:text-amber-300">
               近似モデル／文字集合表／ゲームフォント表を含むため、実機の符号化とは異なる場合があります
             </span>
           )}
@@ -493,106 +369,53 @@ export const ConverterView: React.FC<ConverterViewProps> = ({ charsets, matrixRo
       </div>
 
       {loadError ? (
-        <div className="bg-rose-50 border border-rose-200 rounded p-4 text-sm text-rose-900">
+        <div className="bg-rose-50 dark:bg-rose-950 border border-rose-200 dark:border-rose-800 rounded p-4 text-sm text-rose-900 dark:text-rose-100">
           変換表の読込エラー: {loadError}
         </div>
       ) : !result ? (
-        <div className="bg-white border border-slate-200 rounded p-6 text-center text-sm text-slate-600">
-          変換表を読込中...
-        </div>
+        loadingPanel
       ) : (
         <>
-          <div
-            className={`border rounded p-3.5 text-sm flex items-start gap-2 ${
-              result.bytesEqual
-                ? 'bg-emerald-50 border-emerald-200 text-emerald-900'
-                : 'bg-rose-50 border-rose-200 text-rose-900'
-            }`}
-          >
-            {result.bytesEqual ? (
-              <CheckCircle2 className="w-4 h-4 mt-0.5 shrink-0" />
-            ) : (
-              <XCircle className="w-4 h-4 mt-0.5 shrink-0" />
-            )}
-            <div>
-              この入力では{result.bytesEqual ? 'バイト列が完全に戻ります' : 'バイト列が変わります'}
-              {result.firstDiff >= 0 ? `（最初の相違: ${result.firstDiff}バイト目）` : ''}
-              。復元テキストは入力と{result.recoveredEqual ? '一致' : '不一致'}です。
-              {level !== null && level >= 1 && !result.bytesEqual
-                ? ' 行列Levelが1以上でも、未定義文字の置換などでこの入力が壊れることがあります。'
-                : ''}
-              {level === 0 && result.bytesEqual
-                ? ' 行列Level 0でも、この入力に限れば戻ります。'
-                : ''}
-            </div>
-          </div>
+          <VerdictBanner tone={result.bytesEqual ? 'ok' : 'ng'}>
+            この入力では{result.bytesEqual ? 'バイト列が完全に戻ります' : 'バイト列が変わります'}
+            {result.firstDiff >= 0 ? `（最初の相違: ${result.firstDiff}バイト目）` : ''}
+            。戻したテキストは入力と{result.recoveredEqual ? '一致' : '不一致'}です。
+            {level !== null && level >= 1 && !result.bytesEqual
+              ? ' レベルが1以上でも、表に無い文字の置換などでこの入力が壊れることがあります。'
+              : ''}
+            {level === 0 && result.bytesEqual
+              ? ' レベル0でも、この入力に限れば戻ります。'
+              : ''}
+          </VerdictBanner>
 
-          <div className="grid md:grid-cols-2 gap-3">
-            {stage(
-              1,
-              `A (${entryA.name}) でエンコード`,
-              <>
-                {hexBlock(result.originalBytes)}
-                {result.unmappedInput.length > 0 && (
-                  <div className="text-xs text-rose-700">
-                    Aに無い文字 {result.unmappedInput.length}件を '?' に置換:{' '}
-                    {result.unmappedInput
-                      .map((cp) => `U+${cp.toString(16).toUpperCase().padStart(4, '0')}`)
-                      .join(' ')}
-                  </div>
-                )}
-              </>,
-              'hexA',
-              bytesToHex(result.originalBytes),
-            )}
-            {stage(
-              2,
-              `B (${entryB.name}) でデコード（文字化け）`,
-              <>
-                {textBlock(result.mojibakeCps)}
-                {result.decodeErrors > 0 && (
-                  <div className="text-xs text-rose-700">
-                    Bで読めないバイト {result.decodeErrors}件を U+FFFD に置換
-                  </div>
-                )}
-              </>,
-              'mojibake',
-              cpsToText(result.mojibakeCps),
-            )}
-            {stage(
-              3,
-              `B (${entryB.name}) で再エンコード（再保存）`,
-              <>
-                {hexBlock(result.resavedBytes, result.firstDiff)}
-                {result.unmappedResave.length > 0 && (
-                  <div className="text-xs text-rose-700">
-                    Bに無い文字 {result.unmappedResave.length}件を '?' に置換
-                  </div>
-                )}
-              </>,
-              'hexB',
-              bytesToHex(result.resavedBytes),
-            )}
-            {stage(
-              4,
-              `A (${entryA.name}) で復元`,
-              <>
-                {textBlock(result.recoveredCps)}
-                {result.recoverErrors > 0 && (
-                  <div className="text-xs text-rose-700">
-                    Aで読めないバイト {result.recoverErrors}件を U+FFFD に置換
-                  </div>
-                )}
-              </>,
-              'recovered',
-              cpsToText(result.recoveredCps),
-            )}
-          </div>
-          <p className="text-[11px] text-slate-500 leading-relaxed">
-            変換は行列モデルと同じ規約です: エンコードは往復語彙（|0）とエンコード専用（|1/|4）のみ、
-            デコードは最長一致。未定義文字は '?'、未定義バイトは U+FFFD に置換して数えます。
-            状態遷移系（ISO-2022等）はドライバ実装で、補助表は Python codecs 等から生成しています。
-          </p>
+          <ConversionStages copied={copied} onCopy={copyText} copyLabel="コピー" copiedLabel="コピー済み"
+            emptyLabel="(空)" density="compact" stages={[
+              { title: `A（${entryA.name}）でバイト列にする`, kind: 'hex', bytes: result.originalBytes,
+                note: result.unmappedInput.length > 0 ? errNote(
+                  `Aに無い文字 ${result.unmappedInput.length}件を '?' に置換: `
+                  + result.unmappedInput.map((cp) => `U+${cp.toString(16).toUpperCase().padStart(4, '0')}`).join(' ')) : undefined,
+                copyLabel: 'hexA', copyValue: bytesToHex(result.originalBytes) },
+              { title: `B（${entryB.name}）で読む（文字化け）`, kind: 'text', text: cpsToVisible(result.mojibakeCps),
+                note: result.decodeErrors > 0 ? errNote(`Bで読めないバイト ${result.decodeErrors}件を置換文字（U+FFFD）に置換`) : undefined,
+                copyLabel: 'mojibake', copyValue: cpsToText(result.mojibakeCps) },
+              { title: `B（${entryB.name}）で保存し直す`, kind: 'hex', bytes: result.resavedBytes, diffAt: result.firstDiff,
+                note: result.unmappedResave.length > 0 ? errNote(`Bに無い文字 ${result.unmappedResave.length}件を '?' に置換`) : undefined,
+                copyLabel: 'hexB', copyValue: bytesToHex(result.resavedBytes) },
+              { title: `A（${entryA.name}）で読み直す（復元）`, kind: 'text', text: cpsToVisible(result.recoveredCps),
+                note: result.recoverErrors > 0 ? errNote(`Aで読めないバイト ${result.recoverErrors}件を置換文字（U+FFFD）に置換`) : undefined,
+                copyLabel: 'recovered', copyValue: cpsToText(result.recoveredCps) },
+            ]} />
+          <details className="border border-slate-200 dark:border-slate-700 rounded">
+            <summary className="text-xs font-semibold text-slate-600 dark:text-slate-300 px-3 py-2.5 cursor-pointer rounded focus:outline-none focus:ring-2 focus:ring-sky-600">
+              変換の約束事（詳しい説明）
+            </summary>
+            <p className="text-xs text-slate-600 dark:text-slate-300 leading-relaxed px-3 pb-3">
+              表に無い文字は '?' に、読めないバイトは置換文字（U+FFFD）に置き換えて数えます。
+              内部の規約では、符号化には往復語彙（|0）と符号化専用（|1/|4）の対応だけを使い、
+              復号は最長一致です。状態遷移系（ISO-2022等）は専用ドライバで処理し、
+              補助表は Python codecs 等から生成しています。
+            </p>
+          </details>
         </>
       )}
     </div>

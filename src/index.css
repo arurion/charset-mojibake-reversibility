@@ -1,17 +1,140 @@
 @import "tailwindcss";
 
+/* Tailwind 4: dark: を OS 設定ではなく html.dark（切替ボタン＋localStorage）で効かせる */
+@custom-variant dark (&:where(.dark, .dark *));
+
 @layer base {
+  :root {
+    color-scheme: light;
+    --app-bg: #f8fafc;
+    --app-surface: #ffffff;
+    --app-surface-muted: #f1f5f9;
+    --app-text: #0f172a;
+    --app-text-muted: #475569;
+    --app-border: #e2e8f0;
+    --app-border-strong: #cbd5e1;
+    --app-accent: #0369a1;
+  }
+
+  html.dark {
+    color-scheme: dark;
+    --app-bg: #020617;
+    --app-surface: #0f172a;
+    --app-surface-muted: #1e293b;
+    --app-text: #f1f5f9;
+    --app-text-muted: #cbd5e1;
+    --app-border: #334155;
+    --app-border-strong: #475569;
+    --app-accent: #38bdf8;
+  }
+
   body {
     font-family: 'IBM Plex Sans', 'Noto Sans JP', -apple-system, BlinkMacSystemFont, sans-serif;
-    background-color: #f8fafc;
-    color: #0f172a;
+    background-color: var(--app-bg);
+    color: var(--app-text);
   }
 
   code, pre, .font-mono {
     font-family: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--app-accent);
+    outline-offset: 2px;
   }
 }
 
 .tabular-nums {
   font-variant-numeric: tabular-nums;
 }
+
+/*
+ * ダーク時の視認性基盤。
+ * 担当外タブ（Generator/Simulator/Converter）も含め、既存の明色ユーティリティを
+ * 一括で暗色へ読み替える。各画面で dark: を書けばそちらが優先される
+ * （この上書きは .dark 配下の通常ユーティリティだけを対象にする）。
+ */
+html.dark body {
+  background-color: var(--app-bg);
+  color: var(--app-text);
+}
+
+/* 面 */
+html.dark .bg-white { background-color: var(--app-surface); }
+html.dark .bg-slate-50,
+html.dark .bg-slate-50\/90 { background-color: var(--app-surface-muted); }
+html.dark .bg-slate-100 { background-color: #334155; }
+html.dark .bg-slate-200 { background-color: #475569; }
+html.dark .hover\:bg-slate-50:hover,
+html.dark .hover\:bg-slate-50\/80:hover { background-color: #1e293b; }
+html.dark .hover\:bg-slate-100:hover { background-color: #334155; }
+html.dark .hover\:bg-slate-200:hover { background-color: #475569; }
+
+/* 状態色の淡い面は、暗い面＋明るい文字の組み合わせへ */
+html.dark .bg-sky-50,
+html.dark .bg-sky-50\/70 { background-color: #082f49; }
+html.dark .hover\:bg-sky-50:hover,
+html.dark .hover\:bg-sky-100:hover { background-color: #0c4a6e; }
+html.dark .bg-emerald-50 { background-color: #022c22; }
+html.dark .hover\:bg-emerald-100:hover { background-color: #064e3b; }
+html.dark .bg-amber-50,
+html.dark .bg-amber-100 { background-color: #451a03; }
+html.dark .bg-rose-50,
+html.dark .bg-rose-100 { background-color: #4c0519; }
+html.dark .hover\:bg-rose-100:hover { background-color: #881337; }
+html.dark .bg-rose-200 { background-color: #881337; }
+
+/* 文字（明色前提の濃い文字を明るく。text-white はそのまま） */
+html.dark .text-slate-900,
+html.dark .text-slate-800 { color: #f1f5f9; }
+html.dark .text-slate-700 { color: #e2e8f0; }
+html.dark .text-slate-600 { color: #cbd5e1; }
+html.dark .text-slate-500 { color: #a8b8cc; }
+html.dark .text-slate-400 { color: #94a3b8; }
+html.dark .hover\:text-slate-900:hover { color: #ffffff; }
+html.dark .text-sky-700,
+html.dark .text-sky-800,
+html.dark .text-sky-900,
+html.dark .text-sky-950 { color: #7dd3fc; }
+html.dark .text-emerald-700,
+html.dark .text-emerald-800,
+html.dark .text-emerald-900,
+html.dark .text-emerald-950 { color: #6ee7b7; }
+html.dark .text-amber-700,
+html.dark .text-amber-800,
+html.dark .text-amber-900,
+html.dark .text-amber-950 { color: #fcd34d; }
+html.dark .text-rose-700,
+html.dark .text-rose-800,
+html.dark .text-rose-900,
+html.dark .text-rose-950 { color: #fda4af; }
+
+/* 枠線・区切り */
+html.dark .border-slate-100,
+html.dark .border-slate-200 { border-color: var(--app-border); }
+html.dark .border-slate-300 { border-color: var(--app-border-strong); }
+html.dark .divide-slate-100 > :not([hidden]) ~ :not([hidden]),
+html.dark .divide-slate-200 > :not([hidden]) ~ :not([hidden]) { border-color: var(--app-border); }
+html.dark .border-sky-200,
+html.dark .border-sky-300 { border-color: #075985; }
+html.dark .hover\:border-sky-300:hover { border-color: #0284c7; }
+html.dark .border-emerald-200,
+html.dark .border-emerald-300 { border-color: #065f46; }
+html.dark .border-amber-200,
+html.dark .border-amber-300 { border-color: #92400e; }
+html.dark .border-rose-200,
+html.dark .border-rose-300 { border-color: #9f1239; }
+
+/* 入力欄（bg 指定が無いものも含め、文字が読める組み合わせに固定） */
+html.dark input,
+html.dark select,
+html.dark textarea {
+  background-color: var(--app-surface);
+  color: var(--app-text);
+  border-color: var(--app-border-strong);
+}
+html.dark input::placeholder,
+html.dark textarea::placeholder { color: #94a3b8; }
+html.dark option { background-color: var(--app-surface); color: var(--app-text); }
+
+html.dark ::selection { background-color: #075985; color: #f0f9ff; }

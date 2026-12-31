@@ -15,16 +15,17 @@ interface CatalogViewProps {
   onSelectForConverter: (charsetId: string) => void;
 }
 
+// 画面に出す名前は平易に。元の分類名は詳細の折りたたみに残す
 const MODEL_LABELS: Record<ModelType, string> = {
-  SBCS_8BIT: 'SBCS 8-bit',
-  SBCS_7BIT: 'SBCS 7-bit',
-  EBCDIC_SBCS: 'EBCDIC SBCS',
-  MBCS: 'MBCS 可変長',
-  STATEFUL_7BIT: '状態遷移 7-bit',
-  UTF: 'Unicode UTF',
-  EBCDIC_DBCS: 'EBCDIC DBCS',
-  EBCDIC_STATEFUL: 'EBCDIC 状態遷移',
-  ISO2022_ARIB: 'ARIB STD-B24',
+  SBCS_8BIT: '1バイト文字（8ビット）',
+  SBCS_7BIT: '1バイト文字（7ビット）',
+  EBCDIC_SBCS: 'EBCDIC系 1バイト文字',
+  MBCS: '可変長マルチバイト',
+  STATEFUL_7BIT: '切替式 7ビット',
+  UTF: 'Unicode（UTF）',
+  EBCDIC_DBCS: 'EBCDIC系 2バイト文字',
+  EBCDIC_STATEFUL: 'EBCDIC系 切替式',
+  ISO2022_ARIB: '放送用（ARIB）',
 };
 
 export const CatalogView: React.FC<CatalogViewProps> = ({
@@ -41,6 +42,8 @@ export const CatalogView: React.FC<CatalogViewProps> = ({
   const [anomalyFilter, setAnomalyFilter] = useState<string>('ALL');
   const [page, setPage] = useState(0);
   const [inspected, setInspected] = useState<CanonicalCharset | null>(null);
+  // 行選択（操作は上部の集約バーで選択中1件に対して行う）
+  const [selectedId, setSelectedId] = useState<string | null>(null);
 
   const purposeMap = useMemo(() => {
     const m = new Map<string, string | null>();
@@ -85,6 +88,27 @@ export const CatalogView: React.FC<CatalogViewProps> = ({
   const pageItems = filtered.slice(safePage * pageSize, (safePage + 1) * pageSize);
 
   const inspectedPurpose = inspected ? purposeMap.get(inspected.id) ?? null : null;
+  const selected = useMemo(
+    () => charsets.find((c) => c.id === selectedId) ?? pageItems[0] ?? null,
+    [charsets, selectedId, pageItems],
+  );
+
+  // 行のキーボード操作: Enter/Spaceで選択、上下で選択とフォーカスを移動
+  const handleRowKeyDown = (e: React.KeyboardEvent<HTMLElement>, c: CanonicalCharset) => {
+    if (e.key === 'Enter' || e.key === ' ') {
+      e.preventDefault();
+      setSelectedId(c.id);
+      return;
+    }
+    if (e.key !== 'ArrowDown' && e.key !== 'ArrowUp') return;
+    e.preventDefault();
+    const idx = pageItems.findIndex((x) => x.id === c.id);
+    const next = pageItems[idx + (e.key === 'ArrowDown' ? 1 : -1)];
+    if (!next) return;
+    setSelectedId(next.id);
+    const rows = e.currentTarget.closest('[data-catalog-rows]')?.querySelectorAll<HTMLElement>('[data-row-id]');
+    rows?.forEach((row) => { if (row.dataset.rowId === next.id) row.focus(); });
+  };
 
   const resetFilters = () => {
     setQuery('');
@@ -202,7 +226,7 @@ export const CatalogView: React.FC<CatalogViewProps> = ({
             ))}
           </select>
           <select
-            aria-label="構造モデルで絞り込む"
+            aria-label="文字の仕組みで絞り込む"
             value={modelFilter}
             onChange={(e) => {
               setModelFilter(e.target.value);
@@ -210,7 +234,7 @@ export const CatalogView: React.FC<CatalogViewProps> = ({
             }}
             className="w-full min-w-0 px-3 py-2 text-sm border border-slate-300 rounded bg-white text-slate-800 focus:outline-none focus:border-sky-600"
           >
-            <option value="ALL">すべての構造モデル</option>
+            <option value="ALL">すべての文字の仕組み</option>
             {models.map((m) => (
               <option key={m} value={m}>
                 {MODEL_LABELS[m as ModelType] ?? m} ({stats.model_counts[m]})
@@ -225,10 +249,10 @@ export const CatalogView: React.FC<CatalogViewProps> = ({
             {[
               { key: 'ALL', label: 'すべて' },
               { key: 'HOLES', label: '未定義穴あり' },
-              { key: 'C0_HIJACK', label: 'C0乗っ取り' },
-              { key: 'HYBRID_C1', label: 'ハイブリッドC1' },
-              { key: 'CTRL_ZERO', label: '制御ゼロ' },
-              { key: 'SELF_UNSAFE', label: '自己往復欠損' },
+              { key: 'C0_HIJACK', label: '制御領域に図形文字' },
+              { key: 'HYBRID_C1', label: 'C1領域に混在' },
+              { key: 'CTRL_ZERO', label: '制御文字なし' },
+              { key: 'SELF_UNSAFE', label: '往復で欠ける' },
             ].map((item) => (
               <button
                 key={item.key}
@@ -254,6 +278,47 @@ export const CatalogView: React.FC<CatalogViewProps> = ({
         </div>
       </div>
 
+      {/* 選択中1件の操作集約バー（一覧をスクロールしても逃げない） */}
+      <div className="sticky top-[86px] md:top-[100px] z-20 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded px-3 py-2.5 flex flex-wrap items-center gap-x-3 gap-y-2 shadow-sm">
+        <div className="min-w-0 flex-1 basis-48">
+          <div className="text-[11px] font-medium text-slate-500 dark:text-slate-400">選択中（行をクリック／上下キーで変更）</div>
+          {selected ? (
+            <div className="truncate text-sm font-semibold text-slate-900 dark:text-slate-50" title={`${selected.name}（${selected.id}）`}>
+              {selected.name}
+              <span className="ml-2 text-xs font-mono font-normal text-slate-500 dark:text-slate-400">{selected.id}</span>
+            </div>
+          ) : (
+            <div className="text-sm text-slate-500 dark:text-slate-400">該当する文字コードがありません</div>
+          )}
+        </div>
+        <div className="flex flex-wrap items-center gap-1.5 shrink-0">
+          <button type="button" disabled={!selected} onClick={() => selected && setInspected(selected)}
+            className="px-2.5 py-1.5 text-xs border border-slate-300 dark:border-slate-600 rounded bg-white dark:bg-slate-900 hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-100 inline-flex items-center gap-1 disabled:opacity-40">
+            <Grid3X3 className="w-3.5 h-3.5" /> 詳細
+          </button>
+          <button type="button" disabled={!selected} onClick={() => selected && onSelectForCheck(selected.id)}
+            title="相性チェッカーで開く"
+            className="px-2.5 py-1.5 text-xs border border-sky-200 dark:border-sky-800 bg-sky-50 dark:bg-sky-950 hover:bg-sky-100 dark:hover:bg-sky-900 text-sky-800 dark:text-sky-200 rounded disabled:opacity-40">
+            相性
+          </button>
+          <button type="button" disabled={!selected} onClick={() => selected && onSelectForGenerator(selected.id)}
+            title="この文字コードをAとしてジェネレータで開く"
+            className="px-2.5 py-1.5 text-xs border border-slate-200 dark:border-slate-600 bg-slate-50 dark:bg-slate-800 hover:bg-slate-100 dark:hover:bg-slate-700 text-slate-800 dark:text-slate-100 rounded disabled:opacity-40">
+            生成
+          </button>
+          <button type="button" disabled={!selected} onClick={() => selected && onSelectForSim(selected.id)}
+            title="シミュレータで開く"
+            className="px-2.5 py-1.5 text-xs border border-slate-200 dark:border-slate-600 bg-slate-50 dark:bg-slate-800 hover:bg-slate-100 dark:hover:bg-slate-700 text-slate-800 dark:text-slate-100 rounded disabled:opacity-40">
+            実験
+          </button>
+          <button type="button" disabled={!selected} onClick={() => selected && onSelectForConverter(selected.id)}
+            title="この文字コードをAとして全表相互変換で開く"
+            className="px-2.5 py-1.5 text-xs border border-slate-200 dark:border-slate-600 bg-slate-50 dark:bg-slate-800 hover:bg-slate-100 dark:hover:bg-slate-700 text-slate-800 dark:text-slate-100 rounded disabled:opacity-40">
+            変換
+          </button>
+        </div>
+      </div>
+
       {/* Responsive Catalog List: Cards on Mobile, Table on Desktop */}
       <div className="bg-white border border-slate-200 rounded overflow-hidden min-w-0 max-w-full">
         {filtered.length === 0 && (
@@ -271,18 +336,32 @@ export const CatalogView: React.FC<CatalogViewProps> = ({
           </div>
         )}
         {/* Mobile Card Layout (< md) */}
-        <div className="md:hidden divide-y divide-slate-200">
+        <div className="md:hidden divide-y divide-slate-200 dark:divide-slate-700" data-catalog-rows>
           {pageItems.map((c) => {
             const purpose = purposeMap.get(c.id);
+            const isSelected = selected?.id === c.id;
             return (
-              <div key={c.id} className="p-3.5 space-y-2">
+              <div
+                key={c.id}
+                data-row-id={c.id}
+                role="button"
+                tabIndex={0}
+                aria-pressed={isSelected}
+                aria-label={`${c.name} を選択`}
+                onClick={() => setSelectedId(c.id)}
+                onKeyDown={(e) => handleRowKeyDown(e, c)}
+                className={`p-3.5 space-y-2 cursor-pointer ${isSelected ? 'bg-sky-50 dark:bg-sky-950 ring-2 ring-inset ring-sky-600' : 'hover:bg-slate-50 dark:hover:bg-slate-800'}`}
+              >
                 <div className="flex items-start justify-between gap-2">
                   <div className="min-w-0">
-                    <div className="font-semibold text-sm text-slate-900 break-words">{c.name}</div>
+                    <div className="font-semibold text-sm text-slate-900 dark:text-slate-50 break-words">
+                      {c.name}
+                      {isSelected && <span className="ml-2 align-middle text-[10px] font-semibold px-1.5 py-0.5 rounded bg-sky-700 text-white">選択中</span>}
+                    </div>
                     <div className="text-xs font-mono text-slate-500 break-all">
                       {c.id}
                       {c.alias_count > 1 && (
-                        <span className="ml-1.5 text-sky-700">· 別名 {c.alias_count}件</span>
+                        <span className="ml-1.5 text-sky-700">· 同じ表の別名 {c.alias_count}件</span>
                       )}
                     </div>
                     {purpose && (
@@ -297,10 +376,10 @@ export const CatalogView: React.FC<CatalogViewProps> = ({
                   <span className="break-all">{c.source} · {MODEL_LABELS[c.model_type] ?? c.model_type}</span>
                   <span>定義 {c.defined_count.toLocaleString()}</span>
                   <span className={c.hole_count > 0 ? 'text-amber-700 font-semibold' : ''}>穴 {c.hole_count}</span>
-                  <span>C0/C1: {c.c0_count}/{c.c1_count}</span>
+                  <span>制御文字 {c.c0_count}/{c.c1_count}</span>
                 </div>
 
-                <div className="flex flex-wrap items-center justify-between gap-2 pt-1.5 border-t border-slate-100">
+                <div className="flex flex-wrap items-center gap-2 pt-1.5 border-t border-slate-100 dark:border-slate-700">
                   <div className="flex flex-wrap gap-1.5 items-center text-[11px] font-mono">
                     {c.self_roundtrip_safe ? (
                       <span className="text-emerald-700 inline-flex items-center gap-1">
@@ -308,59 +387,18 @@ export const CatalogView: React.FC<CatalogViewProps> = ({
                       </span>
                     ) : (
                       <span className="text-rose-700 inline-flex items-center gap-1 font-medium">
-                        <AlertTriangle className="w-3.5 h-3.5" /> 往復欠損({c.fallback_count + c.many_to_one_count})
+                        <AlertTriangle className="w-3.5 h-3.5" /> 往復で欠ける({c.fallback_count + c.many_to_one_count})
                       </span>
                     )}
                     {c.c0_hijacked.length > 0 && (
-                      <span className="text-amber-700">· C0乗っ取り({c.c0_hijacked.length})</span>
+                      <span className="text-amber-700">· 制御領域に図形文字({c.c0_hijacked.length})</span>
                     )}
                     {c.c1_graphic.length > 0 && c.c1_count > 0 && (
-                      <span className="text-sky-700">· 混合C1({c.c1_graphic.length})</span>
+                      <span className="text-sky-700">· C1領域に混在({c.c1_graphic.length})</span>
                     )}
-                    {c.ctrl_zero && <span className="text-slate-600">· 制御ゼロ</span>}
+                    {c.ctrl_zero && <span className="text-slate-600">· 制御文字なし</span>}
                   </div>
 
-                  <div className="flex flex-wrap items-center justify-end gap-1.5 shrink-0">
-                    <button
-                      type="button"
-                      onClick={() => setInspected(c)}
-                      className="px-2.5 py-1.5 text-xs border border-slate-300 rounded bg-white hover:bg-slate-100 text-slate-700 inline-flex items-center gap-1"
-                    >
-                      <Grid3X3 className="w-3.5 h-3.5" /> 詳細
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() => onSelectForCheck(c.id)}
-                      className="px-2.5 py-1.5 text-xs border border-sky-200 bg-sky-50 hover:bg-sky-100 text-sky-800 rounded"
-                    >
-                      相性
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() => onSelectForGenerator(c.id)}
-                      aria-label={`${c.name} をジェネレータで開く`}
-                      title="この文字コードをAとしてジェネレータで開く"
-                      className="px-2.5 py-1.5 text-xs border border-slate-200 bg-slate-50 hover:bg-slate-100 text-slate-800 rounded"
-                    >
-                      生成
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() => onSelectForSim(c.id)}
-                      className="px-2.5 py-1.5 text-xs border border-slate-200 bg-slate-50 hover:bg-slate-100 text-slate-800 rounded"
-                    >
-                      実験
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() => onSelectForConverter(c.id)}
-                      aria-label={`${c.name} を全表相互変換で開く`}
-                      title="この文字コードをAとして全表相互変換で開く"
-                      className="px-2.5 py-1.5 text-xs border border-slate-200 bg-slate-50 hover:bg-slate-100 text-slate-800 rounded"
-                    >
-                      変換
-                    </button>
-                  </div>
                 </div>
               </div>
             );
@@ -368,30 +406,41 @@ export const CatalogView: React.FC<CatalogViewProps> = ({
         </div>
 
         {/* Desktop Table Layout (>= md) */}
-        <div className="hidden md:block overflow-x-auto max-w-full">
-          <table className="w-full min-w-[800px] text-left border-collapse">
+        <div className="hidden md:block overflow-x-auto max-w-full" data-catalog-rows>
+          <table className="w-full min-w-[620px] text-left border-collapse">
             <thead>
               <tr className="bg-slate-50 border-b border-slate-200 text-[11px] font-semibold uppercase tracking-wider text-slate-600">
                 <th className="py-2.5 px-3">代表名 / ID / 用途</th>
                 <th className="py-2.5 px-3">情報源 / モデル</th>
                 <th className="py-2.5 px-3 text-right">定義数</th>
                 <th className="py-2.5 px-3 text-right">穴</th>
-                <th className="py-2.5 px-3 text-right">C0 / C1</th>
-                <th className="py-2.5 px-3">自己往復 & 特異性</th>
-                <th className="py-2.5 px-3 text-right sticky right-0 bg-slate-50 border-l border-slate-200">操作</th>
+                <th className="py-2.5 px-3 text-right">制御文字 C0 / C1</th>
+                <th className="py-2.5 px-3">往復の可否・特記事項</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-slate-100 text-sm">
               {pageItems.map((c) => {
                 const purpose = purposeMap.get(c.id);
+                const isSelected = selected?.id === c.id;
                 return (
-                  <tr key={c.id} className="hover:bg-slate-50/80 transition-colors">
+                  <tr
+                    key={c.id}
+                    data-row-id={c.id}
+                    tabIndex={0}
+                    aria-label={`${c.name} を選択${isSelected ? '（選択中）' : ''}`}
+                    onClick={() => setSelectedId(c.id)}
+                    onKeyDown={(e) => handleRowKeyDown(e, c)}
+                    className={`cursor-pointer transition-colors ${isSelected ? 'bg-sky-50 dark:bg-sky-950 shadow-[inset_3px_0_0_#0369a1]' : 'hover:bg-slate-50/80 dark:hover:bg-slate-800'}`}
+                  >
                     <td className="py-2.5 px-3 align-top max-w-md min-w-[220px]">
-                      <div className="font-medium text-slate-900 break-words">{c.name}</div>
+                      <div className="font-medium text-slate-900 dark:text-slate-50 break-words">
+                        {c.name}
+                        {isSelected && <span className="ml-2 align-middle text-[10px] font-semibold px-1.5 py-0.5 rounded bg-sky-700 text-white">選択中</span>}
+                      </div>
                       <div className="text-xs font-mono text-slate-500 break-all">
                         {c.id}
                         {c.alias_count > 1 && (
-                          <span className="ml-2 text-sky-700">· 同値別名 {c.alias_count}件</span>
+                          <span className="ml-2 text-sky-700">· 同じ表の別名 {c.alias_count}件</span>
                         )}
                       </div>
                       {purpose && (
@@ -427,60 +476,16 @@ export const CatalogView: React.FC<CatalogViewProps> = ({
                           </span>
                         ) : (
                           <span className="text-rose-700 inline-flex items-center gap-1 font-medium">
-                            <AlertTriangle className="w-3.5 h-3.5" /> 往復欠損({c.fallback_count + c.many_to_one_count})
+                            <AlertTriangle className="w-3.5 h-3.5" /> 往復で欠ける({c.fallback_count + c.many_to_one_count})
                           </span>
                         )}
                         {c.c0_hijacked.length > 0 && (
-                          <span className="text-amber-700">· C0乗っ取り({c.c0_hijacked.length})</span>
+                          <span className="text-amber-700">· 制御領域に図形文字({c.c0_hijacked.length})</span>
                         )}
                         {c.c1_graphic.length > 0 && c.c1_count > 0 && (
-                          <span className="text-sky-700">· 混合C1({c.c1_graphic.length})</span>
+                          <span className="text-sky-700">· C1領域に混在({c.c1_graphic.length})</span>
                         )}
-                        {c.ctrl_zero && <span className="text-slate-600">· 制御ゼロ</span>}
-                      </div>
-                    </td>
-                    <td className="py-2.5 px-3 text-right align-top whitespace-nowrap sticky right-0 bg-white border-l border-slate-100">
-                      <div className="inline-flex items-center gap-1.5">
-                        <button
-                          type="button"
-                          onClick={() => setInspected(c)}
-                          className="px-2 py-1 text-xs border border-slate-300 rounded hover:bg-slate-100 text-slate-700 inline-flex items-center gap-1"
-                          title="256バイト表と同値別名を表示"
-                        >
-                          <Grid3X3 className="w-3.5 h-3.5" /> 詳細
-                        </button>
-                        <button
-                          type="button"
-                          onClick={() => onSelectForCheck(c.id)}
-                          className="px-2 py-1 text-xs border border-sky-200 bg-sky-50 hover:bg-sky-100 text-sky-800 rounded"
-                        >
-                          相性
-                        </button>
-                        <button
-                          type="button"
-                          onClick={() => onSelectForGenerator(c.id)}
-                          aria-label={`${c.name} をジェネレータで開く`}
-                          title="この文字コードをAとしてジェネレータで開く"
-                          className="px-2 py-1 text-xs border border-slate-200 bg-slate-50 hover:bg-slate-100 text-slate-800 rounded"
-                        >
-                          生成
-                        </button>
-                        <button
-                          type="button"
-                          onClick={() => onSelectForSim(c.id)}
-                          className="px-2 py-1 text-xs border border-slate-200 bg-slate-50 hover:bg-slate-100 text-slate-800 rounded"
-                        >
-                          実験
-                        </button>
-                        <button
-                          type="button"
-                          onClick={() => onSelectForConverter(c.id)}
-                          aria-label={`${c.name} を全表相互変換で開く`}
-                          title="この文字コードをAとして全表相互変換で開く"
-                          className="px-2 py-1 text-xs border border-slate-200 bg-slate-50 hover:bg-slate-100 text-slate-800 rounded"
-                        >
-                          変換
-                        </button>
+                        {c.ctrl_zero && <span className="text-slate-600">· 制御文字なし</span>}
                       </div>
                     </td>
                   </tr>
@@ -529,14 +534,20 @@ export const CatalogView: React.FC<CatalogViewProps> = ({
             aria-modal="true"
             aria-label={`${inspected.name} の詳細`}
             onClick={(e) => e.stopPropagation()}
-            className="bg-white border border-slate-200 rounded shadow-xl max-w-4xl w-full max-h-[92vh] flex flex-col overflow-hidden"
+            className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded shadow-xl max-w-4xl w-full max-h-[92vh] flex flex-col overflow-hidden"
           >
-            <div className="px-4 sm:px-5 py-3.5 border-b border-slate-200 flex items-start justify-between gap-3 bg-slate-50">
+            <div className="px-4 sm:px-5 py-3.5 border-b border-slate-200 flex items-start justify-between gap-3 bg-slate-50 dark:bg-slate-800">
               <div className="min-w-0">
                 <div className="text-base font-semibold text-slate-900 break-words">{inspected.name}</div>
-                <div className="text-xs font-mono text-slate-500 break-all">
-                  {inspected.id} · {inspected.source} · {inspected.model_type} · sig={inspected.decode_sig}
+                <div className="text-xs font-mono text-slate-500 dark:text-slate-400 break-all">
+                  {inspected.id} · {inspected.source} · {MODEL_LABELS[inspected.model_type] ?? inspected.model_type}
                 </div>
+                <details className="mt-1 text-xs text-slate-600 dark:text-slate-300">
+                  <summary className="cursor-pointer text-slate-500 dark:text-slate-400">技術的な詳細（分類名・表の指紋）</summary>
+                  <div className="mt-1 font-mono break-all">
+                    分類名: {inspected.model_type} / 表の指紋（decode_sig）: {inspected.decode_sig}
+                  </div>
+                </details>
                 {inspectedPurpose && (
                   <div className="mt-1 text-xs text-slate-800 break-words">
                     <span className="font-semibold text-slate-500">用途:</span> {inspectedPurpose}
@@ -564,21 +575,21 @@ export const CatalogView: React.FC<CatalogViewProps> = ({
                   </div>
                 </div>
                 <div className="p-2.5 border border-slate-200 rounded bg-slate-50">
-                  <div className="text-slate-500">未定義穴 (Holes)</div>
+                  <div className="text-slate-500">未定義の穴（読めない位置）</div>
                   <div className="font-mono font-semibold text-amber-700 text-sm tabular-nums">
                     {inspected.hole_count}
                   </div>
                 </div>
                 <div className="p-2.5 border border-slate-200 rounded bg-slate-50">
-                  <div className="text-slate-500">C0 / C1 制御文字</div>
+                  <div className="text-slate-500">制御文字（C0 / C1）</div>
                   <div className="font-mono font-semibold text-slate-900 text-sm tabular-nums">
                     {inspected.c0_count} / {inspected.c1_count}
                   </div>
                 </div>
                 <div className="p-2.5 border border-slate-200 rounded bg-slate-50">
-                  <div className="text-slate-500">フォールバック / 多対一</div>
+                  <div className="text-slate-500">代替置換 / 多対一の合流</div>
                   <div className="font-mono font-semibold text-slate-900 text-sm tabular-nums">
-                    |1:{inspected.fallback_count} · M2O:{inspected.many_to_one_count}
+                    代替 {inspected.fallback_count}件 · 合流 {inspected.many_to_one_count}件
                   </div>
                 </div>
               </div>
@@ -586,7 +597,7 @@ export const CatalogView: React.FC<CatalogViewProps> = ({
               {/* Equivalent Aliases */}
               <div>
                 <h4 className="text-xs font-semibold uppercase tracking-wider text-slate-600 mb-2 flex items-center gap-1.5">
-                  <Layers className="w-3.5 h-3.5" /> 完全一致統合グループ（同値別名 {inspected.aliases.length}件）
+                  <Layers className="w-3.5 h-3.5" /> まったく同じ表として統合された別名（{inspected.aliases.length}件）
                 </h4>
                 <div className="border border-slate-200 rounded divide-y divide-slate-100 max-h-40 overflow-y-auto text-xs">
                   {inspected.aliases.map((al) => (
@@ -605,13 +616,13 @@ export const CatalogView: React.FC<CatalogViewProps> = ({
                 <div>
                   <div className="flex flex-wrap items-center justify-between gap-2 mb-2">
                     <h4 className="text-xs font-semibold uppercase tracking-wider text-slate-600">
-                      256バイト マッピング格子 (0x00 – 0xFF)
+                      256バイトの対応表（0x00 – 0xFF）
                     </h4>
                     <div className="text-[11px] font-mono text-slate-600 flex flex-wrap gap-2.5">
-                      <span>[水色] 制御文字(Cc)</span>
+                      <span>[水色] 制御文字</span>
                       <span>[白] 図形文字</span>
-                      <span>[黄] 未定義穴(⊥)</span>
-                      <span>[赤] 往復欠損(|1)</span>
+                      <span>[黄] 未定義（⊥）</span>
+                      <span>[赤] 往復で欠ける(|1)</span>
                     </div>
                   </div>
                   <div className="grid grid-cols-8 sm:grid-cols-16 gap-0.5 border border-slate-200 p-1 sm:p-1.5 bg-slate-100 rounded text-center font-mono">
@@ -647,8 +658,12 @@ export const CatalogView: React.FC<CatalogViewProps> = ({
                   </div>
                 </div>
               ) : (
-                <div className="p-4 border border-slate-200 rounded bg-slate-50 text-xs text-slate-600">
-                  このエンコーディングは可変長・状態遷移型またはDBCSモデル ({inspected.model_type}) のため、256バイト単一表ではなく DFA／コードレンジモデルとして検証されています。
+                <div className="p-4 border border-slate-200 dark:border-slate-700 rounded bg-slate-50 dark:bg-slate-800 text-xs text-slate-600 dark:text-slate-300">
+                  この文字コードは1バイト固定ではないため、256バイトの対応表ではなく、バイト列の読み方全体として検証されています。
+                  <details className="mt-1.5">
+                    <summary className="cursor-pointer text-slate-500 dark:text-slate-400">技術的な詳細</summary>
+                    <div className="mt-1 font-mono break-all">分類名: {inspected.model_type}（状態遷移・範囲モデル）</div>
+                  </details>
                 </div>
               )}
             </div>

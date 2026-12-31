@@ -48,7 +48,7 @@ export interface ConverterIndex {
   exported: number;
   missing: string[];
   missing_count: number;
-  aux: { file: string; bytes: number; tables: Record<string, number> } | null;
+  aux: { file: string; bytes: number; raw_bytes?: number; tables: Record<string, number> } | null;
   entries: ConverterEntry[];
 }
 
@@ -92,7 +92,18 @@ const intToBytes = (v: number, len: number): number[] => {
   return out;
 };
 
-export function compileTable(table: TableData): CompiledTable {
+/**
+ * Table compilation as a resumable job: `process(from, to)` compiles a
+ * slice of entries so large tables (GB18030-class) can be built in
+ * chunks with progress + cancellation instead of freezing the UI.
+ */
+interface TableCompiler {
+  total: number;
+  process: (from: number, to: number) => void;
+  finish: () => CompiledTable;
+}
+
+function createTableCompiler(table: TableData): TableCompiler {
   const decodeMap = new Map<string, number[]>();
   const encodeMap = new Map<string, number[]>();
   let maxLen = 1;
@@ -103,27 +114,112 @@ export function compileTable(table: TableData): CompiledTable {
     if (cps.length > maxCpLen) maxCpLen = cps.length;
   };
   if (table.format === 'sbcs') {
-    for (let b = 0; b < 256; b++) {
-      const slot = table.slots[b];
-      if (slot === null || slot === undefined) continue;
-      const cps = asCps(slot);
-      decodeMap.set(bytesKey([b]), cps);
-      // Primary = smallest flag-0 byte per value; iteration is ascending.
-      if (table.flags[b] === 0) addEncode(cps, [b]);
-    }
-    for (const [b, v] of table.e) addEncode(asCps(v), [b]);
-  } else {
-    maxLen = table.maxLen;
-    for (const [v, len, cpsRaw, flag] of table.d) {
-      const bytes = intToBytes(v, len);
-      const cps = asCps(cpsRaw);
-      const k = bytesKey(bytes);
-      if (!decodeMap.has(k)) decodeMap.set(k, cps);
-      if (flag === 0) addEncode(cps, bytes);
-    }
-    for (const [cpsRaw, v, len] of table.e) addEncode(asCps(cpsRaw), intToBytes(v, len));
+    return {
+      total: 256 + table.e.length,
+      process: (from, to) => {
+        for (let i = from; i < to; i++) {
+          if (i < 256) {
+            const slot = table.slots[i];
+            if (slot === null || slot === undefined) continue;
+            const cps = asCps(slot);
+            decodeMap.set(bytesKey([i]), cps);
+            // Primary = smallest flag-0 byte per value; iteration is ascending.
+            if (table.flags[i] === 0) addEncode(cps, [i]);
+          } else {
+            const [b, v] = table.e[i - 256];
+            addEncode(asCps(v), [b]);
+          }
+        }
+      },
+      finish: () => ({ decodeMap, encodeMap, maxLen, maxCpLen }),
+    };
   }
-  return { decodeMap, encodeMap, maxLen, maxCpLen };
+  maxLen = table.maxLen;
+  return {
+    total: table.d.length + table.e.length,
+    process: (from, to) => {
+      for (let i = from; i < to; i++) {
+        if (i < table.d.length) {
+          const [v, len, cpsRaw, flag] = table.d[i];
+          const bytes = intToBytes(v, len);
+          const cps = asCps(cpsRaw);
+          const k = bytesKey(bytes);
+          if (!decodeMap.has(k)) decodeMap.set(k, cps);
+          if (flag === 0) addEncode(cps, bytes);
+        } else {
+          const [cpsRaw, v, len] = table.e[i - table.d.length];
+          addEncode(asCps(cpsRaw), intToBytes(v, len));
+        }
+      }
+    },
+    finish: () => ({ decodeMap, encodeMap, maxLen, maxCpLen }),
+  };
+}
+
+export function compileTable(table: TableData): CompiledTable {
+  const job = createTableCompiler(table);
+  job.process(0, job.total);
+  return job.finish();
+}
+
+// ------------------------------------------------- chunked / cancellable work
+
+export type LoadPhase = 'download' | 'expand' | 'parse' | 'compile' | 'search';
+
+export interface LoadProgress {
+  phase: LoadPhase;
+  /** Subject being loaded (table name etc.), shown before the phase. */
+  label: string;
+  done: number;
+  /** Null when the total is not known up front (gzip expansion). */
+  total: number | null;
+  unit: 'count' | 'bytes';
+}
+
+export interface LoadOptions {
+  signal?: AbortSignal;
+  onProgress?: (p: LoadProgress) => void;
+  label?: string;
+}
+
+/** Yield to the browser so progress paints and input stays responsive. */
+export function yieldToBrowser(): Promise<void> {
+  const scheduler = (globalThis as { scheduler?: { yield?: () => Promise<void> } }).scheduler;
+  if (scheduler?.yield) return scheduler.yield();
+  return new Promise((resolve) => setTimeout(resolve, 0));
+}
+
+export function isAbortError(err: unknown): boolean {
+  return err instanceof Error && err.name === 'AbortError';
+}
+
+function throwIfAborted(signal?: AbortSignal): void {
+  if (signal?.aborted) {
+    throw signal.reason instanceof Error
+      ? signal.reason
+      : new DOMException('Aborted', 'AbortError');
+  }
+}
+
+/** Compile a table in slices, reporting progress and honoring abort. */
+export async function compileTableChunked(
+  table: TableData,
+  opts: LoadOptions = {},
+): Promise<CompiledTable> {
+  const job = createTableCompiler(table);
+  const label = opts.label ?? '';
+  const CHUNK = 4000;
+  for (let from = 0; from < job.total; from += CHUNK) {
+    throwIfAborted(opts.signal);
+    job.process(from, Math.min(job.total, from + CHUNK));
+    opts.onProgress?.({
+      phase: 'compile', label,
+      done: Math.min(job.total, from + CHUNK), total: job.total, unit: 'count',
+    });
+    if (from + CHUNK < job.total) await yieldToBrowser();
+  }
+  throwIfAborted(opts.signal);
+  return job.finish();
 }
 
 export interface EncodeResult {
@@ -233,6 +329,28 @@ export type AuxTables = Record<string, CompiledTable>;
 export function compileAux(raw: Record<string, TableData>): AuxTables {
   const out: AuxTables = {};
   for (const [k, v] of Object.entries(raw)) out[k] = compileTable(v);
+  return out;
+}
+
+/** Chunked aux compilation: progress counts sub-tables, yields inside each. */
+export async function compileAuxChunked(
+  raw: Record<string, TableData>,
+  opts: LoadOptions = {},
+): Promise<AuxTables> {
+  const entries = Object.entries(raw);
+  const out: AuxTables = {};
+  for (let i = 0; i < entries.length; i++) {
+    throwIfAborted(opts.signal);
+    opts.onProgress?.({
+      phase: 'compile', label: opts.label ?? '',
+      done: i, total: entries.length, unit: 'count',
+    });
+    out[entries[i][0]] = await compileTableChunked(entries[i][1], { signal: opts.signal });
+  }
+  opts.onProgress?.({
+    phase: 'compile', label: opts.label ?? '',
+    done: entries.length, total: entries.length, unit: 'count',
+  });
   return out;
 }
 
@@ -1048,4 +1166,198 @@ export function buildConverterQuery(state: ConverterState): string {
   params.set('a', state.aId);
   params.set('b', state.bId);
   return `?${params.toString()}`;
+}
+
+// ------------------------------------------------------------ table loading
+//
+// One loader shared by the Generator and Converter tabs (previously each
+// view carried its own copy). Downloads stream in chunks so progress is
+// real (bytes read), gzip tables report expansion progress against the
+// known raw size, and JSON parsing / table compilation yield to the
+// browser. Every step honors an AbortSignal from a cancel button.
+
+/**
+ * Fetch JSON (optionally gzipped) with byte-level progress.
+ * `expectedBytes` is the decompressed size when known (entry.raw_bytes),
+ * which makes gzip expansion show a percentage; `expectedCompressedBytes`
+ * (entry.bytes) does the same for the download itself.
+ *
+ * Some servers (Vite dev) send .gz files with `Content-Encoding: gzip`,
+ * so the browser has already decompressed the body; others (GitHub
+ * Pages) serve the raw gzip bytes. Sniff the gzip magic instead of
+ * trusting the URL suffix, so both work.
+ */
+export async function fetchJsonWithProgress(
+  url: string,
+  opts: LoadOptions & { expectedBytes?: number; expectedCompressedBytes?: number } = {},
+): Promise<unknown> {
+  const label = opts.label ?? url;
+  throwIfAborted(opts.signal);
+  opts.onProgress?.({ phase: 'download', label, done: 0, total: null, unit: 'bytes' });
+  const res = await fetch(url, { signal: opts.signal });
+  if (!res.ok) throw new Error(`${url} HTTP ${res.status}`);
+  if (!res.body) {
+    const data: unknown = await res.json();
+    throwIfAborted(opts.signal);
+    return data;
+  }
+  const contentLength = Number(res.headers.get('content-length')) || null;
+  const downloadTotal = opts.expectedCompressedBytes ?? contentLength;
+  const reader = res.body.getReader();
+  const chunks: Uint8Array[] = [];
+  let downloaded = 0;
+  try {
+    for (;;) {
+      throwIfAborted(opts.signal);
+      const { done: eof, value } = await reader.read();
+      if (eof) break;
+      if (value) {
+        downloaded += value.byteLength;
+        chunks.push(value);
+        opts.onProgress?.({
+          phase: 'download', label, done: downloaded, total: downloadTotal, unit: 'bytes',
+        });
+      }
+    }
+  } catch (err) {
+    await reader.cancel().catch(() => undefined);
+    throw err;
+  }
+  const isGzip = chunks.length > 0 && chunks[0].length >= 2
+    && chunks[0][0] === 0x1f && chunks[0][1] === 0x8b;
+  let text: string;
+  if (isGzip) {
+    if (typeof DecompressionStream === 'undefined') {
+      throw new Error('このブラウザは gzip 展開 (DecompressionStream) に対応していません');
+    }
+    const blob = new Blob(chunks as BlobPart[]);
+    const expandReader = blob.stream()
+      .pipeThrough(new DecompressionStream('gzip')).getReader();
+    const decoder = new TextDecoder();
+    const parts: string[] = [];
+    let expanded = 0;
+    try {
+      for (;;) {
+        throwIfAborted(opts.signal);
+        const { done: eof, value } = await expandReader.read();
+        if (eof) break;
+        if (value) {
+          expanded += value.byteLength;
+          parts.push(decoder.decode(value, { stream: true }));
+          opts.onProgress?.({
+            phase: 'expand', label, done: expanded,
+            total: opts.expectedBytes ?? null, unit: 'bytes',
+          });
+        }
+      }
+    } catch (err) {
+      await expandReader.cancel().catch(() => undefined);
+      throw err;
+    }
+    parts.push(decoder.decode());
+    text = parts.join('');
+  } else {
+    const decoder = new TextDecoder();
+    text = chunks.map((c) => decoder.decode(c, { stream: true })).join('')
+      + decoder.decode();
+  }
+  throwIfAborted(opts.signal);
+  opts.onProgress?.({
+    phase: 'parse', label, done: text.length, total: text.length, unit: 'bytes',
+  });
+  // Let the "parsing" progress paint before JSON.parse blocks briefly.
+  await yieldToBrowser();
+  throwIfAborted(opts.signal);
+  return JSON.parse(text) as unknown;
+}
+
+/** Reject the caller's wait on abort without cancelling a shared load. */
+function withAbort<T>(promise: Promise<T>, signal?: AbortSignal): Promise<T> {
+  if (!signal) return promise;
+  throwIfAborted(signal);
+  return Promise.race([
+    promise,
+    new Promise<T>((_resolve, reject) => {
+      signal.addEventListener('abort', () => reject(
+        signal.reason instanceof Error
+          ? signal.reason
+          : new DOMException('Aborted', 'AbortError'),
+      ), { once: true });
+    }),
+  ]);
+}
+
+let indexCache: Promise<ConverterIndex> | null = null;
+export function loadConverterIndex(opts: LoadOptions = {}): Promise<ConverterIndex> {
+  if (!indexCache) {
+    const p = fetchJsonWithProgress('./converter/index.json', {
+      ...opts,
+      label: opts.label ?? '変換表の一覧',
+    }).then((raw) => raw as ConverterIndex);
+    indexCache = p;
+    // A failed/cancelled load must not poison the cache; retry re-fetches.
+    p.catch(() => { if (indexCache === p) indexCache = null; });
+    return p;
+  }
+  opts.onProgress?.({ phase: 'download', label: opts.label ?? '変換表の一覧', done: 0, total: null, unit: 'bytes' });
+  return withAbort(indexCache, opts.signal);
+}
+
+const tableCache = new Map<string, Promise<CompiledTable>>();
+export function loadConverterTable(
+  entry: ConverterEntry,
+  opts: LoadOptions = {},
+): Promise<CompiledTable> {
+  const label = opts.label ?? entry.name;
+  let p = tableCache.get(entry.id);
+  if (!p) {
+    p = (async () => {
+      const raw = await fetchJsonWithProgress(`./converter/${entry.file}`, {
+        signal: opts.signal,
+        onProgress: opts.onProgress,
+        label,
+        expectedBytes: entry.raw_bytes,
+        expectedCompressedBytes: entry.bytes,
+      });
+      return compileTableChunked(raw as TableData, {
+        signal: opts.signal,
+        onProgress: opts.onProgress,
+        label,
+      });
+    })();
+    tableCache.set(entry.id, p);
+    p.catch(() => { if (tableCache.get(entry.id) === p) tableCache.delete(entry.id); });
+    return p;
+  }
+  opts.onProgress?.({ phase: 'download', label, done: 0, total: null, unit: 'bytes' });
+  return withAbort(p, opts.signal);
+}
+
+let auxCache: Promise<AuxTables> | null = null;
+export function loadConverterAux(
+  index: ConverterIndex,
+  opts: LoadOptions = {},
+): Promise<AuxTables> {
+  const label = opts.label ?? '補助表';
+  if (!auxCache) {
+    const p = (async () => {
+      const raw = await fetchJsonWithProgress(`./converter/${index.aux!.file}`, {
+        signal: opts.signal,
+        onProgress: opts.onProgress,
+        label,
+        expectedCompressedBytes: index.aux!.bytes,
+        expectedBytes: index.aux!.raw_bytes,
+      });
+      return compileAuxChunked(raw as Record<string, TableData>, {
+        signal: opts.signal,
+        onProgress: opts.onProgress,
+        label,
+      });
+    })();
+    auxCache = p;
+    p.catch(() => { if (auxCache === p) auxCache = null; });
+    return p;
+  }
+  opts.onProgress?.({ phase: 'download', label, done: 0, total: null, unit: 'bytes' });
+  return withAbort(auxCache, opts.signal);
 }

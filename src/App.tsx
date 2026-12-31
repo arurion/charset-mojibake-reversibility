@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { Database, ExternalLink, X } from 'lucide-react';
+import { Database, ExternalLink, Moon, Sun, X } from 'lucide-react';
 import type { AnomaliesAndProofsBundle, CjkTablesMap, ExplorerBundle } from './types/charset';
 import { CatalogView } from './components/CatalogView';
 import { CompatibilityView } from './components/CompatibilityView';
@@ -27,12 +27,38 @@ const TAB_ROLE_TEXT: Partial<Record<TabKey, string>> = {
 
 const REPO_URL = 'https://github.com/arurion/charset-mojibake-reversibility';
 
+const THEME_KEY = 'charset-mojibake-theme';
+type Theme = 'light' | 'dark';
+
+function initialTheme(): Theme {
+  if (typeof document !== 'undefined' && document.documentElement.dataset.theme) {
+    return document.documentElement.dataset.theme === 'dark' ? 'dark' : 'light';
+  }
+  try {
+    const stored = window.localStorage.getItem(THEME_KEY);
+    if (stored === 'dark' || stored === 'light') return stored;
+  } catch { /* 保存領域が使えない環境ではOS設定へ */ }
+  return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+}
+
+interface HistoryState { tab: TabKey; scrollY: number }
+
 export default function App() {
   const [activeTab, setActiveTabState] = useState<TabKey>(parseTabFromUrl);
+  const [theme, setTheme] = useState<Theme>(initialTheme);
+  // 一度開いたタブはアンマウントせず隠す。選択・絞り込み・内側スクロールが残る。
+  const [visitedTabs, setVisitedTabs] = useState<TabKey[]>(() => [parseTabFromUrl()]);
+  // 選択付き遷移（カタログ→相性など）では宛先を作り直して新しい選択を反映する
+  const [mountKeys, setMountKeys] = useState<Record<TabKey, number>>({
+    catalog: 0, compatibility: 0, simulator: 0, converter: 0, anomalies: 0, generator: 0,
+  });
   const [bundle, setBundle] = useState<ExplorerBundle | null>(null);
   const [cjkTables, setCjkTables] = useState<CjkTablesMap | null>(null);
   const [anomaliesBundle, setAnomaliesBundle] = useState<AnomaliesAndProofsBundle | null>(null);
   const [loadError, setLoadError] = useState<string | null>(null);
+  const [loadProgress, setLoadProgress] = useState<{loaded:number;total:number|null;phase:string}|null>(null);
+  const [loadAttempt, setLoadAttempt] = useState(0);
+  const loadAbortRef = useRef<AbortController | null>(null);
 
   const [checkCharsetId, setCheckCharsetId] = useState<string | undefined>(undefined);
   const [simAId, setSimAId] = useState<string | undefined>(undefined);
@@ -43,6 +69,52 @@ export default function App() {
   const modalCloseRef = useRef<HTMLButtonElement | null>(null);
   const mainRef = useRef<HTMLElement | null>(null);
   const prevTabRef = useRef<TabKey>(activeTab);
+  const activeTabRef = useRef<TabKey>(activeTab);
+  activeTabRef.current = activeTab;
+  // タブごとのスクロール位置（アンマウント前に保存し、復帰時に復元する）
+  const scrollByTabRef = useRef<Partial<Record<TabKey, number>>>({});
+  const pendingScrollRef = useRef<number | null>(null);
+
+  // テーマ: html class / data-theme へ反映。保存は切替操作のときだけ行う。
+  useEffect(() => {
+    document.documentElement.classList.toggle('dark', theme === 'dark');
+    document.documentElement.dataset.theme = theme;
+    document.documentElement.style.colorScheme = theme;
+  }, [theme]);
+
+  // 保存済みの選択が無い間だけ、OS設定の変更に追従する
+  useEffect(() => {
+    const mq = window.matchMedia('(prefers-color-scheme: dark)');
+    const onChange = (e: MediaQueryListEvent) => {
+      let stored: string | null = null;
+      try { stored = window.localStorage.getItem(THEME_KEY); } catch { /* noop */ }
+      if (stored !== 'dark' && stored !== 'light') setTheme(e.matches ? 'dark' : 'light');
+    };
+    mq.addEventListener('change', onChange);
+    return () => mq.removeEventListener('change', onChange);
+  }, []);
+
+  const toggleTheme = () => {
+    setTheme((prev) => {
+      const next: Theme = prev === 'dark' ? 'light' : 'dark';
+      try { window.localStorage.setItem(THEME_KEY, next); } catch { /* noop */ }
+      return next;
+    });
+  };
+
+  const themeButton = (
+    <button
+      type="button"
+      onClick={toggleTheme}
+      aria-pressed={theme === 'dark'}
+      aria-label={theme === 'dark' ? 'ライトモードに切り替える' : 'ダークモードに切り替える'}
+      title={theme === 'dark' ? 'ライトモード' : 'ダークモード'}
+      className="px-2.5 py-1.5 text-xs font-medium border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-900 hover:bg-slate-50 dark:hover:bg-slate-800 text-slate-800 dark:text-slate-100 rounded inline-flex items-center gap-1.5 whitespace-nowrap shrink-0"
+    >
+      {theme === 'dark' ? <Sun className="w-3.5 h-3.5" /> : <Moon className="w-3.5 h-3.5" />}
+      <span className="hidden sm:inline">{theme === 'dark' ? 'ライト' : 'ダーク'}</span>
+    </button>
+  );
 
   // タブ遷移でフォーカス先が消えた場合（単独シェル切替や行ボタンからの遷移）は main へ移す。
   // フォーカスが残っている通常のタブ操作では奪わない。
@@ -50,39 +122,114 @@ export default function App() {
     if (prevTabRef.current === activeTab) return;
     prevTabRef.current = activeTab;
     if (document.activeElement === document.body) {
-      mainRef.current?.focus();
+      mainRef.current?.focus({ preventScroll: true });
     }
   }, [activeTab]);
 
-  // 全タブ共通の遷移: 状態とURL (?tab=、必要なら a=/b=) を replaceState で同期する。
-  // a/b を渡さない遷移では前回の a/b を残さない。
-  const setActiveTab = (tab: TabKey, params?: { a?: string; b?: string }) => {
+  // 復帰時のスクロール復元（描画後に2フレーム待ってから位置を戻す）
+  useEffect(() => {
+    const y = pendingScrollRef.current;
+    if (y === null) return;
+    pendingScrollRef.current = null;
+    const raf = requestAnimationFrame(() =>
+      requestAnimationFrame(() => window.scrollTo(0, y)),
+    );
+    return () => cancelAnimationFrame(raf);
+  }, [activeTab, bundle]);
+
+  // スクロール位置を現在タブ分として保存し、履歴エントリにも書き戻す
+  // （ブラウザの戻るで元タブ・元位置へ戻れるように。同一タブ内なので replaceState）
+  useEffect(() => {
+    let timer: number | undefined;
+    const onScroll = () => {
+      scrollByTabRef.current[activeTabRef.current] = window.scrollY;
+      window.clearTimeout(timer);
+      timer = window.setTimeout(() => {
+        const state: HistoryState = { tab: activeTabRef.current, scrollY: window.scrollY };
+        window.history.replaceState(state, '', window.location.href);
+      }, 200);
+    };
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => {
+      window.removeEventListener('scroll', onScroll);
+      window.clearTimeout(timer);
+    };
+  }, []);
+
+  /*
+   * 全タブ共通の遷移。
+   * - 別タブへの遷移は pushState（戻るで元タブへ戻れる）
+   * - 同一タブ内のパラメータ更新は replaceState（履歴を増やさない）
+   * - 離れるタブのスクロール位置は保存し、宛先は保存位置（無ければ先頭）へ
+   */
+  const setActiveTab = (
+    tab: TabKey,
+    params?: { a?: string; b?: string },
+    options?: { resetScroll?: boolean },
+  ) => {
+    const current = activeTabRef.current;
+    scrollByTabRef.current[current] = window.scrollY;
+    const destScroll = options?.resetScroll ? 0 : (scrollByTabRef.current[tab] ?? 0);
+    if (options?.resetScroll) scrollByTabRef.current[tab] = 0;
+    pendingScrollRef.current = destScroll;
+    setVisitedTabs((prev) => (prev.includes(tab) ? prev : [...prev, tab]));
     setActiveTabState(tab);
-    if (typeof window === 'undefined') return;
     const url = new URL(window.location.href);
     url.searchParams.set('tab', tab);
     url.searchParams.delete('a');
     url.searchParams.delete('b');
     if (params?.a) url.searchParams.set('a', params.a);
     if (params?.b) url.searchParams.set('b', params.b);
-    window.history.replaceState(null, '', url);
+    const state: HistoryState = { tab, scrollY: destScroll };
+    if (tab === current) {
+      window.history.replaceState(state, '', url);
+    } else {
+      // 現在の履歴エントリへ離脱位置を確定してから積む
+      window.history.replaceState(
+        { tab: current, scrollY: window.scrollY } satisfies HistoryState,
+        '',
+        window.location.href,
+      );
+      window.history.pushState(state, '', url);
+    }
   };
 
-  // ブラウザの戻る/進む等でURLが変わったらタブも追従する
+  // 選択を持って別タブへ行く遷移: 宛先を作り直し、先頭から表示する
+  const goWithSelection = (tab: TabKey, params?: { a?: string; b?: string }) => {
+    setMountKeys((prev) => ({ ...prev, [tab]: prev[tab] + 1 }));
+    setActiveTab(tab, params, { resetScroll: true });
+  };
+
+  // ブラウザの戻る/進む: URLと履歴状態からタブとスクロール位置を同期する
   useEffect(() => {
-    const onPopState = () => setActiveTabState(parseTabFromUrl());
+    const onPopState = (e: PopStateEvent) => {
+      scrollByTabRef.current[activeTabRef.current] = window.scrollY;
+      const tab = parseTabFromUrl();
+      const state = e.state as HistoryState | null;
+      const y = state && state.tab === tab && typeof state.scrollY === 'number'
+        ? state.scrollY
+        : (scrollByTabRef.current[tab] ?? 0);
+      scrollByTabRef.current[tab] = y;
+      pendingScrollRef.current = y;
+      setVisitedTabs((prev) => (prev.includes(tab) ? prev : [...prev, tab]));
+      setActiveTabState(tab);
+    };
     window.addEventListener('popstate', onPopState);
     return () => window.removeEventListener('popstate', onPopState);
   }, []);
 
-  // tab パラメータが無い/不正なURLで来たら、表示中タブに合わせて正規化する
+  // 初期URLの正規化と、最初の履歴エントリへの状態付け（replaceState）
   useEffect(() => {
-    const tab = new URLSearchParams(window.location.search).get('tab');
-    if (!TAB_KEYS.includes(tab as TabKey)) {
-      const url = new URL(window.location.href);
+    const url = new URL(window.location.href);
+    if (!TAB_KEYS.includes(url.searchParams.get('tab') as TabKey)) {
       url.searchParams.set('tab', 'catalog');
-      window.history.replaceState(null, '', url);
     }
+    window.history.replaceState(
+      { tab: parseTabFromUrl(), scrollY: window.scrollY } satisfies HistoryState,
+      '',
+      url,
+    );
+    if ('scrollRestoration' in window.history) window.history.scrollRestoration = 'manual';
   }, []);
 
   // データモーダル: 開いたら閉じるボタンへフォーカス、Escapeで閉じ、閉じたら元の要素へ戻す
@@ -143,88 +290,163 @@ export default function App() {
   }, [activeTab]);
 
   useEffect(() => {
+    const controller = new AbortController();
+    loadAbortRef.current = controller;
     let cancelled = false;
+    async function fetchJsonWithProgress<T>(url: string, phase: string): Promise<T> {
+      const res = await fetch(url, { signal: controller.signal });
+      if (!res.ok) throw new Error(`${url} HTTP ${res.status}`);
+      const totalHeader = Number(res.headers.get('content-length'));
+      const total = Number.isFinite(totalHeader) && totalHeader > 0 ? totalHeader : null;
+      if (!res.body) {
+        setLoadProgress({ loaded: 0, total, phase });
+        return await res.json() as T;
+      }
+      const reader = res.body.getReader();
+      const chunks: Uint8Array[] = [];
+      let loaded = 0;
+      let lastYield = performance.now();
+      for (;;) {
+        const { done, value } = await reader.read();
+        if (done) break;
+        if (value) { chunks.push(value); loaded += value.byteLength; }
+        setLoadProgress({ loaded, total, phase });
+        // 大きな読込でも画面が固まらないよう定期的に描画へ譲る
+        if (performance.now() - lastYield > 16) {
+          await new Promise((r) => setTimeout(r, 0));
+          lastYield = performance.now();
+        }
+      }
+      setLoadProgress({ loaded, total: total ?? loaded, phase: '読み取ったデータを開いています' });
+      await new Promise((r) => setTimeout(r, 0));
+      const buf = new Uint8Array(loaded);
+      let off = 0;
+      for (const c of chunks) { buf.set(c, off); off += c.byteLength; }
+      return JSON.parse(new TextDecoder().decode(buf)) as T;
+    }
     async function loadAll() {
       try {
-        const res = await fetch('./data/explorer_bundle.json');
-        if (!res.ok) throw new Error(`explorer_bundle.json HTTP ${res.status}`);
-        const mainData: ExplorerBundle = await res.json();
+        setLoadError(null);
+        const mainData = await fetchJsonWithProgress<ExplorerBundle>('./data/explorer_bundle.json', '検証データをダウンロードしています');
         if (!cancelled) setBundle(mainData);
-
-        const [cjkRes, anomRes] = await Promise.all([
-          fetch('./data/simulator_cjk_tables.json'),
-          fetch('./data/anomalies_and_proofs.json'),
+        const [cjk, anom] = await Promise.all([
+          fetchJsonWithProgress<CjkTablesMap>('./data/simulator_cjk_tables.json', '追加の変換表をダウンロードしています').catch(() => null),
+          fetchJsonWithProgress<AnomaliesAndProofsBundle>('./data/anomalies_and_proofs.json', '特異ケースのデータをダウンロードしています').catch(() => null),
         ]);
-        if (cjkRes.ok && !cancelled) setCjkTables(await cjkRes.json());
-        if (anomRes.ok && !cancelled) setAnomaliesBundle(await anomRes.json());
+        if (cjk && !cancelled) setCjkTables(cjk);
+        if (anom && !cancelled) setAnomaliesBundle(anom);
+        if (!cancelled) setLoadProgress(null);
       } catch (err) {
-        if (!cancelled) setLoadError(err instanceof Error ? err.message : 'データ読込に失敗しました');
+        if (cancelled) return;
+        if (err instanceof DOMException && err.name === 'AbortError') {
+          setLoadError('読み込みを中止しました。もう一度読み込む場合は下のボタンを押してください。');
+        } else {
+          setLoadError(err instanceof Error ? err.message : 'データ読込に失敗しました');
+        }
+        setLoadProgress(null);
       }
     }
     loadAll();
-    return () => {
-      cancelled = true;
-    };
-  }, []);
+    return () => { cancelled = true; controller.abort(); };
+  }, [loadAttempt]);
 
-  if (activeTab === 'generator') {
+  const isGenerator = activeTab === 'generator';
+
+  // 開いたことのあるタブは隠して保持する（選択・入力・内側スクロールの保持基盤）
+  const renderPanel = (tab: TabKey) => {
+    if (!bundle || !visitedTabs.includes(tab)) return null;
+    const panel = (() => {
+      switch (tab) {
+        case 'catalog':
+          return (
+            <CatalogView
+              stats={bundle.stats}
+              charsets={bundle.charsets}
+              onSelectForCheck={(cid) => { setCheckCharsetId(cid); goWithSelection('compatibility'); }}
+              onSelectForSim={(cid) => { setSimAId(cid); setSimBId(undefined); goWithSelection('simulator'); }}
+              onSelectForGenerator={(cid) => goWithSelection('generator', { a: cid })}
+              onSelectForConverter={(cid) => goWithSelection('converter', { a: cid })}
+            />
+          );
+        case 'compatibility':
+          return (
+            <CompatibilityView
+              bundle={bundle}
+              initialCharsetId={checkCharsetId}
+              onSimulatePair={(aId, bId) => { setSimAId(aId); setSimBId(bId); goWithSelection('simulator'); }}
+              onGeneratePair={(aId, bId) => goWithSelection('generator', { a: aId, b: bId })}
+              onConvertPair={(aId, bId) => goWithSelection('converter', { a: aId, b: bId })}
+            />
+          );
+        case 'simulator':
+          return (
+            <SimulatorView
+              charsets={bundle.charsets}
+              cjkTables={cjkTables}
+              matrixRows={bundle.matrix_rows}
+              initialAId={simAId}
+              initialBId={simBId}
+            />
+          );
+        case 'converter':
+          return <ConverterView charsets={bundle.charsets} matrixRows={bundle.matrix_rows} />;
+        case 'anomalies':
+          return <AnomaliesAndLeanView data={anomaliesBundle} charsets={bundle.charsets} />;
+        case 'generator':
+          return <GeneratorView charsets={bundle.charsets} matrixRows={bundle.matrix_rows} standalone />;
+      }
+    })();
     return (
-      <div className="min-h-screen flex flex-col bg-slate-50 text-slate-900">
-        <header className="bg-white border-b border-slate-200">
-          <div className="max-w-5xl mx-auto px-3 sm:px-6 h-11 flex items-center justify-between gap-3">
-            <span className="text-sm font-bold tracking-tight">Mojibake Generator</span>
-            <button
-              type="button"
-              onClick={() => setActiveTab('catalog')}
-              className="text-xs text-sky-700 hover:underline"
-            >
-              検証ラボ全体へ / Full lab
-            </button>
-          </div>
-        </header>
-        <main ref={mainRef} tabIndex={-1} className="flex-1 max-w-5xl w-full mx-auto px-3 sm:px-6 py-4 sm:py-6 focus:outline-none">
-          <p className="text-xs text-slate-600 mb-3">{TAB_ROLE_TEXT.generator}</p>
-          {loadError ? (
-            <div className="bg-rose-50 border border-rose-200 rounded p-5 text-sm text-rose-900">データ読込エラー: {loadError}</div>
-          ) : !bundle ? (
-            <div className="bg-white border border-slate-200 rounded p-8 text-center text-sm" aria-live="polite">読込中… / Loading…</div>
-          ) : (
-            <GeneratorView charsets={bundle.charsets} matrixRows={bundle.matrix_rows} standalone />
-          )}
-        </main>
-        <footer className="border-t border-slate-200 bg-white py-3 px-3 text-xs text-slate-500 text-center">
-          Mojibake Reversibility Project · <a className="text-sky-700 hover:underline" href={REPO_URL} target="_blank" rel="noreferrer">GitHub</a>
-        </footer>
+      <div key={`${tab}-${mountKeys[tab]}`} hidden={activeTab !== tab}>
+        {panel}
       </div>
     );
-  }
+  };
 
   return (
-    <div className="min-h-screen flex flex-col bg-slate-50 text-slate-900">
-      {/* Top Bar: 1段目=ブランド＋注記＋データボタン、2段目=タブ（重なり・横溢れ防止） */}
-      <header className="sticky top-0 z-30 bg-white border-b border-slate-200">
+    <div className="min-h-screen flex flex-col bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100">
+      {isGenerator ? (
+        <header className="bg-white dark:bg-slate-900 border-b border-slate-200 dark:border-slate-700">
+          <div className="max-w-5xl mx-auto px-3 sm:px-6 h-11 flex items-center justify-between gap-3">
+            <span className="text-sm font-bold tracking-tight truncate">Mojibake Generator</span>
+            <div className="flex items-center gap-2 shrink-0">
+              {themeButton}
+              <button
+                type="button"
+                onClick={() => setActiveTab('catalog')}
+                className="text-xs text-sky-700 dark:text-sky-300 hover:underline whitespace-nowrap"
+              >
+                検証ラボ全体へ / Full lab
+              </button>
+            </div>
+          </div>
+        </header>
+      ) : (
+      <header className="sticky top-0 z-30 bg-white dark:bg-slate-900 border-b border-slate-200 dark:border-slate-700">
         <div className="max-w-7xl mx-auto px-3 sm:px-6">
           <div className="h-12 sm:h-14 flex items-center justify-between gap-3 min-w-0">
             <div className="flex items-baseline gap-2.5 min-w-0">
-              <span className="text-sm sm:text-base font-bold tracking-tight text-slate-900 whitespace-nowrap">
+              <span className="text-sm sm:text-base font-bold tracking-tight text-slate-900 dark:text-slate-50 whitespace-nowrap">
                 Mojibake Reversibility Lab
               </span>
-              <span className="hidden lg:inline text-xs font-mono text-slate-500 whitespace-nowrap">
+              <span className="hidden lg:inline text-xs font-mono text-slate-500 dark:text-slate-400 whitespace-nowrap">
                 2,249規格 · 5,058,001ペア検証（現行はPython判定）
               </span>
             </div>
-            <button
-              type="button"
-              onClick={() => setShowDataModal(true)}
-              className="px-2.5 sm:px-3 py-1.5 text-xs font-medium border border-slate-300 bg-white hover:bg-slate-50 text-slate-800 rounded inline-flex items-center gap-1.5 whitespace-nowrap shrink-0"
-            >
-              <Database className="w-3.5 h-3.5 text-sky-700" />
-              <span className="hidden sm:inline">公開データ / GitHub</span>
-              <span className="sm:hidden">データ</span>
-            </button>
+            <div className="flex items-center gap-2 shrink-0">
+              {themeButton}
+              <button
+                type="button"
+                onClick={() => setShowDataModal(true)}
+                className="px-2.5 sm:px-3 py-1.5 text-xs font-medium border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-900 hover:bg-slate-50 dark:hover:bg-slate-800 text-slate-800 dark:text-slate-100 rounded inline-flex items-center gap-1.5 whitespace-nowrap shrink-0"
+              >
+                <Database className="w-3.5 h-3.5 text-sky-700 dark:text-sky-300" />
+                <span className="hidden sm:inline">公開データ / GitHub</span>
+                <span className="sm:hidden">データ</span>
+              </button>
+            </div>
           </div>
 
-          {/* Desktop Navigation（中間幅では列内だけ横スクロールし、ページは溢れさせない） */}
           <nav
             ref={desktopNavRef}
             role="tablist"
@@ -244,7 +466,7 @@ export default function App() {
                 className={`px-3 py-1.5 text-sm font-medium rounded whitespace-nowrap shrink-0 transition-colors ${
                   activeTab === item.key
                     ? 'bg-sky-700 text-white'
-                    : 'text-slate-600 hover:text-slate-900 hover:bg-slate-100'
+                    : 'text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800'
                 }`}
               >
                 {item.label}
@@ -253,12 +475,11 @@ export default function App() {
           </nav>
         </div>
 
-        {/* Mobile Navigation Strip（横スクロール可。現在タブは上の effect で見える位置へ） */}
         <nav
           ref={mobileNavRef}
           role="tablist"
           aria-label="メインメニュー"
-          className="md:hidden border-t border-slate-100 flex overflow-x-auto bg-slate-50/90"
+          className="md:hidden border-t border-slate-100 dark:border-slate-800 flex overflow-x-auto bg-slate-50/90 dark:bg-slate-900"
         >
           {navItems.map((item, index) => (
             <button
@@ -272,8 +493,8 @@ export default function App() {
               onClick={() => setActiveTab(item.key)}
               className={`flex-1 shrink-0 py-2.5 px-3 text-xs font-medium text-center border-b-2 whitespace-nowrap transition-colors ${
                 activeTab === item.key
-                  ? 'border-sky-700 text-sky-800 bg-white font-semibold'
-                  : 'border-transparent text-slate-600 hover:text-slate-900'
+                  ? 'border-sky-700 text-sky-800 dark:text-sky-300 bg-white dark:bg-slate-800 font-semibold'
+                  : 'border-transparent text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white'
               }`}
             >
               {item.shortLabel}
@@ -281,88 +502,70 @@ export default function App() {
           ))}
         </nav>
       </header>
+      )}
 
-      {/* Main Content */}
-      <main ref={mainRef} tabIndex={-1} className="flex-1 max-w-7xl w-full min-w-0 mx-auto px-3 sm:px-6 py-4 sm:py-6 focus:outline-none">
+      <main
+        ref={mainRef}
+        tabIndex={-1}
+        className={`flex-1 w-full min-w-0 mx-auto px-3 sm:px-6 py-4 sm:py-6 focus:outline-none ${isGenerator ? 'max-w-5xl' : 'max-w-7xl'}`}
+      >
         {TAB_ROLE_TEXT[activeTab] && (
-          <p className="text-xs text-slate-600 mb-3">{TAB_ROLE_TEXT[activeTab]}</p>
+          <p className="text-xs text-slate-600 dark:text-slate-300 mb-3">{TAB_ROLE_TEXT[activeTab]}</p>
         )}
-        {loadError ? (
-          <div className="bg-rose-50 border border-rose-200 rounded p-5 text-sm text-rose-900">
-            データ読込エラー: {loadError}
+        {loadError && !bundle ? (
+          <div className="bg-rose-50 dark:bg-rose-950 border border-rose-200 dark:border-rose-800 rounded p-5 text-sm text-rose-900 dark:text-rose-100 space-y-3">
+            <div>{loadError}</div>
+            <button type="button" onClick={() => setLoadAttempt((n) => n + 1)} className="px-3 py-1.5 bg-sky-700 hover:bg-sky-800 text-white rounded text-xs font-medium">もう一度読み込む</button>
           </div>
         ) : !bundle ? (
-          <div className="bg-white border border-slate-200 rounded p-8 sm:p-12 text-center space-y-2">
-            <div className="text-sm font-medium text-slate-800">
-              文字コード変換テーブル・全ペア検証データを読込中...
+          <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded p-8 sm:p-12 text-center space-y-2" aria-live="polite">
+            <div className="text-sm font-medium text-slate-800 dark:text-slate-100">
+              {isGenerator ? '読込中… / Loading…' : '文字コード変換テーブル・全ペア検証データを読込中...'}
             </div>
-            <div className="text-xs font-mono text-slate-500">
-              3,961規格 → 2,249正規化エンコーディング / 5,058,001ペア行列
-            </div>
+            {!isGenerator && (
+              <div className="text-xs font-mono text-slate-500 dark:text-slate-400">
+                3,961規格 → 2,249正規化エンコーディング / 5,058,001ペア行列
+              </div>
+            )}
+            {loadProgress && (
+              <div className="max-w-md mx-auto space-y-2 pt-2">
+                <div className="text-xs text-slate-600 dark:text-slate-300" aria-live="polite">
+                  {loadProgress.phase}
+                  {loadProgress.total ? `：${(loadProgress.loaded/1048576).toFixed(1)} MB / ${(loadProgress.total/1048576).toFixed(1)} MB（${Math.min(100, Math.round(loadProgress.loaded/loadProgress.total*100))}%）` : `：${(loadProgress.loaded/1048576).toFixed(1)} MB`}
+                </div>
+                <div className="h-2 bg-slate-200 dark:bg-slate-700 rounded overflow-hidden" role="progressbar" aria-valuemin={0} aria-valuemax={100} aria-valuenow={loadProgress.total ? Math.min(100, Math.round(loadProgress.loaded/loadProgress.total*100)) : undefined}>
+                  <div className="h-full bg-sky-600 transition-[width]" style={{width: loadProgress.total ? `${Math.min(100, loadProgress.loaded/loadProgress.total*100)}%` : '30%'}} />
+                </div>
+                <button type="button" onClick={() => loadAbortRef.current?.abort()} className="px-3 py-1.5 border border-slate-300 dark:border-slate-600 rounded text-xs hover:bg-slate-50 dark:hover:bg-slate-800">読み込みを中止</button>
+              </div>
+            )}
           </div>
         ) : (
-          <>
-            {activeTab === 'catalog' && (
-              <CatalogView
-                stats={bundle.stats}
-                charsets={bundle.charsets}
-                onSelectForCheck={(cid) => {
-                  setCheckCharsetId(cid);
-                  setActiveTab('compatibility');
-                }}
-                onSelectForSim={(cid) => {
-                  setSimAId(cid);
-                  setActiveTab('simulator');
-                }}
-                onSelectForGenerator={(cid) => setActiveTab('generator', { a: cid })}
-                onSelectForConverter={(cid) => setActiveTab('converter', { a: cid })}
-              />
-            )}
-            {activeTab === 'compatibility' && (
-              <CompatibilityView
-                bundle={bundle}
-                initialCharsetId={checkCharsetId}
-                onSimulatePair={(aId, bId) => {
-                  setSimAId(aId);
-                  setSimBId(bId);
-                  setActiveTab('simulator');
-                }}
-                onGeneratePair={(aId, bId) => setActiveTab('generator', { a: aId, b: bId })}
-                onConvertPair={(aId, bId) => setActiveTab('converter', { a: aId, b: bId })}
-              />
-            )}
-            {activeTab === 'simulator' && (
-              <SimulatorView
-                charsets={bundle.charsets}
-                cjkTables={cjkTables}
-                matrixRows={bundle.matrix_rows}
-                initialAId={simAId}
-                initialBId={simBId}
-              />
-            )}
-            {activeTab === 'converter' && (
-              <ConverterView charsets={bundle.charsets} matrixRows={bundle.matrix_rows} />
-            )}
-            {activeTab === 'anomalies' && <AnomaliesAndLeanView data={anomaliesBundle} charsets={bundle.charsets} />}
-          </>
+          TAB_KEYS.map((tab) => renderPanel(tab))
         )}
       </main>
 
-      <footer className="border-t border-slate-200 bg-white py-4 px-3 sm:px-6 text-xs text-slate-500">
+      {isGenerator ? (
+        <footer className="border-t border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 py-3 px-3 text-xs text-slate-500 dark:text-slate-400 text-center">
+          Mojibake Reversibility Project · <a className="text-sky-700 dark:text-sky-300 hover:underline" href={REPO_URL} target="_blank" rel="noreferrer">GitHub</a>
+        </footer>
+      ) : (
+      <footer className="border-t border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 py-4 px-3 sm:px-6 text-xs text-slate-500 dark:text-slate-400">
         <div className="max-w-7xl mx-auto flex flex-col sm:flex-row sm:items-center justify-between gap-2 font-mono">
-          <span className="leading-relaxed">
+          <span className="leading-relaxed min-w-0 break-words">
             Mojibake Reversibility Project（現行2,249表はPython判定、Lean 4証明は旧1,210表のみ） · ICU / Unicode / glibc / libiconv / WHATWG / KreativeKorp / .NET / OpenJDK / Microsoft / Ruby / PHP / Perl / Emacs / recode / Kermit / DB各実装ほか全40系統（出典は THIRD_PARTY_NOTICES.md）
           </span>
           <a
             href={REPO_URL}
             target="_blank"
             rel="noreferrer"
-            className="text-sky-700 hover:underline inline-flex items-center gap-1 shrink-0"
+            className="text-sky-700 dark:text-sky-300 hover:underline inline-flex items-center gap-1 shrink-0"
           >
             GitHub Repository <ExternalLink className="w-3 h-3" />
           </a>
         </div>
       </footer>
+      )}
 
       {/* Data & Repo Modal */}
       {showDataModal && (
@@ -375,9 +578,9 @@ export default function App() {
             aria-modal="true"
             aria-labelledby="data-modal-title"
             onClick={(e) => e.stopPropagation()}
-            className="bg-white border border-slate-200 rounded shadow-xl max-w-xl w-full max-h-[90vh] flex flex-col overflow-hidden"
+            className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded shadow-xl max-w-xl w-full max-h-[90vh] flex flex-col overflow-hidden"
           >
-            <div className="px-4 sm:px-5 py-3.5 border-b border-slate-200 bg-slate-50 flex items-center justify-between">
+            <div className="px-4 sm:px-5 py-3.5 border-b border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 flex items-center justify-between">
               <div id="data-modal-title" className="font-semibold text-sm text-slate-900">データセット ＆ リポジトリ情報</div>
               <button
                 ref={modalCloseRef}

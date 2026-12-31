@@ -1,0 +1,402 @@
+import React, { useEffect, useId, useMemo, useRef, useState } from 'react';
+import { CheckCircle2, Copy, ShieldAlert, XCircle } from 'lucide-react';
+import type { LoadProgress } from '../lib/converterEngine';
+
+/**
+ * Shared pieces for the three conversion tabs.
+ * Roles: Generator = create / undo mojibake, Simulator = detailed
+ * byte-level simulation, Converter = inspect the conversion process
+ * across all tables. The 4-stage display, charset picker, verdict
+ * banner, copy feedback, progress/cancel panel and URL+session state
+ * sync live here so the three screens cannot drift apart.
+ */
+
+// ------------------------------------------------------------ copy feedback
+
+export function useCopyFeedback(): [string | null, (label: string, value: string) => Promise<void>] {
+  const [copied, setCopied] = useState<string | null>(null);
+  const timer = useRef<number | undefined>(undefined);
+  useEffect(() => () => window.clearTimeout(timer.current), []);
+  const copyText = async (label: string, value: string) => {
+    try {
+      await navigator.clipboard.writeText(value);
+    } catch {
+      const ta = document.createElement('textarea');
+      ta.value = value;
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand('copy');
+      ta.remove();
+    }
+    setCopied(label);
+    window.clearTimeout(timer.current);
+    timer.current = window.setTimeout(() => setCopied(null), 1600);
+  };
+  return [copied, copyText];
+}
+
+// ------------------------------------------------------------ progress panel
+
+export interface ProgressLabels {
+  download: string;
+  expand: string;
+  parse: string;
+  compile: string;
+  search: string;
+}
+
+function formatBytes(n: number): string {
+  if (n < 1024) return `${n} B`;
+  if (n < 1024 * 1024) return `${(n / 1024).toFixed(0)} KB`;
+  return `${(n / (1024 * 1024)).toFixed(1)} MB`;
+}
+
+/** Plain-language progress line: what is happening, how far, how much left. */
+export function describeProgress(p: LoadProgress, labels: ProgressLabels): string {
+  const phase = labels[p.phase];
+  const subject = p.label ? `${p.label}：` : '';
+  if (p.total !== null && p.total > 0) {
+    const pct = Math.min(100, Math.floor((p.done / p.total) * 100));
+    const counts = p.unit === 'bytes'
+      ? `${formatBytes(p.done)} / ${formatBytes(p.total)}`
+      : `${p.done.toLocaleString()} / ${p.total.toLocaleString()}件`;
+    return `${subject}${phase}… ${counts}（${pct}%）`;
+  }
+  if (p.done > 0) {
+    const counts = p.unit === 'bytes' ? formatBytes(p.done) : `${p.done.toLocaleString()}件`;
+    return `${subject}${phase}… ${counts}まで完了`;
+  }
+  return `${subject}${phase}…`;
+}
+
+export function ProgressPanel({ progress, labels, cancelLabel, onCancel }: {
+  progress: LoadProgress | null;
+  labels: ProgressLabels;
+  cancelLabel: string;
+  onCancel?: () => void;
+}) {
+  const pct = progress && progress.total !== null && progress.total > 0
+    ? Math.min(100, Math.floor((progress.done / progress.total) * 100))
+    : null;
+  return (
+    <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded p-4 space-y-2.5" aria-live="polite">
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        <span className="text-sm text-slate-700 dark:text-slate-200 break-words min-w-0">
+          {progress ? describeProgress(progress, labels) : `${labels.download}…`}
+        </span>
+        {onCancel && (
+          <button type="button" onClick={onCancel}
+            className="text-sm border border-slate-300 dark:border-slate-600 rounded px-3 py-1.5 shrink-0 hover:bg-slate-50 dark:hover:bg-slate-800 focus:outline-none focus:ring-2 focus:ring-sky-600">
+            {cancelLabel}
+          </button>
+        )}
+      </div>
+      <div className="h-2 rounded bg-slate-200 dark:bg-slate-700 overflow-hidden" role="progressbar"
+        aria-valuemin={0} aria-valuemax={100} aria-valuenow={pct ?? undefined}
+        aria-label={progress ? describeProgress(progress, labels) : labels.download}>
+        <div className={`h-full bg-sky-600 transition-[width] duration-150 ${pct === null ? 'w-1/3 animate-pulse' : ''}`}
+          style={pct === null ? undefined : { width: `${pct}%` }} />
+      </div>
+    </div>
+  );
+}
+
+// ------------------------------------------------------------ verdict banner
+
+export function VerdictBanner({ tone, children, aside }: {
+  tone: 'ok' | 'ng' | 'warn' | 'info';
+  children: React.ReactNode;
+  aside?: React.ReactNode;
+}) {
+  const cls = tone === 'ok'
+    ? 'bg-emerald-50 dark:bg-emerald-950 border-emerald-300 dark:border-emerald-800 text-emerald-950 dark:text-emerald-100'
+    : tone === 'warn'
+      ? 'bg-amber-50 dark:bg-amber-950 border-amber-300 dark:border-amber-800 text-amber-950 dark:text-amber-100'
+      : tone === 'info'
+        ? 'bg-sky-50 dark:bg-sky-950 border-sky-300 dark:border-sky-800 text-sky-950 dark:text-sky-100'
+        : 'bg-rose-50 dark:bg-rose-950 border-rose-300 dark:border-rose-800 text-rose-950 dark:text-rose-100';
+  const Icon = tone === 'ok' ? CheckCircle2 : tone === 'warn' ? ShieldAlert : XCircle;
+  return (
+    <div role="status" className={`border rounded p-3.5 sm:p-4 text-sm flex flex-col sm:flex-row sm:items-start justify-between gap-2.5 ${cls}`}>
+      <div className="flex items-start gap-2.5 min-w-0">
+        <Icon className="w-5 h-5 mt-0.5 shrink-0" aria-hidden />
+        <div className="min-w-0">{children}</div>
+      </div>
+      {aside}
+    </div>
+  );
+}
+
+// ------------------------------------------------------------ 4-stage display
+
+export interface StageSpec {
+  title: string;
+  kind: 'hex' | 'text';
+  bytes?: number[];
+  /** Byte index to highlight in a hex stage (first difference). */
+  diffAt?: number;
+  text?: string;
+  note?: React.ReactNode;
+  badge?: React.ReactNode;
+  copyLabel?: string;
+  copyValue?: string;
+}
+
+export function ConversionStages({ stages, copied, onCopy, copyLabel, copiedLabel, emptyLabel, large, density = 'comfortable' }: {
+  stages: StageSpec[];
+  copied: string | null;
+  onCopy: (label: string, value: string) => void;
+  copyLabel: string;
+  copiedLabel: string;
+  emptyLabel: string;
+  large?: boolean;
+  /** comfortable = Generator, compact = Converter, detailed = Simulator */
+  density?: 'comfortable' | 'compact' | 'detailed';
+}) {
+  const detailed = density === 'detailed';
+  const titleCls = detailed
+    ? 'text-xs font-semibold text-slate-600 dark:text-slate-300 uppercase tracking-wider'
+    : density === 'compact'
+      ? 'text-xs font-semibold text-slate-700 dark:text-slate-200'
+      : 'text-sm font-semibold text-slate-800 dark:text-slate-100';
+  const textCls = large ? 'text-xl leading-relaxed' : density === 'compact' ? 'text-sm leading-relaxed' : 'text-base leading-relaxed';
+  return (
+    <div className={`grid grid-cols-1 ${detailed ? 'lg:grid-cols-2 gap-3 sm:gap-4' : 'md:grid-cols-2 gap-3'}`}>
+      {stages.map((s, i) => (
+        <section key={i} aria-label={s.title}
+          className={`bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded space-y-2 min-w-0 ${detailed ? 'p-3.5 sm:p-4' : density === 'compact' ? 'p-3.5' : 'p-4'}`}>
+          <div className="flex items-center justify-between gap-2">
+            <h3 className={`${titleCls} break-words min-w-0 flex flex-wrap items-center gap-x-2 gap-y-0.5`}>
+              <span>{i + 1}. {s.title}</span>
+              {s.badge}
+            </h3>
+            {s.copyLabel && s.copyValue !== undefined && (
+              <button type="button" aria-label={`${s.title}: ${copyLabel}`} onClick={() => onCopy(s.copyLabel!, s.copyValue!)}
+                className="text-xs border border-slate-300 dark:border-slate-600 rounded px-2 py-1 inline-flex items-center gap-1 shrink-0 hover:bg-slate-50 dark:hover:bg-slate-800 focus:outline-none focus:ring-2 focus:ring-sky-600">
+                <Copy className="w-3.5 h-3.5" aria-hidden />{copied === s.copyLabel ? copiedLabel : copyLabel}
+              </button>
+            )}
+          </div>
+          {s.kind === 'hex' ? (
+            <div className={detailed
+              ? 'p-2.5 bg-slate-900 dark:bg-slate-950 text-slate-100 rounded font-mono text-xs break-all tabular-nums leading-relaxed'
+              : `font-mono break-all leading-relaxed text-slate-800 dark:text-slate-100 ${density === 'compact' ? 'text-xs' : 'text-sm'}`}>
+              {!s.bytes || s.bytes.length === 0 ? emptyLabel : s.bytes.map((b, j) => (
+                <span key={j} className={j === s.diffAt
+                  ? 'bg-rose-200 dark:bg-rose-800 rounded px-0.5 font-bold'
+                  : ''}>
+                  {b.toString(16).toUpperCase().padStart(2, '0')}{j + 1 < s.bytes!.length ? ' ' : ''}
+                </span>
+              ))}
+            </div>
+          ) : (
+            <div className={detailed
+              ? 'p-2.5 bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded font-mono text-sm text-slate-900 dark:text-slate-50 break-all whitespace-pre-wrap min-h-[42px]'
+              : `${textCls} break-all whitespace-pre-wrap text-slate-900 dark:text-slate-50`}>
+              {s.text ? s.text : emptyLabel}
+            </div>
+          )}
+          {s.note}
+        </section>
+      ))}
+    </div>
+  );
+}
+
+// ------------------------------------------------------------ charset picker
+
+export interface CharsetOptionItem {
+  id: string;
+  label: string;
+  searchText: string;
+}
+
+export interface MajorChips {
+  label: string;
+  showMoreLabel: string;
+  showLessLabel: string;
+  commonIds: ReadonlySet<string>;
+  chips: Array<{ id: string; label: string; title?: string; ariaLabel?: string }>;
+}
+
+export function CharsetSelect({ label, items, value, onChange, searchPlaceholder, showingText, cap = 80, major, searchValue, onSearchChange, selectMono = true, selectedMeta }: {
+  label: string;
+  items: CharsetOptionItem[];
+  value: string;
+  onChange: (id: string) => void;
+  searchPlaceholder: string;
+  showingText: (shown: number, total: number, selectedForced: boolean) => string;
+  cap?: number;
+  major?: MajorChips;
+  searchValue?: string;
+  onSearchChange?: (q: string) => void;
+  selectMono?: boolean;
+  /** Detail line for the current selection, shown under the select. */
+  selectedMeta?: React.ReactNode;
+}) {
+  const [internalQ, setInternalQ] = useState('');
+  const q = searchValue ?? internalQ;
+  const setQ = onSearchChange ?? setInternalQ;
+  const [majorExpanded, setMajorExpanded] = useState(false);
+  const uid = useId().replace(/[^a-zA-Z0-9_-]/g, '');
+  const searchId = `charset-search-${uid}`;
+  const selectId = `charset-select-${uid}`;
+  const selected = items.find((e) => e.id === value);
+  const { options, total, selectedForced } = useMemo(() => {
+    const query = q.trim().toLowerCase();
+    const list = query ? items.filter((e) => e.searchText.includes(query)) : items;
+    const head = list.slice(0, cap);
+    if (selected && !head.some((e) => e.id === selected.id)) {
+      return {
+        options: [selected, ...head.slice(0, cap - 1)],
+        // The pinned current selection is shown even when filtered out;
+        // count it so "shown of total" stays consistent.
+        total: list.length + (list.some((e) => e.id === selected.id) ? 0 : 1),
+        selectedForced: true,
+      };
+    }
+    return { options: head, total: list.length, selectedForced: false };
+  }, [items, q, selected, cap]);
+  const visibleChips = major
+    ? (majorExpanded ? major.chips : major.chips.filter((c) => major.commonIds.has(c.id) || c.id === value))
+    : [];
+  const hiddenChipCount = major ? major.chips.length - visibleChips.length : 0;
+  return (
+    <fieldset className="space-y-2 min-w-0 border-0 p-0 m-0">
+      <legend className="text-sm font-semibold text-slate-800 dark:text-slate-100 break-words">{label}</legend>
+      {major && (
+        <div className="space-y-1.5">
+          {/* The expand toggle sits above the chip list, not after it,
+              so it stays reachable however many chips are shown. */}
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <span className="text-xs font-semibold text-slate-600 dark:text-slate-300">{major.label}</span>
+            {(hiddenChipCount > 0 || majorExpanded) && (
+              <button type="button" aria-expanded={majorExpanded} onClick={() => setMajorExpanded(!majorExpanded)}
+                className="px-2 py-1 text-xs rounded border border-slate-300 dark:border-slate-600 bg-slate-50 dark:bg-slate-800 text-sky-800 dark:text-sky-200 hover:bg-slate-100 dark:hover:bg-slate-700 focus:outline-none focus:ring-2 focus:ring-sky-600">
+                {majorExpanded ? major.showLessLabel : `${major.showMoreLabel} (+${hiddenChipCount})`}
+              </button>
+            )}
+          </div>
+          <div className="flex flex-wrap gap-1" role="group" aria-label={`${label}: ${major.label}`}>
+            {visibleChips.map((c) => (
+              <button key={c.id} type="button" onClick={() => onChange(c.id)} aria-pressed={value === c.id}
+                aria-label={c.ariaLabel} title={c.title}
+                className={`px-2 py-1 text-xs rounded border break-words max-w-full focus:outline-none focus:ring-2 focus:ring-sky-600 ${value === c.id
+                  ? 'bg-sky-700 text-white border-sky-700 font-semibold'
+                  : 'bg-white dark:bg-slate-900 border-slate-300 dark:border-slate-600 hover:bg-slate-50 dark:hover:bg-slate-800'}`}>
+                {c.label}
+              </button>
+            ))}
+          </div>
+        </div>
+      )}
+      <div>
+        <label htmlFor={searchId} className="sr-only">{`${label}: ${searchPlaceholder}`}</label>
+        <input id={searchId} type="search" value={q} onChange={(ev) => setQ(ev.target.value)}
+          placeholder={searchPlaceholder} aria-label={`${label}: ${searchPlaceholder}`}
+          className="w-full border border-slate-300 dark:border-slate-600 rounded px-3 py-1.5 text-sm bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-50 focus:outline-none focus:ring-2 focus:ring-sky-600" />
+      </div>
+      <div>
+        <label htmlFor={selectId} className="sr-only">{label}</label>
+        <select id={selectId} aria-label={label} value={value} onChange={(ev) => onChange(ev.target.value)} size={1}
+          className={`w-full min-w-0 border border-slate-300 dark:border-slate-600 rounded px-3 py-1.5 text-sm bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-50 focus:outline-none focus:ring-2 focus:ring-sky-600 ${selectMono ? 'font-mono' : ''}`}>
+          {options.map((e) => <option key={e.id} value={e.id}>{e.label}</option>)}
+        </select>
+        <div className="text-xs text-slate-500 dark:text-slate-400 mt-1" aria-live="polite">
+          {showingText(options.length, total, selectedForced)}
+        </div>
+      </div>
+      {selectedMeta}
+    </fieldset>
+  );
+}
+
+// ------------------------------------------------------------ URL + session state
+
+export function readSessionState<T>(key: string): Partial<T> | null {
+  try {
+    const raw = window.sessionStorage.getItem(key);
+    if (!raw) return null;
+    const parsed = JSON.parse(raw) as unknown;
+    return parsed && typeof parsed === 'object' ? (parsed as Partial<T>) : null;
+  } catch {
+    return null;
+  }
+}
+
+/**
+ * Keep input/selection in the URL and sessionStorage, symmetrically for
+ * all three tabs:
+ * - every change is saved to sessionStorage immediately, so leaving
+ *   to another tab and coming back restores it;
+ * - once changes settle, one pushState entry with the new state is
+ *   added to the URL (no history spam while typing, and no
+ *   replaceState overwriting the entry back should return to), so the
+ *   browser back button returns to the previous input/selection;
+ * - popstate hands the restored query string to `onPopState`.
+ */
+export function useHistorySync(opts: {
+  query: string;
+  sessionKey: string;
+  sessionValue: unknown;
+  enabled: boolean;
+  onPopState: (search: string) => void;
+}): void {
+  const { query, sessionKey, sessionValue, enabled } = opts;
+  const onPopRef = useRef(opts.onPopState);
+  onPopRef.current = opts.onPopState;
+  const lastPushedRef = useRef<string | null>(null);
+  const suppressPushUntilRef = useRef(0);
+
+  useEffect(() => {
+    if (typeof window === 'undefined') return;
+    const onPopState = () => {
+      // The state applied from this popstate must not push a new entry.
+      suppressPushUntilRef.current = Date.now() + 300;
+      lastPushedRef.current = window.location.search;
+      onPopRef.current(window.location.search);
+    };
+    window.addEventListener('popstate', onPopState);
+    return () => window.removeEventListener('popstate', onPopState);
+  }, []);
+
+  const sessionJson = JSON.stringify(sessionValue);
+  useEffect(() => {
+    if (typeof window === 'undefined' || !enabled) return;
+    try {
+      window.sessionStorage.setItem(sessionKey, sessionJson);
+    } catch {
+      // Storage full/blocked: URL sync below still applies.
+    }
+    if (lastPushedRef.current === null) {
+      // First sync after mount only normalizes the URL (session restore /
+      // deep link); it is not a user navigation, so no back-button stop.
+      if (window.location.search !== query) {
+        window.history.replaceState(null, '', `${window.location.pathname}${query}`);
+      }
+      lastPushedRef.current = query;
+      return;
+    }
+    if (Date.now() < suppressPushUntilRef.current) {
+      // State just applied from popstate: normalize in place, never push
+      // (pushing here would destroy the forward history).
+      if (window.location.search !== query) {
+        window.history.replaceState(null, '', `${window.location.pathname}${query}`);
+      }
+      lastPushedRef.current = query;
+      return;
+    }
+    if (query === lastPushedRef.current) return;
+    // Do NOT replaceState on every keystroke: that would overwrite the
+    // sealed history entry the back button should return to. Instead,
+    // once changes settle, push exactly one entry with the new state.
+    // sessionStorage above is already up to date for tab switches.
+    const timer = window.setTimeout(() => {
+      if (query !== lastPushedRef.current) {
+        window.history.pushState(null, '', `${window.location.pathname}${query}`);
+        lastPushedRef.current = query;
+      }
+    }, 900);
+    return () => window.clearTimeout(timer);
+  }, [query, sessionKey, sessionJson, enabled]);
+}

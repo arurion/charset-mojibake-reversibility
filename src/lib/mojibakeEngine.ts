@@ -78,7 +78,7 @@ export function formatHex(bytes: number[]): string {
 }
 
 export function cpDisplay(cp: number): string {
-  if (cp < 0) return '⊥';
+  if (cp < 0) return '[消失]';
   if (isControlCp(cp)) return `[${controlName(cp)}]`;
   try {
     return String.fromCodePoint(cp);
@@ -833,7 +833,7 @@ export function runMojibakeSimulation(
       c0Corruptions: [],
       c1Corruptions: [],
       verdictLevel: 0,
-      verdictLabel: '未対応エンコーディング',
+      verdictLabel: 'この文字コードには対応していません',
       verdictDetail: encA.reason ?? '',
       byteDiffs: [],
     };
@@ -859,7 +859,7 @@ export function runMojibakeSimulation(
       c0Corruptions: [],
       c1Corruptions: [],
       verdictLevel: 0,
-      verdictLabel: '未対応エンコーディング',
+      verdictLabel: 'この文字コードには対応していません',
       verdictDetail: decB.reason ?? '',
       byteDiffs: [],
     };
@@ -942,36 +942,36 @@ export function runMojibakeSimulation(
 
     if (rb === null || ob !== rb) {
       status = rb === null ? 'dropped' : 'changed';
-      note = rb === null ? '欠落' : `0x${ob.toString(16).toUpperCase()}→0x${rb.toString(16).toUpperCase()}`;
+      note = rb === null ? '消えた' : `0x${ob.toString(16).toUpperCase()}→0x${rb.toString(16).toUpperCase()}`;
     } else if (acp >= 0 && bcp >= 0 && !isControlCp(acp) && isControlCp(bcp)) {
       status = 'ctrl_corrupt';
       if ((bcp >= 0 && bcp <= 0x1f) || bcp === 0x7f) {
         c0Corruptions.push({ index: i, byte: ob, originalCp: acp, newCp: bcp });
-        note = `非制御→C0(${controlName(bcp)})`;
+        note = `制御文字に化け（C0: ${controlName(bcp)}）`;
       } else {
         c1Corruptions.push({ index: i, byte: ob, originalCp: acp, newCp: bcp });
-        note = `非制御→C1(${controlName(bcp)})`;
+        note = `制御文字に化け（C1: ${controlName(bcp)}）`;
       }
     } else if (bcp < 0) {
       status = 'dropped';
-      note = 'Bデコード不能(U+FFFD)';
+      note = 'Bで読めず置換文字に';
     }
 
     byteDiffs.push({ index: i, origByte: ob, resavedByte: rb, status, note });
   }
 
   let verdictLevel: 0 | 1 | 2 | 3 = 0;
-  let verdictLabel = '[L0] データ欠損・破壊';
+  let verdictLabel = '壊れて戻りません（レベル0）';
   let verdictDetail = '';
 
   if (decodeErrors > 0 || encodeDrops > 0 || !bytesEqual) {
     verdictLevel = 0;
-    verdictLabel = '[L0] データ欠損・復元不能';
-    verdictDetail = `デコードエラー ${decodeErrors}件 / 再符号化欠落 ${encodeDrops}件 — 元バイト列と一致せず復元できません。`;
+    verdictLabel = '壊れて戻りません（レベル0）';
+    verdictDetail = `Bで読めなかった箇所が${decodeErrors}件、保存し直すときに落ちた文字が${encodeDrops}件あります。元のバイト列と一致しないため、復元できません。`;
   } else if (c0Corruptions.length > 0 || c1Corruptions.length > 0) {
     verdictLevel = 1;
-    verdictLabel = '[L1] 条件1のみ可逆（制御文字汚染あり）';
-    verdictDetail = `バイト列は100%復元可能ですが、非制御文字が制御文字として誤解釈されています（C0:${c0Corruptions.length}件 / C1:${c1Corruptions.length}件）。`;
+    verdictLabel = 'バイト列は戻りますが、制御文字に化けます（レベル1）';
+    verdictDetail = `バイト列は完全に戻りますが、普通の文字が制御文字として誤解釈されています（C0領域 ${c0Corruptions.length}件 / C1領域 ${c1Corruptions.length}件）。制御文字として扱うソフトでは問題になることがあります。`;
   } else {
     // Check if control positions/meanings also match on the input bytes
     const ctrlMeaningMismatch = origBytes.some((b, i) => {
@@ -983,12 +983,12 @@ export function runMojibakeSimulation(
     });
     if (ctrlMeaningMismatch) {
       verdictLevel = 2;
-      verdictLabel = '[L2] 条件1+2達成（制御文字非一致）';
-      verdictDetail = '100%復元可能かつ非制御文字の制御文字化はありません（制御文字体系の差異あり）。';
+      verdictLabel = '無欠損で戻り、制御文字にも化けません（レベル2）';
+      verdictDetail = '完全に戻り、普通の文字が制御文字に化けることもありません。ただし、もともとの制御文字の意味までは一致しません。';
     } else {
       verdictLevel = 3;
-      verdictLabel = '[L3] 条件1+2+3完全安全';
-      verdictDetail = `全${origBytes.length}バイトが100%無欠損保存され、制御文字も完全一致して元の文字列へ復元できます。`;
+      verdictLabel = '完全に安全に戻ります（レベル3）';
+      verdictDetail = `全${origBytes.length}バイトが欠けずに保存され、制御文字の位置と意味も一致して、元の文字列へ復元できます。`;
     }
   }
 

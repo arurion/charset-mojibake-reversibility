@@ -1,9 +1,24 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
-import { ArrowRight, CheckCircle2, Copy, Dices, Link2, RotateCcw, ShieldAlert, XCircle } from 'lucide-react';
+import { ArrowRight, Copy, Dices, Link2, RotateCcw } from 'lucide-react';
 import type { CanonicalCharset, CjkTablesMap } from '../types/charset';
 import { formatHex, resolveDriver, resolveDriverInfo, runMojibakeSimulation, controlName } from '../lib/mojibakeEngine';
 import { getCharsetPurpose } from '../lib/charsetPurpose';
 import { buildGeneratorQuery, firstDiffIndex, parseGeneratorQuery, pickRandomPair } from '../lib/generatorState';
+import {
+  CharsetSelect, ConversionStages, VerdictBanner,
+  readSessionState, useCopyFeedback, useHistorySync,
+  type CharsetOptionItem,
+} from './ConversionShared';
+
+const SESSION_KEY = 'charset-lab:simulator';
+
+interface SimulatorSession {
+  text: string; aId: string; bId: string;
+  filterA: string; filterB: string;
+  /** Last initialAId/initialBId props seen, to tell a fresh navigation
+   *  intent from a stale prop on tab-switch remount. */
+  propAId?: string; propBId?: string;
+}
 
 interface SimulatorViewProps {
   charsets: CanonicalCharset[];
@@ -72,7 +87,7 @@ export const SIM_PRESETS: SimPreset[] = [
     note: 'C0/C1制御位置・意味が完全一致し、256バイト全単射のため100%無欠損復元可能',
   },
   {
-    label: 'CP932 → ISO-8859-1 [C1汚染]',
+    label: 'CP932 → ISO-8859-1 [C1制御文字に化ける]',
     text: '文字化け検証テスト 2026年',
     aId: 'unicode:VENDORS/MICSFT/WINDOWS/CP932',
     bId: 'std:iso-8859-1',
@@ -129,52 +144,65 @@ export const SimulatorView: React.FC<SimulatorViewProps> = ({
 
   const idSet = useMemo(() => new Set(supportedCharsets.map((c) => c.id)), [supportedCharsets]);
 
+  // Initial state: URL wins; a fresh initialAId/initialBId prop (new
+  // navigation from catalog/compatibility) wins over the session;
+  // otherwise the previous session, then the first preset.
   const urlState = useMemo(
     () => (typeof window !== 'undefined' ? parseGeneratorQuery(window.location.search) : {}),
     []
   );
-  const [inputText, setInputText] = useState(urlState.text ?? SIM_PRESETS[0].text);
+  const session = useMemo(
+    () => (typeof window !== 'undefined' ? readSessionState<SimulatorSession>(SESSION_KEY) : null),
+    []
+  );
+  const freshPropA = initialAId && idSet.has(initialAId) && session?.propAId !== initialAId
+    ? initialAId : undefined;
+  const freshPropB = initialBId && idSet.has(initialBId) && session?.propBId !== initialBId
+    ? initialBId : undefined;
+  const [inputText, setInputText] = useState(
+    urlState.text ?? (typeof session?.text === 'string' ? session.text : SIM_PRESETS[0].text));
   const [aId, setAId] = useState(() =>
     urlState.aId && idSet.has(urlState.aId)
       ? urlState.aId
-      : initialAId && idSet.has(initialAId)
-        ? initialAId
-        : SIM_PRESETS[0].aId
+      : freshPropA
+        ?? (typeof session?.aId === 'string' && idSet.has(session.aId) ? session.aId : SIM_PRESETS[0].aId)
   );
   const [bId, setBId] = useState(() =>
     urlState.bId && idSet.has(urlState.bId)
       ? urlState.bId
-      : initialBId && idSet.has(initialBId)
-        ? initialBId
-        : SIM_PRESETS[0].bId
+      : freshPropB
+        ?? (typeof session?.bId === 'string' && idSet.has(session.bId) ? session.bId : SIM_PRESETS[0].bId)
   );
-  const [copied, setCopied] = useState<string | null>(null);
-  const copyTimer = useRef<number | undefined>(undefined);
+  const [copied, copyText] = useCopyFeedback();
+  const [filterA, setFilterA] = useState(typeof session?.filterA === 'string' ? session.filterA : '');
+  const [filterB, setFilterB] = useState(typeof session?.filterB === 'string' ? session.filterB : '');
+  const [urlNotice, setUrlNotice] = useState<string | null>(null);
 
-  // Keep the URL shareable: state <-> query parameters.
-  useEffect(() => {
-    if (typeof window === 'undefined') return;
-    const q = buildGeneratorQuery({ text: inputText, aId, bId });
-    window.history.replaceState(null, '', `${window.location.pathname}${q}`);
-  }, [inputText, aId, bId]);
-
-  const copyText = async (label: string, value: string) => {
-    try {
-      await navigator.clipboard.writeText(value);
-    } catch {
-      const ta = document.createElement('textarea');
-      ta.value = value;
-      document.body.appendChild(ta);
-      ta.select();
-      document.execCommand('copy');
-      ta.remove();
-    }
-    setCopied(label);
-    window.clearTimeout(copyTimer.current);
-    copyTimer.current = window.setTimeout(() => setCopied(null), 1600);
-  };
-  const [filterA, setFilterA] = useState('');
-  const [filterB, setFilterB] = useState('');
+  useHistorySync({
+    query: buildGeneratorQuery({ text: inputText, aId, bId }),
+    sessionKey: SESSION_KEY,
+    sessionValue: {
+      text: inputText, aId, bId, filterA, filterB,
+      propAId: initialAId, propBId: initialBId,
+    } satisfies SimulatorSession,
+    enabled: idSet.has(aId) && idSet.has(bId),
+    onPopState: (search) => {
+      const next = parseGeneratorQuery(search);
+      if (next.text !== undefined) setInputText(next.text);
+      const missing: string[] = [];
+      if (next.aId) {
+        if (idSet.has(next.aId)) setAId(next.aId);
+        else missing.push(next.aId);
+      }
+      if (next.bId) {
+        if (idSet.has(next.bId)) setBId(next.bId);
+        else missing.push(next.bId);
+      }
+      setUrlNotice(missing.length > 0
+        ? `URLで指定された文字コード（${missing.join('、')}）はシミュレータ未対応のため、現在の表のままにしました。`
+        : null);
+    },
+  });
 
   const charsetA = useMemo(
     () => supportedCharsets.find((c) => c.id === aId) ?? supportedCharsets[0],
@@ -188,20 +216,16 @@ export const SimulatorView: React.FC<SimulatorViewProps> = ({
   const purposeA = charsetA ? getCharsetPurpose(charsetA) : null;
   const purposeB = charsetB ? getCharsetPurpose(charsetB) : null;
 
-  const makeOpts = (filter: string, selected: CanonicalCharset | undefined) => {
-    const q = filter.trim().toLowerCase();
-    const list = q
-      ? supportedCharsets.filter((c) => c.name.toLowerCase().includes(q) || c.id.toLowerCase().includes(q))
-      : supportedCharsets;
-    if (selected && !list.slice(0, 80).some((c) => c.id === selected.id)) {
-      return { options: [selected, ...list.slice(0, 79)], total: list.length, selectedForced: true };
-    }
-    return { options: list.slice(0, 80), total: list.length, selectedForced: false };
-  };
-  // eslint-disable-next-line react-hooks/exhaustive-deps
-  const optsA = useMemo(() => makeOpts(filterA, charsetA), [supportedCharsets, filterA, charsetA]);
-  // eslint-disable-next-line react-hooks/exhaustive-deps
-  const optsB = useMemo(() => makeOpts(filterB, charsetB), [supportedCharsets, filterB, charsetB]);
+  const pickerItems: CharsetOptionItem[] = useMemo(() => supportedCharsets.map((c) => ({
+    id: c.id,
+    label: `${c.name} [${c.id}]`,
+    searchText: `${c.name} ${c.id}`.toLowerCase(),
+  })), [supportedCharsets]);
+  const showingText = (shown: number, total: number, forced: boolean) =>
+    `全${total.toLocaleString()}件中${shown.toLocaleString()}件表示`
+    + (total > shown ? '（検索で絞り込めます）' : '')
+    + (forced ? '（選択中の1件を含む）' : '')
+    + (total === 0 ? '。該当する文字コードがありません' : '');
 
   const [byteLimit, setByteLimit] = useState(120);
   useEffect(() => {
@@ -243,13 +267,19 @@ export const SimulatorView: React.FC<SimulatorViewProps> = ({
 
   return (
     <div className="space-y-4 sm:space-y-5">
+      <div>
+        <h2 className="text-base font-bold text-slate-900 dark:text-slate-50">シミュレータ</h2>
+        <p className="text-xs text-slate-600 dark:text-slate-300 mt-0.5">
+          ここは詳しく模擬する画面です。バイト列や、どこで壊れるかまで1バイトずつ確認できます。
+        </p>
+      </div>
       {/* Experiment Presets */}
-      <div className="bg-white border border-slate-200 rounded p-3.5 sm:p-4 space-y-2.5">
+      <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded p-3.5 sm:p-4 space-y-2.5">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-1">
-          <div className="text-xs font-semibold uppercase tracking-wider text-slate-600">
-            代表実験シナリオ (ワンクリック読込)
+          <div className="text-xs font-semibold uppercase tracking-wider text-slate-600 dark:text-slate-300">
+            代表的な実験シナリオ（クリックで読み込み）
           </div>
-          <div className="text-[11px] sm:text-xs text-slate-500 font-mono">
+          <div className="text-[11px] sm:text-xs text-slate-500 dark:text-slate-400 font-mono">
             対応 {supportedCharsets.length} 規格 / 未対応 {charsets.length - supportedCharsets.length} 規格は選択不可
           </div>
         </div>
@@ -259,14 +289,14 @@ export const SimulatorView: React.FC<SimulatorViewProps> = ({
               <button
                 type="button"
                 onClick={() => suggestPair('safe')}
-                className="px-2.5 py-1.5 sm:py-1 text-xs font-medium rounded border bg-emerald-50 text-emerald-900 border-emerald-200 hover:bg-emerald-100 inline-flex items-center gap-1"
+                className="px-2.5 py-1.5 sm:py-1 text-xs font-medium rounded border bg-emerald-50 dark:bg-emerald-950 text-emerald-900 dark:text-emerald-100 border-emerald-200 dark:border-emerald-800 hover:bg-emerald-100 dark:hover:bg-emerald-900 inline-flex items-center gap-1"
               >
                 <Dices className="w-3.5 h-3.5" /> ランダムな安全ペア
               </button>
               <button
                 type="button"
                 onClick={() => suggestPair('danger')}
-                className="px-2.5 py-1.5 sm:py-1 text-xs font-medium rounded border bg-rose-50 text-rose-900 border-rose-200 hover:bg-rose-100 inline-flex items-center gap-1"
+                className="px-2.5 py-1.5 sm:py-1 text-xs font-medium rounded border bg-rose-50 dark:bg-rose-950 text-rose-900 dark:text-rose-100 border-rose-200 dark:border-rose-800 hover:bg-rose-100 dark:hover:bg-rose-900 inline-flex items-center gap-1"
               >
                 <Dices className="w-3.5 h-3.5" /> ランダムな危険ペア
               </button>
@@ -283,7 +313,7 @@ export const SimulatorView: React.FC<SimulatorViewProps> = ({
               className={`px-2.5 py-1.5 sm:py-1 text-xs font-medium rounded border transition-colors max-w-full break-words text-left ${
                 aId === p.aId && bId === p.bId && inputText === p.text
                   ? 'bg-sky-700 text-white border-sky-700'
-                  : 'bg-slate-50 text-slate-700 border-slate-200 hover:bg-slate-100'
+                  : 'bg-slate-50 dark:bg-slate-800 text-slate-700 dark:text-slate-200 border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-700'
               }`}
             >
               {p.label}
@@ -293,43 +323,43 @@ export const SimulatorView: React.FC<SimulatorViewProps> = ({
       </div>
 
       {/* Controls */}
-      <div className="bg-white border border-slate-200 rounded p-3.5 sm:p-4 space-y-4">
+      <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded p-3.5 sm:p-4 space-y-4">
         <div>
           <label
             htmlFor="simulator-input-text"
-            className="block text-xs font-semibold uppercase tracking-wider text-slate-600 mb-1.5"
+            className="block text-xs font-semibold uppercase tracking-wider text-slate-600 dark:text-slate-300 mb-1.5"
           >
-            入力テキスト (元のデータ)
+            入力テキスト（元のデータ）
           </label>
           <textarea
             id="simulator-input-text"
             value={inputText}
             onChange={(e) => setInputText(e.target.value)}
             rows={2}
-            className="w-full px-3 py-2 text-sm border border-slate-300 rounded font-mono bg-white focus:outline-none focus:border-sky-600"
+            className="w-full px-3 py-2 text-sm border border-slate-300 dark:border-slate-600 rounded font-mono bg-white dark:bg-slate-900 focus:outline-none focus:border-sky-600"
             placeholder="文字化けさせたい文字列を入力してください..."
           />
           <div className="flex flex-wrap gap-1.5 mt-1.5">
             <button
               type="button"
               onClick={() => sim && copyText('mojibake', sim.mojibakeText)}
-              className="px-2.5 py-1 text-xs rounded border bg-slate-50 border-slate-200 hover:bg-slate-100 inline-flex items-center gap-1"
+              className="px-2.5 py-1 text-xs rounded border bg-slate-50 dark:bg-slate-800 border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-700 inline-flex items-center gap-1"
             >
               <Copy className="w-3.5 h-3.5" /> {copied === 'mojibake' ? 'コピー済み' : '文字化け結果をコピー'}
             </button>
             <button
               type="button"
               onClick={() => sim && copyText('hex', formatHex(sim.originalBytes))}
-              className="px-2.5 py-1 text-xs rounded border bg-slate-50 border-slate-200 hover:bg-slate-100 inline-flex items-center gap-1"
+              className="px-2.5 py-1 text-xs rounded border bg-slate-50 dark:bg-slate-800 border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-700 inline-flex items-center gap-1"
             >
-              <Copy className="w-3.5 h-3.5" /> {copied === 'hex' ? 'コピー済み' : 'バイト列hexをコピー'}
+              <Copy className="w-3.5 h-3.5" /> {copied === 'hex' ? 'コピー済み' : 'バイト列（16進数）をコピー'}
             </button>
             <button
               type="button"
               onClick={() =>
                 copyText('url', `${window.location.origin}${window.location.pathname}${buildGeneratorQuery({ text: inputText, aId, bId })}`)
               }
-              className="px-2.5 py-1 text-xs rounded border bg-slate-50 border-slate-200 hover:bg-slate-100 inline-flex items-center gap-1"
+              className="px-2.5 py-1 text-xs rounded border bg-slate-50 dark:bg-slate-800 border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-700 inline-flex items-center gap-1"
             >
               <Link2 className="w-3.5 h-3.5" /> {copied === 'url' ? 'コピー済み' : '共有URLをコピー'}
             </button>
@@ -337,47 +367,31 @@ export const SimulatorView: React.FC<SimulatorViewProps> = ({
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-11 gap-3 items-start">
-          <div className="md:col-span-5 space-y-1.5">
-            <label htmlFor="simulator-select-a" className="block text-xs font-semibold text-slate-700">
-              元文字コード A (出力側)
-            </label>
-            <input
-              id="simulator-filter-a"
-              aria-label="元文字コード Aを検索"
-              type="text"
-              value={filterA}
-              onChange={(e) => setFilterA(e.target.value)}
-              placeholder="Aの検索..."
-              className="w-full px-2.5 py-1.5 sm:py-1 text-xs border border-slate-300 rounded focus:outline-none focus:border-sky-600"
-            />
-            <select
-              id="simulator-select-a"
+          <div className="md:col-span-5">
+            <CharsetSelect
+              label="元の文字コード A"
+              items={pickerItems}
               value={aId}
-              onChange={(e) => setAId(e.target.value)}
-              className="w-full min-w-0 px-2.5 py-2 text-xs font-mono border border-slate-300 rounded bg-white focus:outline-none focus:border-sky-600"
-            >
-              {optsA.options.map((c) => (
-                <option key={c.id} value={c.id}>
-                  {c.name} [{c.id}]
-                </option>
-              ))}
-            </select>
-            <div className="text-[11px] text-slate-500" aria-live="polite">
-              全{optsA.total.toLocaleString()}件中{optsA.options.length.toLocaleString()}件表示
-              {optsA.total > optsA.options.length ? '（検索で絞り込めます）' : ''}
-              {optsA.selectedForced ? '（選択中の1件を含む）' : ''}
-              {optsA.total === 0 ? '。該当する文字コードがありません' : ''}
-            </div>
-            {driverA?.approximate && (
-              <div className="text-[11px] text-amber-800 bg-amber-50 border border-amber-200 rounded px-2 py-1 break-words">
-                近似表で代用中: {driverA.note}
-              </div>
-            )}
-            {purposeA && (
-              <div className="text-[11px] text-slate-600 leading-snug pt-0.5 break-words">
-                <span className="font-semibold text-slate-500">用途:</span> {purposeA}
-              </div>
-            )}
+              onChange={(id) => { setUrlNotice(null); setAId(id); }}
+              searchPlaceholder="名前・IDで検索"
+              showingText={showingText}
+              searchValue={filterA}
+              onSearchChange={setFilterA}
+              selectedMeta={(
+                <>
+                  {driverA?.approximate && (
+                    <div className="text-[11px] text-amber-800 dark:text-amber-200 bg-amber-50 dark:bg-amber-950 border border-amber-200 dark:border-amber-800 rounded px-2 py-1 break-words">
+                      近い表で代用しています：{driverA.note}
+                    </div>
+                  )}
+                  {purposeA && (
+                    <div className="text-[11px] text-slate-600 dark:text-slate-300 leading-snug break-words">
+                      <span className="font-semibold text-slate-500 dark:text-slate-400">用途：</span>{purposeA}
+                    </div>
+                  )}
+                </>
+              )}
+            />
           </div>
 
           <div className="md:col-span-1 flex items-center justify-center md:pt-8">
@@ -389,211 +403,183 @@ export const SimulatorView: React.FC<SimulatorViewProps> = ({
               }}
               title="A と B を入れ替える"
               aria-label="A と B を入れ替える"
-              className="w-full md:w-auto py-1.5 px-3 md:p-2 border border-slate-300 rounded hover:bg-slate-100 text-slate-700 inline-flex items-center justify-center gap-1.5 text-xs"
+              className="w-full md:w-auto py-1.5 px-3 md:p-2 border border-slate-300 dark:border-slate-600 rounded hover:bg-slate-100 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 inline-flex items-center justify-center gap-1.5 text-xs"
             >
               <RotateCcw className="w-4 h-4" />
               <span className="md:hidden">A ⇄ B 入替</span>
             </button>
           </div>
 
-          <div className="md:col-span-5 space-y-1.5">
-            <label htmlFor="simulator-select-b" className="block text-xs font-semibold text-slate-700">
-              誤解釈＆上書き保存 B
-            </label>
-            <input
-              id="simulator-filter-b"
-              aria-label="誤解釈＆上書き保存 Bを検索"
-              type="text"
-              value={filterB}
-              onChange={(e) => setFilterB(e.target.value)}
-              placeholder="Bの検索..."
-              className="w-full px-2.5 py-1.5 sm:py-1 text-xs border border-slate-300 rounded focus:outline-none focus:border-sky-600"
-            />
-            <select
-              id="simulator-select-b"
+          <div className="md:col-span-5">
+            <CharsetSelect
+              label="誤って読んで上書き保存する文字コード B"
+              items={pickerItems}
               value={bId}
-              onChange={(e) => setBId(e.target.value)}
-              className="w-full min-w-0 px-2.5 py-2 text-xs font-mono border border-slate-300 rounded bg-white focus:outline-none focus:border-sky-600"
-            >
-              {optsB.options.map((c) => (
-                <option key={c.id} value={c.id}>
-                  {c.name} [{c.id}]
-                </option>
-              ))}
-            </select>
-            <div className="text-[11px] text-slate-500" aria-live="polite">
-              全{optsB.total.toLocaleString()}件中{optsB.options.length.toLocaleString()}件表示
-              {optsB.total > optsB.options.length ? '（検索で絞り込めます）' : ''}
-              {optsB.selectedForced ? '（選択中の1件を含む）' : ''}
-              {optsB.total === 0 ? '。該当する文字コードがありません' : ''}
-            </div>
-            {driverB?.approximate && (
-              <div className="text-[11px] text-amber-800 bg-amber-50 border border-amber-200 rounded px-2 py-1 break-words">
-                近似表で代用中: {driverB.note}
-              </div>
-            )}
-            {purposeB && (
-              <div className="text-[11px] text-slate-600 leading-snug pt-0.5 break-words">
-                <span className="font-semibold text-slate-500">用途:</span> {purposeB}
-              </div>
-            )}
+              onChange={(id) => { setUrlNotice(null); setBId(id); }}
+              searchPlaceholder="名前・IDで検索"
+              showingText={showingText}
+              searchValue={filterB}
+              onSearchChange={setFilterB}
+              selectedMeta={(
+                <>
+                  {driverB?.approximate && (
+                    <div className="text-[11px] text-amber-800 dark:text-amber-200 bg-amber-50 dark:bg-amber-950 border border-amber-200 dark:border-amber-800 rounded px-2 py-1 break-words">
+                      近い表で代用しています：{driverB.note}
+                    </div>
+                  )}
+                  {purposeB && (
+                    <div className="text-[11px] text-slate-600 dark:text-slate-300 leading-snug break-words">
+                      <span className="font-semibold text-slate-500 dark:text-slate-400">用途：</span>{purposeB}
+                    </div>
+                  )}
+                </>
+              )}
+            />
           </div>
         </div>
       </div>
 
+      {urlNotice && (
+        <div className="text-xs text-amber-700 dark:text-amber-300 break-words" role="status">{urlNotice}</div>
+      )}
+
       {/* Simulation Pipeline Output */}
       {!sim && (
-        <div className="bg-white border border-slate-200 rounded p-6 text-center text-sm text-slate-600">
+        <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded p-6 text-center text-sm text-slate-600 dark:text-slate-300">
           対応する文字コードがありません。シミュレーションを実行できません。
         </div>
       )}
       {sim && (
         <div className="space-y-4">
-          {/* Verdict Banner */}
-          <div
-            className={`border rounded p-3.5 sm:p-4 flex flex-col sm:flex-row sm:items-start justify-between gap-2.5 ${
-              sim.verdictLevel === 3
-                ? 'bg-emerald-50 border-emerald-200 text-emerald-950'
-                : sim.verdictLevel === 2
-                  ? 'bg-sky-50 border-sky-200 text-sky-950'
-                  : sim.verdictLevel === 1
-                    ? 'bg-amber-50 border-amber-200 text-amber-950'
-                    : 'bg-rose-50 border-rose-200 text-rose-950'
-            }`}
+          <VerdictBanner
+            tone={sim.verdictLevel >= 3 ? 'ok' : sim.verdictLevel === 2 ? 'info' : sim.verdictLevel === 1 ? 'warn' : 'ng'}
+            aside={(
+              <div className="text-xs font-mono tabular-nums sm:text-right shrink-0 flex sm:block gap-4">
+                <div>元のバイト列：{sim.originalBytes.length}バイト</div>
+                <div>保存し直した後：{sim.resavedBytes.length}バイト</div>
+              </div>
+            )}
           >
-            <div className="flex items-start gap-2.5">
-              {sim.verdictLevel >= 2 ? (
-                <CheckCircle2 className="w-5 h-5 shrink-0 mt-0.5" />
-              ) : sim.verdictLevel === 1 ? (
-                <ShieldAlert className="w-5 h-5 shrink-0 mt-0.5" />
-              ) : (
-                <XCircle className="w-5 h-5 shrink-0 mt-0.5" />
-              )}
-              <div>
-                <div className="font-semibold text-sm font-mono">
-                  この入力での結果: {sim.verdictLabel}
-                </div>
-                <div className="text-xs mt-1 leading-relaxed">{sim.verdictDetail}</div>
-                {matrixLevel !== null && (
-                  <div className="text-xs mt-1 leading-relaxed">
-                    行列のペア判定（全入力に対する保証）: Level {matrixLevel}
-                    {sim.verdictLevel !== matrixLevel &&
-                      (sim.verdictLevel > matrixLevel
-                        ? ' — この入力には、ペア判定を下げる反例バイトが含まれていません。'
-                        : ' — 入力依存の結果が行列より低くなっています。近似ドライバやモデル約束事の差が原因の可能性があります。')}
-                  </div>
+            <div className="font-semibold text-sm">
+              この入力での結果：{sim.verdictLabel}
+            </div>
+            <div className="text-xs mt-1 leading-relaxed">{sim.verdictDetail}</div>
+            {matrixLevel !== null && (
+              <div className="text-xs mt-1 leading-relaxed">
+                あらゆる入力に対する保証（安全性レベル）：{matrixLevel}
+                {sim.verdictLevel !== matrixLevel &&
+                  (sim.verdictLevel > matrixLevel
+                    ? ' — この入力には、レベルを下げる壊れ方が含まれていません。'
+                    : ' — この入力での結果が保証より低くなっています。近い表での代用や、約束事の違いが原因の可能性があります。')}
+              </div>
+            )}
+            {!sim.bytesEqual && (
+              <div className="text-xs mt-1 leading-relaxed">
+                壊れた箇所：最初に食い違うのは{firstDiffIndex(sim.originalBytes, sim.resavedBytes)}バイト目
+                （Bで読めなかった箇所 {sim.decodeErrors}件、保存し直すときに落ちた文字 {sim.encodeDrops}件、
+                変わった・消えたバイト {sim.byteDiffs.filter((d) => d.status === 'changed' || d.status === 'dropped').length}箇所）
+              </div>
+            )}
+            {sim.unmappedInputChars.length > 0 && (
+              <div className="text-xs mt-1 text-amber-800 dark:text-amber-200 break-words">
+                注意：元の文字コード A（{charsetA.name}）に無い文字は除かれました：{sim.unmappedInputChars.join(', ')}
+              </div>
+            )}
+          </VerdictBanner>
+
+          <ConversionStages copied={copied} onCopy={copyText} copyLabel="コピー" copiedLabel="コピー済み"
+            emptyLabel="(空)" density="detailed" stages={[
+              { title: `A（${charsetA.name}）で保存したバイト列`, kind: 'hex', bytes: sim.originalBytes },
+              { title: `B（${charsetB.name}）で読んだ表示（文字化け）`, kind: 'text', text: sim.mojibakeText },
+              { title: `B（${charsetB.name}）で保存し直したバイト列`, kind: 'hex', bytes: sim.resavedBytes,
+                diffAt: firstDiffIndex(sim.originalBytes, sim.resavedBytes) },
+              { title: `A（${charsetA.name}）で読み直した結果`, kind: 'text', text: sim.recoveredText,
+                badge: (
+                  <span className={`font-mono normal-case tracking-normal ${sim.recoveredEqual ? 'text-emerald-700 dark:text-emerald-300' : 'text-rose-700 dark:text-rose-300'}`}>
+                    {sim.recoveredEqual ? '完全に戻りました' : '戻りきっていません'}
+                  </span>
+                ) },
+            ]} />
+          <details className="border border-slate-200 dark:border-slate-700 rounded">
+            <summary className="text-xs font-semibold text-slate-600 dark:text-slate-300 px-3 py-2.5 cursor-pointer rounded focus:outline-none focus:ring-2 focus:ring-sky-600">
+              記号で書くと（詳しい説明）
+            </summary>
+            <p className="text-xs text-slate-600 dark:text-slate-300 leading-relaxed px-3 pb-3 font-mono break-words">
+              1. 元バイト列 x ∈ L_out({charsetA.name}) ／ 2. 誤解釈テキスト dec_B(x) ／
+              3. Bで上書き再保存 enc_B(dec_B(x)) ／ 4. Aで逆復元 dec_A(resave_B(x))
+            </p>
+          </details>
+
+          {/* Byte-by-byte inspection. The show-more controls live in a
+              sticky bar at the top of the list, so they stay reachable
+              however far the list is expanded/scrolled. */}
+          <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded p-3.5 sm:p-4 space-y-3">
+            <div className="sticky top-[92px] md:top-[112px] z-10 -mx-1 px-1 py-1.5 bg-white/95 dark:bg-slate-900/95 backdrop-blur flex flex-wrap items-center gap-x-3 gap-y-1.5">
+              <div className="text-xs font-semibold uppercase tracking-wider text-slate-600 dark:text-slate-300">
+                バイトごとの変化（全{sim.byteDiffs.length.toLocaleString()}バイト）
+              </div>
+              <div className="text-[11px] text-slate-500 dark:text-slate-400" aria-live="polite">
+                {Math.min(byteLimit, sim.byteDiffs.length).toLocaleString()}件表示中
+              </div>
+              <div className="flex gap-1.5 ml-auto">
+                {sim.byteDiffs.length > byteLimit && (
+                  <button
+                    type="button"
+                    onClick={() => setByteLimit((n) => n + 120)}
+                    className="px-2.5 py-1 text-xs rounded border bg-slate-50 dark:bg-slate-800 border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-700 focus:outline-none focus:ring-2 focus:ring-sky-600"
+                  >
+                    もっと見る（残り{(sim.byteDiffs.length - byteLimit).toLocaleString()}件）
+                  </button>
                 )}
-                {!sim.bytesEqual && (
-                  <div className="text-xs mt-1 leading-relaxed">
-                    壊れた箇所: 最初の不一致はバイト位置 {firstDiffIndex(sim.originalBytes, sim.resavedBytes)}
-                    （欠損/置換 {sim.decodeErrors} 件、再符号化で落ちた文字 {sim.encodeDrops} 件、
-                    バイト変化 {sim.byteDiffs.filter((d) => d.status === 'changed' || d.status === 'dropped').length} 箇所）
-                  </div>
-                )}
-                {sim.unmappedInputChars.length > 0 && (
-                  <div className="text-xs mt-1 font-mono text-amber-800 break-words">
-                    注意: 元文字コード A ({charsetA.name}) で表現できない文字はスキップされました: {sim.unmappedInputChars.join(', ')}
-                  </div>
+                {byteLimit > 120 && sim.byteDiffs.length > 120 && (
+                  <button
+                    type="button"
+                    onClick={() => setByteLimit(120)}
+                    className="px-2.5 py-1 text-xs rounded border bg-slate-50 dark:bg-slate-800 border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-700 focus:outline-none focus:ring-2 focus:ring-sky-600"
+                  >
+                    折りたたむ
+                  </button>
                 )}
               </div>
             </div>
-            <div className="text-xs font-mono tabular-nums sm:text-right shrink-0 flex sm:block gap-4">
-              <div>元バイト長: {sim.originalBytes.length} B</div>
-              <div>再保存後: {sim.resavedBytes.length} B</div>
-            </div>
-          </div>
+            {(sim.c0Corruptions.length > 0 || sim.c1Corruptions.length > 0) && (
+              <div className="text-xs text-amber-800 dark:text-amber-200 break-words">
+                制御文字に化けた箇所（全
+                {(sim.c0Corruptions.length + sim.c1Corruptions.length).toLocaleString()}件中
+                {(
+                  Math.min(4, sim.c0Corruptions.length) + Math.min(4, sim.c1Corruptions.length)
+                ).toLocaleString()}
+                件表示）：
+                {sim.c0Corruptions
+                  .slice(0, 4)
+                  .map((c) => `［${c.index}バイト目: 0x${c.byte.toString(16).toUpperCase()} → ${controlName(c.newCp)}］`)
+                  .join('')}
+                {sim.c1Corruptions
+                  .slice(0, 4)
+                  .map((c) => `［${c.index}バイト目: 0x${c.byte.toString(16).toUpperCase()} → ${controlName(c.newCp)}］`)
+                  .join('')}
+              </div>
+            )}
 
-          {/* 4-Step Transformation Cards */}
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-3 sm:gap-4">
-            <div className="bg-white border border-slate-200 rounded p-3.5 sm:p-4 space-y-2">
-              <div className="text-xs font-semibold text-slate-600 uppercase tracking-wider break-words">
-                Step 1 · 元バイト列 x ∈ L_out({charsetA.name})
-              </div>
-              <div className="p-2.5 bg-slate-900 text-slate-100 rounded font-mono text-xs break-all tabular-nums">
-                {sim.originalBytes.length > 0 ? formatHex(sim.originalBytes) : '(空)'}
-              </div>
-            </div>
-
-            <div className="bg-white border border-slate-200 rounded p-3.5 sm:p-4 space-y-2">
-              <div className="text-xs font-semibold text-slate-600 uppercase tracking-wider break-words">
-                Step 2 · 誤解釈テキスト dec_B(x) [文字化け表示]
-              </div>
-              <div className="p-2.5 bg-slate-50 border border-slate-200 rounded font-mono text-sm text-slate-900 break-all min-h-[42px]">
-                {sim.mojibakeText || '(空)'}
-              </div>
-            </div>
-
-            <div className="bg-white border border-slate-200 rounded p-3.5 sm:p-4 space-y-2">
-              <div className="text-xs font-semibold text-slate-600 uppercase tracking-wider break-words">
-                Step 3 · Bで上書き再保存 enc_B(dec_B(x))
-              </div>
-              <div className="p-2.5 bg-slate-900 text-slate-100 rounded font-mono text-xs break-all tabular-nums">
-                {sim.resavedBytes.length > 0 ? formatHex(sim.resavedBytes) : '(空)'}
-              </div>
-            </div>
-
-            <div className="bg-white border border-slate-200 rounded p-3.5 sm:p-4 space-y-2">
-              <div className="text-xs font-semibold text-slate-600 uppercase tracking-wider flex flex-wrap items-center justify-between gap-1">
-                <span>Step 4 · Aで逆復元 dec_A(resave_B(x))</span>
-                <span className={`font-mono ${sim.recoveredEqual ? 'text-emerald-700' : 'text-rose-700'}`}>
-                  {sim.recoveredEqual ? '100%復元一致' : '不一致・欠損'}
-                </span>
-              </div>
-              <div className="p-2.5 bg-slate-50 border border-slate-200 rounded font-mono text-sm text-slate-900 break-all min-h-[42px]">
-                {sim.recoveredText || '(空)'}
-              </div>
-            </div>
-          </div>
-
-          {/* Byte-by-byte inspection strip */}
-          <div className="bg-white border border-slate-200 rounded p-3.5 sm:p-4 space-y-3">
-            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-1.5">
-              <div className="text-xs font-semibold uppercase tracking-wider text-slate-600">
-                バイト単位の透過・汚染トレース ({sim.byteDiffs.length} bytes)
-              </div>
-              {(sim.c0Corruptions.length > 0 || sim.c1Corruptions.length > 0) && (
-                <div className="text-xs font-mono text-amber-800 break-words">
-                  制御汚染検出（全
-                  {(sim.c0Corruptions.length + sim.c1Corruptions.length).toLocaleString()}件中
-                  {(
-                    Math.min(4, sim.c0Corruptions.length) + Math.min(4, sim.c1Corruptions.length)
-                  ).toLocaleString()}
-                  件表示）:
-                  {sim.c0Corruptions
-                    .slice(0, 4)
-                    .map((c) => ` [idx=${c.index}: 0x${c.byte.toString(16).toUpperCase()}→${controlName(c.newCp)}]`)
-                    .join('')}
-                  {sim.c1Corruptions
-                    .slice(0, 4)
-                    .map((c) => ` [idx=${c.index}: 0x${c.byte.toString(16).toUpperCase()}→${controlName(c.newCp)}]`)
-                    .join('')}
-                </div>
-              )}
-            </div>
-
-            <div className="text-[11px] text-slate-500" aria-live="polite">
-              全{sim.byteDiffs.length.toLocaleString()}件中
-              {Math.min(byteLimit, sim.byteDiffs.length).toLocaleString()}件表示
-            </div>
             {sim.byteDiffs.length === 0 ? (
-              <div className="text-sm text-slate-600">該当するバイトがありません（入力が空です）。</div>
+              <div className="text-sm text-slate-600 dark:text-slate-300">該当するバイトがありません（入力が空です）。</div>
             ) : (
             <div className="grid grid-cols-3 sm:flex sm:flex-wrap gap-1.5 font-mono text-xs tabular-nums">
               {sim.byteDiffs.slice(0, byteLimit).map((d) => {
                 const cls =
                   d.status === 'match'
-                    ? 'bg-emerald-50 border-emerald-200 text-emerald-900'
+                    ? 'bg-emerald-50 dark:bg-emerald-950 border-emerald-200 dark:border-emerald-800 text-emerald-900 dark:text-emerald-100'
                     : d.status === 'ctrl_corrupt'
-                      ? 'bg-amber-50 border-amber-300 text-amber-900'
-                      : 'bg-rose-50 border-rose-300 text-rose-900';
+                      ? 'bg-amber-50 dark:bg-amber-950 border-amber-300 dark:border-amber-700 text-amber-900 dark:text-amber-100'
+                      : 'bg-rose-50 dark:bg-rose-950 border-rose-300 dark:border-rose-700 text-rose-900 dark:text-rose-100';
                 return (
                   <div key={d.index} className={`border rounded px-2 py-1 ${cls}`} title={d.note}>
-                    <div className="text-[10px] text-slate-500">#{d.index}</div>
+                    <div className="text-[10px] text-slate-500 dark:text-slate-400">{d.index}バイト目</div>
                     <div className="font-semibold inline-flex items-center gap-1">
                       <span>{d.origByte >= 0 ? d.origByte.toString(16).toUpperCase().padStart(2, '0') : '--'}</span>
                       <ArrowRight className="w-3 h-3 opacity-60" />
                       <span>
-                        {d.resavedByte !== null ? d.resavedByte.toString(16).toUpperCase().padStart(2, '0') : '⊥'}
+                        {d.resavedByte !== null ? d.resavedByte.toString(16).toUpperCase().padStart(2, '0') : '消失'}
                       </span>
                     </div>
                     <div className="text-[10px] break-words">{d.note}</div>
@@ -601,24 +587,6 @@ export const SimulatorView: React.FC<SimulatorViewProps> = ({
                 );
               })}
             </div>
-            )}
-            {sim.byteDiffs.length > byteLimit && (
-              <button
-                type="button"
-                onClick={() => setByteLimit((n) => n + 120)}
-                className="px-2.5 py-1 text-xs rounded border bg-slate-50 border-slate-200 hover:bg-slate-100"
-              >
-                もっと見る（残り{(sim.byteDiffs.length - byteLimit).toLocaleString()}件）
-              </button>
-            )}
-            {byteLimit > 120 && sim.byteDiffs.length > 120 && (
-              <button
-                type="button"
-                onClick={() => setByteLimit(120)}
-                className="px-2.5 py-1 text-xs rounded border bg-slate-50 border-slate-200 hover:bg-slate-100 ml-1.5"
-              >
-                折りたたむ
-              </button>
             )}
           </div>
         </div>

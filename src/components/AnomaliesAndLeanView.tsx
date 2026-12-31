@@ -3,6 +3,19 @@ import { AlertTriangle, CheckCircle2, FileCode2, ShieldCheck, Terminal } from 'l
 import type { AnomaliesAndProofsBundle, CanonicalCharset } from '../types/charset';
 import { getCharsetPurpose } from '../lib/charsetPurpose';
 
+const MODEL_LABELS: Record<string, string> = {
+  SBCS_8BIT: '1バイト文字（8ビット）',
+  SBCS_7BIT: '1バイト文字（7ビット）',
+  EBCDIC_SBCS: 'EBCDIC系 1バイト文字',
+  MBCS: '可変長マルチバイト',
+  STATEFUL_7BIT: '切替式 7ビット',
+  UTF: 'Unicode（UTF）',
+  EBCDIC_DBCS: 'EBCDIC系 2バイト文字',
+  EBCDIC_STATEFUL: 'EBCDIC系 切替式',
+  ISO2022_ARIB: '放送用（ARIB）',
+};
+const modelLabel = (t: string) => MODEL_LABELS[t] ?? t;
+
 interface AnomaliesAndLeanViewProps {
   data: AnomaliesAndProofsBundle | null;
   charsets: CanonicalCharset[];
@@ -76,7 +89,7 @@ export const AnomaliesAndLeanView: React.FC<AnomaliesAndLeanViewProps> = ({ data
           </button>
         </div>
         <div className="text-[11px] sm:text-xs font-mono text-emerald-700 inline-flex items-center gap-1.5">
-          <ShieldCheck className="w-4 h-4 shrink-0" /> sorryAx なし · 標準公理のみ検証済み
+          <ShieldCheck className="w-4 h-4 shrink-0" /> 未証明の仮定なし · 標準の前提のみで検証済み
         </div>
       </div>
 
@@ -87,21 +100,21 @@ export const AnomaliesAndLeanView: React.FC<AnomaliesAndLeanViewProps> = ({ data
             {[
               {
                 key: 'c0',
-                title: 'C0 制御領域乗っ取り',
+                title: '制御領域に図形文字（C0）',
                 count: anomalies.summary_counts.c0_hijackers,
                 desc: '0x00..0x1F に図形文字',
               },
               {
                 key: 'ctrl_zero',
-                title: '制御文字ゼロ (Cc=0)',
+                title: '制御文字なし',
                 count: anomalies.summary_counts.ctrl_zeros,
                 desc: '制御文字を一切持たない',
               },
               {
                 key: 'hybrid_c1',
-                title: 'ハイブリッド C1',
+                title: 'C1領域に混在',
                 count: anomalies.summary_counts.hybrid_c1,
-                desc: 'C1領域に制御と図形が混在',
+                desc: '制御文字と図形文字が混在',
               },
               {
                 key: 'self_unsafe',
@@ -173,29 +186,22 @@ export const AnomaliesAndLeanView: React.FC<AnomaliesAndLeanViewProps> = ({ data
                         </div>
                       )}
                       <div className="font-mono text-[11px] text-slate-800 pt-1 break-all">
-                        {item.sample
+<span className="flex flex-wrap items-center gap-2 mb-1">
+                          <span className="text-slate-500 dark:text-slate-400">
+                            全{item.count.toLocaleString()}箇所中
+                            {Math.min(expandedSamples.has(item.id) ? item.sample.length : 6, item.sample.length).toLocaleString()}
+                            件表示
+                          </span>
+                          {item.sample.length > 6 && (
+                            <button type="button" onClick={() => toggleSample(item.id)} aria-expanded={expandedSamples.has(item.id)} className="px-1.5 py-0.5 border border-slate-300 dark:border-slate-600 rounded bg-white dark:bg-slate-900 hover:bg-slate-50 dark:hover:bg-slate-800 font-sans whitespace-nowrap">
+                              {expandedSamples.has(item.id) ? '閉じる' : 'もっと見る'}
+                            </button>
+                          )}
+                        </span>
+                                                {item.sample
                           .slice(0, expandedSamples.has(item.id) ? item.sample.length : 6)
                           .map((b) => `0x${b.toString(16).toUpperCase().padStart(2, '0')}`)
                           .join(' · ')}
-                        <span className="text-slate-500">
-                          {' '}
-                          （全{item.count.toLocaleString()}箇所中
-                          {Math.min(
-                            expandedSamples.has(item.id) ? item.sample.length : 6,
-                            item.sample.length,
-                          ).toLocaleString()}
-                          件表示）
-                        </span>
-                        {item.sample.length > 6 && (
-                          <button
-                            type="button"
-                            onClick={() => toggleSample(item.id)}
-                            aria-expanded={expandedSamples.has(item.id)}
-                            className="ml-1.5 px-1.5 py-0.5 border border-slate-300 rounded hover:bg-slate-50 font-sans"
-                          >
-                            {expandedSamples.has(item.id) ? '閉じる' : 'もっと見る'}
-                          </button>
-                        )}
                       </div>
                     </div>
                   );
@@ -226,29 +232,22 @@ export const AnomaliesAndLeanView: React.FC<AnomaliesAndLeanViewProps> = ({ data
                             {item.count}
                           </td>
                           <td className="py-2 px-3 text-slate-800 break-all">
-                            {item.sample
+<span className="flex flex-wrap items-center gap-2 mb-1">
+                              <span className="text-slate-500 dark:text-slate-400">
+                                全{item.count.toLocaleString()}箇所中
+                                {Math.min(expandedSamples.has(item.id) ? item.sample.length : 6, item.sample.length).toLocaleString()}
+                                件表示
+                              </span>
+                              {item.sample.length > 6 && (
+                                <button type="button" onClick={() => toggleSample(item.id)} aria-expanded={expandedSamples.has(item.id)} className="px-1.5 py-0.5 border border-slate-300 dark:border-slate-600 rounded bg-white dark:bg-slate-900 hover:bg-slate-50 dark:hover:bg-slate-800 font-sans whitespace-nowrap">
+                                  {expandedSamples.has(item.id) ? '閉じる' : 'もっと見る'}
+                                </button>
+                              )}
+                            </span>
+                                                        {item.sample
                               .slice(0, expandedSamples.has(item.id) ? item.sample.length : 6)
                               .map((b) => `0x${b.toString(16).toUpperCase().padStart(2, '0')}`)
                               .join(' · ')}
-                            <span className="text-slate-500">
-                              {' '}
-                              （全{item.count.toLocaleString()}箇所中
-                              {Math.min(
-                                expandedSamples.has(item.id) ? item.sample.length : 6,
-                                item.sample.length,
-                              ).toLocaleString()}
-                              件表示）
-                            </span>
-                            {item.sample.length > 6 && (
-                              <button
-                                type="button"
-                                onClick={() => toggleSample(item.id)}
-                                aria-expanded={expandedSamples.has(item.id)}
-                                className="ml-1.5 px-1.5 py-0.5 border border-slate-300 rounded hover:bg-slate-50 font-sans whitespace-nowrap"
-                              >
-                                {expandedSamples.has(item.id) ? '閉じる' : 'もっと見る'}
-                              </button>
-                            )}
                           </td>
                         </tr>
                       );
@@ -263,10 +262,10 @@ export const AnomaliesAndLeanView: React.FC<AnomaliesAndLeanViewProps> = ({ data
             <div className="bg-white border border-slate-200 rounded overflow-hidden">
               <div className="p-3.5 sm:p-4 border-b border-slate-200 bg-slate-50">
                 <h3 className="text-sm font-semibold text-slate-900">
-                  制御文字を一切持たない文字コード (Cc = 0 · {anomalies.summary_counts.ctrl_zeros}件)
+                  制御文字を一切持たない文字コード（{anomalies.summary_counts.ctrl_zeros}件)
                 </h3>
                 <p className="text-xs text-slate-600 mt-1 leading-relaxed">
-                  JIS X 0208、JIS X 0212、BIG5、KSC5601、ARIB STD-B24、メインフレームDBCS (FUJITSU_JEF, HITACHI_KEIS78/83, NEC_JIPS)、8点点字 ISO_11548-1 等は定義内にCc制御文字を含みません。制御文字ゼロ同士であれば条件3の「両者とも制御文字を持たない」定義を満たしえます。
+                  JIS X 0208、JIS X 0212、BIG5、KSC5601、ARIB STD-B24、メインフレームDBCS (FUJITSU_JEF, HITACHI_KEIS78/83, NEC_JIPS)、8点点字 ISO_11548-1 等は定義内に制御文字を含みません。制御文字ゼロ同士であれば条件3の「両者とも制御文字を持たない」定義を満たしえます。
                 </p>
               </div>
               <div className="px-3.5 sm:px-4 py-2 text-[11px] text-slate-500 border-b border-slate-100" aria-live="polite">
@@ -283,7 +282,7 @@ export const AnomaliesAndLeanView: React.FC<AnomaliesAndLeanViewProps> = ({ data
                     <div key={item.id} className="p-3.5 space-y-1">
                       <div className="font-mono font-semibold text-slate-900 break-words">{item.name}</div>
                       <div className="font-mono text-[11px] text-slate-500 break-all">
-                        {item.id} · {item.source} · {item.model_type}
+                        {item.id} · {item.source} · {modelLabel(item.model_type)}
                       </div>
                       {p && <div className="text-slate-700 break-words">用途: {p}</div>}
                       <div className="font-mono text-[11px] text-slate-600 tabular-nums">
@@ -315,7 +314,7 @@ export const AnomaliesAndLeanView: React.FC<AnomaliesAndLeanViewProps> = ({ data
                             {p && <div className="font-sans text-slate-700 mt-0.5 break-words">用途: {p}</div>}
                           </td>
                           <td className="py-2 px-3 text-slate-600 break-words">{item.source}</td>
-                          <td className="py-2 px-3 text-slate-600 break-words">{item.model_type}</td>
+                          <td className="py-2 px-3 text-slate-600 dark:text-slate-300 break-words">{modelLabel(item.model_type)}</td>
                           <td className="py-2 px-3 text-right tabular-nums">{item.defined_count.toLocaleString()}</td>
                           <td className="py-2 px-3 text-right tabular-nums text-slate-500">{item.hole_count}</td>
                         </tr>
@@ -331,7 +330,7 @@ export const AnomaliesAndLeanView: React.FC<AnomaliesAndLeanViewProps> = ({ data
             <div className="bg-white border border-slate-200 rounded overflow-hidden">
               <div className="p-3.5 sm:p-4 border-b border-slate-200 bg-slate-50">
                 <h3 className="text-sm font-semibold text-slate-900">
-                  ハイブリッド C1 領域 (0x80–0x9F に図形文字とC1制御文字が混在 · {anomalies.summary_counts.hybrid_c1}件)
+                  C1領域に図形文字と制御文字が混在（0x80–0x9F · {anomalies.summary_counts.hybrid_c1}件)
                 </h3>
                 <p className="text-xs text-slate-600 mt-1 leading-relaxed">
                   例：ブラウザ標準 WHATWG Windows-1252 は 27個の図形文字（€, ‚, ƒ 等）と 5個のC1制御文字（0x81, 0x8D, 0x8F, 0x90, 0x9D）を混在させます。純粋なISO-8859系(C1=32)とも完全図形C1(MacRoman/KOI8-R, C1=0)とも衝突します。
@@ -406,8 +405,12 @@ export const AnomaliesAndLeanView: React.FC<AnomaliesAndLeanViewProps> = ({ data
                   単一文字コード内での自己往復欠損 (A = B でさえ元バイトに戻らない · {anomalies.summary_counts.self_unsafe}件)
                 </h3>
                 <p className="text-xs text-slate-600 mt-1 leading-relaxed">
-                  .ucm の |1（エンコード時フォールバック）や |3（デコード専用重複）、あるいは半角カナの全角畳み込み（CP50220）、IBM拡張文字/NEC選定IBM拡張文字重複（CP932）、メインフレーム外字の重複定義（FUJITSU_JEF 1,770件）により、他コードへ化けさせなくても「デコード→即保存」でバイト表現が変化・欠損します。
+                  保存時に別の文字へ置き換わる定義や、読み取り専用の重複定義、半角カナの全角への畳み込み（CP50220）、拡張文字の重複（CP932）、メインフレーム外字の重複定義（FUJITSU_JEF 1,770件）により、他の文字コードへ化けさせなくても「読み取り→即保存」だけでバイト列が変化・欠損します。
                 </p>
+                <details className="mt-1.5 text-[11px] text-slate-600 dark:text-slate-300">
+                  <summary className="cursor-pointer text-slate-500 dark:text-slate-400">元の定義ファイルでの記法</summary>
+                  <div className="mt-1 font-mono break-words">代替置換 = |1（保存時のフォールバック）／ 読み取り専用重複 = |3 ／ 多対一の合流 = M2O（.ucm 形式）</div>
+                </details>
               </div>
               <div className="px-3.5 sm:px-4 py-2 text-[11px] text-slate-500 border-b border-slate-100" aria-live="polite">
                 全{anomalies.summary_counts.self_unsafe.toLocaleString()}件中{anomalies.self_unsafe.length.toLocaleString()}件表示
@@ -423,13 +426,13 @@ export const AnomaliesAndLeanView: React.FC<AnomaliesAndLeanViewProps> = ({ data
                     <div key={item.id} className="p-3.5 space-y-1">
                       <div className="font-mono font-semibold text-slate-900 break-words">{item.name}</div>
                       <div className="font-mono text-[11px] text-slate-500 break-all">
-                        {item.id} · {item.model_type}
+                        {item.id} · {modelLabel(item.model_type)}
                       </div>
                       {p && <div className="text-slate-700 break-words">用途: {p}</div>}
                       <div className="font-mono text-[11px] tabular-nums flex gap-3 pt-0.5">
-                        <span className="text-amber-700">|1: {item.fallback_count}</span>
-                        <span className="text-rose-700">|3: {item.rev_fallback_count}</span>
-                        <span className="text-rose-800 font-semibold">M2O: {item.many_to_one_count}</span>
+                        <span className="text-amber-700">代替置換 {item.fallback_count}件</span>
+                        <span className="text-rose-700">読み取り専用重複 {item.rev_fallback_count}件</span>
+                        <span className="text-rose-800 font-semibold">多対一の合流 {item.many_to_one_count}件</span>
                       </div>
                     </div>
                   );
@@ -441,8 +444,8 @@ export const AnomaliesAndLeanView: React.FC<AnomaliesAndLeanViewProps> = ({ data
                     <tr className="bg-slate-50 border-b border-slate-200 text-slate-600">
                       <th className="py-2 px-3">文字コード / ID / 用途</th>
                       <th className="py-2 px-3">モデル</th>
-                      <th className="py-2 px-3 text-right">|1 フォールバック</th>
-                      <th className="py-2 px-3 text-right">|3 逆フォールバック</th>
+                      <th className="py-2 px-3 text-right">代替置換</th>
+                      <th className="py-2 px-3 text-right">読み取り専用重複</th>
                       <th className="py-2 px-3 text-right">多対一合流</th>
                     </tr>
                   </thead>
@@ -456,7 +459,7 @@ export const AnomaliesAndLeanView: React.FC<AnomaliesAndLeanViewProps> = ({ data
                             <div className="text-[11px] text-slate-500 break-all">{item.id}</div>
                             {p && <div className="font-sans text-slate-700 mt-0.5 break-words">用途: {p}</div>}
                           </td>
-                          <td className="py-2 px-3 text-slate-600 break-words">{item.model_type}</td>
+                          <td className="py-2 px-3 text-slate-600 dark:text-slate-300 break-words">{modelLabel(item.model_type)}</td>
                           <td className="py-2 px-3 text-right tabular-nums text-amber-700">{item.fallback_count}</td>
                           <td className="py-2 px-3 text-right tabular-nums text-rose-700">{item.rev_fallback_count}</td>
                           <td className="py-2 px-3 text-right tabular-nums text-rose-800 font-semibold">
@@ -484,7 +487,7 @@ export const AnomaliesAndLeanView: React.FC<AnomaliesAndLeanViewProps> = ({ data
                     ・<code className="text-sky-800 break-all">unicode:VENDORS/MICSFT/WINDOWS/CP1252</code>: 厳格Microsoft版。0x81, 0x8D, 0x8F, 0x90, 0x9D の <strong>5穴</strong> があり、C1制御は0個。
                   </p>
                   <p>
-                    ・<code className="text-sky-800 break-all">whatwg:windows-1252</code>: ブラウザ標準。上記5穴をC1制御U+0081..U+009Dとして透過するため <strong>穴0個・ハイブリッドC1</strong>。
+                    ・<code className="text-sky-800 break-all">whatwg:windows-1252</code>: ブラウザ標準。上記5穴をC1制御U+0081..U+009Dとして透過するため <strong>未定義0個・C1領域に混在</strong>。
                   </p>
                   <p>
                     ・<code className="text-sky-800 break-all">ucm:ibm-1252_P100-2000</code>: 0x80〜0x9Fに <strong>8個のC1制御文字</strong> を持つIBM独自定義。
@@ -508,7 +511,7 @@ export const AnomaliesAndLeanView: React.FC<AnomaliesAndLeanViewProps> = ({ data
                 <div className="border border-slate-200 rounded p-3.5 space-y-1.5">
                   <div className="font-semibold text-slate-900 font-mono">4. BestFit テーブルのフォールバック罠</div>
                   <p>
-                    ・Unicode Consortium <code className="text-sky-800 break-all">WindowsBestFit/bestfit*.txt</code> は「˜→~」「ā→a」等の大量フォールバック(|1)を含むため、元の規格テーブルと名前が似ていても自己往復で文字が化ける。
+                    ・Unicode Consortium <code className="text-sky-800 break-all">WindowsBestFit/bestfit*.txt</code> は「˜→~」「ā→a」等の大量の代替置換を含むため、元の規格テーブルと名前が似ていても自己往復で文字が化ける。
                   </p>
                 </div>
               </div>
@@ -589,15 +592,26 @@ export const AnomaliesAndLeanView: React.FC<AnomaliesAndLeanViewProps> = ({ data
             </div>
           </div>
 
-          <div className="p-3.5 bg-emerald-50 border border-emerald-200 rounded text-xs text-emerald-950 flex items-start gap-2 leading-relaxed">
-            <CheckCircle2 className="w-4 h-4 shrink-0 mt-0.5 text-emerald-700" />
-            <div className="space-y-1">
+          <div className="p-3.5 bg-emerald-50 dark:bg-emerald-950 border border-emerald-200 dark:border-emerald-800 rounded text-xs text-emerald-950 dark:text-emerald-50 flex items-start gap-2 leading-relaxed">
+            <CheckCircle2 className="w-4 h-4 shrink-0 mt-0.5 text-emerald-700 dark:text-emerald-300" />
+            <div className="space-y-1.5 min-w-0">
               <div>
-                <strong>証明手法と純粋カーネル検証:</strong> <code className="font-mono">native_decide</code> によるコンパイラ信頼公理 (<code className="font-mono">Lean.ofReduceBool</code>) や <code className="font-mono">sorryAx</code> は一切使用せず、16×16ニブル網羅・ビットマスク付き単射逆写像検証 (<code className="font-mono">FastSBCS.lean</code>) および構造帰納 DFA (<code className="font-mono">Algorithmic.lean</code> / <code className="font-mono">MBCSModel.lean</code>) により、Lean 4.16.0 標準カーネルのみ（<code className="font-mono">[propext, Classical.choice, Quot.sound]</code>）で検証しています。
+                <strong>証明のやり方:</strong> 「証明したことにする」抜け道は使わず、Lean 4 の標準の検証だけで確かめています。
               </div>
               <div>
-                <strong>検証範囲 (旧1,210規格・1,464,100ペア行列):</strong> Lean証明は全表拡張前の1,210正規化エンコーディングに対するものです。代表定理 (<code className="font-mono">MojibakeProofs</code>) に加え、<code className="font-mono">MojibakeComplete</code>（129ファイル / <code className="font-mono">CompleteAudit.lean</code>）にて旧1,210規格（SBCS 853・アルゴリズム型 20・多バイト表 337）のシグネチャに対するカテゴリ別集計をカーネル検証しています。現在の2,249規格・5,058,001ペア行列はPython判定であり、Lean証明の対象外です。旧集合でもMBCS→MBCSの語彙水準分類など、Lean定理ではなくPython判定に依る部分が残ります（詳細はREPORT 6.2節）。
+                <strong>証明の範囲（旧1,210表・1,464,100ペア）:</strong> Lean証明は全表拡張前の1,210表に対するものです。現在の2,249表・5,058,001ペアはPython判定であり、Lean証明の対象外です。旧集合でも一部はPython判定に依ります（詳細はREPORT 6.2節）。
               </div>
+              <details>
+                <summary className="cursor-pointer text-emerald-800 dark:text-emerald-200">技術的な詳細（手法・公理・内訳）</summary>
+                <div className="mt-1.5 space-y-1 break-words">
+                  <div>
+                    <code className="font-mono">native_decide</code> によるコンパイラ信頼公理 (<code className="font-mono">Lean.ofReduceBool</code>) や <code className="font-mono">sorryAx</code> は一切使用せず、16×16ニブル網羅・ビットマスク付き単射逆写像検証 (<code className="font-mono">FastSBCS.lean</code>) および構造帰納による状態遷移モデル (<code className="font-mono">Algorithmic.lean</code> / <code className="font-mono">MBCSModel.lean</code>) により、Lean 4.16.0 標準カーネルのみ（<code className="font-mono">[propext, Classical.choice, Quot.sound]</code>）で検証しています。
+                  </div>
+                  <div>
+                    代表定理 (<code className="font-mono">MojibakeProofs</code>) に加え、<code className="font-mono">MojibakeComplete</code>（129ファイル / <code className="font-mono">CompleteAudit.lean</code>）にて旧1,210規格（1バイト表 853・アルゴリズム型 20・多バイト表 337）の分類別集計をカーネル検証しています。
+                  </div>
+                </div>
+              </details>
             </div>
           </div>
         </div>
