@@ -80,6 +80,14 @@
       "archive_sha256": "3a08e40d757f3dee887d3456eb51ea37e4aaac3261d9b60a988874710dc805b9"
     },
     {
+      "name": "dotnet-runtime",
+      "version": "ae010938842a91ed4496ccbf6a690a93393a8034",
+      "url": "https://github.com/dotnet/runtime/tree/ae010938842a91ed4496ccbf6a690a93393a8034/src/libraries/System.Text.Encoding.CodePages/src (9 files; list in fetch_sources.py)",
+      "license": "MIT",
+      "file_count": 9,
+      "aggregate_sha256": "570cc47cc641112546706a3eefc0ba442a2feae795f12609d793dd4c0bd58216"
+    },
+    {
       "name": "glibc",
       "version": "2.39",
       "url": "https://ftp.gnu.org/gnu/glibc/glibc-2.39.tar.xz",
@@ -87,6 +95,256 @@
       "file_count": 233,
       "aggregate_sha256": "f35808ab7677452cc763c96c25e264fca57810d875c6e223487719511305506b",
       "archive_sha256": "f77bd47cf8170c57365ae7bf86696c118adb3b120d3259c64c502d3dc1e2d926"
+    },
+    {
+      "name": "kreativekorp-charsets",
+      "version": "0d9db295446e886f2f2f57cc1155cdca9330bca8",
+      "url": "https://codeload.github.com/kreativekorp/charsets/tar.gz/0d9db295446e886f2f2f57cc1155cdca9330bca8",
+      "license": "none stated upstream (mapping facts only, attributed to KreativeKorp / Rebecca Bettencourt; see THIRD_PARTY_NOTICES.md)",
+      "file_count": 849,
+      "aggregate_sha256": "ed5ed0a2caccff8d2f491d0a8a11da796dd003432e3e2021501ea7ebc0cd2bb9",
+      "archive_sha256": "cf2e997a2579828f33c7904bc5aa9a621425027cfe09f42bf122b21588286461"
+    },
+    {
+      "name": "gnu-recode",
+      "version": "5a5177f5400e4d5e6012cafc5dc06380e91edbc7",
+      "url": "https://codeload.github.com/rrthomas/recode/tar.gz/5a5177f5400e4d5e6012cafc5dc06380e91edbc7",
+      "license": "GPL-3.0-or-later (program) / LGPL-3.0-or-later (library tables; see THIRD_PARTY_NOTICES.md)",
+      "file_count": 9,
+      "aggregate_sha256": "12aef46ebbf852bf00220af0cdc1b9a497469725c0ecc7c54f3676866e52b121",
+      "archive_sha256": "7317193e75c8754a6129633245f098745b8f73185f71baa64519108ad5440c7e"
+    },
+    {
+      "name": "kermit",
+      "version": "C-Kermit 9.0.302 (cku302.tar.gz; ckcuni.c 9.0.115)",
+      "url": "http://ftp.columbia.edu/kermit/ftp/archives/cku302.tar.gz",
+      "license": "BSD-3-Clause (Revised; see THIRD_PARTY_NOTICES.md)",
+      "file_count": 1,
+      "aggregate_sha256": "88997bcb973d916edd90ad66c4e8a336eca278039c99d67ee9a5e69c30abdfad",
+      "archive_sha256": "0d5f2cd12bdab9401b4c836854ebbf241675051875557783c332a6a40dac0711"
+    },
+    {
+      "name": "perl-encode",
+      "version": "Encode 3.26 (CPAN)",
+      "url": "https://www.cpan.org/authors/id/D/DA/DANKOGAI/Encode-3.26.tar.gz",
+      "license": "Artistic-1.0-Perl or GPL-1.0-or-later (Perl terms; see THIRD_PARTY_NOTICES.md)",
+      "file_count": 104,
+      "aggregate_sha256": "34169709109f77359b6f4b5d7a45d3a8ec3b61408acadd72741239c929f0aed6",
+      "archive_sha256": "e68452a5775f613f4c60f899822bf5231d4e81bc852ca6f38cae6ab318a0b6d4"
+    },
+    {
+      "name": "perl-encode-jis2k",
+      "version": "Encode-JIS2K 0.05 (CPAN)",
+      "url": "https://www.cpan.org/authors/id/D/DA/DANKOGAI/Encode-JIS2K-0.05.tar.gz",
+      "license": "Artistic-1.0-Perl or GPL-1.0-or-later (Perl terms, per README/JIS2K.pm; META.json says unknown)",
+      "file_count": 4,
+      "aggregate_sha256": "758cc10671f2a08ea8d5edae69983a58266d2b3d8517584369efaf4f58baa708",
+      "archive_sha256": "022f1f3d6869742b3718c27bfcca6f7c96aceffac0a2267d140bbf653d7c0ac2"
+    },
+    {
+      "name": "perl-encode-hanextra",
+      "version": "Encode-HanExtra 0.23 (CPAN)",
+      "url": "https://www.cpan.org/authors/id/A/AU/AUDREYT/Encode-HanExtra-0.23.tar.gz",
+      "license": "MIT (see THIRD_PARTY_NOTICES.md)",
+      "file_count": 16,
+      "aggregate_sha256": "292a8076b23ca4190f726afd5ea77c5ba7ddf08a7332c7cd35e963174c2c58ab",
+      "archive_sha256": "1fd4b06cada70858003af153f94c863b3b95f2e3d03ba18d0451a81d51db443a"
+    },
+    {
+      "name": "adobe-agl",
+      "version": "4036a9ca80a62f64f9de4f7321a9a045ad0ecfd6",
+      "url": "https://github.com/adobe-type-tools/agl-aglfn/tree/4036a9ca80a62f64f9de4f7321a9a045ad0ecfd6 (3 files; list in fetch_sources.py)",
+      "license": "BSD-3-Clause",
+      "file_count": 3,
+      "aggregate_sha256": "cf1d952b318f6d3d987926b51b8c0f0bf774cc9685f1e44b01786c8c4f170a45"
+    },
+    {
+      "name": "pdfminer-latin-enc",
+      "version": "0bd92531dde2a51931503ddfacf26d8c529c0b63",
+      "url": "https://github.com/pdfminer/pdfminer.six/tree/0bd92531dde2a51931503ddfacf26d8c529c0b63/pdfminer (latin_enc.py + LICENSE)",
+      "license": "MIT",
+      "file_count": 2,
+      "aggregate_sha256": "ebbcf3ccb7aadeec7e4587928d63ea76876ce67158f600f6d86f92d9db94f455"
+    },
+    {
+      "name": "pdf-reader-encodings",
+      "version": "0b384198238531101ca8d0f7f9babb85e4178248",
+      "url": "https://github.com/yob/pdf-reader/tree/0b384198238531101ca8d0f7f9babb85e4178248/lib/pdf/reader/encodings (symbol.txt, zapf_dingbats.txt)",
+      "license": "MIT",
+      "file_count": 2,
+      "aggregate_sha256": "124e4e0dae2d344d5b900b50238fc14238e39eedad9d80d8bc80bbf779dd14c8"
+    },
+    {
+      "name": "libcaption-cea608",
+      "version": "60bcd2f9d0876a728d8cffd00206e26b6cc033ad",
+      "url": "https://github.com/soconnor-xumo/libcaption/tree/60bcd2f9d0876a728d8cffd00206e26b6cc033ad (eia608 charmap sources)",
+      "license": "MIT",
+      "file_count": 4,
+      "aggregate_sha256": "61a22d0fe7b3db3ef830138ab7163177bb7c8ce800195a3c43f9f9450d8d9c38"
+    },
+    {
+      "name": "zvbi-teletext",
+      "version": "41f4f79ca524a77e8b93033313e8be50c80500ed",
+      "url": "https://github.com/zapping-vbi/zvbi/tree/41f4f79ca524a77e8b93033313e8be50c80500ed/src (lang.c, lang.h)",
+      "license": "LGPL-2.0-or-later (src/lang.c header; see THIRD_PARTY_NOTICES.md)",
+      "file_count": 3,
+      "aggregate_sha256": "f4543e7bd412651a9fc0ee86b5f5871bcd87ebb71ccfee4d94d4c6e0a35c66bc"
+    },
+    {
+      "name": "ghostpdl-pcl-symbol-sets",
+      "version": "08c174469786167ef285beaf72906a4a3b38abf8",
+      "url": "https://github.com/ArtifexSoftware/ghostpdl/tree/08c174469786167ef285beaf72906a4a3b38abf8/pcl/pl (plsymbol.c)",
+      "license": "AGPL-3.0-or-later (mapping facts only; see THIRD_PARTY_NOTICES.md)",
+      "file_count": 2,
+      "aggregate_sha256": "f72f48f7121a4fb7f5b6c7f1b927a404fe7bfd2a2e1721df64c15d2d24443b3c"
+    },
+    {
+      "name": "iana-amiga-1251",
+      "version": "IANA ietf-charsets archive msg01440 (2003-11-07; hash-pinned in lock)",
+      "url": "https://data.iana.org/archive/ietf-charsets/msg01440.html",
+      "license": "unknown (IANA registration mail; mapping facts only, see THIRD_PARTY_NOTICES.md)",
+      "file_count": 1,
+      "aggregate_sha256": "19ac2bdcd9e80068d640098bde9f1704b14cebe7b39135c1eae86a5ee078d1bd"
+    },
+    {
+      "name": "rfc1456-viqr",
+      "version": "RFC 1456 (1993-05; hash-pinned in lock)",
+      "url": "https://www.rfc-editor.org/rfc/rfc1456.txt",
+      "license": "RFC distribution terms (unlimited distribution for RFC 1456 era)",
+      "file_count": 1,
+      "aggregate_sha256": "61c28a43b74fd18a0dc0191240a4cdbe8f2461eecea4f569b1f16d96b5dc8faf"
+    },
+    {
+      "name": "ruby",
+      "version": "4.1.0",
+      "url": "https://cache.ruby-lang.org/pub/ruby/4.1/ruby-4.1.0.tar.gz",
+      "license": "Ruby License (COPYING; alternative BSD-2-Clause in BSDL); some enc/trans tables under Unicode terms per LEGAL",
+      "file_count": 181,
+      "aggregate_sha256": "ddc1d601afa511cb8612273ca2785dac770dbd233114504d9db5f99f65a09ab6",
+      "archive_sha256": "26d71377347b7d8c608b562684ebdcd052737586da1b0891c4766ec65a6be2d3"
+    },
+    {
+      "name": "php",
+      "version": "8.6.1",
+      "url": "https://www.php.net/distributions/php-8.6.1.tar.gz",
+      "license": "PHP License (LICENSE); libmbfl filter tables partly LGPL-2.0 (HappySize streamable kanji code filter headers)",
+      "file_count": 72,
+      "aggregate_sha256": "4c2d052a56f1b69d8240570091fd13b918b76e449d7f485153b6822b0e652169",
+      "archive_sha256": "32684d9c10e9a412d7eec42697010f08eeef7fa225f28fef20fda95740c24018"
+    },
+    {
+      "name": "pret-pokemon-charmaps",
+      "version": "pokered fb444ff0 / pokecrystal cd787f94 / pokefirered ce6406d8 / pokeemerald d2e25d26",
+      "url": "https://github.com/pret (pokered, pokecrystal, pokefirered, pokeemerald charmap files)",
+      "license": "none stated upstream (pret decompilations; mapping facts only, attributed; see THIRD_PARTY_NOTICES.md)",
+      "file_count": 4,
+      "aggregate_sha256": "1c552371045ee31a2cdb895ad4fe46fab0ead9be73813020421c50e57f484dec"
+    },
+    {
+      "name": "bulbapedia-pokemon-ja",
+      "version": "Gen I revid 4564128 / Gen II revid 4564127",
+      "url": "https://bulbapedia.bulbagarden.net/wiki/Character_encoding_(Generation_I)",
+      "license": "CC BY-NC-SA (Bulbapedia); mapping facts only, attributed; see THIRD_PARTY_NOTICES.md",
+      "file_count": 2,
+      "aggregate_sha256": "454b1a8c3574587f3f8d4548d4b14b84ee4e09bacbe4955f484ede86c03e6c84"
+    },
+    {
+      "name": "coilsnake-earthbound",
+      "version": "0f9668ca3dd87154e6bc63cc16b2f3b576a40554",
+      "url": "https://github.com/pk-hack/CoilSnake/tree/0f9668ca3dd87154e6bc63cc16b2f3b576a40554/coilsnake/util/eb",
+      "license": "GPL-3.0-or-later (CoilSnake; mapping facts only)",
+      "file_count": 1,
+      "aggregate_sha256": "803edaaa4e99010329f91941afa827a7d5a14921b8f2892484692fdcc601697c"
+    },
+    {
+      "name": "ebsrc-earthbound-mother2",
+      "version": "c51104fc80641c14a26983a6b0d5a45210c9481d",
+      "url": "https://github.com/Herringway/ebsrc/tree/c51104fc80641c14a26983a6b0d5a45210c9481d",
+      "license": "none stated upstream (disassembly; mapping facts only, attributed; see THIRD_PARTY_NOTICES.md)",
+      "file_count": 1,
+      "aggregate_sha256": "f771287c509caa8d420e391d23162b7b26eed150e2275aa97176778b877eb5ae"
+    },
+    {
+      "name": "ff6-char-tables",
+      "version": "53d1bbba382a83a399ccedca6bbc1479eb32af67",
+      "url": "https://github.com/everything8215/ff6/tree/53d1bbba382a83a399ccedca6bbc1479eb32af67/tools/char_table",
+      "license": "GPL-3.0-or-later (everything8215/ff6 disassembly; mapping facts only)",
+      "file_count": 4,
+      "aggregate_sha256": "aa91b3990878b2b065f6b3dd53174b3414d42269fdc2309d31706d006d2fcaab"
+    },
+    {
+      "name": "liblouis-braille",
+      "version": "f1aacd88bcf434e3b218d7dcc955f843c652ad6d",
+      "url": "https://github.com/liblouis/liblouis/tree/f1aacd88bcf434e3b218d7dcc955f843c652ad6d/tables",
+      "license": "LGPL-2.1-or-later (liblouis tables)",
+      "file_count": 4,
+      "aggregate_sha256": "1ed8afd10f4d4c16dabee8eaf819726d3d73a6018e6d1956268482bac19a5569"
+    },
+    {
+      "name": "encode-jp-mobile-airh",
+      "version": "6c014c5171a941da8a51c691b75b486c16c10833",
+      "url": "https://github.com/miyagawa/Encode-JP-Mobile/tree/6c014c5171a941da8a51c691b75b486c16c10833/ucm",
+      "license": "same terms as Perl itself (GPL/Artistic dual)",
+      "file_count": 1,
+      "aggregate_sha256": "9f31048c0b80340776082d15b1b64331630e6c902798773862b2b16e6da35214"
+    },
+    {
+      "name": "stdkmd-x68000-charcode",
+      "version": "stdkmd.net/charcode (unversioned; hash-pinned in lock)",
+      "url": "https://www.stdkmd.net/charcode/",
+      "license": "none stated (mapping facts only, attributed to STUDIO KAMADA; see THIRD_PARTY_NOTICES.md)",
+      "file_count": 1,
+      "aggregate_sha256": "6e2bd9dde571b71aa01a4291c4c4a398cd2ad2c7389d858704a0eee6d7a3275a"
+    },
+    {
+      "name": "openjdk",
+      "version": "Temurin 25.0.5.1+2 (OpenJDK 25.0.5.1 LTS, linux x64)",
+      "url": "https://github.com/adoptium/temurin25-binaries/releases/download/jdk-25.0.5.1%2B2/OpenJDK25U-jdk_x64_linux_hotspot_25.0.5.1_2.tar.gz",
+      "license": "GPL-2.0-only with Classpath Exception (legal/java.base/LICENSE in the tarball)",
+      "file_count": 4,
+      "aggregate_sha256": "fc3463c167608528539a324053ddcd6f47d4932ff70d7fd36d8a3a15100b7f3a",
+      "archive_sha256": "760f91b22c3efc9bd1b64ff950598231be82928cc807e30691a0e7a2995a62c0"
+    },
+    {
+      "name": "microsoft-codepages",
+      "version": "Windows Supported Code Page Data Files.zip (Microsoft Download Center id=10921, 2009; hash-pinned in lock)",
+      "url": "https://download.microsoft.com/download/C/F/7/CF713A5E-9FBC-4FD6-9246-275F65C0E498/Windows%20Supported%20Code%20Page%20Data%20Files.zip",
+      "license": "none stated (mapping facts only, attributed to Microsoft; see THIRD_PARTY_NOTICES.md)",
+      "file_count": 1,
+      "aggregate_sha256": "0bffc6d4e828b862a844276c0f8b0448468523dc3ee910b32d7d3d2b07fbd7ce"
+    },
+    {
+      "name": "gnu-emacs",
+      "version": "30.2",
+      "url": "https://ftp.gnu.org/gnu/emacs/emacs-30.2.tar.xz",
+      "license": "GPL-3.0-or-later",
+      "file_count": 133,
+      "aggregate_sha256": "578a6ad8eed250ffb6a887d450a0d21699e7584c9eea478eddb28a4879443cd4",
+      "archive_sha256": "b3f36f18a6dd2715713370166257de2fae01f9d38cfe878ced9b1e6ded5befd9"
+    },
+    {
+      "name": "mariadb",
+      "version": "mariadb-11.4.9 (aa6a2e6bf05d43c3bb44db50566937a5f97a6580)",
+      "url": "https://github.com/MariaDB/server/tree/aa6a2e6bf05d43c3bb44db50566937a5f97a6580/strings",
+      "license": "GPL-2.0-only (MariaDB Server; see COPYING)",
+      "file_count": 13,
+      "aggregate_sha256": "0352e9b0b931852be39f55d186f447f56ce680be21cb4140e1aec48e97679cfd"
+    },
+    {
+      "name": "mysql",
+      "version": "mysql-8.4.9 (f9c88132a87a7d9e740e50bce2621999695bd3fe)",
+      "url": "https://github.com/mysql/mysql-server/tree/f9c88132a87a7d9e740e50bce2621999695bd3fe/strings",
+      "license": "GPL-2.0-only (MySQL Server; see LICENSE)",
+      "file_count": 14,
+      "aggregate_sha256": "78936410d0735e4fce8d6fd8ce1a6dfa7c21edd99e0e123f957cb1cbd66846dd"
+    },
+    {
+      "name": "postgresql",
+      "version": "REL_17_6 (7885b94dd81b98bbab9ed878680d156df7bf857f)",
+      "url": "https://github.com/postgres/postgres/tree/7885b94dd81b98bbab9ed878680d156df7bf857f/src/backend/utils/mb/Unicode",
+      "license": "PostgreSQL License (BSD-like; see COPYRIGHT)",
+      "file_count": 79,
+      "aggregate_sha256": "7c7fdc2ff55a90dbe958a1c3e8d0de260e42fcd3d00bf549b0d2060e89158715"
     }
   ]
 }

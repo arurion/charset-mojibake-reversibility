@@ -28,7 +28,10 @@ const get = (id) => {
 // --- Driver assignment snapshot: exact IDs only, no substring substitution.
 const supported = bundle.charsets.filter((c) => resolveDriver(c) !== 'unsupported');
 const approximate = supported.filter((c) => resolveDriverInfo(c).approximate);
-assert.equal(supported.length, 873, `supported count changed: ${supported.length}`);
+// 1,669 = all 1,649 SBCS canonical tables (SBCS_8BIT 1,029 + EBCDIC_SBCS 335
+// + SBCS_7BIT 285) plus 20 exact/approx non-SBCS drivers.  The count grew
+// from 873 with the all-tables expansion (canonical 1,210 -> 2,249).
+assert.equal(supported.length, 1669, `supported count changed: ${supported.length}`);
 assert.deepEqual(
   approximate.map((c) => c.id).sort(),
   ['glibc:EUC-JP', 'glibc:UTF-8', 'unicode:ETSI/GSM0338'],

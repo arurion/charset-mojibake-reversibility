@@ -22,6 +22,22 @@ sys.path.insert(0, str(ROOT / "scripts"))
 import parse_all as P
 
 
+def _cps0(v):
+    """First code point of a word value (int for single-cp, else tuple)."""
+    return v if isinstance(v, int) else v[0]
+
+
+def _cps_ctrl_arg(v):
+    """ctrl_class_of_cp argument: the cp for single-cp words, else -1."""
+    return v if isinstance(v, int) else -1
+
+
+def _cps_repr(v):
+    """repr as the original cp-tuple, so exact_sig values are unchanged
+    by the int packing of single-code-point word values."""
+    return repr((v,)) if isinstance(v, int) else repr(v)
+
+
 def glibc_charmap_files():
     """glibc charmaps: prefer pinned .sources/glibc-charmaps, else host."""
     pinned = ROOT / ".sources" / "glibc-charmaps"
@@ -41,16 +57,27 @@ def read_maybe_gzip(path):
 
 
 def classify_kind(spec, model_type):
-    """encoding / charset-table / approx-model separation."""
+    """encoding / charset-table / approx-model / game-font-table."""
+    if spec.get("kind") == "game-font-table":
+        return "game-font-table"
     sid = spec["id"].lower()
     if "gsm0338" in sid or spec["id"] == "arib:std-b24":
         return "approx-model"
     return "encoding"
 
 
-def add_algorithmic_and_missing_specs(specs: list[dict]) -> list[dict]:
-    """Add algorithmic/stateful/standard encodings and fix any missed glibc charmaps."""
-    existing_ids = {s["id"] for s in specs}
+def add_algorithmic_and_missing_specs(specs):
+    """Add algorithmic/stateful/standard encodings and fix any missed glibc charmaps.
+
+    Accepts either a list of specs (appended in place, returned) or a set
+    of existing ids (only the newly added small specs are returned), so
+    streaming callers need not retain every raw spec.
+    """
+    if isinstance(specs, (set, frozenset)):
+        existing_ids = set(specs)
+        specs = []
+    else:
+        existing_ids = {s["id"] for s in specs}
 
     # Fix glibc charmaps that omitted the CHARMAP line
     for gp in glibc_charmap_files():
@@ -600,6 +627,15 @@ def build_mbcs_profile(spec: dict, compute_sig: bool = True) -> dict:
             continue
         if flag == 2:
             continue
+        # Word keys as bytes, not int-tuples: roughly halves the
+        # retained size of million-word tables (GB18030-grade), which
+        # is what makes holding every canonical profile feasible.
+        # Words with out-of-byte values (broken tables) keep tuple form.
+        if not isinstance(bs, bytes):
+            bs = bytes(bs) if all(0 <= b <= 0xFF for b in bs) else tuple(bs)
+        # Single-code-point values pack as a bare int (no tuple object);
+        # multi-code-point values keep tuple form.
+        cps = cps[0] if len(cps) == 1 else tuple(cps)
         if bs not in dec_words:
             dec_words[bs] = cps
         if flag == 0:
@@ -607,17 +643,21 @@ def build_mbcs_profile(spec: dict, compute_sig: bool = True) -> dict:
         elif flag == 3:
             rev_fb_count += 1
 
-    # Detect many-to-one decode collisions among dec_words
-    uni_to_seqs = defaultdict(list)
+    # Detect many-to-one decode collisions among dec_words.
+    # Packed counts (total | rt<<32) instead of a list per code point
+    # sequence: million-word tables would otherwise allocate a list
+    # object per distinct character just for this check.
+    _counts = {}
     for bs, cps in dec_words.items():
-        uni_to_seqs[cps].append(bs)
+        _counts[cps] = _counts.get(cps, 0) + 1 + ((1 << 32) if bs in rt_words else 0)
     many_to_one_seqs = set()
-    for cps, blist in uni_to_seqs.items():
-        if len(blist) > 1:
-            rt_list = [bs for bs in blist if bs in rt_words]
-            for bs in blist:
-                if len(rt_list) != 1 or bs not in rt_list:
-                    many_to_one_seqs.add(bs)
+    for bs, cps in dec_words.items():
+        packed = _counts[cps]
+        if (packed & 0xFFFFFFFF) > 1:
+            rt_n = packed >> 32
+            if rt_n != 1 or bs not in rt_words:
+                many_to_one_seqs.add(bs)
+    del _counts
 
     self_rt_safe = (rev_fb_count == 0) and (len(many_to_one_seqs) == 0)
 
@@ -643,16 +683,16 @@ def build_mbcs_profile(spec: dict, compute_sig: bool = True) -> dict:
     lead_byte_mask = 0
 
     for bs, cps in out_words.items():
-        cc = P.ctrl_class_of_cp(cps[0] if len(cps) == 1 else -1)
+        cc = P.ctrl_class_of_cp(_cps_ctrl_arg(cps))
         is_ctrl = cc in ("C0", "C1", "CC_OTHER")
         if len(bs) == 1:
             b = bs[0]
             if is_ctrl:
                 bytes_used_ctrl |= (1 << b)
                 if cc == "C0":
-                    c0_map[b] = cps[0]
+                    c0_map[b] = _cps0(cps)
                 elif cc == "C1":
-                    c1_map[b] = cps[0]
+                    c1_map[b] = _cps0(cps)
             else:
                 bytes_used_nonctrl |= (1 << b)
                 if b <= 0x1F or b == 0x7F:
@@ -687,16 +727,16 @@ def build_mbcs_profile(spec: dict, compute_sig: bool = True) -> dict:
         dec_sig = exact_sig = ""
     else:
         _dh = hashlib.sha256()
-        for _bs, _cps in sorted(dec_words.items()):
-            _dh.update(bytes(_bs)); _dh.update(b"="); _dh.update(repr(_cps).encode()); _dh.update(b";")
+        for _bs in sorted(dec_words):
+            _dh.update(bytes(_bs)); _dh.update(b"="); _dh.update(_cps_repr(dec_words[_bs]).encode()); _dh.update(b";")
         dec_sig = _dh.hexdigest()[:16]
         _h = hashlib.sha256()
         _h.update(repr((uclass, spec["charset_family"], spec["mb_cur_max"], fb_count > 0)).encode())
-        for _bs, _cps in sorted(rt_words.items()):
-            _h.update(bytes(_bs)); _h.update(b"="); _h.update(repr(_cps).encode()); _h.update(b";")
+        for _bs in sorted(rt_words):
+            _h.update(bytes(_bs)); _h.update(b"="); _h.update(_cps_repr(rt_words[_bs]).encode()); _h.update(b";")
         _h.update(b"|dec|")
-        for _bs, _cps in sorted(dec_words.items()):
-            _h.update(bytes(_bs)); _h.update(b"="); _h.update(repr(_cps).encode()); _h.update(b";")
+        for _bs in sorted(dec_words):
+            _h.update(bytes(_bs)); _h.update(b"="); _h.update(_cps_repr(dec_words[_bs]).encode()); _h.update(b";")
         _h.update(b"|primary|")
         for _bs in sorted(primary_rt_words):
             _h.update(bytes(_bs)); _h.update(b";")
@@ -710,6 +750,14 @@ def build_mbcs_profile(spec: dict, compute_sig: bool = True) -> dict:
         model_type = "EBCDIC_DBCS"
     else:
         model_type = "MBCS"
+
+    # Share storage when the tables coincide: a separate dec_words dict
+    # and primary set for a million-word table cost ~100 MB of pure
+    # container overhead.  Membership/iteration semantics are identical.
+    if dec_words is not rt_words and rev_fb_count == 0 and dec_words == rt_words:
+        dec_words = rt_words
+    if len(primary_rt_words) == len(rt_words):
+        primary_rt_words = rt_words
 
     b_prefixes = set()
     all_bytes_in_words_mask = 0
@@ -725,7 +773,8 @@ def build_mbcs_profile(spec: dict, compute_sig: bool = True) -> dict:
         "source": spec["source"],
         "source_file": spec["source_file"],
         "model_type": model_type,
-        "kind": ("approx-model" if classify_kind(spec, model_type) == "approx-model"
+        "kind": (classify_kind(spec, model_type)
+                 if classify_kind(spec, model_type) != "encoding"
                  else "charset-table" if (len(c0_map) == 0 and len(c1_map) == 0 and spec["mb_cur_min"] >= 2)
                  else "encoding"),
         "charset_family": spec["charset_family"],
@@ -754,9 +803,10 @@ def build_mbcs_profile(spec: dict, compute_sig: bool = True) -> dict:
         "lead_byte_mask": lead_byte_mask,
         "all_bytes_in_words_mask": all_bytes_in_words_mask,
         "prefixes": b_prefixes,
+        "prefix_free": not any(w in b_prefixes for w in dec_words),
         "rt_words": out_words,
         "has_multibyte_c1": any(
-            len(bs) > 1 and len(cps) == 1 and 0x80 <= cps[0] <= 0x9F
+            len(bs) > 1 and isinstance(cps, int) and 0x80 <= cps <= 0x9F
             for bs, cps in out_words.items()),
         "primary_rt_words": primary_rt_words,
         "dec_words": dec_words,
@@ -932,7 +982,7 @@ def check_pair(A: dict, B: dict) -> tuple[int, str, str]:
         # a non-primary duplicate decodes but re-encodes to another word.
         if "primary_rt_words" in B:
             for b in range(256):
-                if ((req_mask >> b) & 1) and (b,) not in B["primary_rt_words"]:
+                if ((req_mask >> b) & 1) and bytes((b,)) not in B["primary_rt_words"]:
                     return (0, "COLLISION_IN_B", f"Byte 0x{b:02X} is not a primary roundtrip word in {B['name']}")
 
         a_nonctrl = A["nonctrl_mask"]
@@ -980,7 +1030,7 @@ def _standalone_pass(A, B):
     prim = B.get("primary_rt_words")
     if prim is not None:
         for b in range(256):
-            if ((req >> b) & 1) and (b,) not in prim:
+            if ((req >> b) & 1) and bytes((b,)) not in prim:
                 return None
     return _level_from_ctrl(A, B, "STANDALONE_SUBSET",
                              f"All bytes of {A['name']} are standalone primary 1-byte words in {B['name']}")
@@ -1123,7 +1173,8 @@ def check_mbcs_to_mbcs(A: dict, B: dict) -> tuple[int, str, str]:
         b_primary = B.get("primary_rt_words", set())
         b_prefixes = B.get("prefixes", set())
         b_dec = B.get("dec_words", {})
-        b_prefix_free = not any(w in b_prefixes for w in b_dec)
+        b_prefix_free = B.get("prefix_free",
+                              not any(w in b_prefixes for w in b_dec))
 
         def segmentable(bs):
             reachable = {0}
@@ -1161,11 +1212,11 @@ def check_mbcs_to_mbcs(A: dict, B: dict) -> tuple[int, str, str]:
                      b"\xed\xa0\xbd\xed\xb8\x80", b"\xc0\x80"]
         validate = UTF8LIKE_VALIDATORS[a_algo]
         for w in witnesses:
-            if validate(tuple(w)) and not segmentable(tuple(w)):
+            if validate(w) and not segmentable(w):
                 hex_s = " ".join(f"{x:02X}" for x in w)
                 return (0, "INVALID_MB_SYNTAX", f"Valid {a_algo} sequence [{hex_s}] cannot be segmented into primary words of {B['name']}")
         for bs in seqs():
-            if not segmentable(tuple(bs)):
+            if not segmentable(bs):
                 hex_s = " ".join(f"{x:02X}" for x in bs)
                 return (0, "INVALID_MB_SYNTAX", f"Valid {a_algo} sequence [{hex_s}] cannot be segmented into primary words of {B['name']}")
         return _level_from_ctrl(A, B, "UTF8LIKE_SUBSET",
@@ -1212,24 +1263,43 @@ def check_mbcs_to_mbcs(A: dict, B: dict) -> tuple[int, str, str]:
     # compose exactly.  Otherwise a piece that is also a prefix could be
     # extended by the next byte under longest-match decoding, so such
     # pieces are not accepted as segment boundaries (conservative).
-    b_prefix_free = not any(w in b_prefixes for w in b_dec)
+    b_prefix_free = B.get("prefix_free",
+                          not any(w in b_prefixes for w in b_dec))
+    # dec_words may be stored as rt_words + a small dec_delta (see
+    # _slim_profile_for_matrix); resolve decode values through it.
+    b_delta = B.get("dec_delta")
+    if b_delta:
+        def b_dec_get(bs, _dec=b_dec, _delta=b_delta):
+            return _delta[bs] if bs in _delta else _dec.get(bs)
+    else:
+        b_dec_get = b_dec.get
     # A-side domain: canonical encoder output = primary words only.
-    a_domain = {bs: a_words[bs] for bs in A.get("primary_rt_words", a_words) if bs in a_words} or a_words
+    a_domain = A.get("_a_domain")
+    if a_domain is None:
+        a_domain = {bs: a_words[bs] for bs in A.get("primary_rt_words", a_words) if bs in a_words} or a_words
+        A["_a_domain"] = a_domain
 
     nonctrl_to_ctrl_hit = None
 
     seg_cache = B.setdefault("_seg_cache", {})
+    if len(seg_cache) > 20_000:
+        # Bound cache growth: with thousands of B tables an unbounded
+        # per-B cache of segmentations is itself an OOM risk.  Clearing
+        # only costs recomputation.
+        seg_cache.clear()
     # Short words first: failing pairs find a witness early (matters for
-    # million-word tables such as WHATWG gb18030).  Cached on A.
+    # million-word tables such as WHATWG gb18030).  Cached on A as a
+    # plain key list (references only, no per-item tuples).
     sorted_domain = A.get("_sorted_domain")
     if sorted_domain is None or len(sorted_domain) != len(a_domain):
-        sorted_domain = sorted(a_domain.items(), key=lambda kv: len(kv[0]))
+        sorted_domain = sorted(a_domain, key=len)
         A["_sorted_domain"] = sorted_domain
-    for bs, a_cps in sorted_domain:
+    for bs in sorted_domain:
+        a_cps = a_domain[bs]
         parse = seg_cache.get(bs, False)
         if parse is False:
             if bs in b_primary and (b_prefix_free or bs not in b_prefixes):
-                parse = [b_dec[bs]]
+                parse = [b_dec_get(bs)]
             else:
                 # Exact segmentation into primary B words (DP, not greedy).
                 reachable = {0: []}
@@ -1243,19 +1313,19 @@ def check_mbcs_to_mbcs(A: dict, B: dict) -> tuple[int, str, str]:
                         if not b_prefix_free and sub in b_prefixes:
                             continue
                         if pos + step not in reachable:
-                            reachable[pos + step] = reachable[pos] + [b_dec[sub]]
+                            reachable[pos + step] = reachable[pos] + [b_dec_get(sub)]
                 parse = reachable.get(len(bs))
             seg_cache[bs] = parse
         if parse is None:
             hex_s = " ".join(f"{x:02X}" for x in bs)
             return (0, "UNMAPPED_OR_BOUNDARY_ERR", f"Sequence [{hex_s}] from {A['name']} cannot be segmented into primary words of {B['name']}")
         if nonctrl_to_ctrl_hit is None:
-            a_cc = P.ctrl_class_of_cp(a_cps[0] if len(a_cps) == 1 else -1)
+            a_cc = P.ctrl_class_of_cp(_cps_ctrl_arg(a_cps))
             if a_cc not in ("C0", "C1", "CC_OTHER"):
                 for b_cps in parse:
-                    b_cc = P.ctrl_class_of_cp(b_cps[0] if len(b_cps) == 1 else -1)
+                    b_cc = P.ctrl_class_of_cp(_cps_ctrl_arg(b_cps))
                     if b_cc in ("C0", "C1", "CC_OTHER"):
-                        nonctrl_to_ctrl_hit = (bs, b_cps[0])
+                        nonctrl_to_ctrl_hit = (bs, _cps0(b_cps))
                         break
 
     if nonctrl_to_ctrl_hit:
@@ -1315,13 +1385,19 @@ def find_cliques_or_eq_clusters(ids: list[str], adj_bidir: dict[str, set[str]]) 
     return clusters
 
 
-def main():
-    print("Step 1: Parsing all raw sources...")
-    specs = []
+
+def iter_raw_spec_batches():
+    """Yield raw specs parser-batch by parser-batch.
+
+    Each batch list is released by the caller after its specs are
+    profiled, so peak memory is one parser's output plus the retained
+    canonical profiles -- not every raw table at once (several
+    GB18030-grade tables carry ~1.1M mappings each).
+    """
     for p in sorted((P.SOURCES / "icu-data/charset/data/ucm").glob("*.ucm")):
         s = P.parse_ucm_file(p)
         if s:
-            specs.append(s)
+            yield ("icu-ucm", [s])
     # Case-insensitive filesystems (Windows) match *.TXT and *.txt to the
     # same files; deduplicate by lowercased path.
     _um = sorted({str(p).lower(): p for p in
@@ -1330,73 +1406,152 @@ def main():
     for p in _um:
         s = P.parse_unicode_mappings_file(p)
         if s:
-            specs.append(s)
+            yield ("unicode-mappings", [s])
     for p in glibc_charmap_files():
         s = P.parse_glibc_charmap(p)
         if s:
-            specs.append(s)
-    specs.extend(P.parse_libiconv_sbcs())
-    specs.extend(P.parse_jscodepage())
-    specs.extend(P.parse_whatwg())
-    specs.extend(P.parse_python_sbcs())
-    specs.extend(P.parse_japanese_and_mainframe())
-    specs = add_algorithmic_and_missing_specs(specs)
-    print(f"Total raw specs collected: {len(specs)}")
-    data_dir = ROOT / "data"
-    data_dir.mkdir(exist_ok=True)
-    raw_summary = [
-        {
-            "id": s["id"],
-            "name": s["name"],
-            "source": s["source"],
-            "uconv_class": s["uconv_class"],
-            "charset_family": s["charset_family"],
-            "mb_cur_min": s["mb_cur_min"],
-            "mb_cur_max": s["mb_cur_max"],
-            "mapping_count": len(s["mappings"]),
-        }
-        for s in specs
-    ]
-    (data_dir / "raw_parse_summary.json").write_text(json.dumps(raw_summary, ensure_ascii=False, indent=2), encoding="utf-8")
+            yield ("glibc", [s])
+    for parser in (
+        P.parse_libiconv_sbcs, P.iter_libiconv_probed, P.parse_jscodepage,
+        P.iter_whatwg, P.parse_python_sbcs, P.parse_dotnet_codepages,
+        P.parse_japanese_and_mainframe, P.parse_kreativekorp, P.parse_recode,
+        P.parse_kermit, P.parse_perl_encode, P.parse_adobe_pdf_encodings,
+        P.parse_cea608, P.parse_teletext_wst, P.parse_pcl_symbol_sets,
+        P.parse_iana_missing_extra, P.iter_ruby_probed, P.iter_php_probed,
+        P.parse_game_font_tables, P.parse_braille_ascii,
+        P.parse_carrier_emoji_extension, P.parse_x68000,
+        P.iter_openjdk_probed, P.parse_emacs_charsets,
+        P.parse_mariadb_charsets, P.parse_mysql_charsets,
+        P.parse_postgresql_encodings, P.parse_microsoft_codepages,
+    ):
+        batch = parser()
+        yield (parser.__name__, batch)
+        del batch
 
-    print("Step 2: Building profiles & deduplicating identical tables...")
-    profiles = [build_profile(s) for s in specs]
-    for prof in profiles:
-        prof.setdefault("kind", "approx-model" if "gsm0338" in prof["id"].lower() or prof["id"] == "arib:std-b24" else "encoding")
 
-    by_exact = defaultdict(list)
-    by_decode = defaultdict(list)
-    for prof in profiles:
-        by_exact[prof["exact_sig"]].append(prof)
-        by_decode[prof["decode_sig"]].append(prof)
+def _slim_profile_for_matrix(prof):
+    """Drop profile parts the matrix/export path never reads.
+
+    many_to_one_seqs is only counted (many_to_one_count) here; prefixes
+    are only consulted when B is not prefix-free, so a prefix-free
+    table can drop the set entirely (empty prefixes reads back as
+    prefix-free in check_mbcs_to_mbcs).
+    """
+    if prof.get("many_to_one_seqs"):
+        prof["many_to_one_seqs"] = set()
+    if prof.get("prefixes") and prof.get("prefix_free"):
+        prof["prefixes"] = set()
+    dec = prof.get("dec_words")
+    rt = prof.get("rt_words")
+    if dec and rt and dec is not rt:
+        # Most MBCS tables decode almost exactly their roundtrip words;
+        # storing a second million-entry dict for a handful of |3 /
+        # differing entries is the single largest retained cost.
+        # Keep only the delta (None = word absent from dec_words).
+        delta = {bs: cps for bs, cps in dec.items() if rt.get(bs) != cps}
+        delta.update({bs: None for bs in rt if bs not in dec})
+        if len(delta) * 4 < len(dec):
+            prof["dec_words"] = rt
+            prof["dec_delta"] = delta
+    return prof
+
+
+def collect_canonical(raw_summary=None, progress=None):
+    """Stream-parse every source, profile each spec on arrival, and
+    deduplicate incrementally by exact_sig.
+
+    Only the current primary candidate per exact_sig is retained;
+    duplicate profiles are freed immediately instead of after a full
+    in-memory pass over all raw specs.  Returns
+    (canonical_list, exact_groups, decode_distinct_count, raw_total).
+    """
+    import gc
+    by_exact = {}   # exact_sig -> [primary_profile, aliases_list]
+    decode_sigs = set()
+    existing_ids = set()
+    raw_total = 0
+
+    def ingest(spec):
+        nonlocal raw_total
+        raw_total += 1
+        existing_ids.add(spec["id"])
+        if raw_summary is not None:
+            raw_summary.append({
+                "id": spec["id"],
+                "name": spec["name"],
+                "source": spec["source"],
+                "uconv_class": spec["uconv_class"],
+                "charset_family": spec["charset_family"],
+                "mb_cur_min": spec["mb_cur_min"],
+                "mb_cur_max": spec["mb_cur_max"],
+                "mapping_count": len(spec["mappings"]),
+            })
+        prof = build_profile(spec)
+        prof.setdefault("kind", classify_kind(spec, prof.get("model_type")))
+        # Free the raw mappings before retaining anything else.
+        spec["mappings"] = []
+        del spec
+        _slim_profile_for_matrix(prof)
+        decode_sigs.add(prof["decode_sig"])
+        alias = {"id": prof["id"], "name": prof["name"],
+                 "source": prof["source"], "source_file": prof["source_file"]}
+        entry = by_exact.get(prof["exact_sig"])
+        if entry is None:
+            by_exact[prof["exact_sig"]] = [prof, [alias]]
+        else:
+            entry[1].append(alias)
+            # Keep only the pick_primary_spec winner; identical key
+            # ordering to min() over the whole group.
+            if pick_primary_spec([entry[0], prof]) is prof:
+                entry[0] = prof
+            # else: prof (a duplicate table) is dropped here.
+        del prof
+
+    for batch_name, batch in iter_raw_spec_batches():
+        for spec in batch:
+            ingest(spec)
+        del batch
+        gc.collect()
+        if progress is not None:
+            progress(batch_name, raw_total, len(by_exact))
+    for spec in add_algorithmic_and_missing_specs(existing_ids):
+        ingest(spec)
+    del existing_ids
+    gc.collect()
 
     canonical_list = []
     exact_groups = []
-    for esig, grp in by_exact.items():
-        prim = pick_primary_spec(grp)
-        prim["aliases"] = [
-            {"id": x["id"], "name": x["name"], "source": x["source"], "source_file": x["source_file"]}
-            for x in sorted(grp, key=lambda z: (z["source"], z["id"]))
-        ]
-        prim["alias_count"] = len(grp)
+    for esig, (prim, aliases) in by_exact.items():
+        prim["aliases"] = sorted(aliases, key=lambda z: (z["source"], z["id"]))
+        prim["alias_count"] = len(aliases)
         canonical_list.append(prim)
-        if len(grp) > 1:
+        if len(aliases) > 1:
             exact_groups.append({
                 "exact_sig": esig,
                 "primary_id": prim["id"],
                 "primary_name": prim["name"],
                 "model_type": prim["model_type"],
-                "count": len(grp),
+                "count": len(aliases),
                 "members": prim["aliases"],
             })
-
-    import gc
-    del specs, profiles
+    del by_exact
     gc.collect()
-
     canonical_list.sort(key=lambda x: (x["model_type"], x["name"], x["id"]))
+    return canonical_list, exact_groups, len(decode_sigs), raw_total
+
+
+def main():
+    print("Step 1: Parsing all raw sources (streaming)...")
+    raw_summary = []
+    canonical_list, exact_groups, decode_distinct, raw_total = collect_canonical(raw_summary)
+    print(f"Total raw specs collected: {raw_total}")
+    data_dir = ROOT / "data"
+    data_dir.mkdir(exist_ok=True)
+    (data_dir / "raw_parse_summary.json").write_text(json.dumps(raw_summary, ensure_ascii=False, indent=2), encoding="utf-8")
+    del raw_summary
+
     n = len(canonical_list)
-    print(f"Deduplicated raw specs -> {n} canonical distinct encodings ({len(by_decode)} decode-distinct).")
+    print(f"Deduplicated raw specs -> {n} canonical distinct encodings ({decode_distinct} decode-distinct).")
 
     print(f"Step 3: Verifying {n} x {n} = {n*n:,} directed pairs...")
     matrix_rows = []
@@ -1421,6 +1576,15 @@ def main():
                     if lvl >= 1 or A["model_type"] in ("UTF", "STATEFUL_7BIT", "ISO2022_ARIB") or B["model_type"] in ("UTF", "STATEFUL_7BIT", "ISO2022_ARIB"):
                         mbcs_pair_reasons[f"{i}:{j}"] = [lvl, code, detail]
         matrix_rows.append("".join(chr(48 + b) for b in row))
+        # Free per-row caches: retaining every A's domain/sorted list and
+        # every B's segmentation cache across 2,249 rows OOMs the VM.
+        A.pop("_a_domain", None)
+        A.pop("_sorted_domain", None)
+        if i % 25 == 24:
+            for _b in canonical_list:
+                _c = _b.get("_seg_cache")
+                if _c:
+                    _c.clear()
 
     data_dir = ROOT / "data"
     data_dir.mkdir(exist_ok=True)
@@ -1485,7 +1649,7 @@ def main():
         "rt_words", "dec_words", "many_to_one_seqs", "ctrl_seqs",
         "valid_out_mask", "valid_dec_mask", "nonctrl_mask", "ctrl_mask",
         "bytes_used_nonctrl", "bytes_used_ctrl", "standalone_1byte_mask",
-        "lead_byte_mask", "prefixes", "all_bytes_in_words_mask", "primary_rt_words", "_seg_cache", "_sorted_domain",
+        "lead_byte_mask", "prefixes", "prefix_free", "dec_delta", "all_bytes_in_words_mask", "primary_rt_words", "_seg_cache", "_sorted_domain", "_a_domain",
     }
     def _norm_source_file(sf):
         # Portable relative path: no host-specific absolute paths or
@@ -1578,7 +1742,7 @@ def main():
         "stats": {
             "raw_total": sum(c["alias_count"] for c in canonical_list),
             "canonical_total": n,
-            "decode_distinct_total": len(by_decode),
+            "decode_distinct_total": decode_distinct,
             "exact_merged_groups": len(exact_groups),
             "source_counts": {},
             "model_counts": {mt: sum(1 for c in canonical_list if c["model_type"] == mt) for mt in sorted({c["model_type"] for c in canonical_list})},

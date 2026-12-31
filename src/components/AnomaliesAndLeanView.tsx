@@ -510,7 +510,7 @@ export const AnomaliesAndLeanView: React.FC<AnomaliesAndLeanViewProps> = ({ data
                 <strong>証明手法と純粋カーネル検証:</strong> <code className="font-mono">native_decide</code> によるコンパイラ信頼公理 (<code className="font-mono">Lean.ofReduceBool</code>) や <code className="font-mono">sorryAx</code> は一切使用せず、16×16ニブル網羅・ビットマスク付き単射逆写像検証 (<code className="font-mono">FastSBCS.lean</code>) および構造帰納 DFA (<code className="font-mono">Algorithmic.lean</code> / <code className="font-mono">MBCSModel.lean</code>) により、Lean 4.16.0 標準カーネルのみ（<code className="font-mono">[propext, Classical.choice, Quot.sound]</code>）で検証しています。
               </div>
               <div>
-                <strong>検証範囲 (1,210規格・1,464,100ペア行列):</strong> 代表定理 (<code className="font-mono">MojibakeProofs</code>) に加え、<code className="font-mono">MojibakeComplete</code>（129ファイル / <code className="font-mono">CompleteAudit.lean</code>）にて全1,210正規化エンコーディング（SBCS 853・アルゴリズム型 20・多バイト表 337）のシグネチャに対するカテゴリ別集計をカーネル検証しています。MBCS→MBCSの語彙水準分類など、Lean定理ではなくPython判定に依る部分が残ります（詳細はREPORT 6.2節）。
+                <strong>検証範囲 (旧1,210規格・1,464,100ペア行列):</strong> Lean証明は全表拡張前の1,210正規化エンコーディングに対するものです。代表定理 (<code className="font-mono">MojibakeProofs</code>) に加え、<code className="font-mono">MojibakeComplete</code>（129ファイル / <code className="font-mono">CompleteAudit.lean</code>）にて旧1,210規格（SBCS 853・アルゴリズム型 20・多バイト表 337）のシグネチャに対するカテゴリ別集計をカーネル検証しています。現在の2,249規格・5,058,001ペア行列はPython判定であり、Lean証明の対象外です。旧集合でもMBCS→MBCSの語彙水準分類など、Lean定理ではなくPython判定に依る部分が残ります（詳細はREPORT 6.2節）。
               </div>
             </div>
           </div>

@@ -1,6 +1,36 @@
 {
   "level1": [
     [
+      "braille:nabcc",
+      "dotnet:cp1047",
+      "dotnet:cp20284",
+      "dotnet:cp20285",
+      "dotnet:cp21866",
+      "dotnet:cp28592",
+      "dotnet:cp28593",
+      "dotnet:cp28594",
+      "dotnet:cp28595",
+      "dotnet:cp28596",
+      "dotnet:cp28597",
+      "dotnet:cp28599",
+      "dotnet:cp28603",
+      "dotnet:cp28605",
+      "dotnet:cp29001",
+      "dotnet:cp437",
+      "dotnet:cp720",
+      "dotnet:cp737",
+      "dotnet:cp775",
+      "dotnet:cp850",
+      "dotnet:cp852",
+      "dotnet:cp855",
+      "dotnet:cp857",
+      "dotnet:cp858",
+      "dotnet:cp862",
+      "dotnet:cp863",
+      "dotnet:cp866",
+      "dotnet:cp870",
+      "emacs:ALTERNATIVNYJ",
+      "emacs:VSCII",
       "glibc:CP770",
       "glibc:CP771",
       "glibc:CP772",
@@ -22,6 +52,7 @@
       "glibc:ISO_11548-1",
       "glibc:KOI8-RU",
       "glibc:MIK",
+      "iana:Amiga-1251",
       "jscodepage:CP1047",
       "jscodepage:CP620",
       "jscodepage:CP708",
@@ -29,6 +60,136 @@
       "jscodepage:CP808",
       "jscodepage:CP872",
       "jscodepage:CP895",
+      "kreative:x-IBM037-swaplfnl",
+      "kreative:x-IBM1006",
+      "kreative:x-IBM1006-java",
+      "kreative:x-IBM1025-swaplfnl",
+      "kreative:x-IBM1026-swaplfnl",
+      "kreative:x-IBM1097-swaplfnl",
+      "kreative:x-IBM1112-swaplfnl",
+      "kreative:x-IBM1122",
+      "kreative:x-IBM1122-swaplfnl",
+      "kreative:x-IBM1123-swaplfnl",
+      "kreative:x-IBM1140-swaplfnl",
+      "kreative:x-IBM1141-swaplfnl",
+      "kreative:x-IBM1142-swaplfnl",
+      "kreative:x-IBM1143-swaplfnl",
+      "kreative:x-IBM1144-swaplfnl",
+      "kreative:x-IBM1145-swaplfnl",
+      "kreative:x-IBM1146-swaplfnl",
+      "kreative:x-IBM1147-swaplfnl",
+      "kreative:x-IBM1148-swaplfnl",
+      "kreative:x-IBM1149-swaplfnl",
+      "kreative:x-IBM1155-swaplfnl",
+      "kreative:x-IBM1166-swaplfnl",
+      "kreative:x-IBM273-swaplfnl",
+      "kreative:x-IBM277-swaplfnl",
+      "kreative:x-IBM278-swaplfnl",
+      "kreative:x-IBM280-swaplfnl",
+      "kreative:x-IBM284-swaplfnl",
+      "kreative:x-IBM285-swaplfnl",
+      "kreative:x-IBM297-swaplfnl",
+      "kreative:x-IBM437-video",
+      "kreative:x-IBM500-swaplfnl",
+      "kreative:x-IBM870-swaplfnl",
+      "kreative:x-IBM871-swaplfnl",
+      "kreative:x-IBM918",
+      "kreative:x-IBM918-swaplfnl",
+      "kreative:x-MacArabic",
+      "kreative:x-MacCeltic",
+      "kreative:x-MacCeltic-1992",
+      "kreative:x-MacCeltic-1999",
+      "kreative:x-MacCroatian",
+      "kreative:x-MacCroatian-1992",
+      "kreative:x-MacCroatian-1997",
+      "kreative:x-MacCroatianLatin1",
+      "kreative:x-MacCroatianLatin1-1992",
+      "kreative:x-MacCroatianLatin1-1997",
+      "kreative:x-MacCroatianLatin1-1999-fixed",
+      "kreative:x-MacFarsi",
+      "kreative:x-MacGaelic",
+      "kreative:x-MacGaelic-1992",
+      "kreative:x-MacGaelic-1998",
+      "kreative:x-MacGaelic-1999",
+      "kreative:x-MacGreek",
+      "kreative:x-MacHebrew",
+      "kreative:x-MacIcelandic",
+      "kreative:x-MacIcelandic-1992",
+      "kreative:x-MacIcelandic-1997",
+      "kreative:x-MacIcelandicLatin1",
+      "kreative:x-MacIcelandicLatin1-1992",
+      "kreative:x-MacIcelandicLatin1-1997",
+      "kreative:x-MacIcelandicLatin1-1999-fixed",
+      "kreative:x-MacInuit",
+      "kreative:x-MacRoman-1992",
+      "kreative:x-MacRomanLatin1",
+      "kreative:x-MacRomanLatin1-1992",
+      "kreative:x-MacRomanLatin1-1999-fixed",
+      "kreative:x-MacRomanian",
+      "kreative:x-MacRomanian-1992",
+      "kreative:x-MacRomanian-1997",
+      "kreative:x-MacRomanian-1999",
+      "kreative:x-MacRomanianLatin1",
+      "kreative:x-MacRomanianLatin1-1992",
+      "kreative:x-MacRomanianLatin1-1997",
+      "kreative:x-MacRomanianLatin1-1999-fixed",
+      "kreative:x-MacRomanianLatin1-2002",
+      "kreative:x-MacTurkish",
+      "kreative:x-MacTurkish-1992",
+      "kreative:x-MacTurkishLatin1",
+      "kreative:x-MacTurkishLatin1-1992",
+      "kreative:x-adobe-latin1",
+      "kreative:x-amstrad-cpc",
+      "kreative:x-amstrad-cpm",
+      "kreative:x-aquarius-c0",
+      "kreative:x-atarist",
+      "kreative:x-atarist-video",
+      "kreative:x-bbc-master",
+      "kreative:x-bcd-code-b-full",
+      "kreative:x-bcd-electronika-full",
+      "kreative:x-bcd-hexadecimal-full",
+      "kreative:x-bcd-telephony-full",
+      "kreative:x-cybiko",
+      "kreative:x-hp-48",
+      "kreative:x-kamenicky",
+      "kreative:x-kaypro",
+      "kreative:x-kk-super437",
+      "kreative:x-kk-super437-c0",
+      "kreative:x-kk-superlatin",
+      "kreative:x-kk-superlatin-c0",
+      "kreative:x-kk-supermultinational",
+      "kreative:x-kk-supermultinational-c0",
+      "kreative:x-kk-superroman",
+      "kreative:x-latin9p-video",
+      "kreative:x-ms-webdings",
+      "kreative:x-ms-wingdings",
+      "kreative:x-osi",
+      "kreative:x-osi-video",
+      "kreative:x-petscii8",
+      "kreative:x-riscos",
+      "kreative:x-riscos-eff",
+      "kreative:x-sega-sc3000-jp",
+      "kreative:x-sharpscii-eu",
+      "kreative:x-sharpscii-eu-alt-video",
+      "kreative:x-sharpscii-eu-video",
+      "kreative:x-sharpscii-jp",
+      "kreative:x-sharpscii-jp-alt",
+      "kreative:x-sharpscii-jp-alt-video",
+      "kreative:x-sharpscii-jp-video",
+      "kreative:x-sharpscii-mz800-jp",
+      "kreative:x-sharpscii-mz800-jp-alt",
+      "kreative:x-sharpscii-mz80a-eu",
+      "kreative:x-sharpscii-mz80a-eu-video",
+      "kreative:x-sharpscii-mz80a-jp",
+      "kreative:x-sharpx1",
+      "kreative:x-sharpx1-video",
+      "kreative:x-sinclairql",
+      "kreative:x-sinclairql-video",
+      "kreative:x-tex-dcr",
+      "kreative:x-tex-t1",
+      "kreative:x-ti89",
+      "kreative:x-vscii2",
+      "kreative:x-zxspectrum-pua",
       "libiconv:cp1131",
       "libiconv:ebcdic1025",
       "libiconv:ebcdic1097",
@@ -51,11 +212,51 @@
       "libiconv:ebcdic871",
       "libiconv:ebcdic880",
       "libiconv:ebcdic924",
+      "libiconv:riscos1",
+      "mariadb:cp866",
+      "mariadb:keybcs2",
+      "mariadb:koi8u",
+      "microsoft:cp1026",
+      "microsoft:cp20273",
+      "microsoft:cp20277",
+      "microsoft:cp20278",
+      "microsoft:cp20280",
+      "microsoft:cp20297",
+      "microsoft:cp20866",
+      "microsoft:cp20871",
+      "microsoft:cp28591",
+      "microsoft:cp28598",
+      "microsoft:cp37",
+      "microsoft:cp437",
+      "microsoft:cp500",
+      "microsoft:cp737",
+      "microsoft:cp860",
+      "microsoft:cp861",
+      "microsoft:cp862",
+      "microsoft:cp864",
+      "microsoft:cp865",
+      "microsoft:cp866",
+      "perl:posix-bc",
       "python:mac_croatian",
       "python:mac_greek",
       "python:mac_iceland",
       "python:mac_romanian",
       "python:mac_turkish",
+      "recode:AFRFUL-102-BPI_OCIL",
+      "recode:AFRLIN-104-BPI_OCIL",
+      "recode:AtariST",
+      "recode:IBM437",
+      "recode:IBM860",
+      "recode:IBM863",
+      "recode:IBM865",
+      "recode:IBM870",
+      "recode:ISO-8859-10",
+      "recode:ISO-8859-13",
+      "recode:ISO-8859-14",
+      "recode:ISO-8859-9",
+      "recode:KEYBCS2",
+      "recode:KOI8-RU",
+      "recode:macintosh_ce",
       "std:iso-8859-1",
       "ucm:aix-IBM_1124-4.3.6",
       "ucm:aix-IBM_1129-4.3.6",
@@ -372,10 +573,95 @@
       "whatwg:x-user-defined"
     ],
     [
+      "dotnet:cp20105",
+      "dotnet:cp20106",
+      "dotnet:cp20107",
+      "dotnet:cp20108",
       "glibc:BS_VIEWDATA",
       "glibc:ISO_646.IRV",
       "glibc:JUS_I.B1.003-MAC",
       "glibc:JUS_I.B1.003-SERB",
+      "kreative:x-acorn-atom-video",
+      "kreative:x-acorn-mode7-video",
+      "kreative:x-ansi-x34-1965",
+      "kreative:x-atascii-int-video",
+      "kreative:x-atascii-video",
+      "kreative:x-coleco-adam-sw",
+      "kreative:x-ets-300-706-g0",
+      "kreative:x-ets-300-706-g0-ar",
+      "kreative:x-ets-300-706-g0-bg",
+      "kreative:x-ets-300-706-g0-cs",
+      "kreative:x-ets-300-706-g0-de",
+      "kreative:x-ets-300-706-g0-el",
+      "kreative:x-ets-300-706-g0-es",
+      "kreative:x-ets-300-706-g0-et",
+      "kreative:x-ets-300-706-g0-fi",
+      "kreative:x-ets-300-706-g0-fr",
+      "kreative:x-ets-300-706-g0-he",
+      "kreative:x-ets-300-706-g0-hr",
+      "kreative:x-ets-300-706-g0-hr-cyrl",
+      "kreative:x-ets-300-706-g0-irv",
+      "kreative:x-ets-300-706-g0-it",
+      "kreative:x-ets-300-706-g0-lt",
+      "kreative:x-ets-300-706-g0-pl",
+      "kreative:x-ets-300-706-g0-ro",
+      "kreative:x-ets-300-706-g0-tr",
+      "kreative:x-ets-300-706-g0-uk",
+      "kreative:x-ets-300-706-g2-ar",
+      "kreative:x-fieldata",
+      "kreative:x-iso-646-ch",
+      "kreative:x-iso-646-cn",
+      "kreative:x-iso-646-dk",
+      "kreative:x-iso-646-es2",
+      "kreative:x-iso-646-fi",
+      "kreative:x-iso-646-gb",
+      "kreative:x-iso-646-ie",
+      "kreative:x-iso-646-irv-1973",
+      "kreative:x-iso-646-irv-1983",
+      "kreative:x-iso-646-jp",
+      "kreative:x-iso-646-jp-ocr-b",
+      "kreative:x-iso-646-kr",
+      "kreative:x-iso-646-mt",
+      "kreative:x-iso-646-nl",
+      "kreative:x-iso-646-no",
+      "kreative:x-iso-646-pl",
+      "kreative:x-iso-646-pl-zu0",
+      "kreative:x-iso-646-pl-zu2",
+      "kreative:x-koi7",
+      "kreative:x-koi7-n1",
+      "kreative:x-koi7-n1-bg",
+      "kreative:x-koi7-n2-bg",
+      "kreative:x-mousedesk",
+      "kreative:x-mousedesk-bg",
+      "kreative:x-mousedesk-da",
+      "kreative:x-mousedesk-de",
+      "kreative:x-mousedesk-epo",
+      "kreative:x-mousedesk-he",
+      "kreative:x-mousedesk-nl",
+      "kreative:x-mousedesk-pt",
+      "kreative:x-mousedesk-qmk",
+      "kreative:x-mousedesk-sv",
+      "kreative:x-oricscii-alt-video",
+      "kreative:x-oricscii-video",
+      "kreative:x-osborne1-video",
+      "kreative:x-petscii-alt-video",
+      "kreative:x-petscii77-alt-video",
+      "kreative:x-petscii77-video",
+      "kreative:x-petscii80-alt-video",
+      "kreative:x-petscii80-video",
+      "kreative:x-tex-oml",
+      "kreative:x-tex-oml-plain",
+      "kreative:x-tex-oms",
+      "kreative:x-tex-oms-plain",
+      "kreative:x-tex-ot1",
+      "kreative:x-us-ascii-quotes",
+      "libiconv:tds565",
+      "microsoft:cp20105",
+      "microsoft:cp20106",
+      "microsoft:cp20107",
+      "microsoft:cp20108",
+      "microsoft:cp20127",
+      "recode:KOI-7",
       "std:us-ascii",
       "ucm:glibc-BS_4730-2.3.3",
       "ucm:glibc-CSA_Z243.4_1985_1-2.3.3",
@@ -440,6 +726,171 @@
       "unicode:VENDORS/MISC/US-ASCII-QUOTES"
     ],
     [
+      "kreative:x-apple2c",
+      "kreative:x-apple2c-de",
+      "kreative:x-apple2c-de-laser",
+      "kreative:x-apple2c-de-linux",
+      "kreative:x-apple2c-dk",
+      "kreative:x-apple2c-dk-laser",
+      "kreative:x-apple2c-dk-linux",
+      "kreative:x-apple2c-es",
+      "kreative:x-apple2c-es-laser",
+      "kreative:x-apple2c-es-linux",
+      "kreative:x-apple2c-fr",
+      "kreative:x-apple2c-fr-laser",
+      "kreative:x-apple2c-fr-linux",
+      "kreative:x-apple2c-it",
+      "kreative:x-apple2c-it-laser",
+      "kreative:x-apple2c-it-linux",
+      "kreative:x-apple2c-laser",
+      "kreative:x-apple2c-linux",
+      "kreative:x-apple2c-se",
+      "kreative:x-apple2c-se-laser",
+      "kreative:x-apple2c-se-linux",
+      "kreative:x-apple2c-uk",
+      "kreative:x-apple2c-uk-laser",
+      "kreative:x-apple2c-uk-linux",
+      "kreative:x-apple2e",
+      "kreative:x-apple2e-de",
+      "kreative:x-apple2e-de-laser",
+      "kreative:x-apple2e-de-linux",
+      "kreative:x-apple2e-dk",
+      "kreative:x-apple2e-dk-laser",
+      "kreative:x-apple2e-dk-linux",
+      "kreative:x-apple2e-es",
+      "kreative:x-apple2e-es-laser",
+      "kreative:x-apple2e-es-linux",
+      "kreative:x-apple2e-fr",
+      "kreative:x-apple2e-fr-laser",
+      "kreative:x-apple2e-fr-linux",
+      "kreative:x-apple2e-it",
+      "kreative:x-apple2e-it-laser",
+      "kreative:x-apple2e-it-linux",
+      "kreative:x-apple2e-laser",
+      "kreative:x-apple2e-linux",
+      "kreative:x-apple2e-se",
+      "kreative:x-apple2e-se-laser",
+      "kreative:x-apple2e-se-linux",
+      "kreative:x-apple2e-uk",
+      "kreative:x-apple2e-uk-laser",
+      "kreative:x-apple2e-uk-linux"
+    ],
+    [
+      "kreative:x-IBM1025-unix",
+      "kreative:x-IBM1047-unix",
+      "kreative:x-IBM1097-unix",
+      "kreative:x-IBM1112-unix",
+      "kreative:x-IBM1122-unix",
+      "kreative:x-IBM1123-unix",
+      "kreative:x-IBM1140-unix",
+      "kreative:x-IBM1141-unix",
+      "kreative:x-IBM1142-unix",
+      "kreative:x-IBM1143-unix",
+      "kreative:x-IBM1144-unix",
+      "kreative:x-IBM1145-unix",
+      "kreative:x-IBM1146-unix",
+      "kreative:x-IBM1147-unix",
+      "kreative:x-IBM1148-unix",
+      "kreative:x-IBM1149-unix",
+      "kreative:x-IBM1155-unix",
+      "kreative:x-IBM1166-unix",
+      "kreative:x-IBM273-unix",
+      "kreative:x-IBM277-unix",
+      "kreative:x-IBM278-unix",
+      "kreative:x-IBM280-unix",
+      "kreative:x-IBM284-unix",
+      "kreative:x-IBM285-unix",
+      "kreative:x-IBM297-unix",
+      "kreative:x-IBM870-unix",
+      "kreative:x-IBM871-unix",
+      "kreative:x-IBM918-unix",
+      "openjdk:ibm037",
+      "openjdk:ibm1026",
+      "openjdk:ibm500"
+    ],
+    [
+      "glibc:HP-ROMAN9",
+      "kreative:x-IBM1046",
+      "kreative:x-MacGreek-1992",
+      "kreative:x-MacGreek-1998",
+      "kreative:x-hp-roman-8",
+      "kreative:x-hp-roman-9",
+      "kreative:x-msx",
+      "kreative:x-msx-ar",
+      "kreative:x-msx-ar-eu-digits",
+      "kreative:x-msx-br",
+      "kreative:x-msx-br-gradiente",
+      "kreative:x-msx-br-gradiente-video",
+      "kreative:x-msx-br-sharp",
+      "kreative:x-msx-br-sharp-video",
+      "kreative:x-msx-br-video",
+      "kreative:x-msx-dk",
+      "kreative:x-msx-dk-video",
+      "kreative:x-msx-fi-video",
+      "kreative:x-msx-ru",
+      "kreative:x-msx-ru-video",
+      "libiconv:cp1046",
+      "ucm:aix-IBM_1046-4.3.6",
+      "ucm:glibc-HP_ROMAN8-2.1.2",
+      "ucm:ibm-1008_P100-1995",
+      "ucm:ibm-1008_X100-1995",
+      "ucm:ibm-1280_P100-1996",
+      "ucm:solaris-8859_15-2.7",
+      "unicode:VENDORS/MICSFT/MAC/GREEK"
+    ],
+    [
+      "cea608:basic-north-american",
+      "emacs:latin-iso8859-1",
+      "emacs:thai-tis620",
+      "wst:arabic-g0",
+      "wst:arabic-g2",
+      "wst:cyrillic-g0-option1",
+      "wst:cyrillic-g0-option2",
+      "wst:cyrillic-g0-option3",
+      "wst:g3-smooth-mosaic",
+      "wst:greek-g0",
+      "wst:latin-g0-czech-slovak",
+      "wst:latin-g0-english",
+      "wst:latin-g0-estonian",
+      "wst:latin-g0-french",
+      "wst:latin-g0-german",
+      "wst:latin-g0-italian",
+      "wst:latin-g0-lettish-lithuanian",
+      "wst:latin-g0-polish",
+      "wst:latin-g0-portuguese-spanish",
+      "wst:latin-g0-primary",
+      "wst:latin-g0-romanian",
+      "wst:latin-g0-serbian-croatian-slovenian",
+      "wst:latin-g0-swedish-finnish-hungarian",
+      "wst:latin-g0-turkish"
+    ],
+    [
+      "kermit:apl-2000",
+      "kermit:cp1251",
+      "kermit:cp437",
+      "kermit:cp850",
+      "kermit:cp852",
+      "kermit:cp855",
+      "kermit:cp856",
+      "kermit:cp858",
+      "kermit:cp862",
+      "kermit:cp866",
+      "kermit:koi8r",
+      "kermit:koi8u",
+      "kermit:maclatin",
+      "kermit:mazovia",
+      "kermit:qnx-console",
+      "kermit:quickdraw",
+      "kreative:x-apple2",
+      "kreative:x-apple2-de",
+      "kreative:x-apple2-dk",
+      "kreative:x-apple2-es",
+      "kreative:x-apple2-fr",
+      "kreative:x-apple2-it",
+      "kreative:x-apple2-se",
+      "kreative:x-apple2-uk"
+    ],
+    [
       "jscodepage:CP10004",
       "jscodepage:CP10010",
       "jscodepage:CP10017",
@@ -458,6 +909,25 @@
       "jscodepage:CP21866",
       "jscodepage:CP29001",
       "jscodepage:CP38598"
+    ],
+    [
+      "emacs:lao",
+      "emacs:latin-jisx0201",
+      "kermit:apl-iso",
+      "kermit:ascii",
+      "kermit:british",
+      "kermit:canadian-french",
+      "kermit:danish",
+      "kermit:finnish",
+      "kermit:french",
+      "kermit:german",
+      "kermit:hebrew-7",
+      "kermit:italian",
+      "kermit:short-koi",
+      "kermit:sni-euro",
+      "kermit:spanish",
+      "kermit:swedish",
+      "kermit:swiss"
     ],
     [
       "ucm:java-Cp037-1.3_P",
@@ -495,6 +965,7 @@
       "ucm:glibc-IBM281-2.1.2"
     ],
     [
+      "emacs:MIK",
       "unicode:VENDORS/APPLE/CELTIC",
       "unicode:VENDORS/APPLE/CENTEURO",
       "unicode:VENDORS/APPLE/CROATIAN",
@@ -508,29 +979,166 @@
       "unicode:VENDORS/APPLE/TURKISH"
     ],
     [
-      "glibc:HP-ROMAN9",
-      "libiconv:cp1046",
-      "ucm:aix-IBM_1046-4.3.6",
-      "ucm:glibc-HP_ROMAN8-2.1.2",
-      "ucm:ibm-1008_P100-1995",
-      "ucm:ibm-1008_X100-1995",
-      "ucm:ibm-1280_P100-1996",
-      "ucm:solaris-8859_15-2.7",
-      "unicode:VENDORS/MICSFT/MAC/GREEK"
+      "kreative:x-amstrad-cpm-video",
+      "kreative:x-aquarius",
+      "kreative:x-aquarius-video",
+      "perl:MacCentralEurRoman",
+      "perl:MacCroatian",
+      "perl:MacCyrillic",
+      "perl:MacGreek",
+      "perl:MacIcelandic",
+      "perl:MacRoman",
+      "perl:MacRomanian",
+      "perl:MacTurkish"
+    ],
+    [
+      "kreative:x-dec-sixbit",
+      "kreative:x-ecma1",
+      "kreative:x-ecma1-gb1",
+      "kreative:x-ecma1-gb2",
+      "kreative:x-fieldata-univac-62",
+      "kreative:x-fieldata-univac-69",
+      "kreative:x-fieldata-univac-85",
+      "kreative:x-sixbit-ascii",
+      "kreative:x-sixbit-ebcdic"
+    ],
+    [
+      "glibc:SHIFT_JIS",
+      "kreative:x-shift-jis-generic",
+      "kreative:x-shift-jis-java",
+      "perl:shiftjis",
+      "ucm:glibc-SJIS-2.3.3",
+      "ucm:hpux-sjis0201-11.11",
+      "ucm:hpux-sjisMS-11.11",
+      "ucm:java-SJIS-1.3_P"
     ],
     [
       "glibc:IBM856",
+      "kreative:x-IBM856",
+      "kreative:x-IBM856-java",
       "ucm:aix-IBM_856-4.3.6",
       "ucm:glibc-IBM856-2.3.3",
       "ucm:java-Cp856-1.3_P",
       "unicode:VENDORS/MISC/CP856"
     ],
     [
-      "glibc:SHIFT_JIS",
-      "ucm:glibc-SJIS-2.3.3",
-      "ucm:hpux-sjis0201-11.11",
-      "ucm:hpux-sjisMS-11.11",
-      "ucm:java-SJIS-1.3_P"
+      "kermit:apl-dyadic",
+      "kermit:cyrillic-iso",
+      "kermit:latin1",
+      "kermit:latin2",
+      "kermit:latin4",
+      "kermit:latin5",
+      "kermit:latin9"
+    ],
+    [
+      "kreative:x-IBM424",
+      "kreative:x-IBM424-swaplfnl",
+      "libiconv:ebcdic424",
+      "microsoft:cp20424",
+      "ucm:ibm-424_P100-1995",
+      "ucm:windows-20424-2000",
+      "unicode:VENDORS/MISC/CP424"
+    ],
+    [
+      "dotnet:cp875",
+      "kreative:x-IBM875-swaplfnl",
+      "libiconv:ebcdic875",
+      "microsoft:cp875",
+      "ucm:ibm-875_P100-1995",
+      "ucm:windows-875-2000"
+    ],
+    [
+      "glibc:WINDOWS-31J",
+      "mariadb:cp932",
+      "ruby:windows_31j",
+      "ucm:glibc-CP932-2.3.3",
+      "ucm:ibm-943_P15A-2003",
+      "ucm:java-MS932-1.3_P"
+    ],
+    [
+      "kreative:x-IBM943C",
+      "openjdk:x_ibm943",
+      "openjdk:x_ibm943c",
+      "ucm:ibm-943_P130-1999",
+      "ucm:ibm-943_P14A-1999",
+      "ucm:java-Cp943C-1.3_P"
+    ],
+    [
+      "kermit:smiley-faces",
+      "kreative:x-ita2-figures",
+      "kreative:x-ita2-figures-us-tty",
+      "kreative:x-ita2-letters",
+      "perl:ascii-ctrl"
+    ],
+    [
+      "kreative:x-IBM942C",
+      "openjdk:x_ibm942c",
+      "ucm:ibm-932_P12A-1999",
+      "ucm:ibm-932_P12A_P12A-2000_U2",
+      "ucm:java-Cp942C-1.3_P"
+    ],
+    [
+      "kreative:x-IBM950",
+      "openjdk:x_ibm950",
+      "ucm:aix-big5-4.3.6",
+      "ucm:ibm-950_P110-1999",
+      "ucm:java-Cp950-1.3_P"
+    ],
+    [
+      "kreative:x-IBM964",
+      "openjdk:x_ibm964",
+      "ucm:aix-IBM_eucTW-4.3.6",
+      "ucm:ibm-964_P110-1999",
+      "ucm:java-Cp964-1.3_P"
+    ],
+    [
+      "kreative:x-MacThai",
+      "kreative:x-MacThai-1992",
+      "kreative:x-MacThai-1998",
+      "libiconv:mac_thai",
+      "ucm:macos-21-10.5"
+    ],
+    [
+      "kreative:x-jis-x-0201-generic",
+      "libiconv:jisx0201",
+      "openjdk:jis_x0201",
+      "ucm:aix-JISX0201.1976_0-4.3.6",
+      "ucm:ibm-897_P100-1995"
+    ],
+    [
+      "kreative:x-oricscii",
+      "kreative:x-oricscii-alt",
+      "kreative:x-osborne1",
+      "kreative:x-ti994a",
+      "kreative:x-tomy-tutor"
+    ],
+    [
+      "kreative:x-petscii-alt",
+      "kreative:x-petscii77",
+      "kreative:x-petscii77-alt",
+      "kreative:x-petscii80",
+      "kreative:x-petscii80-alt"
+    ],
+    [
+      "mariadb:tis620",
+      "ucm:hpux-thai8-11.0",
+      "ucm:ibm-1162_P100-1999",
+      "unicode:ISO8859/8859-11",
+      "whatwg:windows-874"
+    ],
+    [
+      "microsoft:cp775",
+      "microsoft:cp850",
+      "microsoft:cp857",
+      "microsoft:cp858",
+      "microsoft:cp863"
+    ],
+    [
+      "recode:ISO-8859-7",
+      "ucm:aix-ISO8859_7-4.3.6",
+      "ucm:glibc-ISO_8859_7-2.1.2",
+      "ucm:hpux-iso87-11.0",
+      "unicode:ISO8859/DatedVersions/8859-7-1987b"
     ],
     [
       "ucm:glibc-EBCDIC_AT_DE_A-2.1.2",
@@ -540,10 +1148,28 @@
       "ucm:ibm-286_P100-2003"
     ],
     [
-      "glibc:WINDOWS-31J",
-      "ucm:glibc-CP932-2.3.3",
-      "ucm:ibm-943_P15A-2003",
-      "ucm:java-MS932-1.3_P"
+      "dotnet:cp20005",
+      "jscodepage:CP20005",
+      "microsoft:cp20005",
+      "ucm:windows-20005-2000"
+    ],
+    [
+      "dotnet:cp20261",
+      "jscodepage:CP20261",
+      "microsoft:cp20261",
+      "ucm:windows-20261-2000"
+    ],
+    [
+      "emacs:JISX0208",
+      "kreative:x-jis-x-0208-generic",
+      "libiconv:jisx0208",
+      "ucm:ibm-955_P110-1997"
+    ],
+    [
+      "emacs:VSCII-2",
+      "ucm:macos-514-10.2",
+      "ucm:macos-517-10.2",
+      "ucm:macos-521-10.2"
     ],
     [
       "jscodepage:CP20105",
@@ -552,10 +1178,88 @@
       "jscodepage:CP20108"
     ],
     [
-      "libiconv:ebcdic424",
-      "ucm:ibm-424_P100-1995",
-      "ucm:windows-20424-2000",
-      "unicode:VENDORS/MISC/CP424"
+      "kreative:x-IBM12712",
+      "kreative:x-IBM12712-swaplfnl",
+      "libiconv:ebcdic12712",
+      "ucm:ibm-12712_P100-1998"
+    ],
+    [
+      "kreative:x-IBM290-swaplfnl",
+      "microsoft:cp20290",
+      "ucm:ibm-290_P100-1995",
+      "ucm:windows-20290-2000"
+    ],
+    [
+      "kreative:x-IBM300",
+      "openjdk:x_ibm300",
+      "ucm:ibm-300_P110-1997",
+      "ucm:ibm-300_P120-2006"
+    ],
+    [
+      "kreative:x-IBM4971-swaplfnl",
+      "libiconv:ebcdic4971",
+      "ucm:hpux-greee-11.11",
+      "ucm:ibm-4971_P100-1999"
+    ],
+    [
+      "kreative:x-IBM833-swaplfnl",
+      "microsoft:cp20833",
+      "ucm:ibm-833_P100-1995",
+      "ucm:windows-20833-2000"
+    ],
+    [
+      "kreative:x-IBM948",
+      "openjdk:x_ibm948",
+      "ucm:ibm-948_P110-1999",
+      "ucm:java-Cp948-1.3_P"
+    ],
+    [
+      "kreative:x-IBM949C",
+      "openjdk:x_ibm949c",
+      "ucm:ibm-949_P11A-1999",
+      "ucm:java-Cp949C-1.3_P"
+    ],
+    [
+      "kreative:x-IBM970",
+      "openjdk:x_ibm970",
+      "ucm:aix-IBM_eucKR-4.3.6",
+      "ucm:ibm-970_P110_P110-2006_U2"
+    ],
+    [
+      "kreative:x-MacArabic-nondir",
+      "kreative:x-MacFarsi-java",
+      "kreative:x-MacFarsi-nondir",
+      "libiconv:mac_arabic"
+    ],
+    [
+      "kreative:x-bcd-code-b",
+      "kreative:x-bcd-electronika",
+      "kreative:x-bcd-hexadecimal",
+      "kreative:x-bcd-telephony"
+    ],
+    [
+      "kreative:x-zxspectrum-cp1252",
+      "kreative:x-zxspectrum-latin1",
+      "kreative:x-zxspectrum-latin5",
+      "kreative:x-zxspectrum-latin9"
+    ],
+    [
+      "libiconv:cp949",
+      "ucm:ibm-1363_P110-1999",
+      "ucm:ibm-1363_P11B-1999",
+      "ucm:ibm-1363_P11C-2006"
+    ],
+    [
+      "libiconv:ebcdic423",
+      "microsoft:cp20423",
+      "ucm:ibm-423_P100-1995",
+      "ucm:windows-20423-2000"
+    ],
+    [
+      "libiconv:ebcdic905",
+      "microsoft:cp20905",
+      "ucm:ibm-905_P100-1995",
+      "ucm:windows-20905-2000"
     ],
     [
       "libiconv:mac_romania",
@@ -564,16 +1268,63 @@
       "unicode:VENDORS/MICSFT/MAC/ROMAN"
     ],
     [
-      "ucm:aix-ISO8859_7-4.3.6",
-      "ucm:glibc-ISO_8859_7-2.1.2",
-      "ucm:hpux-iso87-11.0",
-      "unicode:ISO8859/DatedVersions/8859-7-1987b"
+      "openjdk:euc_jp",
+      "ucm:glibc-EUC_JP-2.1.2",
+      "ucm:hpux-eucJP0201-11.11",
+      "ucm:ibm-1350_P110-1997"
     ],
     [
-      "ucm:hpux-thai8-11.0",
-      "ucm:ibm-1162_P100-1999",
-      "unicode:ISO8859/8859-11",
-      "whatwg:windows-874"
+      "perl:euc-jp",
+      "php-mbstring:euc_jp",
+      "ruby:euc_jp",
+      "ucm:hpux-eucJPMS-11.11"
+    ],
+    [
+      "recode:CP1254",
+      "ucm:glibc-WIN_SAMI_2-2.3.3",
+      "ucm:macos-1284-10.2",
+      "unicode:VENDORS/MICSFT/WINDOWS/CP1254"
+    ],
+    [
+      "recode:IBM855",
+      "ucm:ibm-13156_P101-2000",
+      "ucm:ibm-868_P100-1995",
+      "ucm:java-Cp868-1.3_P"
+    ],
+    [
+      "dotnet:cp20002",
+      "jscodepage:CP20002",
+      "ucm:windows-20002-2000"
+    ],
+    [
+      "dotnet:cp20420",
+      "microsoft:cp20420",
+      "ucm:windows-20420-2000"
+    ],
+    [
+      "dotnet:cp20838",
+      "ucm:ibm-838_P100-1995",
+      "ucm:windows-20838-2000"
+    ],
+    [
+      "dotnet:cp20936",
+      "jscodepage:CP10008",
+      "ucm:windows-10008-2000"
+    ],
+    [
+      "dotnet:cp51932",
+      "jscodepage:CP51932",
+      "ucm:windows-51932-2006"
+    ],
+    [
+      "emacs:CNS-2",
+      "ucm:aix-CNS11643.1986_2-4.3.6",
+      "ucm:ibm-963_P100-1995"
+    ],
+    [
+      "emacs:JISX0201",
+      "glibc:JIS_X0201",
+      "perl:jis0201-raw"
     ],
     [
       "emoji:docomo-shift_jis",
@@ -581,34 +1332,114 @@
       "unicode:VENDORS/MICSFT/WindowsBestFit/bestfit932"
     ],
     [
+      "glibc:BRF",
+      "kreative:x-hp-1816-0641",
+      "kreative:x-hp-1816-0642"
+    ],
+    [
+      "jscodepage:CP20001",
+      "microsoft:cp20001",
+      "ucm:windows-20001-2000"
+    ],
+    [
+      "jscodepage:CP54936",
+      "openjdk:gbk",
+      "ucm:ibm-1386_P100-2001"
+    ],
+    [
+      "kreative:x-IBM420-swaplfnl",
+      "ucm:ibm-420_X110-1999",
+      "ucm:ibm-420_X120-1999"
+    ],
+    [
+      "kreative:x-IBM424-java",
+      "kreative:x-IBM424-unix",
+      "openjdk:ibm424"
+    ],
+    [
+      "kreative:x-IBM834",
+      "openjdk:x_ibm834",
+      "ucm:ibm-834_P100-1995"
+    ],
+    [
+      "kreative:x-IBM851",
+      "ucm:glibc-IBM851-2.1.2",
+      "ucm:ibm-851_P100-1995"
+    ],
+    [
+      "kreative:x-IBM9067",
+      "kreative:x-IBM9067-swaplfnl",
+      "ucm:ibm-9067_X100-2005"
+    ],
+    [
+      "kreative:x-MacDingbats",
+      "kreative:x-adobe-dingbats",
+      "ucm:macos-34-10.2"
+    ],
+    [
+      "kreative:x-MacSymbol",
+      "kreative:x-MacSymbol-1999",
+      "kreative:x-MacSymbol-2002"
+    ],
+    [
+      "kreative:x-MacSymbol-1992",
+      "kreative:x-MacSymbol-1998",
+      "pcl:HP-Math8"
+    ],
+    [
       "libiconv:ebcdic1137",
       "ucm:ibm-1137_P100-1999",
       "ucm:ibm-1137_PMOD-1999"
     ],
     [
-      "libiconv:ebcdic423",
-      "ucm:ibm-423_P100-1995",
-      "ucm:windows-20423-2000"
+      "mariadb:hebrew",
+      "ucm:ibm-5012_P100-1999",
+      "whatwg:iso-8859-8"
     ],
     [
-      "libiconv:ebcdic4971",
-      "ucm:hpux-greee-11.11",
-      "ucm:ibm-4971_P100-1999"
+      "microsoft:cp10021",
+      "perl:MacThai",
+      "ucm:windows-10021-2000"
     ],
     [
-      "libiconv:ebcdic875",
-      "ucm:ibm-875_P100-1995",
-      "ucm:windows-875-2000"
+      "mysql:gb18030",
+      "openjdk:gb18030",
+      "php-mbstring:gb18030"
     ],
     [
-      "libiconv:ebcdic905",
-      "ucm:ibm-905_P100-1995",
-      "ucm:windows-20905-2000"
+      "openjdk:ibm864",
+      "ucm:macos-1049-10.2",
+      "unicode:VENDORS/MICSFT/PC/CP864"
     ],
     [
-      "ucm:aix-IBM_eucTW-4.3.6",
-      "ucm:ibm-964_P110-1999",
-      "ucm:java-Cp964-1.3_P"
+      "openjdk:x_ibm1381",
+      "ucm:ibm-1381_P110-1999",
+      "ucm:java-Cp1381-1.3_P"
+    ],
+    [
+      "openjdk:x_ibm1383",
+      "ucm:ibm-1383_X110-1999",
+      "ucm:java-Cp1383-1.3_P"
+    ],
+    [
+      "openjdk:x_ibm949",
+      "ucm:ibm-949_P110-1999",
+      "ucm:java-Cp949-1.3_P"
+    ],
+    [
+      "php-mbstring:cp51932",
+      "ruby:cp51932",
+      "whatwg:euc-jp"
+    ],
+    [
+      "recode:IBM857",
+      "ucm:ibm-857_P100-1995",
+      "unicode:VENDORS/MICSFT/PC/CP857"
+    ],
+    [
+      "recode:IBM869",
+      "ucm:ibm-869_P100-1995",
+      "unicode:VENDORS/MICSFT/PC/CP869"
     ],
     [
       "ucm:aix-ISO8859_3-4.3.6",
@@ -626,24 +1457,9 @@
       "ucm:solaris-eucTH-2.7"
     ],
     [
-      "ucm:aix-big5-4.3.6",
-      "ucm:ibm-950_P110-1999",
-      "ucm:java-Cp950-1.3_P"
-    ],
-    [
-      "ucm:glibc-EUC_JP-2.1.2",
-      "ucm:hpux-eucJP0201-11.11",
-      "ucm:ibm-1350_P110-1997"
-    ],
-    [
       "ucm:glibc-ISO_8859_13-2.1.2",
       "ucm:ibm-9449_P100-2002",
       "whatwg:windows-1257"
-    ],
-    [
-      "ucm:glibc-WIN_SAMI_2-2.3.3",
-      "ucm:macos-1284-10.2",
-      "unicode:VENDORS/MICSFT/WINDOWS/CP1254"
     ],
     [
       "ucm:hpux-iso87-11.11",
@@ -651,34 +1467,14 @@
       "ucm:ibm-5349_P100-1998"
     ],
     [
-      "ucm:ibm-13156_P101-2000",
-      "ucm:ibm-868_P100-1995",
-      "ucm:java-Cp868-1.3_P"
-    ],
-    [
       "ucm:ibm-1363_P100-1997",
       "ucm:ibm-1363_P10B-1998",
       "ucm:java-MS949-1.3_P"
     ],
     [
-      "ucm:ibm-1363_P110-1999",
-      "ucm:ibm-1363_P11B-1999",
-      "ucm:ibm-1363_P11C-2006"
-    ],
-    [
       "ucm:ibm-9005_X100-2005",
       "ucm:ibm-9005_X110-2007",
       "whatwg:iso-8859-7"
-    ],
-    [
-      "ucm:ibm-932_P12A-1999",
-      "ucm:ibm-932_P12A_P12A-2000_U2",
-      "ucm:java-Cp942C-1.3_P"
-    ],
-    [
-      "ucm:ibm-943_P130-1999",
-      "ucm:ibm-943_P14A-1999",
-      "ucm:java-Cp943C-1.3_P"
     ],
     [
       "ucm:java-Cp1258-1.3_P",
@@ -691,9 +1487,36 @@
       "unicode:VENDORS/MISC/KZ1048"
     ],
     [
-      "ucm:macos-514-10.2",
-      "ucm:macos-517-10.2",
-      "ucm:macos-521-10.2"
+      "braille:eurobraille-de-upshifted",
+      "braille:north-american-ascii"
+    ],
+    [
+      "dotnet:cp20924",
+      "ucm:windows-20924-2000"
+    ],
+    [
+      "dotnet:cp20932",
+      "jscodepage:CP20932"
+    ],
+    [
+      "emacs:CP720",
+      "ucm:ibm-720_P100-1997"
+    ],
+    [
+      "emacs:JISX2131",
+      "perl:jis0213-1-raw"
+    ],
+    [
+      "emacs:JISX2132",
+      "perl:jis0213-2-raw"
+    ],
+    [
+      "emacs:MULE-lviscii",
+      "emacs:MULE-uviscii"
+    ],
+    [
+      "game:pokemon-gen3-emerald-ja",
+      "game:pokemon-gen3-firered-ja"
     ],
     [
       "glibc:BIG5",
@@ -718,6 +1541,14 @@
     [
       "glibc:IBM875",
       "ucm:glibc-IBM875-2.1.2"
+    ],
+    [
+      "glibc:ISO_8859-SUPP",
+      "recode:ISO_8859-supp"
+    ],
+    [
+      "glibc:JOHAB",
+      "postgresql:JOHAB"
     ],
     [
       "glibc:NATS-DANO-ADD",
@@ -752,24 +1583,12 @@
       "ucm:windows-20949-2000"
     ],
     [
-      "jscodepage:CP10008",
-      "ucm:windows-10008-2000"
-    ],
-    [
       "jscodepage:CP1361",
       "ucm:windows-1361-2000"
     ],
     [
       "jscodepage:CP20000",
       "ucm:windows-20000-2000"
-    ],
-    [
-      "jscodepage:CP20001",
-      "ucm:windows-20001-2000"
-    ],
-    [
-      "jscodepage:CP20002",
-      "ucm:windows-20002-2000"
     ],
     [
       "jscodepage:CP20003",
@@ -780,32 +1599,88 @@
       "ucm:windows-20004-2000"
     ],
     [
-      "jscodepage:CP20005",
-      "ucm:windows-20005-2000"
-    ],
-    [
-      "jscodepage:CP20261",
-      "ucm:windows-20261-2000"
-    ],
-    [
       "jscodepage:CP50227",
       "unicode:VENDORS/MICSFT/WindowsBestFit/bestfit936"
     ],
     [
-      "jscodepage:CP51932",
-      "ucm:windows-51932-2006"
+      "jscodepage:CP875",
+      "perl:cp875"
     ],
     [
-      "jscodepage:CP54936",
-      "ucm:ibm-1386_P100-2001"
+      "kermit:dutch",
+      "kermit:hungarian"
+    ],
+    [
+      "kreative:x-IBM874",
+      "ucm:java-Cp874-1.3_P"
+    ],
+    [
+      "kreative:x-acorn-electron",
+      "kreative:x-osborne1-alt"
+    ],
+    [
+      "kreative:x-adobe-standard",
+      "ucm:ibm-1276_P100-1995"
+    ],
+    [
+      "kreative:x-adobe-symbol",
+      "kreative:x-adobe-symbol-2002"
+    ],
+    [
+      "kreative:x-atascii",
+      "kreative:x-atascii-int"
+    ],
+    [
+      "kreative:x-big5",
+      "ucm:java-Big5-1.3_P"
+    ],
+    [
+      "kreative:x-ets-300-706-g1",
+      "kreative:x-ets-300-706-g1-sep"
+    ],
+    [
+      "kreative:x-ita2",
+      "kreative:x-ita2-us-tty"
+    ],
+    [
+      "kreative:x-johab-generic",
+      "kreative:x-johab-java"
+    ],
+    [
+      "kreative:x-kps-9566",
+      "unicode:VENDORS/MISC/KPS9566"
+    ],
+    [
+      "kreative:x-mousedesk-fr",
+      "kreative:x-mousedesk-it"
+    ],
+    [
+      "kreative:x-msx-ar-eu-digits-video",
+      "kreative:x-msx-ar-eu-video"
+    ],
+    [
+      "kreative:x-sharpscii-mz80k-eu",
+      "kreative:x-sharpscii-mz80k-jp"
+    ],
+    [
+      "kreative:x-trs80m1-revised",
+      "kreative:x-trs80m3"
+    ],
+    [
+      "kreative:x-trs80m1-revised-video",
+      "kreative:x-trs80m1-video"
+    ],
+    [
+      "kreative:x-windows-932",
+      "openjdk:x_pck"
+    ],
+    [
+      "libiconv:cp1255",
+      "ruby:windows_1255"
     ],
     [
       "libiconv:ebcdic1132",
       "ucm:ibm-1132_P100-1998"
-    ],
-    [
-      "libiconv:ebcdic12712",
-      "ucm:ibm-12712_P100-1998"
     ],
     [
       "libiconv:ebcdic16804",
@@ -816,28 +1691,92 @@
       "ucm:ibm-425_P101-2000"
     ],
     [
-      "libiconv:mac_thai",
-      "ucm:macos-21-10.5"
+      "libiconv:gb2312",
+      "ucm:ibm-5478_P100-1995"
+    ],
+    [
+      "libiconv:jisx0212",
+      "unicode:OBSOLETE/EASTASIA/JIS/JIS0212"
+    ],
+    [
+      "mariadb:eucjpms",
+      "php-mbstring:eucjp_win"
+    ],
+    [
+      "microsoft:cp10005",
+      "ucm:windows-10005-2000"
+    ],
+    [
+      "microsoft:cp20269",
+      "ucm:windows-20269-2000"
+    ],
+    [
+      "microsoft:cp852",
+      "microsoft:cp869"
+    ],
+    [
+      "openjdk:x_ibm29626c",
+      "ucm:ibm-33722_P12A_P12A-2009_U2"
+    ],
+    [
+      "openjdk:x_ibm33722",
+      "ucm:ibm-5050_P120-1999"
+    ],
+    [
+      "openjdk:x_ibm942",
+      "ucm:java-Cp942-1.3_P"
+    ],
+    [
+      "openjdk:x_macturkish",
+      "ucm:ibm-1281_P100-1996"
+    ],
+    [
+      "openjdk:x_ms950_hkscs",
+      "ruby:cp951"
+    ],
+    [
+      "openjdk:x_sjis_0213",
+      "php-mbstring:sjis_2004"
+    ],
+    [
+      "openjdk:x_windows_950",
+      "ruby:cp950"
+    ],
+    [
+      "perl:AdobeZdingbat",
+      "perl:MacDingbats"
+    ],
+    [
+      "perl:MacArabic",
+      "perl:MacFarsi"
+    ],
+    [
+      "perl:cp1006",
+      "python:cp1006"
     ],
     [
       "python:mac_arabic",
       "python:mac_farsi"
     ],
     [
-      "ucm:aix-CNS11643.1986_2-4.3.6",
-      "ucm:ibm-963_P100-1995"
+      "recode:IBM861",
+      "recode:IBM862"
     ],
     [
-      "ucm:aix-IBM_eucKR-4.3.6",
-      "ucm:ibm-970_P110_P110-2006_U2"
+      "recode:NATS-DANO-ADD",
+      "recode:NATS-SEFI-ADD"
+    ],
+    [
+      "ruby:gb2312",
+      "ucm:java-EUC_CN-1.3_P"
+    ],
+    [
+      "ruby:ibm864",
+      "ucm:ibm-17248_X110-1999"
     ],
     [
       "ucm:aix-ISO8859_8-4.3.6",
       "ucm:hpux-iso88-11.0"
-    ],
-    [
-      "ucm:aix-JISX0201.1976_0-4.3.6",
-      "ucm:ibm-897_P100-1995"
     ],
     [
       "ucm:aix-JISX0201.1976_GR-4.3.6",
@@ -884,10 +1823,6 @@
       "ucm:ibm-1161_P100-1999"
     ],
     [
-      "ucm:glibc-IBM851-2.1.2",
-      "ucm:ibm-851_P100-1995"
-    ],
-    [
       "ucm:glibc-IBM904-2.1.2",
       "ucm:ibm-1043_P100-1995"
     ],
@@ -928,28 +1863,8 @@
       "ucm:ibm-1375_P100-2007"
     ],
     [
-      "ucm:ibm-1381_P110-1999",
-      "ucm:java-Cp1381-1.3_P"
-    ],
-    [
-      "ucm:ibm-1383_X110-1999",
-      "ucm:java-Cp1383-1.3_P"
-    ],
-    [
-      "ucm:ibm-290_P100-1995",
-      "ucm:windows-20290-2000"
-    ],
-    [
-      "ucm:ibm-300_P110-1997",
-      "ucm:ibm-300_P120-2006"
-    ],
-    [
       "ucm:ibm-33722_P12A_P12A-2004_U2",
       "ucm:ibm-5050_P12A-1999"
-    ],
-    [
-      "ucm:ibm-420_X110-1999",
-      "ucm:ibm-420_X120-1999"
     ],
     [
       "ucm:ibm-4955_P101-2000",
@@ -960,10 +1875,6 @@
       "ucm:ibm-4960_X100-1995"
     ],
     [
-      "ucm:ibm-5012_P100-1999",
-      "whatwg:iso-8859-8"
-    ],
-    [
       "ucm:ibm-54191_P100-2006",
       "ucm:windows-932-2000"
     ],
@@ -972,48 +1883,16 @@
       "ucm:ibm-5471_P100-2007"
     ],
     [
-      "ucm:ibm-833_P100-1995",
-      "ucm:windows-20833-2000"
-    ],
-    [
-      "ucm:ibm-838_P100-1995",
-      "ucm:windows-20838-2000"
-    ],
-    [
-      "ucm:ibm-857_P100-1995",
-      "unicode:VENDORS/MICSFT/PC/CP857"
-    ],
-    [
       "ucm:ibm-8612_P100-1995",
       "ucm:ibm-8612_X110-1995"
-    ],
-    [
-      "ucm:ibm-869_P100-1995",
-      "unicode:VENDORS/MICSFT/PC/CP869"
     ],
     [
       "ucm:ibm-9145_P110-1997",
       "ucm:ibm-9145_X110-1997"
     ],
     [
-      "ucm:ibm-948_P110-1999",
-      "ucm:java-Cp948-1.3_P"
-    ],
-    [
-      "ucm:ibm-949_P110-1999",
-      "ucm:java-Cp949-1.3_P"
-    ],
-    [
-      "ucm:ibm-949_P11A-1999",
-      "ucm:java-Cp949C-1.3_P"
-    ],
-    [
       "ucm:java-Cp1256-1.3_P",
       "ucm:macos-1286-10.2"
-    ],
-    [
-      "ucm:macos-1049-10.2",
-      "unicode:VENDORS/MICSFT/PC/CP864"
     ],
     [
       "ucm:macos-1280-10.2",
@@ -1042,6 +1921,19 @@
   ],
   "level2": [
     [
+      "dotnet:cp21866",
+      "dotnet:cp437",
+      "dotnet:cp737",
+      "dotnet:cp775",
+      "dotnet:cp850",
+      "dotnet:cp852",
+      "dotnet:cp855",
+      "dotnet:cp857",
+      "dotnet:cp858",
+      "dotnet:cp862",
+      "dotnet:cp863",
+      "dotnet:cp866",
+      "emacs:ALTERNATIVNYJ",
       "glibc:CP770",
       "glibc:CP771",
       "glibc:CP772",
@@ -1054,12 +1946,81 @@
       "jscodepage:CP808",
       "jscodepage:CP872",
       "jscodepage:CP895",
+      "kreative:x-MacArabic",
+      "kreative:x-MacCeltic",
+      "kreative:x-MacCeltic-1992",
+      "kreative:x-MacCeltic-1999",
+      "kreative:x-MacCroatian",
+      "kreative:x-MacCroatian-1992",
+      "kreative:x-MacCroatian-1997",
+      "kreative:x-MacCroatianLatin1",
+      "kreative:x-MacCroatianLatin1-1992",
+      "kreative:x-MacCroatianLatin1-1997",
+      "kreative:x-MacCroatianLatin1-1999-fixed",
+      "kreative:x-MacFarsi",
+      "kreative:x-MacGaelic",
+      "kreative:x-MacGaelic-1992",
+      "kreative:x-MacGaelic-1998",
+      "kreative:x-MacGaelic-1999",
+      "kreative:x-MacGreek",
+      "kreative:x-MacHebrew",
+      "kreative:x-MacIcelandic",
+      "kreative:x-MacIcelandic-1992",
+      "kreative:x-MacIcelandic-1997",
+      "kreative:x-MacIcelandicLatin1",
+      "kreative:x-MacIcelandicLatin1-1992",
+      "kreative:x-MacIcelandicLatin1-1997",
+      "kreative:x-MacIcelandicLatin1-1999-fixed",
+      "kreative:x-MacInuit",
+      "kreative:x-MacRoman-1992",
+      "kreative:x-MacRomanLatin1",
+      "kreative:x-MacRomanLatin1-1992",
+      "kreative:x-MacRomanLatin1-1999-fixed",
+      "kreative:x-MacRomanian",
+      "kreative:x-MacRomanian-1992",
+      "kreative:x-MacRomanian-1997",
+      "kreative:x-MacRomanian-1999",
+      "kreative:x-MacRomanianLatin1",
+      "kreative:x-MacRomanianLatin1-1992",
+      "kreative:x-MacRomanianLatin1-1997",
+      "kreative:x-MacRomanianLatin1-1999-fixed",
+      "kreative:x-MacRomanianLatin1-2002",
+      "kreative:x-MacTurkish",
+      "kreative:x-MacTurkish-1992",
+      "kreative:x-MacTurkishLatin1",
+      "kreative:x-MacTurkishLatin1-1992",
+      "kreative:x-amstrad-cpm",
+      "kreative:x-aquarius-c0",
+      "kreative:x-atarist",
+      "kreative:x-bbc-master",
+      "kreative:x-kamenicky",
+      "kreative:x-kaypro",
+      "kreative:x-kk-super437-c0",
+      "kreative:x-kk-superlatin-c0",
+      "kreative:x-kk-supermultinational-c0",
+      "kreative:x-ms-webdings",
+      "kreative:x-ms-wingdings",
+      "kreative:x-riscos-eff",
+      "kreative:x-sega-sc3000-jp",
+      "kreative:x-tex-dcr",
       "libiconv:cp1131",
+      "mariadb:cp866",
+      "mariadb:keybcs2",
+      "mariadb:koi8u",
+      "microsoft:cp20866",
       "python:mac_croatian",
       "python:mac_greek",
       "python:mac_iceland",
       "python:mac_romanian",
       "python:mac_turkish",
+      "recode:AtariST",
+      "recode:IBM437",
+      "recode:IBM860",
+      "recode:IBM863",
+      "recode:IBM865",
+      "recode:KEYBCS2",
+      "recode:KOI8-RU",
+      "recode:macintosh_ce",
       "ucm:aix-IBM_850-4.3.6",
       "ucm:aix-IBM_858-4.3.6",
       "ucm:glibc-CP10007-2.3.3",
@@ -1184,6 +2145,10 @@
       "whatwg:x-user-defined"
     ],
     [
+      "dotnet:cp1047",
+      "dotnet:cp20284",
+      "dotnet:cp20285",
+      "dotnet:cp870",
       "glibc:IBM1164",
       "glibc:IBM256",
       "glibc:IBM273",
@@ -1193,6 +2158,38 @@
       "glibc:IBM284",
       "glibc:IBM297",
       "jscodepage:CP1047",
+      "kreative:x-IBM037-swaplfnl",
+      "kreative:x-IBM1025-swaplfnl",
+      "kreative:x-IBM1026-swaplfnl",
+      "kreative:x-IBM1097-swaplfnl",
+      "kreative:x-IBM1112-swaplfnl",
+      "kreative:x-IBM1122",
+      "kreative:x-IBM1122-swaplfnl",
+      "kreative:x-IBM1123-swaplfnl",
+      "kreative:x-IBM1140-swaplfnl",
+      "kreative:x-IBM1141-swaplfnl",
+      "kreative:x-IBM1142-swaplfnl",
+      "kreative:x-IBM1143-swaplfnl",
+      "kreative:x-IBM1144-swaplfnl",
+      "kreative:x-IBM1145-swaplfnl",
+      "kreative:x-IBM1146-swaplfnl",
+      "kreative:x-IBM1147-swaplfnl",
+      "kreative:x-IBM1148-swaplfnl",
+      "kreative:x-IBM1149-swaplfnl",
+      "kreative:x-IBM1155-swaplfnl",
+      "kreative:x-IBM1166-swaplfnl",
+      "kreative:x-IBM273-swaplfnl",
+      "kreative:x-IBM277-swaplfnl",
+      "kreative:x-IBM278-swaplfnl",
+      "kreative:x-IBM280-swaplfnl",
+      "kreative:x-IBM284-swaplfnl",
+      "kreative:x-IBM285-swaplfnl",
+      "kreative:x-IBM297-swaplfnl",
+      "kreative:x-IBM500-swaplfnl",
+      "kreative:x-IBM870-swaplfnl",
+      "kreative:x-IBM871-swaplfnl",
+      "kreative:x-IBM918",
+      "kreative:x-IBM918-swaplfnl",
       "libiconv:ebcdic1025",
       "libiconv:ebcdic1097",
       "libiconv:ebcdic1112",
@@ -1214,6 +2211,16 @@
       "libiconv:ebcdic871",
       "libiconv:ebcdic880",
       "libiconv:ebcdic924",
+      "microsoft:cp1026",
+      "microsoft:cp20273",
+      "microsoft:cp20277",
+      "microsoft:cp20278",
+      "microsoft:cp20280",
+      "microsoft:cp20297",
+      "microsoft:cp20871",
+      "microsoft:cp37",
+      "microsoft:cp500",
+      "recode:IBM870",
       "ucm:glibc-IBM1026-2.1.2",
       "ucm:glibc-IBM1047-2.1.2",
       "ucm:glibc-IBM1164-2.3.3",
@@ -1313,10 +2320,43 @@
       "unicode:VENDORS/MICSFT/EBCDIC/CP500"
     ],
     [
+      "dotnet:cp20106",
+      "dotnet:cp20107",
+      "dotnet:cp20108",
       "glibc:BS_VIEWDATA",
       "glibc:ISO_646.IRV",
       "glibc:JUS_I.B1.003-MAC",
       "glibc:JUS_I.B1.003-SERB",
+      "kreative:x-ansi-x34-1965",
+      "kreative:x-iso-646-ch",
+      "kreative:x-iso-646-cn",
+      "kreative:x-iso-646-dk",
+      "kreative:x-iso-646-es2",
+      "kreative:x-iso-646-fi",
+      "kreative:x-iso-646-gb",
+      "kreative:x-iso-646-ie",
+      "kreative:x-iso-646-irv-1973",
+      "kreative:x-iso-646-irv-1983",
+      "kreative:x-iso-646-jp",
+      "kreative:x-iso-646-jp-ocr-b",
+      "kreative:x-iso-646-kr",
+      "kreative:x-iso-646-mt",
+      "kreative:x-iso-646-nl",
+      "kreative:x-iso-646-no",
+      "kreative:x-iso-646-pl",
+      "kreative:x-iso-646-pl-zu0",
+      "kreative:x-iso-646-pl-zu2",
+      "kreative:x-koi7",
+      "kreative:x-koi7-n1",
+      "kreative:x-koi7-n1-bg",
+      "kreative:x-koi7-n2-bg",
+      "kreative:x-us-ascii-quotes",
+      "libiconv:tds565",
+      "microsoft:cp20106",
+      "microsoft:cp20107",
+      "microsoft:cp20108",
+      "microsoft:cp20127",
+      "recode:KOI-7",
       "std:us-ascii",
       "ucm:glibc-BS_4730-2.3.3",
       "ucm:glibc-CSA_Z243.4_1985_1-2.3.3",
@@ -1380,10 +2420,32 @@
       "unicode:VENDORS/MISC/US-ASCII-QUOTES"
     ],
     [
+      "dotnet:cp28592",
+      "dotnet:cp28593",
+      "dotnet:cp28594",
+      "dotnet:cp28595",
+      "dotnet:cp28596",
+      "dotnet:cp28597",
+      "dotnet:cp28599",
+      "dotnet:cp28603",
+      "dotnet:cp28605",
       "glibc:CSA_Z243.4-1985-GR",
       "glibc:IBM1163",
       "glibc:IBM922",
       "glibc:ISO-8859-9E",
+      "iana:Amiga-1251",
+      "kreative:x-IBM1006",
+      "kreative:x-IBM1006-java",
+      "kreative:x-petscii8",
+      "kreative:x-vscii2",
+      "microsoft:cp28591",
+      "microsoft:cp28598",
+      "recode:AFRFUL-102-BPI_OCIL",
+      "recode:AFRLIN-104-BPI_OCIL",
+      "recode:ISO-8859-10",
+      "recode:ISO-8859-13",
+      "recode:ISO-8859-14",
+      "recode:ISO-8859-9",
       "std:iso-8859-1",
       "ucm:aix-IBM_1124-4.3.6",
       "ucm:aix-IBM_1129-4.3.6",
@@ -1439,6 +2501,164 @@
       "whatwg:iso-8859-5"
     ],
     [
+      "kreative:x-apple2c",
+      "kreative:x-apple2c-de",
+      "kreative:x-apple2c-de-laser",
+      "kreative:x-apple2c-de-linux",
+      "kreative:x-apple2c-dk",
+      "kreative:x-apple2c-dk-laser",
+      "kreative:x-apple2c-dk-linux",
+      "kreative:x-apple2c-es",
+      "kreative:x-apple2c-es-laser",
+      "kreative:x-apple2c-es-linux",
+      "kreative:x-apple2c-fr",
+      "kreative:x-apple2c-fr-laser",
+      "kreative:x-apple2c-fr-linux",
+      "kreative:x-apple2c-it",
+      "kreative:x-apple2c-it-laser",
+      "kreative:x-apple2c-it-linux",
+      "kreative:x-apple2c-laser",
+      "kreative:x-apple2c-linux",
+      "kreative:x-apple2c-se",
+      "kreative:x-apple2c-se-laser",
+      "kreative:x-apple2c-se-linux",
+      "kreative:x-apple2c-uk",
+      "kreative:x-apple2c-uk-laser",
+      "kreative:x-apple2c-uk-linux",
+      "kreative:x-apple2e",
+      "kreative:x-apple2e-de",
+      "kreative:x-apple2e-de-laser",
+      "kreative:x-apple2e-de-linux",
+      "kreative:x-apple2e-dk",
+      "kreative:x-apple2e-dk-laser",
+      "kreative:x-apple2e-dk-linux",
+      "kreative:x-apple2e-es",
+      "kreative:x-apple2e-es-laser",
+      "kreative:x-apple2e-es-linux",
+      "kreative:x-apple2e-fr",
+      "kreative:x-apple2e-fr-laser",
+      "kreative:x-apple2e-fr-linux",
+      "kreative:x-apple2e-it",
+      "kreative:x-apple2e-it-laser",
+      "kreative:x-apple2e-it-linux",
+      "kreative:x-apple2e-laser",
+      "kreative:x-apple2e-linux",
+      "kreative:x-apple2e-se",
+      "kreative:x-apple2e-se-laser",
+      "kreative:x-apple2e-se-linux",
+      "kreative:x-apple2e-uk",
+      "kreative:x-apple2e-uk-laser",
+      "kreative:x-apple2e-uk-linux"
+    ],
+    [
+      "kreative:x-IBM1025-unix",
+      "kreative:x-IBM1047-unix",
+      "kreative:x-IBM1097-unix",
+      "kreative:x-IBM1112-unix",
+      "kreative:x-IBM1122-unix",
+      "kreative:x-IBM1123-unix",
+      "kreative:x-IBM1140-unix",
+      "kreative:x-IBM1141-unix",
+      "kreative:x-IBM1142-unix",
+      "kreative:x-IBM1143-unix",
+      "kreative:x-IBM1144-unix",
+      "kreative:x-IBM1145-unix",
+      "kreative:x-IBM1146-unix",
+      "kreative:x-IBM1147-unix",
+      "kreative:x-IBM1148-unix",
+      "kreative:x-IBM1149-unix",
+      "kreative:x-IBM1155-unix",
+      "kreative:x-IBM1166-unix",
+      "kreative:x-IBM273-unix",
+      "kreative:x-IBM277-unix",
+      "kreative:x-IBM278-unix",
+      "kreative:x-IBM280-unix",
+      "kreative:x-IBM284-unix",
+      "kreative:x-IBM285-unix",
+      "kreative:x-IBM297-unix",
+      "kreative:x-IBM870-unix",
+      "kreative:x-IBM871-unix",
+      "kreative:x-IBM918-unix",
+      "openjdk:ibm037",
+      "openjdk:ibm1026",
+      "openjdk:ibm500"
+    ],
+    [
+      "dotnet:cp20105",
+      "kreative:x-acorn-mode7-video",
+      "kreative:x-coleco-adam-sw",
+      "kreative:x-ets-300-706-g0",
+      "kreative:x-ets-300-706-g0-ar",
+      "kreative:x-ets-300-706-g0-bg",
+      "kreative:x-ets-300-706-g0-cs",
+      "kreative:x-ets-300-706-g0-de",
+      "kreative:x-ets-300-706-g0-el",
+      "kreative:x-ets-300-706-g0-es",
+      "kreative:x-ets-300-706-g0-et",
+      "kreative:x-ets-300-706-g0-fi",
+      "kreative:x-ets-300-706-g0-fr",
+      "kreative:x-ets-300-706-g0-he",
+      "kreative:x-ets-300-706-g0-hr",
+      "kreative:x-ets-300-706-g0-hr-cyrl",
+      "kreative:x-ets-300-706-g0-irv",
+      "kreative:x-ets-300-706-g0-it",
+      "kreative:x-ets-300-706-g0-lt",
+      "kreative:x-ets-300-706-g0-pl",
+      "kreative:x-ets-300-706-g0-ro",
+      "kreative:x-ets-300-706-g0-tr",
+      "kreative:x-ets-300-706-g0-uk",
+      "kreative:x-ets-300-706-g2-ar",
+      "kreative:x-oricscii-alt-video",
+      "kreative:x-oricscii-video",
+      "microsoft:cp20105",
+      "ucm:windows-20105-2000"
+    ],
+    [
+      "cea608:basic-north-american",
+      "emacs:latin-iso8859-1",
+      "emacs:thai-tis620",
+      "wst:arabic-g0",
+      "wst:arabic-g2",
+      "wst:cyrillic-g0-option1",
+      "wst:cyrillic-g0-option2",
+      "wst:cyrillic-g0-option3",
+      "wst:g3-smooth-mosaic",
+      "wst:greek-g0",
+      "wst:latin-g0-czech-slovak",
+      "wst:latin-g0-english",
+      "wst:latin-g0-estonian",
+      "wst:latin-g0-french",
+      "wst:latin-g0-german",
+      "wst:latin-g0-italian",
+      "wst:latin-g0-lettish-lithuanian",
+      "wst:latin-g0-polish",
+      "wst:latin-g0-portuguese-spanish",
+      "wst:latin-g0-primary",
+      "wst:latin-g0-romanian",
+      "wst:latin-g0-serbian-croatian-slovenian",
+      "wst:latin-g0-swedish-finnish-hungarian",
+      "wst:latin-g0-turkish"
+    ],
+    [
+      "emacs:lao",
+      "emacs:latin-jisx0201",
+      "kermit:apl-iso",
+      "kermit:ascii",
+      "kermit:british",
+      "kermit:canadian-french",
+      "kermit:danish",
+      "kermit:finnish",
+      "kermit:french",
+      "kermit:german",
+      "kermit:hebrew-7",
+      "kermit:italian",
+      "kermit:short-koi",
+      "kermit:sni-euro",
+      "kermit:spanish",
+      "kermit:swedish",
+      "kermit:swiss"
+    ],
+    [
       "ucm:java-Cp037-1.3_P",
       "ucm:java-Cp1025-1.3_P",
       "ucm:java-Cp1026-1.3_P",
@@ -1458,6 +2678,56 @@
       "ucm:java-Cp918-1.3_P"
     ],
     [
+      "kermit:apl-2000",
+      "kermit:cp1251",
+      "kermit:cp437",
+      "kermit:cp850",
+      "kermit:cp852",
+      "kermit:cp855",
+      "kermit:cp856",
+      "kermit:cp858",
+      "kermit:cp862",
+      "kermit:cp866",
+      "kermit:koi8r",
+      "kermit:koi8u",
+      "kermit:maclatin",
+      "kermit:mazovia",
+      "kermit:qnx-console",
+      "kermit:quickdraw"
+    ],
+    [
+      "braille:nabcc",
+      "glibc:ISO_11548-1",
+      "kreative:x-bcd-code-b-full",
+      "kreative:x-bcd-electronika-full",
+      "kreative:x-bcd-hexadecimal-full",
+      "kreative:x-bcd-telephony-full",
+      "kreative:x-latin9p-video",
+      "kreative:x-sharpscii-eu-alt-video",
+      "kreative:x-sharpscii-eu-video",
+      "kreative:x-sharpscii-jp-alt-video",
+      "kreative:x-sharpscii-jp-video",
+      "kreative:x-sharpscii-mz80a-eu-video",
+      "kreative:x-sharpx1-video",
+      "kreative:x-tex-t1"
+    ],
+    [
+      "kreative:x-acorn-atom-video",
+      "kreative:x-atascii-int-video",
+      "kreative:x-atascii-video",
+      "kreative:x-osborne1-video",
+      "kreative:x-petscii-alt-video",
+      "kreative:x-petscii77-alt-video",
+      "kreative:x-petscii77-video",
+      "kreative:x-petscii80-alt-video",
+      "kreative:x-petscii80-video",
+      "kreative:x-tex-oml",
+      "kreative:x-tex-oml-plain",
+      "kreative:x-tex-oms",
+      "kreative:x-tex-oms-plain",
+      "kreative:x-tex-ot1"
+    ],
+    [
       "ucm:glibc-EBCDIC_AT_DE-2.1.2",
       "ucm:glibc-EBCDIC_DK_NO-2.1.2",
       "ucm:glibc-EBCDIC_ES-2.1.2",
@@ -1474,6 +2744,22 @@
       "ucm:glibc-IBM281-2.1.2"
     ],
     [
+      "kreative:x-amstrad-cpc",
+      "kreative:x-cybiko",
+      "kreative:x-osi",
+      "kreative:x-sharpscii-eu",
+      "kreative:x-sharpscii-jp",
+      "kreative:x-sharpscii-jp-alt",
+      "kreative:x-sharpscii-mz800-jp",
+      "kreative:x-sharpscii-mz800-jp-alt",
+      "kreative:x-sharpscii-mz80a-eu",
+      "kreative:x-sharpscii-mz80a-jp",
+      "kreative:x-sharpx1",
+      "kreative:x-sinclairql",
+      "kreative:x-zxspectrum-pua"
+    ],
+    [
+      "emacs:MIK",
       "unicode:VENDORS/APPLE/CELTIC",
       "unicode:VENDORS/APPLE/CENTEURO",
       "unicode:VENDORS/APPLE/CROATIAN",
@@ -1485,6 +2771,20 @@
       "unicode:VENDORS/APPLE/ROMAN",
       "unicode:VENDORS/APPLE/ROMANIAN",
       "unicode:VENDORS/APPLE/TURKISH"
+    ],
+    [
+      "kreative:x-MacGreek-1992",
+      "kreative:x-MacGreek-1998",
+      "kreative:x-msx",
+      "kreative:x-msx-ar",
+      "kreative:x-msx-ar-eu-digits",
+      "kreative:x-msx-br",
+      "kreative:x-msx-br-gradiente",
+      "kreative:x-msx-br-sharp",
+      "kreative:x-msx-dk",
+      "kreative:x-msx-ru",
+      "ucm:ibm-1280_P100-1996",
+      "unicode:VENDORS/MICSFT/MAC/GREEK"
     ],
     [
       "jscodepage:CP20273",
@@ -1499,6 +2799,111 @@
       "jscodepage:CP21025"
     ],
     [
+      "kreative:x-mousedesk",
+      "kreative:x-mousedesk-bg",
+      "kreative:x-mousedesk-da",
+      "kreative:x-mousedesk-de",
+      "kreative:x-mousedesk-epo",
+      "kreative:x-mousedesk-he",
+      "kreative:x-mousedesk-nl",
+      "kreative:x-mousedesk-pt",
+      "kreative:x-mousedesk-qmk",
+      "kreative:x-mousedesk-sv"
+    ],
+    [
+      "kreative:x-IBM437-video",
+      "kreative:x-atarist-video",
+      "microsoft:cp437",
+      "microsoft:cp737",
+      "microsoft:cp860",
+      "microsoft:cp861",
+      "microsoft:cp862",
+      "microsoft:cp865",
+      "microsoft:cp866"
+    ],
+    [
+      "glibc:SHIFT_JIS",
+      "kreative:x-shift-jis-generic",
+      "kreative:x-shift-jis-java",
+      "perl:shiftjis",
+      "ucm:glibc-SJIS-2.3.3",
+      "ucm:hpux-sjis0201-11.11",
+      "ucm:hpux-sjisMS-11.11",
+      "ucm:java-SJIS-1.3_P"
+    ],
+    [
+      "kreative:x-apple2",
+      "kreative:x-apple2-de",
+      "kreative:x-apple2-dk",
+      "kreative:x-apple2-es",
+      "kreative:x-apple2-fr",
+      "kreative:x-apple2-it",
+      "kreative:x-apple2-se",
+      "kreative:x-apple2-uk"
+    ],
+    [
+      "perl:MacCentralEurRoman",
+      "perl:MacCroatian",
+      "perl:MacCyrillic",
+      "perl:MacGreek",
+      "perl:MacIcelandic",
+      "perl:MacRoman",
+      "perl:MacRomanian",
+      "perl:MacTurkish"
+    ],
+    [
+      "glibc:HP-ROMAN9",
+      "kreative:x-hp-roman-8",
+      "kreative:x-hp-roman-9",
+      "ucm:glibc-HP_ROMAN8-2.1.2",
+      "ucm:ibm-1008_P100-1995",
+      "ucm:ibm-1008_X100-1995",
+      "ucm:solaris-8859_15-2.7"
+    ],
+    [
+      "glibc:IBM856",
+      "kreative:x-IBM856",
+      "kreative:x-IBM856-java",
+      "ucm:aix-IBM_856-4.3.6",
+      "ucm:glibc-IBM856-2.3.3",
+      "ucm:java-Cp856-1.3_P",
+      "unicode:VENDORS/MISC/CP856"
+    ],
+    [
+      "kermit:apl-dyadic",
+      "kermit:cyrillic-iso",
+      "kermit:latin1",
+      "kermit:latin2",
+      "kermit:latin4",
+      "kermit:latin5",
+      "kermit:latin9"
+    ],
+    [
+      "kreative:x-IBM424",
+      "kreative:x-IBM424-swaplfnl",
+      "libiconv:ebcdic424",
+      "microsoft:cp20424",
+      "ucm:ibm-424_P100-1995",
+      "ucm:windows-20424-2000",
+      "unicode:VENDORS/MISC/CP424"
+    ],
+    [
+      "dotnet:cp875",
+      "kreative:x-IBM875-swaplfnl",
+      "libiconv:ebcdic875",
+      "microsoft:cp875",
+      "ucm:ibm-875_P100-1995",
+      "ucm:windows-875-2000"
+    ],
+    [
+      "glibc:WINDOWS-31J",
+      "mariadb:cp932",
+      "ruby:windows_31j",
+      "ucm:glibc-CP932-2.3.3",
+      "ucm:ibm-943_P15A-2003",
+      "ucm:java-MS932-1.3_P"
+    ],
+    [
       "jscodepage:CP10004",
       "jscodepage:CP10010",
       "jscodepage:CP10017",
@@ -1507,25 +2912,83 @@
       "jscodepage:CP21866"
     ],
     [
-      "glibc:HP-ROMAN9",
-      "ucm:glibc-HP_ROMAN8-2.1.2",
-      "ucm:ibm-1008_P100-1995",
-      "ucm:ibm-1008_X100-1995",
-      "ucm:solaris-8859_15-2.7"
+      "kreative:x-IBM943C",
+      "openjdk:x_ibm943",
+      "openjdk:x_ibm943c",
+      "ucm:ibm-943_P130-1999",
+      "ucm:ibm-943_P14A-1999",
+      "ucm:java-Cp943C-1.3_P"
     ],
     [
-      "glibc:IBM856",
-      "ucm:aix-IBM_856-4.3.6",
-      "ucm:glibc-IBM856-2.3.3",
-      "ucm:java-Cp856-1.3_P",
-      "unicode:VENDORS/MISC/CP856"
+      "kreative:x-msx-br-gradiente-video",
+      "kreative:x-msx-br-sharp-video",
+      "kreative:x-msx-br-video",
+      "kreative:x-msx-dk-video",
+      "kreative:x-msx-fi-video",
+      "kreative:x-msx-ru-video"
     ],
     [
-      "glibc:SHIFT_JIS",
-      "ucm:glibc-SJIS-2.3.3",
-      "ucm:hpux-sjis0201-11.11",
-      "ucm:hpux-sjisMS-11.11",
-      "ucm:java-SJIS-1.3_P"
+      "kreative:x-IBM942C",
+      "openjdk:x_ibm942c",
+      "ucm:ibm-932_P12A-1999",
+      "ucm:ibm-932_P12A_P12A-2000_U2",
+      "ucm:java-Cp942C-1.3_P"
+    ],
+    [
+      "kreative:x-IBM950",
+      "openjdk:x_ibm950",
+      "ucm:aix-big5-4.3.6",
+      "ucm:ibm-950_P110-1999",
+      "ucm:java-Cp950-1.3_P"
+    ],
+    [
+      "kreative:x-IBM964",
+      "openjdk:x_ibm964",
+      "ucm:aix-IBM_eucTW-4.3.6",
+      "ucm:ibm-964_P110-1999",
+      "ucm:java-Cp964-1.3_P"
+    ],
+    [
+      "kreative:x-MacThai",
+      "kreative:x-MacThai-1992",
+      "kreative:x-MacThai-1998",
+      "libiconv:mac_thai",
+      "ucm:macos-21-10.5"
+    ],
+    [
+      "kreative:x-dec-sixbit",
+      "kreative:x-fieldata-univac-69",
+      "kreative:x-fieldata-univac-85",
+      "kreative:x-sixbit-ascii",
+      "kreative:x-sixbit-ebcdic"
+    ],
+    [
+      "kreative:x-jis-x-0201-generic",
+      "libiconv:jisx0201",
+      "openjdk:jis_x0201",
+      "ucm:aix-JISX0201.1976_0-4.3.6",
+      "ucm:ibm-897_P100-1995"
+    ],
+    [
+      "kreative:x-petscii-alt",
+      "kreative:x-petscii77",
+      "kreative:x-petscii77-alt",
+      "kreative:x-petscii80",
+      "kreative:x-petscii80-alt"
+    ],
+    [
+      "microsoft:cp775",
+      "microsoft:cp850",
+      "microsoft:cp857",
+      "microsoft:cp858",
+      "microsoft:cp863"
+    ],
+    [
+      "recode:ISO-8859-7",
+      "ucm:aix-ISO8859_7-4.3.6",
+      "ucm:glibc-ISO_8859_7-2.1.2",
+      "ucm:hpux-iso87-11.0",
+      "unicode:ISO8859/DatedVersions/8859-7-1987b"
     ],
     [
       "ucm:glibc-EBCDIC_AT_DE_A-2.1.2",
@@ -1542,16 +3005,112 @@
       "whatwg:windows-1251"
     ],
     [
-      "glibc:WINDOWS-31J",
-      "ucm:glibc-CP932-2.3.3",
-      "ucm:ibm-943_P15A-2003",
-      "ucm:java-MS932-1.3_P"
+      "dotnet:cp20005",
+      "jscodepage:CP20005",
+      "microsoft:cp20005",
+      "ucm:windows-20005-2000"
     ],
     [
-      "libiconv:ebcdic424",
-      "ucm:ibm-424_P100-1995",
-      "ucm:windows-20424-2000",
-      "unicode:VENDORS/MISC/CP424"
+      "dotnet:cp20261",
+      "jscodepage:CP20261",
+      "microsoft:cp20261",
+      "ucm:windows-20261-2000"
+    ],
+    [
+      "emacs:JISX0208",
+      "kreative:x-jis-x-0208-generic",
+      "libiconv:jisx0208",
+      "ucm:ibm-955_P110-1997"
+    ],
+    [
+      "emacs:VSCII-2",
+      "ucm:macos-514-10.2",
+      "ucm:macos-517-10.2",
+      "ucm:macos-521-10.2"
+    ],
+    [
+      "kreative:x-IBM12712",
+      "kreative:x-IBM12712-swaplfnl",
+      "libiconv:ebcdic12712",
+      "ucm:ibm-12712_P100-1998"
+    ],
+    [
+      "kreative:x-IBM290-swaplfnl",
+      "microsoft:cp20290",
+      "ucm:ibm-290_P100-1995",
+      "ucm:windows-20290-2000"
+    ],
+    [
+      "kreative:x-IBM300",
+      "openjdk:x_ibm300",
+      "ucm:ibm-300_P110-1997",
+      "ucm:ibm-300_P120-2006"
+    ],
+    [
+      "kreative:x-IBM4971-swaplfnl",
+      "libiconv:ebcdic4971",
+      "ucm:hpux-greee-11.11",
+      "ucm:ibm-4971_P100-1999"
+    ],
+    [
+      "kreative:x-IBM833-swaplfnl",
+      "microsoft:cp20833",
+      "ucm:ibm-833_P100-1995",
+      "ucm:windows-20833-2000"
+    ],
+    [
+      "kreative:x-IBM948",
+      "openjdk:x_ibm948",
+      "ucm:ibm-948_P110-1999",
+      "ucm:java-Cp948-1.3_P"
+    ],
+    [
+      "kreative:x-IBM949C",
+      "openjdk:x_ibm949c",
+      "ucm:ibm-949_P11A-1999",
+      "ucm:java-Cp949C-1.3_P"
+    ],
+    [
+      "kreative:x-IBM970",
+      "openjdk:x_ibm970",
+      "ucm:aix-IBM_eucKR-4.3.6",
+      "ucm:ibm-970_P110_P110-2006_U2"
+    ],
+    [
+      "kreative:x-MacArabic-nondir",
+      "kreative:x-MacFarsi-java",
+      "kreative:x-MacFarsi-nondir",
+      "libiconv:mac_arabic"
+    ],
+    [
+      "kreative:x-bcd-code-b",
+      "kreative:x-bcd-electronika",
+      "kreative:x-bcd-hexadecimal",
+      "kreative:x-bcd-telephony"
+    ],
+    [
+      "kreative:x-kk-super437",
+      "kreative:x-kk-superlatin",
+      "kreative:x-kk-supermultinational",
+      "kreative:x-kk-superroman"
+    ],
+    [
+      "libiconv:cp949",
+      "ucm:ibm-1363_P110-1999",
+      "ucm:ibm-1363_P11B-1999",
+      "ucm:ibm-1363_P11C-2006"
+    ],
+    [
+      "libiconv:ebcdic423",
+      "microsoft:cp20423",
+      "ucm:ibm-423_P100-1995",
+      "ucm:windows-20423-2000"
+    ],
+    [
+      "libiconv:ebcdic905",
+      "microsoft:cp20905",
+      "ucm:ibm-905_P100-1995",
+      "ucm:windows-20905-2000"
     ],
     [
       "libiconv:mac_romania",
@@ -1560,16 +3119,28 @@
       "unicode:VENDORS/MICSFT/MAC/ROMAN"
     ],
     [
+      "openjdk:euc_jp",
+      "ucm:glibc-EUC_JP-2.1.2",
+      "ucm:hpux-eucJP0201-11.11",
+      "ucm:ibm-1350_P110-1997"
+    ],
+    [
+      "perl:euc-jp",
+      "php-mbstring:euc_jp",
+      "ruby:euc_jp",
+      "ucm:hpux-eucJPMS-11.11"
+    ],
+    [
+      "recode:CP1254",
+      "ucm:glibc-WIN_SAMI_2-2.3.3",
+      "ucm:macos-1284-10.2",
+      "unicode:VENDORS/MICSFT/WINDOWS/CP1254"
+    ],
+    [
       "ucm:aix-IBM_1252-4.3.6",
       "ucm:windows-1252-2000",
       "unicode:VENDORS/MICSFT/WindowsBestFit/bestfit1252",
       "whatwg:windows-1252"
-    ],
-    [
-      "ucm:aix-ISO8859_7-4.3.6",
-      "ucm:glibc-ISO_8859_7-2.1.2",
-      "ucm:hpux-iso87-11.0",
-      "unicode:ISO8859/DatedVersions/8859-7-1987b"
     ],
     [
       "ucm:glibc-GEORGIAN_ACADEMY-2.3.3",
@@ -1590,9 +3161,59 @@
       "whatwg:windows-1254"
     ],
     [
+      "dotnet:cp20002",
+      "jscodepage:CP20002",
+      "ucm:windows-20002-2000"
+    ],
+    [
+      "dotnet:cp20420",
+      "microsoft:cp20420",
+      "ucm:windows-20420-2000"
+    ],
+    [
+      "dotnet:cp20838",
+      "ucm:ibm-838_P100-1995",
+      "ucm:windows-20838-2000"
+    ],
+    [
+      "dotnet:cp20936",
+      "jscodepage:CP10008",
+      "ucm:windows-10008-2000"
+    ],
+    [
+      "dotnet:cp51932",
+      "jscodepage:CP51932",
+      "ucm:windows-51932-2006"
+    ],
+    [
+      "dotnet:cp720",
+      "jscodepage:CP720",
+      "ucm:windows-720-2000"
+    ],
+    [
+      "emacs:CNS-2",
+      "ucm:aix-CNS11643.1986_2-4.3.6",
+      "ucm:ibm-963_P100-1995"
+    ],
+    [
+      "emacs:JISX0201",
+      "glibc:JIS_X0201",
+      "perl:jis0201-raw"
+    ],
+    [
       "emoji:docomo-shift_jis",
       "emoji:kddi-shift_jis",
       "unicode:VENDORS/MICSFT/WindowsBestFit/bestfit932"
+    ],
+    [
+      "glibc:BRF",
+      "kreative:x-hp-1816-0641",
+      "kreative:x-hp-1816-0642"
+    ],
+    [
+      "jscodepage:CP20001",
+      "microsoft:cp20001",
+      "ucm:windows-20001-2000"
     ],
     [
       "jscodepage:CP20106",
@@ -1600,34 +3221,114 @@
       "jscodepage:CP20108"
     ],
     [
+      "jscodepage:CP54936",
+      "openjdk:gbk",
+      "ucm:ibm-1386_P100-2001"
+    ],
+    [
+      "kreative:x-IBM1046",
+      "libiconv:cp1046",
+      "ucm:aix-IBM_1046-4.3.6"
+    ],
+    [
+      "kreative:x-IBM420-swaplfnl",
+      "ucm:ibm-420_X110-1999",
+      "ucm:ibm-420_X120-1999"
+    ],
+    [
+      "kreative:x-IBM424-java",
+      "kreative:x-IBM424-unix",
+      "openjdk:ibm424"
+    ],
+    [
+      "kreative:x-IBM834",
+      "openjdk:x_ibm834",
+      "ucm:ibm-834_P100-1995"
+    ],
+    [
+      "kreative:x-IBM851",
+      "ucm:glibc-IBM851-2.1.2",
+      "ucm:ibm-851_P100-1995"
+    ],
+    [
+      "kreative:x-IBM9067",
+      "kreative:x-IBM9067-swaplfnl",
+      "ucm:ibm-9067_X100-2005"
+    ],
+    [
+      "kreative:x-MacDingbats",
+      "kreative:x-adobe-dingbats",
+      "ucm:macos-34-10.2"
+    ],
+    [
+      "kreative:x-MacSymbol",
+      "kreative:x-MacSymbol-1999",
+      "kreative:x-MacSymbol-2002"
+    ],
+    [
+      "kreative:x-ecma1",
+      "kreative:x-ecma1-gb1",
+      "kreative:x-ecma1-gb2"
+    ],
+    [
+      "kreative:x-zxspectrum-latin1",
+      "kreative:x-zxspectrum-latin5",
+      "kreative:x-zxspectrum-latin9"
+    ],
+    [
       "libiconv:ebcdic1137",
       "ucm:ibm-1137_P100-1999",
       "ucm:ibm-1137_PMOD-1999"
     ],
     [
-      "libiconv:ebcdic423",
-      "ucm:ibm-423_P100-1995",
-      "ucm:windows-20423-2000"
+      "mariadb:hebrew",
+      "ucm:ibm-5012_P100-1999",
+      "whatwg:iso-8859-8"
     ],
     [
-      "libiconv:ebcdic4971",
-      "ucm:hpux-greee-11.11",
-      "ucm:ibm-4971_P100-1999"
+      "mariadb:tis620",
+      "ucm:hpux-thai8-11.0",
+      "unicode:ISO8859/8859-11"
     ],
     [
-      "libiconv:ebcdic875",
-      "ucm:ibm-875_P100-1995",
-      "ucm:windows-875-2000"
+      "microsoft:cp10021",
+      "perl:MacThai",
+      "ucm:windows-10021-2000"
     ],
     [
-      "libiconv:ebcdic905",
-      "ucm:ibm-905_P100-1995",
-      "ucm:windows-20905-2000"
+      "mysql:gb18030",
+      "openjdk:gb18030",
+      "php-mbstring:gb18030"
     ],
     [
-      "ucm:aix-IBM_eucTW-4.3.6",
-      "ucm:ibm-964_P110-1999",
-      "ucm:java-Cp964-1.3_P"
+      "openjdk:x_ibm1381",
+      "ucm:ibm-1381_P110-1999",
+      "ucm:java-Cp1381-1.3_P"
+    ],
+    [
+      "openjdk:x_ibm949",
+      "ucm:ibm-949_P110-1999",
+      "ucm:java-Cp949-1.3_P"
+    ],
+    [
+      "perl:posix-bc",
+      "ucm:osd-EBCDIC-DF04-1",
+      "ucm:osd-EBCDIC-DF04-15"
+    ],
+    [
+      "php-mbstring:cp51932",
+      "ruby:cp51932",
+      "whatwg:euc-jp"
+    ],
+    [
+      "recode:IBM857",
+      "ucm:ibm-857_P100-1995",
+      "unicode:VENDORS/MICSFT/PC/CP857"
+    ],
+    [
+      "recode:IBM869",
+      "ucm:ibm-869_P100-1995",
+      "unicode:VENDORS/MICSFT/PC/CP869"
     ],
     [
       "ucm:aix-ISO8859_3-4.3.6",
@@ -1645,21 +3346,6 @@
       "ucm:solaris-eucTH-2.7"
     ],
     [
-      "ucm:aix-big5-4.3.6",
-      "ucm:ibm-950_P110-1999",
-      "ucm:java-Cp950-1.3_P"
-    ],
-    [
-      "ucm:glibc-EUC_JP-2.1.2",
-      "ucm:hpux-eucJP0201-11.11",
-      "ucm:ibm-1350_P110-1997"
-    ],
-    [
-      "ucm:glibc-WIN_SAMI_2-2.3.3",
-      "ucm:macos-1284-10.2",
-      "unicode:VENDORS/MICSFT/WINDOWS/CP1254"
-    ],
-    [
       "ucm:ibm-13156_P101-2000",
       "ucm:ibm-868_P100-1995",
       "ucm:java-Cp868-1.3_P"
@@ -1670,24 +3356,9 @@
       "ucm:java-MS949-1.3_P"
     ],
     [
-      "ucm:ibm-1363_P110-1999",
-      "ucm:ibm-1363_P11B-1999",
-      "ucm:ibm-1363_P11C-2006"
-    ],
-    [
       "ucm:ibm-9005_X100-2005",
       "ucm:ibm-9005_X110-2007",
       "whatwg:iso-8859-7"
-    ],
-    [
-      "ucm:ibm-932_P12A-1999",
-      "ucm:ibm-932_P12A_P12A-2000_U2",
-      "ucm:java-Cp942C-1.3_P"
-    ],
-    [
-      "ucm:ibm-943_P130-1999",
-      "ucm:ibm-943_P14A-1999",
-      "ucm:java-Cp943C-1.3_P"
     ],
     [
       "ucm:java-Cp1258-1.3_P",
@@ -1700,14 +3371,41 @@
       "unicode:VENDORS/MISC/KZ1048"
     ],
     [
-      "ucm:macos-514-10.2",
-      "ucm:macos-517-10.2",
-      "ucm:macos-521-10.2"
-    ],
-    [
       "ucm:windows-1258-2000",
       "unicode:VENDORS/MICSFT/WindowsBestFit/bestfit1258",
       "whatwg:windows-1258"
+    ],
+    [
+      "braille:eurobraille-de-upshifted",
+      "braille:north-american-ascii"
+    ],
+    [
+      "dotnet:cp20924",
+      "ucm:windows-20924-2000"
+    ],
+    [
+      "dotnet:cp20932",
+      "jscodepage:CP20932"
+    ],
+    [
+      "emacs:CP720",
+      "ucm:ibm-720_P100-1997"
+    ],
+    [
+      "emacs:JISX2131",
+      "perl:jis0213-1-raw"
+    ],
+    [
+      "emacs:JISX2132",
+      "perl:jis0213-2-raw"
+    ],
+    [
+      "emacs:MULE-lviscii",
+      "emacs:MULE-uviscii"
+    ],
+    [
+      "game:pokemon-gen3-emerald-ja",
+      "game:pokemon-gen3-firered-ja"
     ],
     [
       "glibc:BIG5",
@@ -1732,6 +3430,14 @@
     [
       "glibc:IBM875",
       "ucm:glibc-IBM875-2.1.2"
+    ],
+    [
+      "glibc:ISO_8859-SUPP",
+      "recode:ISO_8859-supp"
+    ],
+    [
+      "glibc:JOHAB",
+      "postgresql:JOHAB"
     ],
     [
       "glibc:NATS-DANO-ADD",
@@ -1766,24 +3472,12 @@
       "ucm:windows-20949-2000"
     ],
     [
-      "jscodepage:CP10008",
-      "ucm:windows-10008-2000"
-    ],
-    [
       "jscodepage:CP1361",
       "ucm:windows-1361-2000"
     ],
     [
       "jscodepage:CP20000",
       "ucm:windows-20000-2000"
-    ],
-    [
-      "jscodepage:CP20001",
-      "ucm:windows-20001-2000"
-    ],
-    [
-      "jscodepage:CP20002",
-      "ucm:windows-20002-2000"
     ],
     [
       "jscodepage:CP20003",
@@ -1794,44 +3488,96 @@
       "ucm:windows-20004-2000"
     ],
     [
-      "jscodepage:CP20005",
-      "ucm:windows-20005-2000"
-    ],
-    [
-      "jscodepage:CP20261",
-      "ucm:windows-20261-2000"
-    ],
-    [
       "jscodepage:CP50227",
       "unicode:VENDORS/MICSFT/WindowsBestFit/bestfit936"
-    ],
-    [
-      "jscodepage:CP51932",
-      "ucm:windows-51932-2006"
-    ],
-    [
-      "jscodepage:CP54936",
-      "ucm:ibm-1386_P100-2001"
     ],
     [
       "jscodepage:CP708",
       "ucm:windows-708-2000"
     ],
     [
-      "jscodepage:CP720",
-      "ucm:windows-720-2000"
+      "jscodepage:CP875",
+      "perl:cp875"
     ],
     [
-      "libiconv:cp1046",
-      "ucm:aix-IBM_1046-4.3.6"
+      "kermit:dutch",
+      "kermit:hungarian"
+    ],
+    [
+      "kreative:x-IBM874",
+      "ucm:java-Cp874-1.3_P"
+    ],
+    [
+      "kreative:x-MacSymbol-1992",
+      "kreative:x-MacSymbol-1998"
+    ],
+    [
+      "kreative:x-adobe-standard",
+      "ucm:ibm-1276_P100-1995"
+    ],
+    [
+      "kreative:x-adobe-symbol",
+      "kreative:x-adobe-symbol-2002"
+    ],
+    [
+      "kreative:x-amstrad-cpm-video",
+      "kreative:x-aquarius-video"
+    ],
+    [
+      "kreative:x-atascii",
+      "kreative:x-atascii-int"
+    ],
+    [
+      "kreative:x-big5",
+      "ucm:java-Big5-1.3_P"
+    ],
+    [
+      "kreative:x-ets-300-706-g1",
+      "kreative:x-ets-300-706-g1-sep"
+    ],
+    [
+      "kreative:x-johab-generic",
+      "kreative:x-johab-java"
+    ],
+    [
+      "kreative:x-kps-9566",
+      "unicode:VENDORS/MISC/KPS9566"
+    ],
+    [
+      "kreative:x-mousedesk-fr",
+      "kreative:x-mousedesk-it"
+    ],
+    [
+      "kreative:x-msx-ar-eu-digits-video",
+      "kreative:x-msx-ar-eu-video"
+    ],
+    [
+      "kreative:x-oricscii",
+      "kreative:x-oricscii-alt"
+    ],
+    [
+      "kreative:x-sharpscii-mz80k-eu",
+      "kreative:x-sharpscii-mz80k-jp"
+    ],
+    [
+      "kreative:x-trs80m1-revised",
+      "kreative:x-trs80m3"
+    ],
+    [
+      "kreative:x-trs80m1-revised-video",
+      "kreative:x-trs80m1-video"
+    ],
+    [
+      "kreative:x-windows-932",
+      "openjdk:x_pck"
+    ],
+    [
+      "libiconv:cp1255",
+      "ruby:windows_1255"
     ],
     [
       "libiconv:ebcdic1132",
       "ucm:ibm-1132_P100-1998"
-    ],
-    [
-      "libiconv:ebcdic12712",
-      "ucm:ibm-12712_P100-1998"
     ],
     [
       "libiconv:ebcdic16804",
@@ -1842,28 +3588,96 @@
       "ucm:ibm-425_P101-2000"
     ],
     [
-      "libiconv:mac_thai",
-      "ucm:macos-21-10.5"
+      "libiconv:gb2312",
+      "ucm:ibm-5478_P100-1995"
+    ],
+    [
+      "libiconv:jisx0212",
+      "unicode:OBSOLETE/EASTASIA/JIS/JIS0212"
+    ],
+    [
+      "mariadb:eucjpms",
+      "php-mbstring:eucjp_win"
+    ],
+    [
+      "microsoft:cp10005",
+      "ucm:windows-10005-2000"
+    ],
+    [
+      "microsoft:cp20269",
+      "ucm:windows-20269-2000"
+    ],
+    [
+      "openjdk:ibm864",
+      "unicode:VENDORS/MICSFT/PC/CP864"
+    ],
+    [
+      "openjdk:x_ibm1383",
+      "ucm:ibm-1383_X110-1999"
+    ],
+    [
+      "openjdk:x_ibm29626c",
+      "ucm:ibm-33722_P12A_P12A-2009_U2"
+    ],
+    [
+      "openjdk:x_ibm33722",
+      "ucm:ibm-5050_P120-1999"
+    ],
+    [
+      "openjdk:x_ibm942",
+      "ucm:java-Cp942-1.3_P"
+    ],
+    [
+      "openjdk:x_macturkish",
+      "ucm:ibm-1281_P100-1996"
+    ],
+    [
+      "openjdk:x_ms950_hkscs",
+      "ruby:cp951"
+    ],
+    [
+      "openjdk:x_sjis_0213",
+      "php-mbstring:sjis_2004"
+    ],
+    [
+      "openjdk:x_windows_950",
+      "ruby:cp950"
+    ],
+    [
+      "perl:AdobeZdingbat",
+      "perl:MacDingbats"
+    ],
+    [
+      "perl:MacArabic",
+      "perl:MacFarsi"
+    ],
+    [
+      "perl:cp1006",
+      "python:cp1006"
     ],
     [
       "python:mac_arabic",
       "python:mac_farsi"
     ],
     [
-      "ucm:aix-CNS11643.1986_2-4.3.6",
-      "ucm:ibm-963_P100-1995"
+      "recode:IBM861",
+      "recode:IBM862"
     ],
     [
-      "ucm:aix-IBM_eucKR-4.3.6",
-      "ucm:ibm-970_P110_P110-2006_U2"
+      "recode:NATS-DANO-ADD",
+      "recode:NATS-SEFI-ADD"
+    ],
+    [
+      "ruby:gb2312",
+      "ucm:java-EUC_CN-1.3_P"
+    ],
+    [
+      "ruby:ibm864",
+      "ucm:ibm-17248_X110-1999"
     ],
     [
       "ucm:aix-ISO8859_8-4.3.6",
       "ucm:hpux-iso88-11.0"
-    ],
-    [
-      "ucm:aix-JISX0201.1976_0-4.3.6",
-      "ucm:ibm-897_P100-1995"
     ],
     [
       "ucm:aix-JISX0201.1976_GR-4.3.6",
@@ -1910,10 +3724,6 @@
       "ucm:ibm-1161_P100-1999"
     ],
     [
-      "ucm:glibc-IBM851-2.1.2",
-      "ucm:ibm-851_P100-1995"
-    ],
-    [
       "ucm:glibc-IBM904-2.1.2",
       "ucm:ibm-1043_P100-1995"
     ],
@@ -1930,20 +3740,12 @@
       "ucm:glibc-MAC_IS-2.1.2"
     ],
     [
-      "ucm:hpux-thai8-11.0",
-      "unicode:ISO8859/8859-11"
-    ],
-    [
       "ucm:ibm-1098_P100-1995",
       "ucm:java-Cp1098-1.3_P"
     ],
     [
       "ucm:ibm-1162_P100-1999",
       "whatwg:windows-874"
-    ],
-    [
-      "ucm:ibm-1280_P100-1996",
-      "unicode:VENDORS/MICSFT/MAC/GREEK"
     ],
     [
       "ucm:ibm-13145_P101-2000",
@@ -1954,24 +3756,8 @@
       "ucm:ibm-1375_P100-2007"
     ],
     [
-      "ucm:ibm-1381_P110-1999",
-      "ucm:java-Cp1381-1.3_P"
-    ],
-    [
-      "ucm:ibm-290_P100-1995",
-      "ucm:windows-20290-2000"
-    ],
-    [
-      "ucm:ibm-300_P110-1997",
-      "ucm:ibm-300_P120-2006"
-    ],
-    [
       "ucm:ibm-33722_P12A_P12A-2004_U2",
       "ucm:ibm-5050_P12A-1999"
-    ],
-    [
-      "ucm:ibm-420_X110-1999",
-      "ucm:ibm-420_X120-1999"
     ],
     [
       "ucm:ibm-4955_P101-2000",
@@ -1982,32 +3768,12 @@
       "ucm:ibm-4960_X100-1995"
     ],
     [
-      "ucm:ibm-5012_P100-1999",
-      "whatwg:iso-8859-8"
-    ],
-    [
       "ucm:ibm-5471_P100-2006",
       "ucm:ibm-5471_P100-2007"
     ],
     [
-      "ucm:ibm-833_P100-1995",
-      "ucm:windows-20833-2000"
-    ],
-    [
-      "ucm:ibm-838_P100-1995",
-      "ucm:windows-20838-2000"
-    ],
-    [
-      "ucm:ibm-857_P100-1995",
-      "unicode:VENDORS/MICSFT/PC/CP857"
-    ],
-    [
       "ucm:ibm-8612_P100-1995",
       "ucm:ibm-8612_X110-1995"
-    ],
-    [
-      "ucm:ibm-869_P100-1995",
-      "unicode:VENDORS/MICSFT/PC/CP869"
     ],
     [
       "ucm:ibm-9145_P110-1997",
@@ -2016,18 +3782,6 @@
     [
       "ucm:ibm-9449_P100-2002",
       "whatwg:windows-1257"
-    ],
-    [
-      "ucm:ibm-948_P110-1999",
-      "ucm:java-Cp948-1.3_P"
-    ],
-    [
-      "ucm:ibm-949_P110-1999",
-      "ucm:java-Cp949-1.3_P"
-    ],
-    [
-      "ucm:ibm-949_P11A-1999",
-      "ucm:java-Cp949C-1.3_P"
     ],
     [
       "ucm:java-Cp1256-1.3_P",
@@ -2054,10 +3808,6 @@
       "unicode:VENDORS/MICSFT/WINDOWS/CP1257"
     ],
     [
-      "ucm:osd-EBCDIC-DF04-1",
-      "ucm:osd-EBCDIC-DF04-15"
-    ],
-    [
       "ucm:windows-1253-2000",
       "unicode:VENDORS/MICSFT/WindowsBestFit/bestfit1253"
     ],
@@ -2080,133 +3830,19 @@
   ],
   "level3": [
     [
-      "glibc:IBM1164",
-      "glibc:IBM256",
-      "glibc:IBM273",
-      "glibc:IBM277",
-      "glibc:IBM278",
-      "glibc:IBM280",
-      "glibc:IBM284",
-      "glibc:IBM297",
-      "libiconv:ebcdic1025",
-      "libiconv:ebcdic1097",
-      "libiconv:ebcdic1112",
-      "libiconv:ebcdic1122",
-      "libiconv:ebcdic1123",
-      "libiconv:ebcdic1130",
-      "libiconv:ebcdic1153",
-      "libiconv:ebcdic1154",
-      "libiconv:ebcdic1155",
-      "libiconv:ebcdic1156",
-      "libiconv:ebcdic1157",
-      "libiconv:ebcdic1158",
-      "libiconv:ebcdic1165",
-      "libiconv:ebcdic1166",
-      "libiconv:ebcdic278",
-      "libiconv:ebcdic282",
-      "libiconv:ebcdic285",
-      "libiconv:ebcdic870",
-      "libiconv:ebcdic871",
-      "libiconv:ebcdic880",
-      "libiconv:ebcdic924",
-      "ucm:glibc-IBM1026-2.1.2",
-      "ucm:glibc-IBM1047-2.1.2",
-      "ucm:glibc-IBM1164-2.3.3",
-      "ucm:glibc-IBM256-2.1.2",
-      "ucm:glibc-IBM273-2.1.2",
-      "ucm:glibc-IBM277-2.1.2",
-      "ucm:glibc-IBM278-2.1.2",
-      "ucm:glibc-IBM280-2.1.2",
-      "ucm:glibc-IBM284-2.1.2",
-      "ucm:glibc-IBM285-2.1.2",
-      "ucm:glibc-IBM297-2.1.2",
-      "ucm:glibc-IBM870-2.3.3",
-      "ucm:glibc-IBM871-2.1.2",
-      "ucm:hpux-cp1140-11.11",
-      "ucm:hpux-cp1141-11.11",
-      "ucm:hpux-cp1142-11.11",
-      "ucm:hpux-cp1143-11.11",
-      "ucm:hpux-cp1144-11.11",
-      "ucm:hpux-cp1145-11.11",
-      "ucm:hpux-cp1146-11.11",
-      "ucm:hpux-cp1147-11.11",
-      "ucm:hpux-cp1148-11.11",
-      "ucm:hpux-cp1149-11.11",
-      "ucm:ibm-1025_P100-1995",
-      "ucm:ibm-1026_P100-1995",
-      "ucm:ibm-1047_P100-1995",
-      "ucm:ibm-1097_P100-1995",
-      "ucm:ibm-1112_P100-1995",
-      "ucm:ibm-1122_P100-1999",
-      "ucm:ibm-1123_P100-1995",
-      "ucm:ibm-1130_P100-1997",
-      "ucm:ibm-1140_P100-1997",
-      "ucm:ibm-1141_P100-1997",
-      "ucm:ibm-1142_P100-1997",
-      "ucm:ibm-1143_P100-1997",
-      "ucm:ibm-1144_P100-1997",
-      "ucm:ibm-1145_P100-1997",
-      "ucm:ibm-1146_P100-1997",
-      "ucm:ibm-1147_P100-1997",
-      "ucm:ibm-1148_P100-1997",
-      "ucm:ibm-1149_P100-1997",
-      "ucm:ibm-1153_P100-1999",
-      "ucm:ibm-1154_P100-1999",
-      "ucm:ibm-1155_P100-1999",
-      "ucm:ibm-1156_P100-1999",
-      "ucm:ibm-1157_P100-1999",
-      "ucm:ibm-1158_P100-1999",
-      "ucm:ibm-1164_P100-1999",
-      "ucm:ibm-1165_P101-2000",
-      "ucm:ibm-1166_P100-2002",
-      "ucm:ibm-256_P100-1995",
-      "ucm:ibm-273_P100-1999",
-      "ucm:ibm-274_P100-2000",
-      "ucm:ibm-275_P100-1995",
-      "ucm:ibm-277_P100-1999",
-      "ucm:ibm-278_P100-1999",
-      "ucm:ibm-280_P100-1999",
-      "ucm:ibm-282_P100-1995",
-      "ucm:ibm-284_P100-1999",
-      "ucm:ibm-285_P100-1999",
-      "ucm:ibm-297_P100-1999",
-      "ucm:ibm-37_P100-1999",
-      "ucm:ibm-500_P100-1999",
-      "ucm:ibm-870_P100-1999",
-      "ucm:ibm-871_P100-1999",
-      "ucm:ibm-880_P100-1995",
-      "ucm:ibm-918_P100-1995",
-      "ucm:ibm-924_P100-1998",
-      "ucm:macos-3074-10.2",
-      "ucm:windows-1026-2000",
-      "ucm:windows-1140-2000",
-      "ucm:windows-1141-2000",
-      "ucm:windows-1142-2000",
-      "ucm:windows-1143-2000",
-      "ucm:windows-1144-2000",
-      "ucm:windows-1145-2000",
-      "ucm:windows-1146-2000",
-      "ucm:windows-1147-2000",
-      "ucm:windows-1148-2000",
-      "ucm:windows-1149-2000",
-      "ucm:windows-20273-2000",
-      "ucm:windows-20277-2000",
-      "ucm:windows-20278-2000",
-      "ucm:windows-20280-2000",
-      "ucm:windows-20284-2000",
-      "ucm:windows-20285-2000",
-      "ucm:windows-20297-2000",
-      "ucm:windows-20871-2000",
-      "ucm:windows-20880-2000",
-      "ucm:windows-21025-2000",
-      "ucm:windows-37-2000",
-      "ucm:windows-500-2000",
-      "ucm:windows-870-2000",
-      "unicode:VENDORS/MICSFT/EBCDIC/CP037",
-      "unicode:VENDORS/MICSFT/EBCDIC/CP1026",
-      "unicode:VENDORS/MICSFT/EBCDIC/CP500"
-    ],
-    [
+      "dotnet:cp21866",
+      "dotnet:cp437",
+      "dotnet:cp737",
+      "dotnet:cp775",
+      "dotnet:cp850",
+      "dotnet:cp852",
+      "dotnet:cp855",
+      "dotnet:cp857",
+      "dotnet:cp858",
+      "dotnet:cp862",
+      "dotnet:cp863",
+      "dotnet:cp866",
+      "emacs:ALTERNATIVNYJ",
       "glibc:CP770",
       "glibc:CP771",
       "glibc:CP772",
@@ -2219,12 +3855,81 @@
       "jscodepage:CP808",
       "jscodepage:CP872",
       "jscodepage:CP895",
+      "kreative:x-MacArabic",
+      "kreative:x-MacCeltic",
+      "kreative:x-MacCeltic-1992",
+      "kreative:x-MacCeltic-1999",
+      "kreative:x-MacCroatian",
+      "kreative:x-MacCroatian-1992",
+      "kreative:x-MacCroatian-1997",
+      "kreative:x-MacCroatianLatin1",
+      "kreative:x-MacCroatianLatin1-1992",
+      "kreative:x-MacCroatianLatin1-1997",
+      "kreative:x-MacCroatianLatin1-1999-fixed",
+      "kreative:x-MacFarsi",
+      "kreative:x-MacGaelic",
+      "kreative:x-MacGaelic-1992",
+      "kreative:x-MacGaelic-1998",
+      "kreative:x-MacGaelic-1999",
+      "kreative:x-MacGreek",
+      "kreative:x-MacHebrew",
+      "kreative:x-MacIcelandic",
+      "kreative:x-MacIcelandic-1992",
+      "kreative:x-MacIcelandic-1997",
+      "kreative:x-MacIcelandicLatin1",
+      "kreative:x-MacIcelandicLatin1-1992",
+      "kreative:x-MacIcelandicLatin1-1997",
+      "kreative:x-MacIcelandicLatin1-1999-fixed",
+      "kreative:x-MacInuit",
+      "kreative:x-MacRoman-1992",
+      "kreative:x-MacRomanLatin1",
+      "kreative:x-MacRomanLatin1-1992",
+      "kreative:x-MacRomanLatin1-1999-fixed",
+      "kreative:x-MacRomanian",
+      "kreative:x-MacRomanian-1992",
+      "kreative:x-MacRomanian-1997",
+      "kreative:x-MacRomanian-1999",
+      "kreative:x-MacRomanianLatin1",
+      "kreative:x-MacRomanianLatin1-1992",
+      "kreative:x-MacRomanianLatin1-1997",
+      "kreative:x-MacRomanianLatin1-1999-fixed",
+      "kreative:x-MacRomanianLatin1-2002",
+      "kreative:x-MacTurkish",
+      "kreative:x-MacTurkish-1992",
+      "kreative:x-MacTurkishLatin1",
+      "kreative:x-MacTurkishLatin1-1992",
+      "kreative:x-amstrad-cpm",
+      "kreative:x-aquarius-c0",
+      "kreative:x-atarist",
+      "kreative:x-bbc-master",
+      "kreative:x-kamenicky",
+      "kreative:x-kaypro",
+      "kreative:x-kk-super437-c0",
+      "kreative:x-kk-superlatin-c0",
+      "kreative:x-kk-supermultinational-c0",
+      "kreative:x-ms-webdings",
+      "kreative:x-ms-wingdings",
+      "kreative:x-riscos-eff",
+      "kreative:x-sega-sc3000-jp",
+      "kreative:x-tex-dcr",
       "libiconv:cp1131",
+      "mariadb:cp866",
+      "mariadb:keybcs2",
+      "mariadb:koi8u",
+      "microsoft:cp20866",
       "python:mac_croatian",
       "python:mac_greek",
       "python:mac_iceland",
       "python:mac_romanian",
       "python:mac_turkish",
+      "recode:AtariST",
+      "recode:IBM437",
+      "recode:IBM860",
+      "recode:IBM863",
+      "recode:IBM865",
+      "recode:KEYBCS2",
+      "recode:KOI8-RU",
+      "recode:macintosh_ce",
       "ucm:glibc-CP10007-2.3.3",
       "ucm:glibc-CP1125-2.3.3",
       "ucm:glibc-CWI-2.1.2",
@@ -2328,10 +4033,181 @@
       "whatwg:x-user-defined"
     ],
     [
+      "dotnet:cp20284",
+      "dotnet:cp20285",
+      "dotnet:cp870",
+      "glibc:IBM1164",
+      "glibc:IBM256",
+      "glibc:IBM273",
+      "glibc:IBM277",
+      "glibc:IBM278",
+      "glibc:IBM280",
+      "glibc:IBM284",
+      "glibc:IBM297",
+      "kreative:x-IBM1122",
+      "kreative:x-IBM918",
+      "libiconv:ebcdic1025",
+      "libiconv:ebcdic1097",
+      "libiconv:ebcdic1112",
+      "libiconv:ebcdic1122",
+      "libiconv:ebcdic1123",
+      "libiconv:ebcdic1130",
+      "libiconv:ebcdic1153",
+      "libiconv:ebcdic1154",
+      "libiconv:ebcdic1155",
+      "libiconv:ebcdic1156",
+      "libiconv:ebcdic1157",
+      "libiconv:ebcdic1158",
+      "libiconv:ebcdic1165",
+      "libiconv:ebcdic1166",
+      "libiconv:ebcdic278",
+      "libiconv:ebcdic282",
+      "libiconv:ebcdic285",
+      "libiconv:ebcdic870",
+      "libiconv:ebcdic871",
+      "libiconv:ebcdic880",
+      "libiconv:ebcdic924",
+      "microsoft:cp1026",
+      "microsoft:cp20273",
+      "microsoft:cp20277",
+      "microsoft:cp20278",
+      "microsoft:cp20280",
+      "microsoft:cp20297",
+      "microsoft:cp20871",
+      "microsoft:cp37",
+      "microsoft:cp500",
+      "recode:IBM870",
+      "ucm:glibc-IBM1026-2.1.2",
+      "ucm:glibc-IBM1047-2.1.2",
+      "ucm:glibc-IBM1164-2.3.3",
+      "ucm:glibc-IBM256-2.1.2",
+      "ucm:glibc-IBM273-2.1.2",
+      "ucm:glibc-IBM277-2.1.2",
+      "ucm:glibc-IBM278-2.1.2",
+      "ucm:glibc-IBM280-2.1.2",
+      "ucm:glibc-IBM284-2.1.2",
+      "ucm:glibc-IBM285-2.1.2",
+      "ucm:glibc-IBM297-2.1.2",
+      "ucm:glibc-IBM870-2.3.3",
+      "ucm:glibc-IBM871-2.1.2",
+      "ucm:hpux-cp1140-11.11",
+      "ucm:hpux-cp1141-11.11",
+      "ucm:hpux-cp1142-11.11",
+      "ucm:hpux-cp1143-11.11",
+      "ucm:hpux-cp1144-11.11",
+      "ucm:hpux-cp1145-11.11",
+      "ucm:hpux-cp1146-11.11",
+      "ucm:hpux-cp1147-11.11",
+      "ucm:hpux-cp1148-11.11",
+      "ucm:hpux-cp1149-11.11",
+      "ucm:ibm-1025_P100-1995",
+      "ucm:ibm-1026_P100-1995",
+      "ucm:ibm-1047_P100-1995",
+      "ucm:ibm-1097_P100-1995",
+      "ucm:ibm-1112_P100-1995",
+      "ucm:ibm-1122_P100-1999",
+      "ucm:ibm-1123_P100-1995",
+      "ucm:ibm-1130_P100-1997",
+      "ucm:ibm-1140_P100-1997",
+      "ucm:ibm-1141_P100-1997",
+      "ucm:ibm-1142_P100-1997",
+      "ucm:ibm-1143_P100-1997",
+      "ucm:ibm-1144_P100-1997",
+      "ucm:ibm-1145_P100-1997",
+      "ucm:ibm-1146_P100-1997",
+      "ucm:ibm-1147_P100-1997",
+      "ucm:ibm-1148_P100-1997",
+      "ucm:ibm-1149_P100-1997",
+      "ucm:ibm-1153_P100-1999",
+      "ucm:ibm-1154_P100-1999",
+      "ucm:ibm-1155_P100-1999",
+      "ucm:ibm-1156_P100-1999",
+      "ucm:ibm-1157_P100-1999",
+      "ucm:ibm-1158_P100-1999",
+      "ucm:ibm-1164_P100-1999",
+      "ucm:ibm-1165_P101-2000",
+      "ucm:ibm-1166_P100-2002",
+      "ucm:ibm-256_P100-1995",
+      "ucm:ibm-273_P100-1999",
+      "ucm:ibm-274_P100-2000",
+      "ucm:ibm-275_P100-1995",
+      "ucm:ibm-277_P100-1999",
+      "ucm:ibm-278_P100-1999",
+      "ucm:ibm-280_P100-1999",
+      "ucm:ibm-282_P100-1995",
+      "ucm:ibm-284_P100-1999",
+      "ucm:ibm-285_P100-1999",
+      "ucm:ibm-297_P100-1999",
+      "ucm:ibm-37_P100-1999",
+      "ucm:ibm-500_P100-1999",
+      "ucm:ibm-870_P100-1999",
+      "ucm:ibm-871_P100-1999",
+      "ucm:ibm-880_P100-1995",
+      "ucm:ibm-918_P100-1995",
+      "ucm:ibm-924_P100-1998",
+      "ucm:macos-3074-10.2",
+      "ucm:windows-1026-2000",
+      "ucm:windows-1140-2000",
+      "ucm:windows-1141-2000",
+      "ucm:windows-1142-2000",
+      "ucm:windows-1143-2000",
+      "ucm:windows-1144-2000",
+      "ucm:windows-1145-2000",
+      "ucm:windows-1146-2000",
+      "ucm:windows-1147-2000",
+      "ucm:windows-1148-2000",
+      "ucm:windows-1149-2000",
+      "ucm:windows-20273-2000",
+      "ucm:windows-20277-2000",
+      "ucm:windows-20278-2000",
+      "ucm:windows-20280-2000",
+      "ucm:windows-20284-2000",
+      "ucm:windows-20285-2000",
+      "ucm:windows-20297-2000",
+      "ucm:windows-20871-2000",
+      "ucm:windows-20880-2000",
+      "ucm:windows-21025-2000",
+      "ucm:windows-37-2000",
+      "ucm:windows-500-2000",
+      "ucm:windows-870-2000",
+      "unicode:VENDORS/MICSFT/EBCDIC/CP037",
+      "unicode:VENDORS/MICSFT/EBCDIC/CP1026",
+      "unicode:VENDORS/MICSFT/EBCDIC/CP500"
+    ],
+    [
+      "dotnet:cp20106",
+      "dotnet:cp20107",
+      "dotnet:cp20108",
       "glibc:BS_VIEWDATA",
       "glibc:ISO_646.IRV",
       "glibc:JUS_I.B1.003-MAC",
       "glibc:JUS_I.B1.003-SERB",
+      "kreative:x-ansi-x34-1965",
+      "kreative:x-iso-646-ch",
+      "kreative:x-iso-646-cn",
+      "kreative:x-iso-646-dk",
+      "kreative:x-iso-646-es2",
+      "kreative:x-iso-646-fi",
+      "kreative:x-iso-646-gb",
+      "kreative:x-iso-646-ie",
+      "kreative:x-iso-646-irv-1973",
+      "kreative:x-iso-646-irv-1983",
+      "kreative:x-iso-646-jp",
+      "kreative:x-iso-646-jp-ocr-b",
+      "kreative:x-iso-646-kr",
+      "kreative:x-iso-646-mt",
+      "kreative:x-iso-646-nl",
+      "kreative:x-iso-646-no",
+      "kreative:x-iso-646-pl",
+      "kreative:x-iso-646-pl-zu0",
+      "kreative:x-iso-646-pl-zu2",
+      "kreative:x-koi7",
+      "kreative:x-koi7-n1",
+      "kreative:x-koi7-n1-bg",
+      "kreative:x-koi7-n2-bg",
+      "kreative:x-us-ascii-quotes",
+      "libiconv:tds565",
+      "recode:KOI-7",
       "std:us-ascii",
       "ucm:glibc-BS_4730-2.3.3",
       "ucm:glibc-CSA_Z243.4_1985_1-2.3.3",
@@ -2391,10 +4267,32 @@
       "unicode:VENDORS/MISC/US-ASCII-QUOTES"
     ],
     [
+      "dotnet:cp28592",
+      "dotnet:cp28593",
+      "dotnet:cp28594",
+      "dotnet:cp28595",
+      "dotnet:cp28596",
+      "dotnet:cp28597",
+      "dotnet:cp28599",
+      "dotnet:cp28603",
+      "dotnet:cp28605",
       "glibc:CSA_Z243.4-1985-GR",
       "glibc:IBM1163",
       "glibc:IBM922",
       "glibc:ISO-8859-9E",
+      "iana:Amiga-1251",
+      "kreative:x-IBM1006",
+      "kreative:x-IBM1006-java",
+      "kreative:x-petscii8",
+      "kreative:x-vscii2",
+      "microsoft:cp28591",
+      "microsoft:cp28598",
+      "recode:AFRFUL-102-BPI_OCIL",
+      "recode:AFRLIN-104-BPI_OCIL",
+      "recode:ISO-8859-10",
+      "recode:ISO-8859-13",
+      "recode:ISO-8859-14",
+      "recode:ISO-8859-9",
       "std:iso-8859-1",
       "ucm:aix-IBM_1124-4.3.6",
       "ucm:aix-IBM_1129-4.3.6",
@@ -2450,6 +4348,173 @@
       "whatwg:iso-8859-5"
     ],
     [
+      "kreative:x-apple2c",
+      "kreative:x-apple2c-de",
+      "kreative:x-apple2c-de-laser",
+      "kreative:x-apple2c-de-linux",
+      "kreative:x-apple2c-dk",
+      "kreative:x-apple2c-dk-laser",
+      "kreative:x-apple2c-dk-linux",
+      "kreative:x-apple2c-es",
+      "kreative:x-apple2c-es-laser",
+      "kreative:x-apple2c-es-linux",
+      "kreative:x-apple2c-fr",
+      "kreative:x-apple2c-fr-laser",
+      "kreative:x-apple2c-fr-linux",
+      "kreative:x-apple2c-it",
+      "kreative:x-apple2c-it-laser",
+      "kreative:x-apple2c-it-linux",
+      "kreative:x-apple2c-laser",
+      "kreative:x-apple2c-linux",
+      "kreative:x-apple2c-se",
+      "kreative:x-apple2c-se-laser",
+      "kreative:x-apple2c-se-linux",
+      "kreative:x-apple2c-uk",
+      "kreative:x-apple2c-uk-laser",
+      "kreative:x-apple2c-uk-linux",
+      "kreative:x-apple2e",
+      "kreative:x-apple2e-de",
+      "kreative:x-apple2e-de-laser",
+      "kreative:x-apple2e-de-linux",
+      "kreative:x-apple2e-dk",
+      "kreative:x-apple2e-dk-laser",
+      "kreative:x-apple2e-dk-linux",
+      "kreative:x-apple2e-es",
+      "kreative:x-apple2e-es-laser",
+      "kreative:x-apple2e-es-linux",
+      "kreative:x-apple2e-fr",
+      "kreative:x-apple2e-fr-laser",
+      "kreative:x-apple2e-fr-linux",
+      "kreative:x-apple2e-it",
+      "kreative:x-apple2e-it-laser",
+      "kreative:x-apple2e-it-linux",
+      "kreative:x-apple2e-laser",
+      "kreative:x-apple2e-linux",
+      "kreative:x-apple2e-se",
+      "kreative:x-apple2e-se-laser",
+      "kreative:x-apple2e-se-linux",
+      "kreative:x-apple2e-uk",
+      "kreative:x-apple2e-uk-laser",
+      "kreative:x-apple2e-uk-linux"
+    ],
+    [
+      "dotnet:cp1047",
+      "jscodepage:CP1047",
+      "kreative:x-IBM037-swaplfnl",
+      "kreative:x-IBM1025-swaplfnl",
+      "kreative:x-IBM1026-swaplfnl",
+      "kreative:x-IBM1097-swaplfnl",
+      "kreative:x-IBM1112-swaplfnl",
+      "kreative:x-IBM1122-swaplfnl",
+      "kreative:x-IBM1123-swaplfnl",
+      "kreative:x-IBM1140-swaplfnl",
+      "kreative:x-IBM1141-swaplfnl",
+      "kreative:x-IBM1142-swaplfnl",
+      "kreative:x-IBM1143-swaplfnl",
+      "kreative:x-IBM1144-swaplfnl",
+      "kreative:x-IBM1145-swaplfnl",
+      "kreative:x-IBM1146-swaplfnl",
+      "kreative:x-IBM1147-swaplfnl",
+      "kreative:x-IBM1148-swaplfnl",
+      "kreative:x-IBM1149-swaplfnl",
+      "kreative:x-IBM1155-swaplfnl",
+      "kreative:x-IBM1166-swaplfnl",
+      "kreative:x-IBM273-swaplfnl",
+      "kreative:x-IBM277-swaplfnl",
+      "kreative:x-IBM278-swaplfnl",
+      "kreative:x-IBM280-swaplfnl",
+      "kreative:x-IBM284-swaplfnl",
+      "kreative:x-IBM285-swaplfnl",
+      "kreative:x-IBM297-swaplfnl",
+      "kreative:x-IBM500-swaplfnl",
+      "kreative:x-IBM870-swaplfnl",
+      "kreative:x-IBM871-swaplfnl",
+      "kreative:x-IBM918-swaplfnl",
+      "ucm:windows-1047-2000"
+    ],
+    [
+      "kreative:x-IBM1025-unix",
+      "kreative:x-IBM1047-unix",
+      "kreative:x-IBM1097-unix",
+      "kreative:x-IBM1112-unix",
+      "kreative:x-IBM1122-unix",
+      "kreative:x-IBM1123-unix",
+      "kreative:x-IBM1140-unix",
+      "kreative:x-IBM1141-unix",
+      "kreative:x-IBM1142-unix",
+      "kreative:x-IBM1143-unix",
+      "kreative:x-IBM1144-unix",
+      "kreative:x-IBM1145-unix",
+      "kreative:x-IBM1146-unix",
+      "kreative:x-IBM1147-unix",
+      "kreative:x-IBM1148-unix",
+      "kreative:x-IBM1149-unix",
+      "kreative:x-IBM1155-unix",
+      "kreative:x-IBM1166-unix",
+      "kreative:x-IBM273-unix",
+      "kreative:x-IBM277-unix",
+      "kreative:x-IBM278-unix",
+      "kreative:x-IBM280-unix",
+      "kreative:x-IBM284-unix",
+      "kreative:x-IBM285-unix",
+      "kreative:x-IBM297-unix",
+      "kreative:x-IBM870-unix",
+      "kreative:x-IBM871-unix",
+      "kreative:x-IBM918-unix",
+      "openjdk:ibm037",
+      "openjdk:ibm1026",
+      "openjdk:ibm500"
+    ],
+    [
+      "cea608:basic-north-american",
+      "emacs:latin-iso8859-1",
+      "emacs:thai-tis620",
+      "wst:arabic-g0",
+      "wst:arabic-g2",
+      "wst:cyrillic-g0-option1",
+      "wst:cyrillic-g0-option2",
+      "wst:cyrillic-g0-option3",
+      "wst:g3-smooth-mosaic",
+      "wst:greek-g0",
+      "wst:latin-g0-czech-slovak",
+      "wst:latin-g0-english",
+      "wst:latin-g0-estonian",
+      "wst:latin-g0-french",
+      "wst:latin-g0-german",
+      "wst:latin-g0-italian",
+      "wst:latin-g0-lettish-lithuanian",
+      "wst:latin-g0-polish",
+      "wst:latin-g0-portuguese-spanish",
+      "wst:latin-g0-primary",
+      "wst:latin-g0-romanian",
+      "wst:latin-g0-serbian-croatian-slovenian",
+      "wst:latin-g0-swedish-finnish-hungarian",
+      "wst:latin-g0-turkish"
+    ],
+    [
+      "kreative:x-ets-300-706-g0",
+      "kreative:x-ets-300-706-g0-ar",
+      "kreative:x-ets-300-706-g0-bg",
+      "kreative:x-ets-300-706-g0-cs",
+      "kreative:x-ets-300-706-g0-de",
+      "kreative:x-ets-300-706-g0-el",
+      "kreative:x-ets-300-706-g0-es",
+      "kreative:x-ets-300-706-g0-et",
+      "kreative:x-ets-300-706-g0-fi",
+      "kreative:x-ets-300-706-g0-fr",
+      "kreative:x-ets-300-706-g0-he",
+      "kreative:x-ets-300-706-g0-hr",
+      "kreative:x-ets-300-706-g0-hr-cyrl",
+      "kreative:x-ets-300-706-g0-irv",
+      "kreative:x-ets-300-706-g0-it",
+      "kreative:x-ets-300-706-g0-lt",
+      "kreative:x-ets-300-706-g0-pl",
+      "kreative:x-ets-300-706-g0-ro",
+      "kreative:x-ets-300-706-g0-tr",
+      "kreative:x-ets-300-706-g0-uk",
+      "kreative:x-ets-300-706-g2-ar"
+    ],
+    [
       "ucm:aix-IBM_850-4.3.6",
       "ucm:aix-IBM_858-4.3.6",
       "ucm:ibm-1125_P100-1997",
@@ -2473,6 +4538,25 @@
       "ucm:ibm-9044_P100-1999"
     ],
     [
+      "emacs:lao",
+      "emacs:latin-jisx0201",
+      "kermit:apl-iso",
+      "kermit:ascii",
+      "kermit:british",
+      "kermit:canadian-french",
+      "kermit:danish",
+      "kermit:finnish",
+      "kermit:french",
+      "kermit:german",
+      "kermit:hebrew-7",
+      "kermit:italian",
+      "kermit:short-koi",
+      "kermit:sni-euro",
+      "kermit:spanish",
+      "kermit:swedish",
+      "kermit:swiss"
+    ],
+    [
       "ucm:java-Cp037-1.3_P",
       "ucm:java-Cp1025-1.3_P",
       "ucm:java-Cp1026-1.3_P",
@@ -2492,6 +4576,56 @@
       "ucm:java-Cp918-1.3_P"
     ],
     [
+      "kermit:apl-2000",
+      "kermit:cp1251",
+      "kermit:cp437",
+      "kermit:cp850",
+      "kermit:cp852",
+      "kermit:cp855",
+      "kermit:cp856",
+      "kermit:cp858",
+      "kermit:cp862",
+      "kermit:cp866",
+      "kermit:koi8r",
+      "kermit:koi8u",
+      "kermit:maclatin",
+      "kermit:mazovia",
+      "kermit:qnx-console",
+      "kermit:quickdraw"
+    ],
+    [
+      "braille:nabcc",
+      "glibc:ISO_11548-1",
+      "kreative:x-bcd-code-b-full",
+      "kreative:x-bcd-electronika-full",
+      "kreative:x-bcd-hexadecimal-full",
+      "kreative:x-bcd-telephony-full",
+      "kreative:x-latin9p-video",
+      "kreative:x-sharpscii-eu-alt-video",
+      "kreative:x-sharpscii-eu-video",
+      "kreative:x-sharpscii-jp-alt-video",
+      "kreative:x-sharpscii-jp-video",
+      "kreative:x-sharpscii-mz80a-eu-video",
+      "kreative:x-sharpx1-video",
+      "kreative:x-tex-t1"
+    ],
+    [
+      "kreative:x-acorn-atom-video",
+      "kreative:x-atascii-int-video",
+      "kreative:x-atascii-video",
+      "kreative:x-osborne1-video",
+      "kreative:x-petscii-alt-video",
+      "kreative:x-petscii77-alt-video",
+      "kreative:x-petscii77-video",
+      "kreative:x-petscii80-alt-video",
+      "kreative:x-petscii80-video",
+      "kreative:x-tex-oml",
+      "kreative:x-tex-oml-plain",
+      "kreative:x-tex-oms",
+      "kreative:x-tex-oms-plain",
+      "kreative:x-tex-ot1"
+    ],
+    [
       "ucm:glibc-EBCDIC_AT_DE-2.1.2",
       "ucm:glibc-EBCDIC_DK_NO-2.1.2",
       "ucm:glibc-EBCDIC_ES-2.1.2",
@@ -2508,6 +4642,22 @@
       "ucm:glibc-IBM281-2.1.2"
     ],
     [
+      "kreative:x-amstrad-cpc",
+      "kreative:x-cybiko",
+      "kreative:x-osi",
+      "kreative:x-sharpscii-eu",
+      "kreative:x-sharpscii-jp",
+      "kreative:x-sharpscii-jp-alt",
+      "kreative:x-sharpscii-mz800-jp",
+      "kreative:x-sharpscii-mz800-jp-alt",
+      "kreative:x-sharpscii-mz80a-eu",
+      "kreative:x-sharpscii-mz80a-jp",
+      "kreative:x-sharpx1",
+      "kreative:x-sinclairql",
+      "kreative:x-zxspectrum-pua"
+    ],
+    [
+      "emacs:MIK",
       "unicode:VENDORS/APPLE/CELTIC",
       "unicode:VENDORS/APPLE/CENTEURO",
       "unicode:VENDORS/APPLE/CROATIAN",
@@ -2519,6 +4669,20 @@
       "unicode:VENDORS/APPLE/ROMAN",
       "unicode:VENDORS/APPLE/ROMANIAN",
       "unicode:VENDORS/APPLE/TURKISH"
+    ],
+    [
+      "kreative:x-MacGreek-1992",
+      "kreative:x-MacGreek-1998",
+      "kreative:x-msx",
+      "kreative:x-msx-ar",
+      "kreative:x-msx-ar-eu-digits",
+      "kreative:x-msx-br",
+      "kreative:x-msx-br-gradiente",
+      "kreative:x-msx-br-sharp",
+      "kreative:x-msx-dk",
+      "kreative:x-msx-ru",
+      "ucm:ibm-1280_P100-1996",
+      "unicode:VENDORS/MICSFT/MAC/GREEK"
     ],
     [
       "jscodepage:CP20273",
@@ -2533,6 +4697,77 @@
       "jscodepage:CP21025"
     ],
     [
+      "kreative:x-mousedesk",
+      "kreative:x-mousedesk-bg",
+      "kreative:x-mousedesk-da",
+      "kreative:x-mousedesk-de",
+      "kreative:x-mousedesk-epo",
+      "kreative:x-mousedesk-he",
+      "kreative:x-mousedesk-nl",
+      "kreative:x-mousedesk-pt",
+      "kreative:x-mousedesk-qmk",
+      "kreative:x-mousedesk-sv"
+    ],
+    [
+      "kreative:x-IBM437-video",
+      "kreative:x-atarist-video",
+      "microsoft:cp437",
+      "microsoft:cp737",
+      "microsoft:cp860",
+      "microsoft:cp861",
+      "microsoft:cp862",
+      "microsoft:cp865",
+      "microsoft:cp866"
+    ],
+    [
+      "glibc:SHIFT_JIS",
+      "kreative:x-shift-jis-generic",
+      "kreative:x-shift-jis-java",
+      "perl:shiftjis",
+      "ucm:glibc-SJIS-2.3.3",
+      "ucm:hpux-sjis0201-11.11",
+      "ucm:hpux-sjisMS-11.11",
+      "ucm:java-SJIS-1.3_P"
+    ],
+    [
+      "kreative:x-apple2",
+      "kreative:x-apple2-de",
+      "kreative:x-apple2-dk",
+      "kreative:x-apple2-es",
+      "kreative:x-apple2-fr",
+      "kreative:x-apple2-it",
+      "kreative:x-apple2-se",
+      "kreative:x-apple2-uk"
+    ],
+    [
+      "perl:MacCentralEurRoman",
+      "perl:MacCroatian",
+      "perl:MacCyrillic",
+      "perl:MacGreek",
+      "perl:MacIcelandic",
+      "perl:MacRoman",
+      "perl:MacRomanian",
+      "perl:MacTurkish"
+    ],
+    [
+      "glibc:HP-ROMAN9",
+      "kreative:x-hp-roman-8",
+      "kreative:x-hp-roman-9",
+      "ucm:glibc-HP_ROMAN8-2.1.2",
+      "ucm:ibm-1008_P100-1995",
+      "ucm:ibm-1008_X100-1995",
+      "ucm:solaris-8859_15-2.7"
+    ],
+    [
+      "kermit:apl-dyadic",
+      "kermit:cyrillic-iso",
+      "kermit:latin1",
+      "kermit:latin2",
+      "kermit:latin4",
+      "kermit:latin5",
+      "kermit:latin9"
+    ],
+    [
       "jscodepage:CP10004",
       "jscodepage:CP10010",
       "jscodepage:CP10017",
@@ -2541,18 +4776,68 @@
       "jscodepage:CP21866"
     ],
     [
-      "glibc:HP-ROMAN9",
-      "ucm:glibc-HP_ROMAN8-2.1.2",
-      "ucm:ibm-1008_P100-1995",
-      "ucm:ibm-1008_X100-1995",
-      "ucm:solaris-8859_15-2.7"
+      "kreative:x-msx-br-gradiente-video",
+      "kreative:x-msx-br-sharp-video",
+      "kreative:x-msx-br-video",
+      "kreative:x-msx-dk-video",
+      "kreative:x-msx-fi-video",
+      "kreative:x-msx-ru-video"
     ],
     [
-      "glibc:SHIFT_JIS",
-      "ucm:glibc-SJIS-2.3.3",
-      "ucm:hpux-sjis0201-11.11",
-      "ucm:hpux-sjisMS-11.11",
-      "ucm:java-SJIS-1.3_P"
+      "glibc:WINDOWS-31J",
+      "mariadb:cp932",
+      "ruby:windows_31j",
+      "ucm:glibc-CP932-2.3.3",
+      "ucm:java-MS932-1.3_P"
+    ],
+    [
+      "kreative:x-IBM424",
+      "libiconv:ebcdic424",
+      "ucm:ibm-424_P100-1995",
+      "ucm:windows-20424-2000",
+      "unicode:VENDORS/MISC/CP424"
+    ],
+    [
+      "kreative:x-IBM964",
+      "openjdk:x_ibm964",
+      "ucm:aix-IBM_eucTW-4.3.6",
+      "ucm:ibm-964_P110-1999",
+      "ucm:java-Cp964-1.3_P"
+    ],
+    [
+      "kreative:x-MacThai",
+      "kreative:x-MacThai-1992",
+      "kreative:x-MacThai-1998",
+      "libiconv:mac_thai",
+      "ucm:macos-21-10.5"
+    ],
+    [
+      "kreative:x-dec-sixbit",
+      "kreative:x-fieldata-univac-69",
+      "kreative:x-fieldata-univac-85",
+      "kreative:x-sixbit-ascii",
+      "kreative:x-sixbit-ebcdic"
+    ],
+    [
+      "kreative:x-petscii-alt",
+      "kreative:x-petscii77",
+      "kreative:x-petscii77-alt",
+      "kreative:x-petscii80",
+      "kreative:x-petscii80-alt"
+    ],
+    [
+      "microsoft:cp775",
+      "microsoft:cp850",
+      "microsoft:cp857",
+      "microsoft:cp858",
+      "microsoft:cp863"
+    ],
+    [
+      "recode:ISO-8859-7",
+      "ucm:aix-ISO8859_7-4.3.6",
+      "ucm:glibc-ISO_8859_7-2.1.2",
+      "ucm:hpux-iso87-11.0",
+      "unicode:ISO8859/DatedVersions/8859-7-1987b"
     ],
     [
       "ucm:glibc-EBCDIC_AT_DE_A-2.1.2",
@@ -2569,10 +4854,82 @@
       "whatwg:windows-1251"
     ],
     [
-      "libiconv:ebcdic424",
-      "ucm:ibm-424_P100-1995",
-      "ucm:windows-20424-2000",
-      "unicode:VENDORS/MISC/CP424"
+      "dotnet:cp20005",
+      "jscodepage:CP20005",
+      "microsoft:cp20005",
+      "ucm:windows-20005-2000"
+    ],
+    [
+      "dotnet:cp20261",
+      "jscodepage:CP20261",
+      "microsoft:cp20261",
+      "ucm:windows-20261-2000"
+    ],
+    [
+      "dotnet:cp875",
+      "libiconv:ebcdic875",
+      "ucm:ibm-875_P100-1995",
+      "ucm:windows-875-2000"
+    ],
+    [
+      "emacs:JISX0208",
+      "kreative:x-jis-x-0208-generic",
+      "libiconv:jisx0208",
+      "ucm:ibm-955_P110-1997"
+    ],
+    [
+      "emacs:VSCII-2",
+      "ucm:macos-514-10.2",
+      "ucm:macos-517-10.2",
+      "ucm:macos-521-10.2"
+    ],
+    [
+      "kreative:x-IBM300",
+      "openjdk:x_ibm300",
+      "ucm:ibm-300_P110-1997",
+      "ucm:ibm-300_P120-2006"
+    ],
+    [
+      "kreative:x-IBM856",
+      "kreative:x-IBM856-java",
+      "ucm:java-Cp856-1.3_P",
+      "unicode:VENDORS/MISC/CP856"
+    ],
+    [
+      "kreative:x-IBM950",
+      "openjdk:x_ibm950",
+      "ucm:aix-big5-4.3.6",
+      "ucm:java-Cp950-1.3_P"
+    ],
+    [
+      "kreative:x-IBM970",
+      "openjdk:x_ibm970",
+      "ucm:aix-IBM_eucKR-4.3.6",
+      "ucm:ibm-970_P110_P110-2006_U2"
+    ],
+    [
+      "kreative:x-MacArabic-nondir",
+      "kreative:x-MacFarsi-java",
+      "kreative:x-MacFarsi-nondir",
+      "libiconv:mac_arabic"
+    ],
+    [
+      "kreative:x-bcd-code-b",
+      "kreative:x-bcd-electronika",
+      "kreative:x-bcd-hexadecimal",
+      "kreative:x-bcd-telephony"
+    ],
+    [
+      "kreative:x-jis-x-0201-generic",
+      "libiconv:jisx0201",
+      "openjdk:jis_x0201",
+      "ucm:aix-JISX0201.1976_0-4.3.6"
+    ],
+    [
+      "kreative:x-kk-super437",
+      "kreative:x-kk-superlatin",
+      "kreative:x-kk-supermultinational",
+      "kreative:x-kk-superroman"
     ],
     [
       "libiconv:mac_romania",
@@ -2581,16 +4938,34 @@
       "unicode:VENDORS/MICSFT/MAC/ROMAN"
     ],
     [
+      "microsoft:cp20106",
+      "microsoft:cp20107",
+      "microsoft:cp20108",
+      "microsoft:cp20127"
+    ],
+    [
+      "openjdk:euc_jp",
+      "ucm:glibc-EUC_JP-2.1.2",
+      "ucm:hpux-eucJP0201-11.11",
+      "ucm:ibm-1350_P110-1997"
+    ],
+    [
+      "perl:euc-jp",
+      "php-mbstring:euc_jp",
+      "ruby:euc_jp",
+      "ucm:hpux-eucJPMS-11.11"
+    ],
+    [
+      "recode:CP1254",
+      "ucm:glibc-WIN_SAMI_2-2.3.3",
+      "ucm:macos-1284-10.2",
+      "unicode:VENDORS/MICSFT/WINDOWS/CP1254"
+    ],
+    [
       "ucm:aix-IBM_1252-4.3.6",
       "ucm:windows-1252-2000",
       "unicode:VENDORS/MICSFT/WindowsBestFit/bestfit1252",
       "whatwg:windows-1252"
-    ],
-    [
-      "ucm:aix-ISO8859_7-4.3.6",
-      "ucm:glibc-ISO_8859_7-2.1.2",
-      "ucm:hpux-iso87-11.0",
-      "unicode:ISO8859/DatedVersions/8859-7-1987b"
     ],
     [
       "ucm:glibc-GEORGIAN_ACADEMY-2.3.3",
@@ -2617,9 +4992,54 @@
       "whatwg:windows-1254"
     ],
     [
+      "dotnet:cp20002",
+      "jscodepage:CP20002",
+      "ucm:windows-20002-2000"
+    ],
+    [
+      "dotnet:cp20105",
+      "kreative:x-coleco-adam-sw",
+      "ucm:windows-20105-2000"
+    ],
+    [
+      "dotnet:cp20838",
+      "ucm:ibm-838_P100-1995",
+      "ucm:windows-20838-2000"
+    ],
+    [
+      "dotnet:cp20936",
+      "jscodepage:CP10008",
+      "ucm:windows-10008-2000"
+    ],
+    [
+      "dotnet:cp51932",
+      "jscodepage:CP51932",
+      "ucm:windows-51932-2006"
+    ],
+    [
+      "dotnet:cp720",
+      "jscodepage:CP720",
+      "ucm:windows-720-2000"
+    ],
+    [
+      "emacs:CNS-2",
+      "ucm:aix-CNS11643.1986_2-4.3.6",
+      "ucm:ibm-963_P100-1995"
+    ],
+    [
+      "emacs:JISX0201",
+      "glibc:JIS_X0201",
+      "perl:jis0201-raw"
+    ],
+    [
       "emoji:docomo-shift_jis",
       "emoji:kddi-shift_jis",
       "unicode:VENDORS/MICSFT/WindowsBestFit/bestfit932"
+    ],
+    [
+      "glibc:BRF",
+      "kreative:x-hp-1816-0641",
+      "kreative:x-hp-1816-0642"
     ],
     [
       "glibc:IBM856",
@@ -2627,14 +5047,79 @@
       "ucm:glibc-IBM856-2.3.3"
     ],
     [
-      "glibc:WINDOWS-31J",
-      "ucm:glibc-CP932-2.3.3",
-      "ucm:java-MS932-1.3_P"
+      "jscodepage:CP20001",
+      "microsoft:cp20001",
+      "ucm:windows-20001-2000"
     ],
     [
       "jscodepage:CP20106",
       "jscodepage:CP20107",
       "jscodepage:CP20108"
+    ],
+    [
+      "kreative:x-IBM1046",
+      "libiconv:cp1046",
+      "ucm:aix-IBM_1046-4.3.6"
+    ],
+    [
+      "kreative:x-IBM12712",
+      "libiconv:ebcdic12712",
+      "ucm:ibm-12712_P100-1998"
+    ],
+    [
+      "kreative:x-IBM424-java",
+      "kreative:x-IBM424-unix",
+      "openjdk:ibm424"
+    ],
+    [
+      "kreative:x-IBM834",
+      "openjdk:x_ibm834",
+      "ucm:ibm-834_P100-1995"
+    ],
+    [
+      "kreative:x-IBM942C",
+      "openjdk:x_ibm942c",
+      "ucm:java-Cp942C-1.3_P"
+    ],
+    [
+      "kreative:x-IBM943C",
+      "openjdk:x_ibm943c",
+      "ucm:java-Cp943C-1.3_P"
+    ],
+    [
+      "kreative:x-IBM948",
+      "openjdk:x_ibm948",
+      "ucm:java-Cp948-1.3_P"
+    ],
+    [
+      "kreative:x-IBM949C",
+      "openjdk:x_ibm949c",
+      "ucm:java-Cp949C-1.3_P"
+    ],
+    [
+      "kreative:x-MacDingbats",
+      "kreative:x-adobe-dingbats",
+      "ucm:macos-34-10.2"
+    ],
+    [
+      "kreative:x-MacSymbol",
+      "kreative:x-MacSymbol-1999",
+      "kreative:x-MacSymbol-2002"
+    ],
+    [
+      "kreative:x-acorn-mode7-video",
+      "kreative:x-oricscii-alt-video",
+      "kreative:x-oricscii-video"
+    ],
+    [
+      "kreative:x-ecma1",
+      "kreative:x-ecma1-gb1",
+      "kreative:x-ecma1-gb2"
+    ],
+    [
+      "kreative:x-zxspectrum-latin1",
+      "kreative:x-zxspectrum-latin5",
+      "kreative:x-zxspectrum-latin9"
     ],
     [
       "libiconv:ebcdic1137",
@@ -2647,19 +5132,34 @@
       "ucm:windows-20423-2000"
     ],
     [
-      "libiconv:ebcdic875",
-      "ucm:ibm-875_P100-1995",
-      "ucm:windows-875-2000"
-    ],
-    [
       "libiconv:ebcdic905",
       "ucm:ibm-905_P100-1995",
       "ucm:windows-20905-2000"
     ],
     [
-      "ucm:aix-IBM_eucTW-4.3.6",
-      "ucm:ibm-964_P110-1999",
-      "ucm:java-Cp964-1.3_P"
+      "mariadb:hebrew",
+      "ucm:ibm-5012_P100-1999",
+      "whatwg:iso-8859-8"
+    ],
+    [
+      "mariadb:tis620",
+      "ucm:hpux-thai8-11.0",
+      "unicode:ISO8859/8859-11"
+    ],
+    [
+      "microsoft:cp10021",
+      "perl:MacThai",
+      "ucm:windows-10021-2000"
+    ],
+    [
+      "openjdk:x_ibm943",
+      "ucm:ibm-943_P130-1999",
+      "ucm:ibm-943_P14A-1999"
+    ],
+    [
+      "php-mbstring:cp51932",
+      "ruby:cp51932",
+      "whatwg:euc-jp"
     ],
     [
       "ucm:aix-ISO8859_3-4.3.6",
@@ -2675,16 +5175,6 @@
       "ucm:aix-TIS_620-4.3.6",
       "ucm:glibc-TIS_620-2.1.2",
       "ucm:solaris-eucTH-2.7"
-    ],
-    [
-      "ucm:glibc-EUC_JP-2.1.2",
-      "ucm:hpux-eucJP0201-11.11",
-      "ucm:ibm-1350_P110-1997"
-    ],
-    [
-      "ucm:glibc-WIN_SAMI_2-2.3.3",
-      "ucm:macos-1284-10.2",
-      "unicode:VENDORS/MICSFT/WINDOWS/CP1254"
     ],
     [
       "ucm:ibm-1363_P110-1999",
@@ -2707,14 +5197,41 @@
       "unicode:VENDORS/MISC/KZ1048"
     ],
     [
-      "ucm:macos-514-10.2",
-      "ucm:macos-517-10.2",
-      "ucm:macos-521-10.2"
-    ],
-    [
       "ucm:windows-1258-2000",
       "unicode:VENDORS/MICSFT/WindowsBestFit/bestfit1258",
       "whatwg:windows-1258"
+    ],
+    [
+      "braille:eurobraille-de-upshifted",
+      "braille:north-american-ascii"
+    ],
+    [
+      "dotnet:cp20420",
+      "ucm:windows-20420-2000"
+    ],
+    [
+      "dotnet:cp20924",
+      "ucm:windows-20924-2000"
+    ],
+    [
+      "dotnet:cp20932",
+      "jscodepage:CP20932"
+    ],
+    [
+      "emacs:JISX2131",
+      "perl:jis0213-1-raw"
+    ],
+    [
+      "emacs:JISX2132",
+      "perl:jis0213-2-raw"
+    ],
+    [
+      "emacs:MULE-lviscii",
+      "emacs:MULE-uviscii"
+    ],
+    [
+      "game:pokemon-gen3-emerald-ja",
+      "game:pokemon-gen3-firered-ja"
     ],
     [
       "glibc:BIG5",
@@ -2735,6 +5252,14 @@
     [
       "glibc:IBM875",
       "ucm:glibc-IBM875-2.1.2"
+    ],
+    [
+      "glibc:ISO_8859-SUPP",
+      "recode:ISO_8859-supp"
+    ],
+    [
+      "glibc:JOHAB",
+      "postgresql:JOHAB"
     ],
     [
       "glibc:NATS-DANO-ADD",
@@ -2761,28 +5286,12 @@
       "ucm:windows-20949-2000"
     ],
     [
-      "jscodepage:CP10008",
-      "ucm:windows-10008-2000"
-    ],
-    [
-      "jscodepage:CP1047",
-      "ucm:windows-1047-2000"
-    ],
-    [
       "jscodepage:CP1361",
       "ucm:windows-1361-2000"
     ],
     [
       "jscodepage:CP20000",
       "ucm:windows-20000-2000"
-    ],
-    [
-      "jscodepage:CP20001",
-      "ucm:windows-20001-2000"
-    ],
-    [
-      "jscodepage:CP20002",
-      "ucm:windows-20002-2000"
     ],
     [
       "jscodepage:CP20003",
@@ -2793,40 +5302,104 @@
       "ucm:windows-20004-2000"
     ],
     [
-      "jscodepage:CP20005",
-      "ucm:windows-20005-2000"
-    ],
-    [
-      "jscodepage:CP20261",
-      "ucm:windows-20261-2000"
-    ],
-    [
       "jscodepage:CP50227",
       "unicode:VENDORS/MICSFT/WindowsBestFit/bestfit936"
     ],
     [
-      "jscodepage:CP51932",
-      "ucm:windows-51932-2006"
+      "jscodepage:CP54936",
+      "openjdk:gbk"
     ],
     [
       "jscodepage:CP708",
       "ucm:windows-708-2000"
     ],
     [
-      "jscodepage:CP720",
-      "ucm:windows-720-2000"
+      "kermit:dutch",
+      "kermit:hungarian"
     ],
     [
-      "libiconv:cp1046",
-      "ucm:aix-IBM_1046-4.3.6"
+      "kreative:x-IBM851",
+      "ucm:glibc-IBM851-2.1.2"
+    ],
+    [
+      "kreative:x-IBM874",
+      "ucm:java-Cp874-1.3_P"
+    ],
+    [
+      "kreative:x-IBM9067",
+      "ucm:ibm-9067_X100-2005"
+    ],
+    [
+      "kreative:x-MacSymbol-1992",
+      "kreative:x-MacSymbol-1998"
+    ],
+    [
+      "kreative:x-adobe-standard",
+      "ucm:ibm-1276_P100-1995"
+    ],
+    [
+      "kreative:x-adobe-symbol",
+      "kreative:x-adobe-symbol-2002"
+    ],
+    [
+      "kreative:x-amstrad-cpm-video",
+      "kreative:x-aquarius-video"
+    ],
+    [
+      "kreative:x-atascii",
+      "kreative:x-atascii-int"
+    ],
+    [
+      "kreative:x-big5",
+      "ucm:java-Big5-1.3_P"
+    ],
+    [
+      "kreative:x-ets-300-706-g1",
+      "kreative:x-ets-300-706-g1-sep"
+    ],
+    [
+      "kreative:x-johab-generic",
+      "kreative:x-johab-java"
+    ],
+    [
+      "kreative:x-kps-9566",
+      "unicode:VENDORS/MISC/KPS9566"
+    ],
+    [
+      "kreative:x-mousedesk-fr",
+      "kreative:x-mousedesk-it"
+    ],
+    [
+      "kreative:x-msx-ar-eu-digits-video",
+      "kreative:x-msx-ar-eu-video"
+    ],
+    [
+      "kreative:x-oricscii",
+      "kreative:x-oricscii-alt"
+    ],
+    [
+      "kreative:x-sharpscii-mz80k-eu",
+      "kreative:x-sharpscii-mz80k-jp"
+    ],
+    [
+      "kreative:x-trs80m1-revised",
+      "kreative:x-trs80m3"
+    ],
+    [
+      "kreative:x-trs80m1-revised-video",
+      "kreative:x-trs80m1-video"
+    ],
+    [
+      "kreative:x-windows-932",
+      "openjdk:x_pck"
+    ],
+    [
+      "libiconv:cp1255",
+      "ruby:windows_1255"
     ],
     [
       "libiconv:ebcdic1132",
       "ucm:ibm-1132_P100-1998"
-    ],
-    [
-      "libiconv:ebcdic12712",
-      "ucm:ibm-12712_P100-1998"
     ],
     [
       "libiconv:ebcdic16804",
@@ -2841,20 +5414,104 @@
       "ucm:ibm-4971_P100-1999"
     ],
     [
-      "libiconv:mac_thai",
-      "ucm:macos-21-10.5"
+      "libiconv:gb2312",
+      "ucm:ibm-5478_P100-1995"
+    ],
+    [
+      "libiconv:jisx0212",
+      "unicode:OBSOLETE/EASTASIA/JIS/JIS0212"
+    ],
+    [
+      "mariadb:eucjpms",
+      "php-mbstring:eucjp_win"
+    ],
+    [
+      "microsoft:cp10005",
+      "ucm:windows-10005-2000"
+    ],
+    [
+      "microsoft:cp20269",
+      "ucm:windows-20269-2000"
+    ],
+    [
+      "openjdk:ibm864",
+      "unicode:VENDORS/MICSFT/PC/CP864"
+    ],
+    [
+      "openjdk:x_ibm1381",
+      "ucm:java-Cp1381-1.3_P"
+    ],
+    [
+      "openjdk:x_ibm1383",
+      "ucm:ibm-1383_X110-1999"
+    ],
+    [
+      "openjdk:x_ibm29626c",
+      "ucm:ibm-33722_P12A_P12A-2009_U2"
+    ],
+    [
+      "openjdk:x_ibm33722",
+      "ucm:ibm-5050_P120-1999"
+    ],
+    [
+      "openjdk:x_ibm942",
+      "ucm:java-Cp942-1.3_P"
+    ],
+    [
+      "openjdk:x_ibm949",
+      "ucm:java-Cp949-1.3_P"
+    ],
+    [
+      "openjdk:x_macturkish",
+      "ucm:ibm-1281_P100-1996"
+    ],
+    [
+      "openjdk:x_ms950_hkscs",
+      "ruby:cp951"
+    ],
+    [
+      "openjdk:x_sjis_0213",
+      "php-mbstring:sjis_2004"
+    ],
+    [
+      "openjdk:x_windows_950",
+      "ruby:cp950"
+    ],
+    [
+      "perl:AdobeZdingbat",
+      "perl:MacDingbats"
+    ],
+    [
+      "perl:MacArabic",
+      "perl:MacFarsi"
+    ],
+    [
+      "perl:cp1006",
+      "python:cp1006"
     ],
     [
       "python:mac_arabic",
       "python:mac_farsi"
     ],
     [
-      "ucm:aix-CNS11643.1986_2-4.3.6",
-      "ucm:ibm-963_P100-1995"
+      "recode:IBM857",
+      "unicode:VENDORS/MICSFT/PC/CP857"
     ],
     [
-      "ucm:aix-IBM_eucKR-4.3.6",
-      "ucm:ibm-970_P110_P110-2006_U2"
+      "recode:IBM861",
+      "recode:IBM862"
+    ],
+    [
+      "recode:IBM869",
+      "unicode:VENDORS/MICSFT/PC/CP869"
+    ],
+    [
+      "recode:NATS-DANO-ADD",
+      "recode:NATS-SEFI-ADD"
+    ],
+    [
+      "ruby:gb2312",
+      "ucm:java-EUC_CN-1.3_P"
     ],
     [
       "ucm:aix-ISO8859_8-4.3.6",
@@ -2867,10 +5524,6 @@
     [
       "ucm:aix-KSC5601.1987_0-4.3.6",
       "ucm:ibm-971_P100-1995"
-    ],
-    [
-      "ucm:aix-big5-4.3.6",
-      "ucm:java-Cp950-1.3_P"
     ],
     [
       "ucm:glibc-DEC_MCS-2.1.2",
@@ -2913,16 +5566,8 @@
       "ucm:glibc-MAC_IS-2.1.2"
     ],
     [
-      "ucm:hpux-thai8-11.0",
-      "unicode:ISO8859/8859-11"
-    ],
-    [
       "ucm:ibm-1162_P100-1999",
       "whatwg:windows-874"
-    ],
-    [
-      "ucm:ibm-1280_P100-1996",
-      "unicode:VENDORS/MICSFT/MAC/GREEK"
     ],
     [
       "ucm:ibm-13156_P101-2000",
@@ -2941,10 +5586,6 @@
       "ucm:windows-20290-2000"
     ],
     [
-      "ucm:ibm-300_P110-1997",
-      "ucm:ibm-300_P120-2006"
-    ],
-    [
       "ucm:ibm-33722_P12A_P12A-2004_U2",
       "ucm:ibm-5050_P12A-1999"
     ],
@@ -2957,20 +5598,12 @@
       "ucm:ibm-4960_X100-1995"
     ],
     [
-      "ucm:ibm-5012_P100-1999",
-      "whatwg:iso-8859-8"
-    ],
-    [
       "ucm:ibm-5471_P100-2006",
       "ucm:ibm-5471_P100-2007"
     ],
     [
       "ucm:ibm-833_P100-1995",
       "ucm:windows-20833-2000"
-    ],
-    [
-      "ucm:ibm-838_P100-1995",
-      "ucm:windows-20838-2000"
     ],
     [
       "ucm:ibm-8612_P100-1995",
@@ -2985,20 +5618,12 @@
       "ucm:ibm-932_P12A_P12A-2000_U2"
     ],
     [
-      "ucm:ibm-943_P130-1999",
-      "ucm:ibm-943_P14A-1999"
-    ],
-    [
       "ucm:ibm-9449_P100-2002",
       "whatwg:windows-1257"
     ],
     [
       "ucm:java-Cp1256-1.3_P",
       "ucm:macos-1286-10.2"
-    ],
-    [
-      "ucm:java-Cp856-1.3_P",
-      "unicode:VENDORS/MISC/CP856"
     ],
     [
       "ucm:macos-1280-10.2",

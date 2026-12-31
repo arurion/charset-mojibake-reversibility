@@ -5,7 +5,10 @@ Independent consistency checks for the published dataset.
 Verifies, without needing the raw .sources/ tables:
   * canonical / raw / alias / equivalence-group counts
   * matrix shape, diagonal, off-diagonal level totals vs analysis_stats.json
-  * category totals vs lean4/summary.json (the Lean tallies)
+  * category totals vs lean4/summary.json (the Lean tallies) -- only when
+    the canonical set is the 1,210-table set the Lean proof covers; for
+    the expanded 2,249-table set this is reported as out of scope and
+    only the Lean summary's internal consistency is checked
   * one-way pair count and the gzipped CSV export
   * bidirectional clusters are cliques, disjoint, and not extendable
   * SQLite matrix / safe_pairs agree with the explorer bundle
@@ -53,14 +56,14 @@ def main():
     n = len(canon)
     id2 = {c["id"]: i for i, c in enumerate(canon)}
 
-    check("canonical count", n == stats["canonical_total"] == 1210, str(n))
-    check("raw count", len(raw) == stats["raw_total"] == 1836, str(len(raw)))
+    check("canonical count", n == stats["canonical_total"] == 2249, str(n))
+    check("raw count", len(raw) == stats["raw_total"] == 3961, str(len(raw)))
     check("alias sum", sum(c["alias_count"] for c in canon) == len(raw))
     check("source counts",
           Counter(r["source"] for r in raw) == Counter(stats["source_counts"]))
     check("model counts",
           Counter(c["model_type"] for c in canon) == Counter(stats["model_counts"]))
-    check("equivalence groups", len(equiv) == stats["exact_merged_groups"] == 251)
+    check("equivalence groups", len(equiv) == stats["exact_merged_groups"] == 589)
     check("exact signatures distinct",
           len({c["exact_sig"] for c in canon}) == n)
     check("decode signatures", len({c["decode_sig"] for c in canon})
@@ -81,11 +84,30 @@ def main():
           str(dict(sorted(offdiag.items()))))
     check("off-diagonal sum", sum(offdiag.values()) == n * (n - 1))
 
-    try:
-        assert_lean_totals(canon, rows)
-        check("category totals vs Lean summary", True)
-    except AssertionError as e:
-        check("category totals vs Lean summary", False, str(e))
+    # Lean scope separation: lean4/ (MojibakeComplete + summary.json) proves
+    # tallies for the previous 1,210 canonical tables only.  The expanded
+    # 2,249-table matrix is a Python result and is NOT covered by the Lean
+    # proof, so comparing its category totals against the Lean summary
+    # would be meaningless.  Keep the check for the 1,210 set, and for any
+    # other set say so explicitly and verify only that the Lean summary is
+    # internally consistent (its counts describe the old set).
+    lean_summary = load("lean4/summary.json")
+    if n == lean_summary["total_canonical"]:
+        try:
+            assert_lean_totals(canon, rows)
+            check("category totals vs Lean summary", True)
+        except AssertionError as e:
+            check("category totals vs Lean summary", False, str(e))
+    else:
+        print(f"SKIP category totals vs Lean summary  "
+              f"Lean proof covers the old {lean_summary['total_canonical']} "
+              f"canonical tables; current set has {n} (out of Lean scope)")
+        check("Lean summary internal consistency (old 1,210 set)",
+              lean_summary["sbcs_count"] + lean_summary["algo_count"]
+              + lean_summary["mbcs_count"]
+              == lean_summary["total_canonical"] == 1210
+              and sum(lean_summary["sbcs_off_diag"])
+              == lean_summary["sbcs_count"] * (lean_summary["sbcs_count"] - 1))
 
     one_way = sum(1 for i in range(n) for j in range(i + 1, n)
                   if (rows[i][j] != "0") != (rows[j][i] != "0"))

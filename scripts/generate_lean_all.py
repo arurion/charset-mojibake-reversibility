@@ -134,6 +134,11 @@ def parse_single_mbcs_spec(entry: dict, jsc_cache: dict, jp_cache: dict) -> dict
             for item in P.parse_whatwg():
                 jp_cache[item["id"]] = item
         spec = jp_cache.get(eid)
+    elif src == "dotnet-runtime":
+        if not any(k.startswith("dotnet:") for k in jp_cache):
+            for item in P.parse_dotnet_codepages():
+                jp_cache[item["id"]] = item
+        spec = jp_cache.get(eid)
     elif src in ("x0213.org", "unicode-emoji-sources", "jef4j", "ariblib"):
         if not jp_cache:
             for item in P.parse_japanese_and_mainframe():
@@ -766,8 +771,8 @@ def main():
             if len(w) == 1:
                 s1_out |= (1 << w[0])
         ctrl1 = sum(1 << int(b) for b in e["ctrl_map"].keys())
-        has_c280 = (0xC2, 0x80) in dec_words
-        has_c281 = (0xC2, 0x81) in dec_words
+        has_c280 = b"\xc2\x80" in dec_words
+        has_c281 = b"\xc2\x81" in dec_words
         has_non_utf8 = check_has_non_utf8(rt_words)
         has_non_cesu8 = check_has_non_cesu8(rt_words)
         has_non_mutf8 = check_has_non_mutf8(rt_words)
@@ -817,7 +822,7 @@ def main():
             entries = []
             for bs, cps in dec_items:
                 k = word_key(bs)
-                tag = slot_to_u32(cps[0] if len(cps) == 1 else tuple(cps))
+                tag = slot_to_u32(cps if isinstance(cps, int) else tuple(cps))
                 is_rt = (bs in rt_set) and (bs not in m2o_seqs)
                 fl = 0 if is_rt else 1
                 entries.append((k, bs, tag, fl))
