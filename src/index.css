@@ -1121,3 +1121,41 @@ html.dark main table.catalog-table tr.tg-selected > td {
     inset 0 2px 0 rgb(200 228 255 / 0.45),
     inset 0 -1px 0 rgb(var(--accent-active) / 0.90);
 }
+
+/*
+ * 選択枠の角（ui17）。
+ * 直線の縁取りなのに角だけ丸く削れて見えた原因は2つ。
+ * (1) 言語切替は容器が rounded-sm + overflow:hidden で、直角の
+ *     選択枠を容器の角丸が縁取りごと切り落としていた。
+ * (2) 選択枠だけ角丸3pxで、直線の面・隣接セルと角の形が合わない。
+ * 選択枠と、選択され得る面（aria-pressedのボタン、ナビ項目、
+ * 候補格子、カタログカード）は四隅とも直角に揃える。枠も面も
+ * 削られず、選択で形が変わらない。入力欄など選択状態を持たない
+ * コントロールの角丸はそのまま。
+ */
+.tg-selected,
+header .site-nav-item,
+main button[aria-pressed],
+main [role='button'][aria-pressed],
+main [role='group'] > button,
+main ul.grid.gap-px > li > button,
+main .tg-selected > button {
+  border-radius: 0 !important;
+}
+/* 言語切替: 容器の角丸クリップを外し、枠はボタン自身の1本だけにする。
+   容器の枠と選択枠が二重にならず、角も切れない */
+main [role='group'][aria-label='Language / 言語'] {
+  border: 0;
+  border-radius: 0;
+  overflow: visible;
+}
+main [role='group'][aria-label='Language / 言語'] > button {
+  border: 1px solid var(--edge-soft);
+  border-radius: 0 !important;
+}
+main [role='group'][aria-label='Language / 言語'] > button + button {
+  margin-left: -1px;
+}
+main [role='group'][aria-label='Language / 言語'] > button.tg-selected {
+  border-color: rgb(var(--accent-active) / 0.85) !important;
+}
