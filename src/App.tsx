@@ -150,7 +150,7 @@ export default function App() {
       aria-pressed={glass}
       aria-label={shellEn ? 'Toggle glass effect' : 'ガラス効果を切り替える'}
       title={shellEn ? 'Glass effect' : 'ガラス効果'}
-      className="px-2.5 py-1.5 text-xs font-medium border border-neutral-500 bg-black hover:bg-neutral-800 text-white inline-flex items-center gap-1.5 whitespace-nowrap shrink-0"
+      className="site-util-btn"
     >
       <span>{shellEn ? 'Glass' : 'ガラス'}{glass ? '' : (shellEn ? ' off' : 'なし')}</span>
     </button>
@@ -160,7 +160,7 @@ export default function App() {
       aria-pressed={theme === 'dark'}
       aria-label={shellEn ? (theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode') : (theme === 'dark' ? 'ライトモードに切り替える' : 'ダークモードに切り替える')}
       title={shellEn ? (theme === 'dark' ? 'Light mode' : 'Dark mode') : (theme === 'dark' ? 'ライトモード' : 'ダークモード')}
-      className="px-2.5 py-1.5 text-xs font-medium border border-neutral-500 bg-black hover:bg-neutral-800 text-white inline-flex items-center gap-1.5 whitespace-nowrap shrink-0"
+      className="site-util-btn"
     >
       {theme === 'dark' ? <Sun className="w-3.5 h-3.5" /> : <Moon className="w-3.5 h-3.5" />}
       <span className="hidden sm:inline">{shellEn ? (theme === 'dark' ? 'Light' : 'Dark') : (theme === 'dark' ? 'ライト' : 'ダーク')}</span>
@@ -490,18 +490,18 @@ export default function App() {
   return (
     <div className="tg-app min-h-screen flex flex-col text-neutral-900 dark:text-neutral-100">
       {isGenerator ? (
-        <header className="tg-chrome">
-          <div className="max-w-5xl mx-auto px-3 sm:px-6 h-11 flex items-center justify-between gap-3">
-            <span className="text-sm font-bold tracking-tight truncate min-w-0">
-              Mojibake Generator
-              <span className="hidden md:inline ml-3 text-[11px] font-normal text-neutral-600 dark:text-neutral-300">2,249表 · 5,058,001組 · 更新 2026-12-31</span>
+        <header className="tg-chrome site-header">
+          <div className="site-header-inner site-header-inner-narrow">
+            <span className="site-brand">
+              <span className="site-brand-name">Mojibake Generator</span>
+              <span className="site-brand-meta">2,249表 · 5,058,001組 · 更新 2026-12-31</span>
             </span>
-            <div className="flex items-center gap-2 shrink-0">
+            <div className="site-utilities">
               {themeButton}
               <button
                 type="button"
                 onClick={() => setActiveTab('catalog')}
-                className="text-xs text-white underline underline-offset-2 hover:bg-neutral-800 whitespace-nowrap"
+                className="site-util-btn"
               >
                 {generatorLang === 'en' ? 'All tools' : '検証機能一覧へ'}
               </button>
@@ -509,40 +509,36 @@ export default function App() {
           </div>
         </header>
       ) : (
-      <header className="tg-chrome sticky top-0 z-30">
-        <div>
-          <div className="max-w-7xl mx-auto px-3 sm:px-6 h-12 sm:h-14 flex items-center justify-between gap-3 min-w-0">
-            <div className="flex items-baseline gap-2.5 min-w-0">
-              <span className="text-sm sm:text-base font-bold tracking-tight whitespace-nowrap">
-                Mojibake Reversibility
-              </span>
-              <span className="hidden md:inline text-[11px] lg:text-xs text-neutral-600 dark:text-neutral-300 whitespace-nowrap">
+      <header className="tg-chrome site-header sticky top-0 z-30">
+        <div className="site-header-inner">
+            <div className="site-brand">
+              <span className="site-brand-name">Mojibake Reversibility</span>
+              <span className="site-brand-meta">
                 2,249表 · 5,058,001組 · 更新 2026-12-31
               </span>
-              <span className="hidden xl:inline text-xs text-neutral-600 dark:text-neutral-300 whitespace-nowrap">
+              <span className="site-brand-meta site-brand-meta-wide">
                 （現行はPython判定）
               </span>
             </div>
-            <div className="flex items-center gap-2 shrink-0">
+            <div className="site-utilities">
               {themeButton}
               <button
                 type="button"
                 onClick={() => setShowDataModal(true)}
-                className="px-2.5 sm:px-3 py-1.5 text-xs font-medium border border-neutral-500 bg-black hover:bg-neutral-800 text-white inline-flex items-center gap-1.5 whitespace-nowrap shrink-0"
+                className="site-util-btn"
               >
                 <Database className="w-3.5 h-3.5" />
                 <span className="hidden sm:inline">公開データ / GitHub</span>
                 <span className="sm:hidden">データ</span>
               </button>
             </div>
-          </div>
         </div>
-        <div className="max-w-7xl mx-auto px-3 sm:px-6">
+        <div className="site-nav-wrap">
           <nav
             ref={desktopNavRef}
             role="tablist"
             aria-label="メインメニュー"
-            className="hidden md:flex items-center gap-1 overflow-x-auto no-scrollbar pt-2 pb-2 min-w-0"
+            className="site-nav hidden md:flex"
           >
             {navItems.map((item, index) => (
               <button
@@ -554,11 +550,7 @@ export default function App() {
                 tabIndex={activeTab === item.key ? 0 : -1}
                 onKeyDown={(e) => handleTabKeyDown(e, index)}
                 onClick={() => setActiveTab(item.key)}
-                className={`px-3 py-1.5 text-sm font-medium border whitespace-nowrap shrink-0 transition-colors ${
-                  activeTab === item.key
-                    ? 'bg-neutral-100 dark:bg-neutral-800 text-neutral-900 dark:text-neutral-50 font-bold border-neutral-400 dark:border-neutral-500 tg-selected'
-                    : 'border-transparent text-neutral-600 dark:text-neutral-300 hover:text-neutral-900 dark:hover:text-white hover:bg-neutral-100 dark:hover:bg-neutral-800'
-                }`}
+                className={`site-nav-item ${activeTab === item.key ? 'tg-selected' : ''}`}
               >
                 {item.label}
               </button>
@@ -570,7 +562,7 @@ export default function App() {
           ref={mobileNavRef}
           role="tablist"
           aria-label="メインメニュー"
-          className="md:hidden flex overflow-x-auto no-scrollbar bg-white dark:bg-neutral-900"
+          className="site-nav site-nav-mobile md:hidden"
         >
           {navItems.map((item, index) => (
             <button
@@ -582,11 +574,7 @@ export default function App() {
               tabIndex={activeTab === item.key ? 0 : -1}
               onKeyDown={(e) => handleTabKeyDown(e, index)}
               onClick={() => setActiveTab(item.key)}
-              className={`flex-1 shrink-0 py-2.5 px-3 text-xs font-medium text-center border-b-2 whitespace-nowrap transition-colors ${
-                activeTab === item.key
-                  ? 'border-transparent bg-neutral-100 dark:bg-neutral-800 text-neutral-900 dark:text-neutral-50 font-bold tg-selected'
-                  : 'border-transparent text-neutral-600 dark:text-neutral-300 hover:text-neutral-900 dark:hover:text-white'
-              }`}
+              className={`site-nav-item site-nav-item-mobile ${activeTab === item.key ? 'tg-selected' : ''}`}
             >
               {item.shortLabel}
             </button>
@@ -598,7 +586,7 @@ export default function App() {
       <main
         ref={mainRef}
         tabIndex={-1}
-        className={`tg-content flex-1 w-full min-w-0 px-3 sm:px-6 py-4 sm:py-6 focus:outline-none ${isGenerator ? 'tg-content-narrow' : ''}`}
+        className={`tg-content flex-1 min-w-0 focus:outline-none ${isGenerator ? 'tg-content-narrow' : ''}`}
       >
         {loadError && !bundle ? (
           <div className="bg-rose-50 dark:bg-rose-950 border border-rose-200 dark:border-rose-800 rounded-sm p-5 text-sm text-rose-900 dark:text-rose-100 space-y-3">
@@ -688,7 +676,7 @@ export default function App() {
         </footer>
       ) : (
       <footer className="tg-chrome-wide py-4 px-3 sm:px-6 text-xs text-neutral-600 dark:text-neutral-400">
-        <div className="max-w-7xl mx-auto">
+        <div className="site-footer-inner">
           <h2 className="text-xs font-bold text-neutral-900 dark:text-neutral-100 mb-1.5">
             更新履歴
             <span className="ml-3 text-neutral-500 dark:text-neutral-400">2,249表 · 5,058,001組 · 最終更新 2026-12-31</span>
@@ -701,7 +689,7 @@ export default function App() {
             <li>2026-12-28 検証開始（旧1,210表。Lean 4証明はこの範囲）</li>
           </ul>
         </div>
-        <div className="max-w-7xl mx-auto flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+        <div className="site-footer-inner flex flex-col sm:flex-row sm:items-center justify-between gap-2">
           <span className="leading-relaxed min-w-0 break-words">
             Mojibake Reversibility Project（現行2,249表はPython判定、Lean 4証明は旧1,210表のみ） · ICU / Unicode / glibc / libiconv / WHATWG / KreativeKorp / .NET / OpenJDK / Microsoft / Ruby / PHP / Perl / Emacs / recode / Kermit / DB各実装ほか全40系統（出典は THIRD_PARTY_NOTICES.md）
           </span>

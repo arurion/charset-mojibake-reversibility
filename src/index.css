@@ -84,15 +84,15 @@
   --radius: 4px;                /* 固定px。サイズに比例させない（3） */
   --radius-row: 3px;
   /* 実測したstickyヘッダー高。配下のstickyバーはこの直下に付ける */
-  --sticky-header-h: 92px;
+  --sticky-header-h: 102px;
   /* 意味色（判定表示に限定）。ダーク側は下で別調整する */
   --sem-ok-bg: #ecfdf5; --sem-ok-edge: #a7f3d0; --sem-ok-text: #064e3b;
   --sem-warn-bg: #fffbeb; --sem-warn-edge: #fde68a; --sem-warn-text: #78350f;
   --sem-bad-bg: #fff1f2; --sem-bad-edge: #fecdd3; --sem-bad-text: #881337;
   --sem-info-bg: #f0fdfa; --sem-info-edge: #99f6e4; --sem-info-text: #134e4a;
 }
-@media (min-width: 640px) { :root { --sticky-header-h: 100px; } }
-@media (min-width: 768px) { :root { --sticky-header-h: 116px; } }
+@media (min-width: 640px) { :root { --sticky-header-h: 102px; } }
+@media (min-width: 768px) { :root { --sticky-header-h: 102px; } }
 
 /*
  * ダークは同系統で別調整（4-2: 白で濁った灰色にせず、色味のある深い色＋
@@ -580,4 +580,177 @@ main .sticky.p-4 {
 }
 html.glass-off main .sticky.p-4 {
   background-color: color-mix(in srgb, rgb(var(--glass-tint)) calc(var(--glass-alpha-wide) * 100%), rgb(var(--surface-base)));
+}
+
+/*
+ * 公式サイト風の構造（GIMP / PHP / FastCopy / TeraPad 参考）。
+ * 色・材質は tinted-glass トークンのまま、骨格だけを
+ * 「タイトル帯 → ナビ帯 → 中央の本文シート → フッター」に寄せる。
+ * 右上ユーティリティは帯の中で折り返し、容器の外へはみ出させない。
+ */
+.site-header { overflow: visible; }
+.site-header-inner {
+  box-sizing: border-box;
+  width: min(100%, 80rem);
+  margin-inline: auto;
+  padding: 0.45rem clamp(0.75rem, 2.5vw, 1.5rem);
+  min-height: 3.25rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  column-gap: 1rem;
+  row-gap: 0.25rem;
+}
+.site-header-inner-narrow { width: min(100%, 64rem); }
+.site-brand {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  column-gap: 0.65rem;
+  row-gap: 0.1rem;
+  min-width: 0;
+  flex: 1 1 auto;
+}
+.site-brand-name {
+  font-size: 1.05rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+  text-shadow: var(--halo);
+}
+.site-brand-meta {
+  font-size: 0.72rem;
+  color: var(--text-muted);
+  white-space: nowrap;
+}
+.site-brand-meta-wide { display: none; }
+@media (min-width: 1280px) { .site-brand-meta-wide { display: inline; } }
+@media (max-width: 767px) { .site-brand-meta { display: none; } }
+.site-utilities {
+  margin-left: auto;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 0.3rem;
+  min-width: 0;
+  max-width: 100%;
+  flex: 0 1 auto;
+}
+header .site-util-btn {
+  box-sizing: border-box;
+  min-height: 2.25rem;
+  max-width: 100%;
+  padding: 0.32rem 0.65rem;
+  font-size: 0.78rem;
+  font-weight: 500;
+  line-height: 1.25;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  white-space: nowrap;
+  background-color: rgb(var(--content-tint) / 0.42);
+  border: 1px solid var(--edge-soft);
+  border-radius: var(--radius-row);
+  color: var(--text);
+  cursor: pointer;
+}
+header .site-util-btn:hover { background-color: rgb(var(--content-tint) / 0.72); }
+@media (max-width: 479px) {
+  .site-header-inner { padding-inline: 0.6rem; column-gap: 0.5rem; }
+  .site-brand-name { font-size: 0.95rem; }
+  header .site-util-btn { padding-inline: 0.5rem; font-size: 0.75rem; }
+}
+/* ナビ帯: PHP の medium 帯 / GIMP の nav のように、タイトル帯より一段淡い面 */
+.site-nav-wrap {
+  background-color: rgb(var(--glass-tint) / var(--glass-alpha-wide));
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.45), inset 0 -1px 0 var(--edge-soft);
+}
+html.dark .site-nav-wrap {
+  box-shadow: inset 0 1px 0 rgb(200 228 255 / 0.18), inset 0 -1px 0 var(--edge-soft);
+}
+.site-nav {
+  box-sizing: border-box;
+  width: min(100%, 80rem);
+  margin-inline: auto;
+  padding-inline: clamp(0.5rem, 2.5vw, 1.5rem);
+  align-items: stretch;
+  gap: 0.15rem;
+  overflow-x: auto;
+  scrollbar-width: none;
+  min-width: 0;
+}
+.site-nav::-webkit-scrollbar { display: none; }
+header .site-nav-item {
+  box-sizing: border-box;
+  min-height: 2.5rem;
+  margin-block: 0.3rem;
+  padding: 0.45rem 0.85rem;
+  font-size: 0.9rem;
+  font-weight: 500;
+  line-height: 1.3;
+  white-space: nowrap;
+  flex: 0 0 auto;
+  background-color: transparent;
+  background-image: none;
+  border: 1px solid transparent;
+  border-radius: var(--radius-row);
+  box-shadow: none;
+  color: var(--text-muted);
+  cursor: pointer;
+}
+header .site-nav-item:hover {
+  background-color: rgb(var(--content-tint) / 0.45);
+  color: var(--text);
+}
+header .site-nav-item.tg-selected { font-weight: 700; color: var(--text); }
+.site-nav-mobile { display: flex; padding-inline: 0.35rem; background-color: rgb(var(--glass-tint) / var(--glass-alpha-wide)); box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.45), inset 0 -1px 0 var(--edge-soft); }
+header .site-nav-item-mobile {
+  flex: 1 0 auto;
+  text-align: center;
+  font-size: 0.78rem;
+  padding-inline: 0.55rem;
+}
+/* 本文シート: 公式サイトのように中央の面として置き、周囲に環境光の地を見せる */
+.tg-content {
+  box-sizing: border-box;
+  width: min(calc(100% - 1.5rem), var(--content-max));
+  margin: 0.85rem auto 1.25rem;
+  padding: 1rem clamp(0.85rem, 2.5vw, 1.5rem) 1.35rem;
+  border-radius: var(--radius);
+  box-shadow: var(--highlight), 0 0 0 1px var(--edge-soft), var(--shadow-1);
+}
+@media (max-width: 639px) {
+  .tg-content { width: calc(100% - 1rem); margin-top: 0.6rem; padding: 0.85rem 0.7rem 1.1rem; }
+}
+.site-footer-inner {
+  box-sizing: border-box;
+  width: min(100%, 80rem);
+  margin-inline: auto;
+  padding-inline: clamp(0.75rem, 2.5vw, 1.5rem);
+}
+/* 見出し帯（FastCopy の #88BBFF 見出しを tinted-glass の alpha へ置換） */
+main h1, main h2 {
+  line-height: 1.35;
+}
+main h2 {
+  background-color: rgb(var(--glass-tint) / var(--glass-alpha-wide));
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.5), inset 3px 0 0 rgb(var(--accent-active) / 0.55);
+  padding: 0.42rem 0.7rem;
+  border-radius: var(--radius-row);
+}
+html.dark main h2 { box-shadow: inset 0 1px 0 rgb(200 228 255 / 0.2), inset 3px 0 0 rgb(var(--accent-active) / 0.6); }
+main h3 {
+  border-bottom: 1px solid var(--edge-soft);
+  padding-bottom: 0.3rem;
+}
+/* 表・一覧の密度: 公式サイトの表のように行を詰める */
+main thead th { padding-block: 0.45rem; font-size: 0.8rem; }
+main tbody td { padding-block: 0.5rem; }
+main table { font-size: 0.9rem; }
+@media (min-width: 768px) { .site-nav-mobile { display: none; } }
+@media (max-width: 767px) { .site-nav-wrap { display: none; } }
+@media (max-width: 479px) {
+  header .site-nav-item-mobile { font-size: 0.72rem; padding-inline: 0.42rem; }
+  .site-nav-mobile { padding-inline: 0.25rem; gap: 0.08rem; }
 }
