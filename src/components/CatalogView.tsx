@@ -194,7 +194,7 @@ export const CatalogView: React.FC<CatalogViewProps> = ({
 
       {/* Filter Bar */}
       <div className="bg-white border border-slate-200 rounded p-3 sm:p-4 space-y-3">
-        <div className="grid grid-cols-1 md:grid-cols-4 gap-2.5 sm:gap-3">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-2.5 sm:gap-3">
           <div className="relative md:col-span-2 min-w-0">
             <Search className="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
             <input
@@ -241,38 +241,28 @@ export const CatalogView: React.FC<CatalogViewProps> = ({
               </option>
             ))}
           </select>
+          {/* Characteristic filter is one-of-many like source/model,
+              so it is a select in the same row, not a row of pills. */}
+          <select
+            aria-label="特性で絞り込む"
+            value={anomalyFilter}
+            onChange={(e) => {
+              setAnomalyFilter(e.target.value);
+              setPage(0);
+            }}
+            className="w-full min-w-0 px-3 py-2 text-sm border border-slate-300 rounded bg-white text-slate-800 focus:outline-none focus:border-sky-600"
+          >
+            <option value="ALL">すべての特性</option>
+            <option value="HOLES">未定義穴あり</option>
+            <option value="C0_HIJACK">制御領域に図形文字</option>
+            <option value="HYBRID_C1">C1領域に混在</option>
+            <option value="CTRL_ZERO">制御文字なし</option>
+            <option value="SELF_UNSAFE">往復で欠ける</option>
+          </select>
         </div>
 
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pt-2 border-t border-slate-100">
-          <div className="flex flex-wrap items-center gap-1.5">
-            <span className="text-xs font-medium text-slate-500 mr-1">特性:</span>
-            {[
-              { key: 'ALL', label: 'すべて' },
-              { key: 'HOLES', label: '未定義穴あり' },
-              { key: 'C0_HIJACK', label: '制御領域に図形文字' },
-              { key: 'HYBRID_C1', label: 'C1領域に混在' },
-              { key: 'CTRL_ZERO', label: '制御文字なし' },
-              { key: 'SELF_UNSAFE', label: '往復で欠ける' },
-            ].map((item) => (
-              <button
-                key={item.key}
-                type="button"
-                aria-pressed={anomalyFilter === item.key}
-                onClick={() => {
-                  setAnomalyFilter(item.key);
-                  setPage(0);
-                }}
-                className={`px-2.5 py-1.5 sm:py-1 text-xs font-medium rounded border whitespace-nowrap shrink-0 transition-colors ${
-                  anomalyFilter === item.key
-                    ? 'bg-sky-700 text-white border-sky-700'
-                    : 'bg-slate-50 text-slate-700 border-slate-200 hover:bg-slate-100'
-                }`}
-              >
-                {item.label}
-              </button>
-            ))}
-          </div>
-          <div className="text-xs text-slate-500 font-mono tabular-nums">
+        <div className="flex items-center justify-end gap-2 pt-2 border-t border-slate-100">
+          <div className="text-xs text-slate-500 font-mono tabular-nums" aria-live="polite">
             表示: {filtered.length.toLocaleString()} / {charsets.length.toLocaleString()} 件
           </div>
         </div>

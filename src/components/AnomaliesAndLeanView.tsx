@@ -62,15 +62,15 @@ export const AnomaliesAndLeanView: React.FC<AnomaliesAndLeanViewProps> = ({ data
     <div className="space-y-4 sm:space-y-5">
       {/* Sub-navigation */}
       <div className="bg-white border border-slate-200 rounded p-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
-        <div className="grid grid-cols-1 sm:flex gap-2">
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-px border border-slate-300 dark:border-slate-600 bg-slate-300 dark:bg-slate-600" role="group" aria-label="特異ケースとLean証明の表示切替">
           <button
             type="button"
             onClick={() => setSubTab('anomalies')}
             aria-pressed={subTab === 'anomalies'}
-            className={`px-3 py-2 sm:py-1.5 text-xs sm:text-sm font-medium rounded border sm:whitespace-nowrap break-words ${
+            className={`px-3 py-2 sm:py-1.5 text-xs sm:text-sm break-words text-left focus:outline-none focus:ring-2 focus:ring-inset focus:ring-sky-600 ${
               subTab === 'anomalies'
-                ? 'bg-sky-700 text-white border-sky-700'
-                : 'bg-white text-slate-700 border-slate-200 hover:bg-slate-50'
+                ? 'bg-sky-700 text-white font-bold shadow-[inset_3px_0_0_#0c4a6e]'
+                : 'bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-200 font-medium hover:bg-slate-50 dark:hover:bg-slate-800'
             }`}
           >
             特異ケース（珍種文字コード）実測一覧
@@ -79,10 +79,10 @@ export const AnomaliesAndLeanView: React.FC<AnomaliesAndLeanViewProps> = ({ data
             type="button"
             onClick={() => setSubTab('lean')}
             aria-pressed={subTab === 'lean'}
-            className={`px-3 py-2 sm:py-1.5 text-xs sm:text-sm font-medium rounded border sm:whitespace-nowrap break-words ${
+            className={`px-3 py-2 sm:py-1.5 text-xs sm:text-sm break-words text-left focus:outline-none focus:ring-2 focus:ring-inset focus:ring-sky-600 ${
               subTab === 'lean'
-                ? 'bg-sky-700 text-white border-sky-700'
-                : 'bg-white text-slate-700 border-slate-200 hover:bg-slate-50'
+                ? 'bg-sky-700 text-white font-bold shadow-[inset_3px_0_0_#0c4a6e]'
+                : 'bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-200 font-medium hover:bg-slate-50 dark:hover:bg-slate-800'
             }`}
           >
             Lean 4 形式証明（旧1,210表限定） ({lean_proofs.theorems.length}定理 · {lean_proofs.toolchain})
@@ -134,13 +134,16 @@ export const AnomaliesAndLeanView: React.FC<AnomaliesAndLeanViewProps> = ({ data
                 type="button"
                 onClick={() => setAnomalySection(card.key as typeof anomalySection)}
                 aria-pressed={anomalySection === card.key}
-                className={`text-left border rounded p-3 transition-colors ${
+                className={`text-left border rounded p-3 transition-colors focus:outline-none focus:ring-2 focus:ring-sky-600 ${
                   anomalySection === card.key
-                    ? 'bg-sky-50 border-sky-600'
-                    : 'bg-white border-slate-200 hover:bg-slate-50'
+                    ? 'bg-sky-50 dark:bg-sky-950 border-sky-600 shadow-[inset_3px_0_0_#0369a1]'
+                    : 'bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800'
                 }`}
               >
-                <div className="text-xs font-medium text-slate-600 break-words">{card.title}</div>
+                <div className="text-xs font-medium text-slate-600 dark:text-slate-300 break-words">
+                  {card.title}
+                  {anomalySection === card.key && <span className="ml-2 font-bold text-sky-800 dark:text-sky-200">選択中</span>}
+                </div>
                 <div className="mt-1 text-xl font-semibold font-mono tabular-nums text-slate-900">
                   {card.count}
                 </div>

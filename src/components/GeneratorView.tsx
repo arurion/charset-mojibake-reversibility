@@ -367,15 +367,15 @@ export const GeneratorView: React.FC<{ charsets: CanonicalCharset[]; matrixRows?
       label: `${e.name} (${e.id})`,
       searchText: `${e.id} ${e.name} ${e.source} ${e.aliases.join(' ')}`.toLowerCase(),
     })), [entries, filter]);
-  const majorChips = useMemo(() => ({
+  const majorOptions = useMemo(() => ({
     label: t.major, showMoreLabel: t.showMoreMajor, showLessLabel: t.showLessMajor,
     commonIds: COMMON_MAJOR_IDS,
-    chips: MAJOR_CODES
+    options: MAJOR_CODES
       .filter((m) => entries.some((e) => e.id === m.id))
       .map((m) => ({
         id: m.id,
         label: lang === 'ja' ? m.labelJa : m.labelEn,
-        title: lang === 'ja' ? m.noteJa : m.noteEn,
+        note: lang === 'ja' ? m.noteJa : m.noteEn,
         ariaLabel: `${lang === 'ja' ? m.labelJa : m.labelEn} (${lang === 'ja' ? m.noteJa : m.noteEn})`,
       })),
   }), [entries, lang, t]);
@@ -447,11 +447,23 @@ export const GeneratorView: React.FC<{ charsets: CanonicalCharset[]; matrixRows?
           <label htmlFor="generator-input" className="text-sm font-semibold text-slate-800 dark:text-slate-100">{mode === 'generate' ? t.inputGen : t.inputRes}</label>
           <textarea id="generator-input" value={text} onChange={(ev) => setText(ev.target.value)} rows={3}
             className={`w-full border border-slate-300 dark:border-slate-600 rounded px-3 py-2 bg-white dark:bg-slate-900 focus:outline-none focus:ring-2 focus:ring-sky-600 ${textCls}`} />
-          <div className="flex flex-wrap gap-1.5" aria-label={t.samples}>
-            <span className="text-xs text-slate-500 dark:text-slate-400 self-center">{t.samples}:</span>
-            {SAMPLE_TEXTS.map((s) => (
-              <button key={s} type="button" aria-pressed={text === s} onClick={() => setText(s)} className="px-2 py-1 text-xs border border-slate-200 dark:border-slate-700 rounded bg-slate-50 dark:bg-slate-800 hover:bg-slate-100 dark:hover:bg-slate-700 break-words max-w-full text-left focus:outline-none focus:ring-2 focus:ring-sky-600">{s}</button>
-            ))}
+          {/* Input examples are a candidate list: ruled rows in a grid,
+              each with a radio-style marker, not a wrap of pills. */}
+          <div>
+            <div className="text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1.5">{t.samples}</div>
+            <ul className="grid sm:grid-cols-2 lg:grid-cols-4 gap-px border border-slate-300 dark:border-slate-600 bg-slate-300 dark:bg-slate-600" aria-label={t.samples}>
+              {SAMPLE_TEXTS.map((s) => (
+                <li key={s} className="min-w-0">
+                  <button type="button" aria-pressed={text === s} onClick={() => setText(s)}
+                    className={`w-full h-full px-2.5 py-2 text-xs break-words text-left flex items-start gap-2 focus:outline-none focus:ring-2 focus:ring-inset focus:ring-sky-600 ${text === s
+                      ? 'bg-sky-50 dark:bg-sky-950 text-sky-900 dark:text-sky-100 font-semibold shadow-[inset_3px_0_0_#0369a1]'
+                      : 'bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800'}`}>
+                    <span aria-hidden className={`mt-0.5 w-3.5 h-3.5 shrink-0 rounded-full border ${text === s ? 'border-sky-700 bg-sky-700 shadow-[inset_0_0_0_2px_#fff]' : 'border-slate-400 dark:border-slate-500'}`} />
+                    <span className="min-w-0">{s}</span>
+                  </button>
+                </li>
+              ))}
+            </ul>
           </div>
         </div>
 
@@ -459,28 +471,38 @@ export const GeneratorView: React.FC<{ charsets: CanonicalCharset[]; matrixRows?
 
         <div aria-label={t.presets}>
           <div className="text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1.5">{t.presets}</div>
-          <div className="flex flex-wrap gap-1.5">
-            {GENERATOR_PRESETS.map((p) => (
-              <button key={p.labelEn} type="button" aria-pressed={mode === 'generate' && text === p.text && entryA.id === p.aId && entryB.id === p.bId}
-                onClick={() => { setMode('generate'); setText(p.text); setAId(p.aId); setBId(p.bId); }}
-                className="px-2.5 py-1 text-xs sm:text-sm border border-slate-300 dark:border-slate-600 rounded bg-slate-50 dark:bg-slate-800 hover:bg-slate-100 dark:hover:bg-slate-700 break-words max-w-full text-left focus:outline-none focus:ring-2 focus:ring-sky-600">
-                {lang === 'ja' ? p.labelJa : p.labelEn}
-              </button>
-            ))}
-          </div>
+          {/* Common combinations: ruled grid cells showing the pair and
+              its sample text, so candidates can be compared in place. */}
+          <ul className="grid sm:grid-cols-2 lg:grid-cols-4 gap-px border border-slate-300 dark:border-slate-600 bg-slate-300 dark:bg-slate-600">
+            {GENERATOR_PRESETS.map((p) => {
+              const selected = mode === 'generate' && text === p.text && entryA.id === p.aId && entryB.id === p.bId;
+              return (
+                <li key={p.labelEn} className="min-w-0">
+                  <button type="button" aria-pressed={selected}
+                    onClick={() => { setMode('generate'); setText(p.text); setAId(p.aId); setBId(p.bId); }}
+                    className={`w-full h-full px-2.5 py-2 break-words text-left focus:outline-none focus:ring-2 focus:ring-inset focus:ring-sky-600 ${selected
+                      ? 'bg-sky-700 text-white shadow-[inset_3px_0_0_#0c4a6e]'
+                      : 'bg-white dark:bg-slate-900 text-slate-800 dark:text-slate-100 hover:bg-slate-50 dark:hover:bg-slate-800'}`}>
+                    <span className={`block text-xs sm:text-sm ${selected ? 'font-bold' : 'font-medium'}`}>{lang === 'ja' ? p.labelJa : p.labelEn}</span>
+                    <span className={`block text-[11px] mt-0.5 break-all ${selected ? 'text-sky-100' : 'text-slate-500 dark:text-slate-400'}`}>{p.text}</span>
+                  </button>
+                </li>
+              );
+            })}
+          </ul>
         </div>
 
         <div className="grid md:grid-cols-[1fr_auto_1fr] gap-3 items-start">
           <CharsetSelect label={mode === 'generate' ? t.aGen : t.aRes} items={pickerItems} value={entryA.id}
             onChange={(id) => { setUrlNotice(null); setAId(id); }} searchPlaceholder={t.search}
-            showingText={showingText} cap={100} major={majorChips} selectedMeta={entryMeta(entryA)} />
+            showingText={showingText} cap={100} major={majorOptions} selectedMeta={entryMeta(entryA)} />
           <button type="button" aria-label={t.swap} title={t.swap} onClick={() => { setAId(entryB.id); setBId(entryA.id); }}
             className="md:self-center border border-slate-300 dark:border-slate-600 rounded px-3 py-1.5 text-sm hover:bg-slate-50 dark:hover:bg-slate-800 inline-flex items-center gap-1 justify-self-center focus:outline-none focus:ring-2 focus:ring-sky-600">
             <ArrowRight className="w-4 h-4" aria-hidden />{t.swapShort}
           </button>
           <CharsetSelect label={mode === 'generate' ? t.bGen : t.bRes} items={pickerItems} value={entryB.id}
             onChange={(id) => { setUrlNotice(null); setBId(id); }} searchPlaceholder={t.search}
-            showingText={showingText} cap={100} major={majorChips} selectedMeta={entryMeta(entryB)} />
+            showingText={showingText} cap={100} major={majorOptions} selectedMeta={entryMeta(entryB)} />
         </div>
 
         {urlNotice && <div className="text-xs text-amber-700 dark:text-amber-300 break-words" role="status">{urlNotice}</div>}
