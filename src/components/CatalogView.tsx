@@ -80,40 +80,44 @@ export const CatalogView: React.FC<CatalogViewProps> = ({
 
   const inspectedPurpose = inspected ? purposeMap.get(inspected.id) ?? null : null;
 
+  const levelCounts = [0, 1, 2, 3].map((lv) => stats.pair_counts_directed[String(lv)] ?? 0);
+  const directedPairTotal = levelCounts.reduce((a, b) => a + b, 0);
+  const l0Percent = directedPairTotal > 0 ? ((levelCounts[0] / directedPairTotal) * 100).toFixed(2) : '0.00';
+
   return (
-    <div className="space-y-4 sm:space-y-6">
+    <div className="space-y-4 sm:space-y-6 min-w-0">
       {/* KPI Telemetry Strip */}
       <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2.5 sm:gap-3">
-        <div className="bg-white border border-slate-200 rounded p-3 sm:p-3.5">
+        <div className="bg-white border border-slate-200 rounded p-3 sm:p-3.5 min-w-0">
           <div className="text-[11px] font-medium text-slate-500 uppercase tracking-wider">収集生テーブル数</div>
           <div className="mt-1 text-xl sm:text-2xl font-semibold text-slate-900 font-mono tabular-nums">
             {stats.raw_total.toLocaleString()}
           </div>
-          <div className="mt-0.5 text-[11px] sm:text-xs text-slate-500">12情報源から抽出</div>
+          <div className="mt-0.5 text-[11px] sm:text-xs text-slate-500">{sources.length}系統から抽出</div>
         </div>
-        <div className="bg-white border border-slate-200 rounded p-3 sm:p-3.5">
+        <div className="bg-white border border-slate-200 rounded p-3 sm:p-3.5 min-w-0">
           <div className="text-[11px] font-medium text-slate-500 uppercase tracking-wider">正規化コード数</div>
           <div className="mt-1 text-xl sm:text-2xl font-semibold text-sky-700 font-mono tabular-nums">
             {stats.canonical_total.toLocaleString()}
           </div>
           <div className="mt-0.5 text-[11px] sm:text-xs text-slate-500">実体同一群: {stats.exact_merged_groups}</div>
         </div>
-        <div className="bg-white border border-slate-200 rounded p-3 sm:p-3.5">
+        <div className="bg-white border border-slate-200 rounded p-3 sm:p-3.5 min-w-0">
           <div className="text-[11px] font-medium text-slate-500 uppercase tracking-wider">総検証ペア数</div>
           <div className="mt-1 text-xl sm:text-2xl font-semibold text-slate-900 font-mono tabular-nums">
             {(stats.canonical_total * stats.canonical_total).toLocaleString()}
           </div>
           <div className="mt-0.5 text-[11px] sm:text-xs text-slate-500">A × B 有向マトリクス</div>
         </div>
-        <div className="bg-white border border-slate-200 rounded p-3 sm:p-3.5">
+        <div className="bg-white border border-slate-200 rounded p-3 sm:p-3.5 min-w-0">
           <div className="text-[11px] font-medium text-slate-500 uppercase tracking-wider">L3 制御含め完全一致</div>
           <div className="mt-1 text-xl sm:text-2xl font-semibold text-emerald-700 font-mono tabular-nums">
             {(stats.pair_counts_directed['3'] ?? 0).toLocaleString()}
           </div>
           <div className="mt-0.5 text-[11px] sm:text-xs text-slate-500">双方向クラスタ: {stats.bidir_cliques.level3}個</div>
         </div>
-        <div className="bg-white border border-slate-200 rounded p-3 sm:p-3.5">
-          <div className="text-[11px] font-medium text-slate-500 uppercase tracking-wider">L1+L2 可逆保存合計</div>
+        <div className="bg-white border border-slate-200 rounded p-3 sm:p-3.5 min-w-0">
+          <div className="text-[11px] font-medium text-slate-500 uppercase tracking-wider">L1+L2+L3 可逆保存合計</div>
           <div className="mt-1 text-xl sm:text-2xl font-semibold text-sky-700 font-mono tabular-nums">
             {(
               (stats.pair_counts_directed['1'] ?? 0) +
@@ -123,19 +127,19 @@ export const CatalogView: React.FC<CatalogViewProps> = ({
           </div>
           <div className="mt-0.5 text-[11px] sm:text-xs text-slate-500">片方向のみ安全: {stats.one_way_count.toLocaleString()}</div>
         </div>
-        <div className="bg-white border border-slate-200 rounded p-3 sm:p-3.5">
+        <div className="bg-white border border-slate-200 rounded p-3 sm:p-3.5 min-w-0">
           <div className="text-[11px] font-medium text-slate-500 uppercase tracking-wider">L0 欠損・破壊ペア</div>
           <div className="mt-1 text-xl sm:text-2xl font-semibold text-rose-700 font-mono tabular-nums">
             {(stats.pair_counts_directed['0'] ?? 0).toLocaleString()}
           </div>
-          <div className="mt-0.5 text-[11px] sm:text-xs text-slate-500">全体の62.5%が非可逆</div>
+          <div className="mt-0.5 text-[11px] sm:text-xs text-slate-500">全体の{l0Percent}%が非可逆</div>
         </div>
       </div>
 
       {/* Filter Bar */}
       <div className="bg-white border border-slate-200 rounded p-3 sm:p-4 space-y-3">
         <div className="grid grid-cols-1 md:grid-cols-4 gap-2.5 sm:gap-3">
-          <div className="relative md:col-span-2">
+          <div className="relative md:col-span-2 min-w-0">
             <Search className="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
             <input
               type="text"
@@ -154,7 +158,7 @@ export const CatalogView: React.FC<CatalogViewProps> = ({
               setSourceFilter(e.target.value);
               setPage(0);
             }}
-            className="px-3 py-2 text-sm border border-slate-300 rounded bg-white text-slate-800 focus:outline-none focus:border-sky-600"
+            className="w-full min-w-0 px-3 py-2 text-sm border border-slate-300 rounded bg-white text-slate-800 focus:outline-none focus:border-sky-600"
           >
             <option value="ALL">すべての情報源 ({sources.length})</option>
             {sources.map((s) => (
@@ -169,7 +173,7 @@ export const CatalogView: React.FC<CatalogViewProps> = ({
               setModelFilter(e.target.value);
               setPage(0);
             }}
-            className="px-3 py-2 text-sm border border-slate-300 rounded bg-white text-slate-800 focus:outline-none focus:border-sky-600"
+            className="w-full min-w-0 px-3 py-2 text-sm border border-slate-300 rounded bg-white text-slate-800 focus:outline-none focus:border-sky-600"
           >
             <option value="ALL">すべての構造モデル</option>
             {models.map((m) => (
@@ -215,7 +219,7 @@ export const CatalogView: React.FC<CatalogViewProps> = ({
       </div>
 
       {/* Responsive Catalog List: Cards on Mobile, Table on Desktop */}
-      <div className="bg-white border border-slate-200 rounded overflow-hidden">
+      <div className="bg-white border border-slate-200 rounded overflow-hidden min-w-0 max-w-full">
         {/* Mobile Card Layout (< md) */}
         <div className="md:hidden divide-y divide-slate-200">
           {pageItems.map((c) => {
@@ -296,8 +300,8 @@ export const CatalogView: React.FC<CatalogViewProps> = ({
         </div>
 
         {/* Desktop Table Layout (>= md) */}
-        <div className="hidden md:block overflow-x-auto">
-          <table className="w-full text-left border-collapse">
+        <div className="hidden md:block overflow-x-auto max-w-full">
+          <table className="w-full min-w-[800px] text-left border-collapse">
             <thead>
               <tr className="bg-slate-50 border-b border-slate-200 text-[11px] font-semibold uppercase tracking-wider text-slate-600">
                 <th className="py-2.5 px-3">代表名 / ID / 用途</th>
@@ -306,7 +310,7 @@ export const CatalogView: React.FC<CatalogViewProps> = ({
                 <th className="py-2.5 px-3 text-right">穴</th>
                 <th className="py-2.5 px-3 text-right">C0 / C1</th>
                 <th className="py-2.5 px-3">自己往復 & 特異性</th>
-                <th className="py-2.5 px-3 text-right">操作</th>
+                <th className="py-2.5 px-3 text-right sticky right-0 bg-slate-50 border-l border-slate-200">操作</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-slate-100 text-sm">
@@ -314,8 +318,8 @@ export const CatalogView: React.FC<CatalogViewProps> = ({
                 const purpose = purposeMap.get(c.id);
                 return (
                   <tr key={c.id} className="hover:bg-slate-50/80 transition-colors">
-                    <td className="py-2.5 px-3 align-top max-w-md">
-                      <div className="font-medium text-slate-900">{c.name}</div>
+                    <td className="py-2.5 px-3 align-top max-w-md min-w-[220px]">
+                      <div className="font-medium text-slate-900 break-words">{c.name}</div>
                       <div className="text-xs font-mono text-slate-500">
                         {c.id}
                         {c.alias_count > 1 && (
@@ -328,8 +332,8 @@ export const CatalogView: React.FC<CatalogViewProps> = ({
                         </div>
                       )}
                     </td>
-                    <td className="py-2.5 px-3 align-top whitespace-nowrap">
-                      <div className="text-xs font-mono text-slate-700">
+                    <td className="py-2.5 px-3 align-top">
+                      <div className="text-xs font-mono text-slate-700 [overflow-wrap:anywhere]">
                         {c.source} · {MODEL_LABELS[c.model_type] ?? c.model_type}
                       </div>
                       <div className="text-[11px] text-slate-500 font-mono tabular-nums">
@@ -367,7 +371,7 @@ export const CatalogView: React.FC<CatalogViewProps> = ({
                         {c.ctrl_zero && <span className="text-slate-600">· 制御ゼロ</span>}
                       </div>
                     </td>
-                    <td className="py-2.5 px-3 text-right align-top whitespace-nowrap">
+                    <td className="py-2.5 px-3 text-right align-top whitespace-nowrap sticky right-0 bg-white border-l border-slate-100">
                       <div className="inline-flex items-center gap-1.5">
                         <button
                           type="button"
@@ -401,7 +405,7 @@ export const CatalogView: React.FC<CatalogViewProps> = ({
         </div>
 
         {/* Pagination */}
-        <div className="px-3 sm:px-4 py-3 bg-slate-50 border-t border-slate-200 flex items-center justify-between text-xs text-slate-600">
+        <div className="px-3 sm:px-4 py-3 bg-slate-50 border-t border-slate-200 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-600">
           <div className="font-mono tabular-nums">
             ページ {safePage + 1} / {totalPages}
           </div>

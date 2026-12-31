@@ -33,6 +33,29 @@ export function buildGeneratorQuery(state: GeneratorState): string {
   return `?${params.toString()}`;
 }
 
+/**
+ * Resolve the generator UI language. An explicit URL `lang` wins;
+ * otherwise the browser's preferred languages decide (first ja/en entry,
+ * case-insensitive, so "ja-JP" and "JA" both count as Japanese).
+ * With no usable preference the site default (Japanese) applies;
+ * a preference list with neither ja nor en falls back to English.
+ */
+export function resolveGeneratorLang(
+  urlLang: 'ja' | 'en' | undefined,
+  preferredLanguages: readonly string[],
+): 'ja' | 'en' {
+  if (urlLang) return urlLang;
+  let sawPreference = false;
+  for (const pref of preferredLanguages) {
+    const primary = pref.trim().toLowerCase().split('-')[0];
+    if (!primary) continue;
+    sawPreference = true;
+    if (primary === 'ja') return 'ja';
+    if (primary === 'en') return 'en';
+  }
+  return sawPreference ? 'en' : 'ja';
+}
+
 export type PairKind = 'safe' | 'danger';
 
 /**

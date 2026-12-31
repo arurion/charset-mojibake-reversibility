@@ -4,6 +4,7 @@ import {
   MAJOR_CODES, GENERATOR_PRESETS, familyOf, entryMatches, pickCategorizedPair,
   scoreRestoration, parseGeneratorPageQuery, buildGeneratorPageQuery,
 } from '../src/lib/generatorCategories.ts';
+import { resolveGeneratorLang } from '../src/lib/generatorState.ts';
 
 const index = JSON.parse(fs.readFileSync(new URL('../docs/converter/index.json', import.meta.url), 'utf8'));
 const entries = index.entries;
@@ -58,5 +59,15 @@ const q = buildGeneratorPageQuery(state);
 assert.ok(q.startsWith('?tab=generator'));
 assert.deepEqual(parseGeneratorPageQuery(q), state);
 assert.deepEqual(parseGeneratorPageQuery('?tab=generator&mode=bogus&lang=xx'), {});
+
+// language resolution: URL wins, then browser preference (ja-JP / JA count as ja)
+assert.equal(resolveGeneratorLang('en', ['ja-JP']), 'en');
+assert.equal(resolveGeneratorLang('ja', ['en-US']), 'ja');
+assert.equal(resolveGeneratorLang(undefined, ['ja-JP', 'en']), 'ja');
+assert.equal(resolveGeneratorLang(undefined, ['JA']), 'ja');
+assert.equal(resolveGeneratorLang(undefined, ['en-US', 'ja']), 'en');
+assert.equal(resolveGeneratorLang(undefined, ['fr-FR', 'ja']), 'ja');
+assert.equal(resolveGeneratorLang(undefined, ['fr-FR']), 'en');
+assert.equal(resolveGeneratorLang(undefined, []), 'ja');
 
 console.log('test_generator: all assertions passed');

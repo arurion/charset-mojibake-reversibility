@@ -1,7 +1,6 @@
 import React, { useMemo, useState } from 'react';
 import { AlertTriangle, CheckCircle2, FileCode2, ShieldCheck, Terminal } from 'lucide-react';
 import type { AnomaliesAndProofsBundle, CanonicalCharset } from '../types/charset';
-import { cpDisplay } from '../lib/mojibakeEngine';
 import { getCharsetPurpose } from '../lib/charsetPurpose';
 
 interface AnomaliesAndLeanViewProps {
@@ -46,7 +45,7 @@ export const AnomaliesAndLeanView: React.FC<AnomaliesAndLeanViewProps> = ({ data
           <button
             type="button"
             onClick={() => setSubTab('anomalies')}
-            className={`px-3 py-2 sm:py-1.5 text-xs sm:text-sm font-medium rounded border whitespace-nowrap ${
+            className={`px-3 py-2 sm:py-1.5 text-xs sm:text-sm font-medium rounded border sm:whitespace-nowrap break-words ${
               subTab === 'anomalies'
                 ? 'bg-sky-700 text-white border-sky-700'
                 : 'bg-white text-slate-700 border-slate-200 hover:bg-slate-50'
@@ -57,7 +56,7 @@ export const AnomaliesAndLeanView: React.FC<AnomaliesAndLeanViewProps> = ({ data
           <button
             type="button"
             onClick={() => setSubTab('lean')}
-            className={`px-3 py-2 sm:py-1.5 text-xs sm:text-sm font-medium rounded border whitespace-nowrap ${
+            className={`px-3 py-2 sm:py-1.5 text-xs sm:text-sm font-medium rounded border sm:whitespace-nowrap break-words ${
               subTab === 'lean'
                 ? 'bg-sky-700 text-white border-sky-700'
                 : 'bg-white text-slate-700 border-slate-200 hover:bg-slate-50'
@@ -158,7 +157,7 @@ export const AnomaliesAndLeanView: React.FC<AnomaliesAndLeanViewProps> = ({ data
                       <div className="font-mono text-[11px] text-slate-800 pt-1 break-all">
                         {item.sample
                           .slice(0, 6)
-                          .map(([b, cp]) => `0x${b.toString(16).toUpperCase().padStart(2, '0')}→${cpDisplay(cp)}`)
+                          .map((b) => `0x${b.toString(16).toUpperCase().padStart(2, '0')}`)
                           .join(' · ')}
                       </div>
                     </div>
@@ -172,7 +171,7 @@ export const AnomaliesAndLeanView: React.FC<AnomaliesAndLeanViewProps> = ({ data
                       <th className="py-2 px-3">文字コード / ID / 用途</th>
                       <th className="py-2 px-3">情報源</th>
                       <th className="py-2 px-3 text-right">C0内図形数</th>
-                      <th className="py-2 px-3">代表的な割り当て例 (バイト → 文字)</th>
+                      <th className="py-2 px-3">代表的な割り当てバイト</th>
                     </tr>
                   </thead>
                   <tbody className="divide-y divide-slate-100 font-mono">
@@ -192,7 +191,7 @@ export const AnomaliesAndLeanView: React.FC<AnomaliesAndLeanViewProps> = ({ data
                           <td className="py-2 px-3 text-slate-800">
                             {item.sample
                               .slice(0, 6)
-                              .map(([b, cp]) => `0x${b.toString(16).toUpperCase().padStart(2, '0')}→${cpDisplay(cp)}`)
+                              .map((b) => `0x${b.toString(16).toUpperCase().padStart(2, '0')}`)
                               .join(' · ')}
                           </td>
                         </tr>

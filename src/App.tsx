@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { Database, ExternalLink, X } from 'lucide-react';
 import type { AnomaliesAndProofsBundle, CjkTablesMap, ExplorerBundle } from './types/charset';
 import { CatalogView } from './components/CatalogView';
@@ -27,6 +27,24 @@ export default function App() {
   const [simAId, setSimAId] = useState<string | undefined>(undefined);
   const [simBId, setSimBId] = useState<string | undefined>(undefined);
   const [showDataModal, setShowDataModal] = useState(false);
+  const desktopNavRef = useRef<HTMLElement | null>(null);
+  const mobileNavRef = useRef<HTMLElement | null>(null);
+
+  // 横スクロールするタブ列では、現在タブが隠れていたら見える位置まで寄せる
+  useEffect(() => {
+    for (const nav of [desktopNavRef.current, mobileNavRef.current]) {
+      if (!nav || nav.scrollWidth <= nav.clientWidth) continue;
+      const btn = nav.querySelector<HTMLElement>(`[data-tab="${activeTab}"]`);
+      if (!btn) continue;
+      const navRect = nav.getBoundingClientRect();
+      const btnRect = btn.getBoundingClientRect();
+      if (btnRect.left >= navRect.left && btnRect.right <= navRect.right) continue;
+      nav.scrollTo({
+        left: nav.scrollLeft + (btnRect.left - navRect.left) - (nav.clientWidth - btnRect.width) / 2,
+        behavior: 'smooth',
+      });
+    }
+  }, [activeTab]);
 
   useEffect(() => {
     let cancelled = false;
@@ -89,25 +107,37 @@ export default function App() {
 
   return (
     <div className="min-h-screen flex flex-col bg-slate-50 text-slate-900">
-      {/* Responsive 3-Zone Top Bar */}
+      {/* Top Bar: 1段目=ブランド＋注記＋データボタン、2段目=タブ（重なり・横溢れ防止） */}
       <header className="sticky top-0 z-30 bg-white border-b border-slate-200">
-        <div className="max-w-7xl mx-auto px-3 sm:px-6 h-12 sm:h-14 flex items-center justify-between gap-3">
-          {/* Zone 1: Brand Wordmark */}
-          <div className="flex items-baseline gap-2.5 min-w-0">
-            <span className="text-sm sm:text-base font-bold tracking-tight text-slate-900 whitespace-nowrap truncate">
-              Mojibake Reversibility Lab
-            </span>
-            <span className="hidden xl:inline text-xs font-mono text-slate-500 whitespace-nowrap">
-              2,249規格 · 5,058,001ペア検証（現行はPython判定）
-            </span>
+        <div className="max-w-7xl mx-auto px-3 sm:px-6">
+          <div className="h-12 sm:h-14 flex items-center justify-between gap-3 min-w-0">
+            <div className="flex items-baseline gap-2.5 min-w-0">
+              <span className="text-sm sm:text-base font-bold tracking-tight text-slate-900 whitespace-nowrap">
+                Mojibake Reversibility Lab
+              </span>
+              <span className="hidden lg:inline text-xs font-mono text-slate-500 whitespace-nowrap">
+                2,249規格 · 5,058,001ペア検証（現行はPython判定）
+              </span>
+            </div>
+            <button
+              type="button"
+              onClick={() => setShowDataModal(true)}
+              className="px-2.5 sm:px-3 py-1.5 text-xs font-medium border border-slate-300 bg-white hover:bg-slate-50 text-slate-800 rounded inline-flex items-center gap-1.5 whitespace-nowrap shrink-0"
+            >
+              <Database className="w-3.5 h-3.5 text-sky-700" />
+              <span className="hidden sm:inline">公開データ / GitHub</span>
+              <span className="sm:hidden">データ</span>
+            </button>
           </div>
 
-          {/* Zone 2 (Desktop): Primary Navigation */}
-          <nav className="hidden md:flex items-center gap-1">
+          {/* Desktop Navigation（中間幅では列内だけ横スクロールし、ページは溢れさせない） */}
+          <nav ref={desktopNavRef} className="hidden md:flex items-center gap-1 overflow-x-auto pb-2.5 min-w-0">
             {navItems.map((item) => (
               <button
                 key={item.key}
                 type="button"
+                data-tab={item.key}
+                aria-current={activeTab === item.key ? 'page' : undefined}
                 onClick={() => setActiveTab(item.key)}
                 className={`px-3 py-1.5 text-sm font-medium rounded whitespace-nowrap shrink-0 transition-colors ${
                   activeTab === item.key
@@ -119,27 +149,18 @@ export default function App() {
               </button>
             ))}
           </nav>
-
-          {/* Zone 3: Single Primary Action */}
-          <button
-            type="button"
-            onClick={() => setShowDataModal(true)}
-            className="px-2.5 sm:px-3 py-1.5 text-xs font-medium border border-slate-300 bg-white hover:bg-slate-50 text-slate-800 rounded inline-flex items-center gap-1.5 whitespace-nowrap shrink-0"
-          >
-            <Database className="w-3.5 h-3.5 text-sky-700" />
-            <span className="hidden sm:inline">公開データ / GitHub</span>
-            <span className="sm:hidden">データ</span>
-          </button>
         </div>
 
-        {/* Mobile Navigation Strip */}
-        <nav className="md:hidden border-t border-slate-100 grid grid-cols-6 bg-slate-50/90">
+        {/* Mobile Navigation Strip（横スクロール可。現在タブは上の effect で見える位置へ） */}
+        <nav ref={mobileNavRef} className="md:hidden border-t border-slate-100 flex overflow-x-auto bg-slate-50/90">
           {navItems.map((item) => (
             <button
               key={item.key}
               type="button"
+              data-tab={item.key}
+              aria-current={activeTab === item.key ? 'page' : undefined}
               onClick={() => setActiveTab(item.key)}
-              className={`py-2.5 px-1 text-xs font-medium text-center border-b-2 whitespace-nowrap transition-colors ${
+              className={`flex-1 shrink-0 py-2.5 px-3 text-xs font-medium text-center border-b-2 whitespace-nowrap transition-colors ${
                 activeTab === item.key
                   ? 'border-sky-700 text-sky-800 bg-white font-semibold'
                   : 'border-transparent text-slate-600 hover:text-slate-900'
@@ -152,7 +173,7 @@ export default function App() {
       </header>
 
       {/* Main Content */}
-      <main className="flex-1 max-w-7xl w-full mx-auto px-3 sm:px-6 py-4 sm:py-6">
+      <main className="flex-1 max-w-7xl w-full min-w-0 mx-auto px-3 sm:px-6 py-4 sm:py-6">
         {loadError ? (
           <div className="bg-rose-50 border border-rose-200 rounded p-5 text-sm text-rose-900">
             データ読込エラー: {loadError}

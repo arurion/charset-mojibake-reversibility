@@ -12,6 +12,7 @@ import {
   buildGeneratorPageQuery, entryMatches, familyOf, parseGeneratorPageQuery,
   pickCategorizedPair, scoreRestoration, type CategoryFilter,
 } from '../lib/generatorCategories';
+import { resolveGeneratorLang } from '../lib/generatorState';
 
 async function fetchJsonGz(url: string): Promise<unknown> {
   const res = await fetch(url);
@@ -52,6 +53,7 @@ const T = {
     firstDiff: '最初の相違', byteAt: 'バイト目', recoveredSame: '復元テキストは入力と一致', recoveredDiff: '復元テキストは入力と不一致',
     backToLab: '検証ラボ全体へ', approxNote: '近似モデル／文字集合表／ゲームフォント表を含むため、実機とは異なる場合があります',
     noPair: 'この区分では該当ペアがありませんでした', filterNote: '区分はランダム抽選と候補の絞り込みに使われます',
+    showMoreMajor: '主要コードをもっと見る', showLessMajor: '主要コードを閉じる', filterActive: '適用中',
   },
   en: {
     title: 'Mojibake Generator', sub: 'Create and undo mojibake across 2,249 charsets. Nothing is sent anywhere; everything runs in your browser.',
@@ -71,16 +73,28 @@ const T = {
     firstDiff: 'first difference at byte', byteAt: '', recoveredSame: 'restored text matches input', recoveredDiff: 'restored text differs from input',
     backToLab: 'Open the full lab', approxNote: 'Includes approximate / charset-table / game-font tables; may differ from real hardware',
     noPair: 'No pair in this category', filterNote: 'Categories drive random picks and candidate filtering',
+    showMoreMajor: 'Show more major charsets', showLessMajor: 'Hide major charsets', filterActive: 'active',
   },
 } as const;
+
+// Major codes shown without expanding; the rest stay one click away so the
+// input and result fit in the initial viewport. The current selection is
+// always pinned visible even when it is not in this set.
+const COMMON_MAJOR_IDS = new Set([
+  'std:utf-8', 'std:utf-16le', 'unicode:VENDORS/MICSFT/WINDOWS/CP932', 'glibc:SHIFT_JIS',
+  'whatwg:euc-jp', 'unicode:VENDORS/MICSFT/WindowsBestFit/bestfit1252', 'whatwg:gbk', 'whatwg:euc-kr',
+]);
 
 function Picker({ label, entries, value, onChange, lang, filter }: {
   label: string; entries: ConverterEntry[]; value: string; onChange: (id: string) => void;
   lang: 'ja' | 'en'; filter: CategoryFilter;
 }) {
   const [q, setQ] = useState('');
+  const [majorExpanded, setMajorExpanded] = useState(false);
   const t = T[lang];
   const major = useMemo(() => MAJOR_CODES.map((m) => ({ m, e: entries.find((e) => e.id === m.id) })).filter((x) => x.e), [entries]);
+  const visibleMajor = majorExpanded ? major : major.filter(({ m }) => COMMON_MAJOR_IDS.has(m.id) || m.id === value);
+  const hiddenMajorCount = major.length - visibleMajor.length;
   const options = useMemo(() => {
     const query = q.trim().toLowerCase();
     const pool = entries.filter((e) => entryMatches(e, filter));
@@ -94,23 +108,29 @@ function Picker({ label, entries, value, onChange, lang, filter }: {
     <fieldset className="space-y-2 min-w-0 border-0 p-0 m-0">
       <legend className="text-sm font-semibold text-slate-800">{label}</legend>
       <div className="flex flex-wrap gap-1" role="group" aria-label={`${label}: ${t.major}`}>
-        {major.map(({ m, e }) => (
+        {visibleMajor.map(({ m, e }) => (
           <button key={m.id} type="button" onClick={() => onChange(m.id)} aria-pressed={value === m.id}
             title={lang === 'ja' ? m.noteJa : m.noteEn}
             className={`px-2 py-1 text-xs rounded border focus:outline-none focus:ring-2 focus:ring-sky-600 ${value === m.id ? 'bg-sky-700 text-white border-sky-700 font-semibold' : 'bg-white border-slate-300 hover:bg-slate-50'}`}>
             {lang === 'ja' ? m.labelJa : m.labelEn}
           </button>
         ))}
+        {(hiddenMajorCount > 0 || majorExpanded) && (
+          <button type="button" aria-expanded={majorExpanded} onClick={() => setMajorExpanded(!majorExpanded)}
+            className="px-2 py-1 text-xs rounded border border-slate-300 bg-slate-50 text-sky-800 hover:bg-slate-100 focus:outline-none focus:ring-2 focus:ring-sky-600">
+            {majorExpanded ? t.showLessMajor : `${t.showMoreMajor} (+${hiddenMajorCount})`}
+          </button>
+        )}
       </div>
       <label className="block">
         <span className="sr-only">{t.search}</span>
         <input type="search" value={q} onChange={(ev) => setQ(ev.target.value)} placeholder={t.search}
-          className="w-full border border-slate-300 rounded px-3 py-2 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-sky-600" />
+          className="w-full border border-slate-300 rounded px-3 py-1.5 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-sky-600" />
       </label>
       <label className="block">
         <span className="sr-only">{label}</span>
         <select value={value} onChange={(ev) => onChange(ev.target.value)} size={1}
-          className="w-full border border-slate-300 rounded px-3 py-2 text-sm bg-white font-mono focus:outline-none focus:ring-2 focus:ring-sky-600">
+          className="w-full border border-slate-300 rounded px-3 py-1.5 text-sm bg-white font-mono focus:outline-none focus:ring-2 focus:ring-sky-600">
           {options.map((e) => <option key={e.id} value={e.id}>{e.name} ({e.id})</option>)}
         </select>
       </label>
@@ -123,7 +143,10 @@ interface Candidate { a: ConverterEntry; b: ConverterEntry; text: string; cps: n
 
 export const GeneratorView: React.FC<{ charsets: CanonicalCharset[]; matrixRows?: string[]; standalone?: boolean }> = ({ matrixRows, standalone }) => {
   const url = useMemo(() => (typeof window !== 'undefined' ? parseGeneratorPageQuery(window.location.search) : {}), []);
-  const [lang, setLang] = useState<'ja' | 'en'>(url.lang ?? (typeof navigator !== 'undefined' && !navigator.language.startsWith('ja') ? 'en' : 'ja'));
+  const [lang, setLang] = useState<'ja' | 'en'>(() => resolveGeneratorLang(
+    url.lang,
+    typeof navigator !== 'undefined' ? [...(navigator.languages ?? []), navigator.language] : [],
+  ));
   const [mode, setMode] = useState<'generate' | 'restore'>(url.mode ?? 'generate');
   const [text, setText] = useState(url.text ?? 'こんにちは世界');
   const [aId, setAId] = useState(url.aId ?? 'std:utf-8');
@@ -141,6 +164,8 @@ export const GeneratorView: React.FC<{ charsets: CanonicalCharset[]; matrixRows?
   const [searching, setSearching] = useState(false);
   const copyTimer = useRef<number | undefined>(undefined);
   const t = T[lang];
+  const activeFilterCount = (filter.level !== null ? 1 : 0) + (filter.kind !== 'all' ? 1 : 0)
+    + (filter.model !== 'all' ? 1 : 0) + (filter.family !== 'all' ? 1 : 0);
 
   useEffect(() => {
     let cancelled = false;
@@ -281,7 +306,7 @@ export const GeneratorView: React.FC<{ charsets: CanonicalCharset[]; matrixRows?
 
   return (
     <div className="space-y-4" lang={lang}>
-      <div className="bg-white border border-slate-200 rounded p-4 sm:p-5 space-y-4">
+      <div className="bg-white border border-slate-200 rounded p-3 sm:p-5 space-y-3">
         <div className="flex flex-wrap items-start justify-between gap-3">
           <div className="min-w-0">
             <h1 className="text-xl sm:text-2xl font-bold text-slate-900">{t.title}</h1>
@@ -303,78 +328,11 @@ export const GeneratorView: React.FC<{ charsets: CanonicalCharset[]; matrixRows?
         <div role="tablist" aria-label={t.title} className="grid grid-cols-2 gap-2">
           {([['generate', t.generate], ['restore', t.restore]] as const).map(([m, label]) => (
             <button key={m} role="tab" aria-selected={mode === m} type="button" onClick={() => setMode(m)}
-              className={`py-2.5 px-3 rounded border text-sm sm:text-base font-semibold focus:outline-none focus:ring-2 focus:ring-sky-600 ${mode === m ? 'bg-sky-700 text-white border-sky-700' : 'bg-white border-slate-300 hover:bg-slate-50'}`}>
+              className={`py-2 px-3 rounded border text-sm sm:text-base font-semibold focus:outline-none focus:ring-2 focus:ring-sky-600 ${mode === m ? 'bg-sky-700 text-white border-sky-700' : 'bg-white border-slate-300 hover:bg-slate-50'}`}>
               {m === 'restore' ? <RotateCcw className="w-4 h-4 inline mr-1.5 -mt-0.5" aria-hidden /> : null}{label}
             </button>
           ))}
         </div>
-
-        <div aria-label={t.presets}>
-          <div className="text-xs font-semibold text-slate-600 mb-1.5">{t.presets}</div>
-          <div className="flex flex-wrap gap-1.5">
-            {GENERATOR_PRESETS.map((p) => (
-              <button key={p.labelEn} type="button" onClick={() => { setMode('generate'); setText(p.text); setAId(p.aId); setBId(p.bId); }}
-                className="px-2.5 py-1.5 text-xs sm:text-sm border border-slate-300 rounded bg-slate-50 hover:bg-slate-100 focus:outline-none focus:ring-2 focus:ring-sky-600">
-                {lang === 'ja' ? p.labelJa : p.labelEn}
-              </button>
-            ))}
-          </div>
-        </div>
-
-        <div className="grid md:grid-cols-[1fr_auto_1fr] gap-3 items-start">
-          <Picker label={mode === 'generate' ? t.aGen : t.aRes} entries={entries} value={entryA.id} onChange={setAId} lang={lang} filter={filter} />
-          <button type="button" aria-label={t.swap} title={t.swap} onClick={() => { setAId(entryB.id); setBId(entryA.id); }}
-            className="mt-8 border border-slate-300 rounded px-3 py-2 text-sm hover:bg-slate-50 inline-flex items-center gap-1 justify-self-center focus:outline-none focus:ring-2 focus:ring-sky-600">
-            <ArrowRight className="w-4 h-4" aria-hidden />{lang === 'ja' ? '入替' : 'Swap'}
-          </button>
-          <Picker label={mode === 'generate' ? t.bGen : t.bRes} entries={entries} value={entryB.id} onChange={setBId} lang={lang} filter={filter} />
-        </div>
-
-        <fieldset className="border border-slate-200 rounded p-3 space-y-2">
-          <legend className="text-xs font-semibold text-slate-600 px-1">{lang === 'ja' ? '規定区分で絞る' : 'Filter by category'} · {t.filterNote}</legend>
-          <div className="grid grid-cols-2 lg:grid-cols-4 gap-2">
-            <label className="text-xs font-semibold text-slate-700">{t.level}
-              <select aria-label={t.level} value={filter.level === null ? 'all' : String(filter.level)}
-                onChange={(ev) => setFilter({ ...filter, level: ev.target.value === 'all' ? null : Number(ev.target.value) })}
-                className="mt-1 w-full border border-slate-300 rounded px-2 py-2 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-sky-600">
-                <option value="all">{t.all}</option>
-                <option value="0">L0 {lang === 'ja' ? '壊れる' : 'breaks'}</option>
-                <option value="1">L1 {lang === 'ja' ? 'バイト保存' : 'bytes lossless'}</option>
-                <option value="2">L2 {lang === 'ja' ? '制御安全' : 'control-safe'}</option>
-                <option value="3">L3 {lang === 'ja' ? '完全一致' : 'exact'}</option>
-                <option value="4">L2+ {lang === 'ja' ? '安全側' : 'safe side'}</option>
-              </select></label>
-            <label className="text-xs font-semibold text-slate-700">{t.kind}
-              <select aria-label={t.kind} value={filter.kind} onChange={(ev) => setFilter({ ...filter, kind: ev.target.value })}
-                className="mt-1 w-full border border-slate-300 rounded px-2 py-2 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-sky-600">
-                <option value="all">{t.all}</option><option value="encoding">encoding</option>
-                <option value="charset-table">charset-table</option><option value="game-font-table">game-font-table</option>
-                <option value="approx-model">approx-model</option>
-              </select></label>
-            <label className="text-xs font-semibold text-slate-700">{t.model}
-              <select aria-label={t.model} value={filter.model} onChange={(ev) => setFilter({ ...filter, model: ev.target.value })}
-                className="mt-1 w-full border border-slate-300 rounded px-2 py-2 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-sky-600">
-                <option value="all">{t.all}</option><option value="SBCS">SBCS</option><option value="MBCS">MBCS</option>
-                <option value="EBCDIC">EBCDIC</option><option value="UTF">UTF</option><option value="STATEFUL">stateful</option>
-              </select></label>
-            <label className="text-xs font-semibold text-slate-700">{t.family}
-              <select aria-label={t.family} value={filter.family} onChange={(ev) => setFilter({ ...filter, family: ev.target.value })}
-                className="mt-1 w-full border border-slate-300 rounded px-2 py-2 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-sky-600">
-                <option value="all">{t.all}</option>
-                {FAMILIES.map((f) => <option key={f.key} value={f.key}>{lang === 'ja' ? f.ja : f.en}</option>)}
-              </select></label>
-          </div>
-          <div className="flex flex-wrap gap-2">
-            <button type="button" onClick={() => randomPair(filter)} className="px-3 py-2 text-sm border border-sky-700 text-sky-800 rounded inline-flex items-center gap-1.5 hover:bg-sky-50 focus:outline-none focus:ring-2 focus:ring-sky-600">
-              <Dices className="w-4 h-4" aria-hidden />{t.random}</button>
-            <button type="button" onClick={() => randomPair({ ...filter, level: 4 })} className="px-3 py-2 text-sm border border-slate-300 rounded hover:bg-slate-50 focus:outline-none focus:ring-2 focus:ring-sky-600">
-              {lang === 'ja' ? 'ランダムな安全ペア (L2+)' : 'Random safe pair (L2+)'}</button>
-            <button type="button" onClick={() => randomPair({ ...filter, level: 0 })} className="px-3 py-2 text-sm border border-slate-300 rounded hover:bg-slate-50 focus:outline-none focus:ring-2 focus:ring-sky-600">
-              {lang === 'ja' ? 'ランダムな危険ペア (L0)' : 'Random dangerous pair (L0)'}</button>
-            {notice && <span role="status" className="text-sm text-rose-700 self-center">{notice}</span>}
-          </div>
-          <p className="text-xs text-slate-600 leading-relaxed">{t.levelHelp}</p>
-        </fieldset>
 
         <div className="space-y-1.5">
           <label htmlFor="generator-input" className="text-sm font-semibold text-slate-800">{mode === 'generate' ? t.inputGen : t.inputRes}</label>
@@ -388,6 +346,29 @@ export const GeneratorView: React.FC<{ charsets: CanonicalCharset[]; matrixRows?
           </div>
         </div>
 
+        {mode === 'restore' && <p className="text-sm text-slate-700 bg-amber-50 border border-amber-200 rounded p-3 leading-relaxed">{t.restoreHelp}</p>}
+
+        <div aria-label={t.presets}>
+          <div className="text-xs font-semibold text-slate-600 mb-1.5">{t.presets}</div>
+          <div className="flex flex-wrap gap-1.5">
+            {GENERATOR_PRESETS.map((p) => (
+              <button key={p.labelEn} type="button" onClick={() => { setMode('generate'); setText(p.text); setAId(p.aId); setBId(p.bId); }}
+                className="px-2.5 py-1 text-xs sm:text-sm border border-slate-300 rounded bg-slate-50 hover:bg-slate-100 focus:outline-none focus:ring-2 focus:ring-sky-600">
+                {lang === 'ja' ? p.labelJa : p.labelEn}
+              </button>
+            ))}
+          </div>
+        </div>
+
+        <div className="grid md:grid-cols-[1fr_auto_1fr] gap-3 items-start">
+          <Picker label={mode === 'generate' ? t.aGen : t.aRes} entries={entries} value={entryA.id} onChange={setAId} lang={lang} filter={filter} />
+          <button type="button" aria-label={t.swap} title={t.swap} onClick={() => { setAId(entryB.id); setBId(entryA.id); }}
+            className="md:mt-8 border border-slate-300 rounded px-3 py-1.5 text-sm hover:bg-slate-50 inline-flex items-center gap-1 justify-self-center focus:outline-none focus:ring-2 focus:ring-sky-600">
+            <ArrowRight className="w-4 h-4" aria-hidden />{lang === 'ja' ? '入替' : 'Swap'}
+          </button>
+          <Picker label={mode === 'generate' ? t.bGen : t.bRes} entries={entries} value={entryB.id} onChange={setBId} lang={lang} filter={filter} />
+        </div>
+
         <div className="flex flex-wrap items-center gap-2 text-sm">
           {level !== null && <span className="border border-slate-300 rounded px-2.5 py-1.5 font-mono">Level A→B: {level}</span>}
           <button type="button" onClick={() => copyText('url', `${window.location.origin}${window.location.pathname}${buildGeneratorPageQuery({ text, aId: entryA.id, bId: entryB.id, mode, lang })}`)}
@@ -396,7 +377,54 @@ export const GeneratorView: React.FC<{ charsets: CanonicalCharset[]; matrixRows?
           {(entryA.kind !== 'encoding' || entryB.kind !== 'encoding') && <span className="text-amber-800 text-xs">{t.approxNote}</span>}
           {standalone && <a href="?tab=catalog" className="text-sky-700 hover:underline text-sm ml-auto">{t.backToLab}</a>}
         </div>
-        {mode === 'restore' && <p className="text-sm text-slate-700 bg-amber-50 border border-amber-200 rounded p-3 leading-relaxed">{t.restoreHelp}</p>}
+
+        <details className="border border-slate-200 rounded">
+          <summary className="text-xs font-semibold text-slate-600 px-3 py-2.5 cursor-pointer rounded focus:outline-none focus:ring-2 focus:ring-sky-600">{lang === 'ja' ? '規定区分で絞る' : 'Filter by category'} · {t.filterNote}{activeFilterCount > 0 ? `（${t.filterActive}: ${activeFilterCount}）` : ''}</summary>
+          <div className="px-3 pb-3 space-y-2">
+            <div className="grid grid-cols-2 lg:grid-cols-4 gap-2">
+              <label className="text-xs font-semibold text-slate-700">{t.level}
+                <select aria-label={t.level} value={filter.level === null ? 'all' : String(filter.level)}
+                  onChange={(ev) => setFilter({ ...filter, level: ev.target.value === 'all' ? null : Number(ev.target.value) })}
+                  className="mt-1 w-full border border-slate-300 rounded px-2 py-2 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-sky-600">
+                  <option value="all">{t.all}</option>
+                  <option value="0">L0 {lang === 'ja' ? '壊れる' : 'breaks'}</option>
+                  <option value="1">L1 {lang === 'ja' ? 'バイト保存' : 'bytes lossless'}</option>
+                  <option value="2">L2 {lang === 'ja' ? '制御安全' : 'control-safe'}</option>
+                  <option value="3">L3 {lang === 'ja' ? '完全一致' : 'exact'}</option>
+                  <option value="4">L2+ {lang === 'ja' ? '安全側' : 'safe side'}</option>
+                </select></label>
+              <label className="text-xs font-semibold text-slate-700">{t.kind}
+                <select aria-label={t.kind} value={filter.kind} onChange={(ev) => setFilter({ ...filter, kind: ev.target.value })}
+                  className="mt-1 w-full border border-slate-300 rounded px-2 py-2 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-sky-600">
+                  <option value="all">{t.all}</option><option value="encoding">encoding</option>
+                  <option value="charset-table">charset-table</option><option value="game-font-table">game-font-table</option>
+                  <option value="approx-model">approx-model</option>
+                </select></label>
+              <label className="text-xs font-semibold text-slate-700">{t.model}
+                <select aria-label={t.model} value={filter.model} onChange={(ev) => setFilter({ ...filter, model: ev.target.value })}
+                  className="mt-1 w-full border border-slate-300 rounded px-2 py-2 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-sky-600">
+                  <option value="all">{t.all}</option><option value="SBCS">SBCS</option><option value="MBCS">MBCS</option>
+                  <option value="EBCDIC">EBCDIC</option><option value="UTF">UTF</option><option value="STATEFUL">stateful</option>
+                </select></label>
+              <label className="text-xs font-semibold text-slate-700">{t.family}
+                <select aria-label={t.family} value={filter.family} onChange={(ev) => setFilter({ ...filter, family: ev.target.value })}
+                  className="mt-1 w-full border border-slate-300 rounded px-2 py-2 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-sky-600">
+                  <option value="all">{t.all}</option>
+                  {FAMILIES.map((f) => <option key={f.key} value={f.key}>{lang === 'ja' ? f.ja : f.en}</option>)}
+                </select></label>
+            </div>
+            <div className="flex flex-wrap gap-2">
+              <button type="button" onClick={() => randomPair(filter)} className="px-3 py-2 text-sm border border-sky-700 text-sky-800 rounded inline-flex items-center gap-1.5 hover:bg-sky-50 focus:outline-none focus:ring-2 focus:ring-sky-600">
+                <Dices className="w-4 h-4" aria-hidden />{t.random}</button>
+              <button type="button" onClick={() => randomPair({ ...filter, level: 4 })} className="px-3 py-2 text-sm border border-slate-300 rounded hover:bg-slate-50 focus:outline-none focus:ring-2 focus:ring-sky-600">
+                {lang === 'ja' ? 'ランダムな安全ペア (L2+)' : 'Random safe pair (L2+)'}</button>
+              <button type="button" onClick={() => randomPair({ ...filter, level: 0 })} className="px-3 py-2 text-sm border border-slate-300 rounded hover:bg-slate-50 focus:outline-none focus:ring-2 focus:ring-sky-600">
+                {lang === 'ja' ? 'ランダムな危険ペア (L0)' : 'Random dangerous pair (L0)'}</button>
+              {notice && <span role="status" className="text-sm text-rose-700 self-center">{notice}</span>}
+            </div>
+            <p className="text-xs text-slate-600 leading-relaxed">{t.levelHelp}</p>
+          </div>
+        </details>
       </div>
 
       {loadError ? (

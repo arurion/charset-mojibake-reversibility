@@ -114,7 +114,7 @@ export interface AnomaliesAndProofsBundle {
       name: string;
       source: string;
       count: number;
-      sample: [number, number][];
+      sample: number[];
       c0_count: number;
       c1_count: number;
     }>;
@@ -133,7 +133,7 @@ export interface AnomaliesAndProofsBundle {
       c1_count: number;
       c1_graphic_count: number;
       hole_count: number;
-      sample_graphic: [number, number][];
+      sample_graphic: number[];
     }>;
     self_unsafe: Array<{
       id: string;
