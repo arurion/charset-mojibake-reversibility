@@ -98,7 +98,7 @@ export default function App() {
               Mojibake Reversibility Lab
             </span>
             <span className="hidden xl:inline text-xs font-mono text-slate-500 whitespace-nowrap">
-              2,249規格 · 5,058,001ペア検証
+              2,249規格 · 5,058,001ペア検証（現行はPython判定）
             </span>
           </div>
 

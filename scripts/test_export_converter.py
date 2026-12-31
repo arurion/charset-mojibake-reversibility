@@ -10,6 +10,15 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import export_converter_data as E
+import parse_all as P
+
+# Only the CNS 11643 aux tables read .sources/ (icu-data UCM); the rest of
+# this file uses synthetic specs / Python codecs, so skip just that part
+# when pinned sources have not been fetched.
+_CNS_UCM = [P.SOURCES / "icu-data/charset/data/ucm" / name for name in
+            ("aix-CNS11643.1986_1-4.3.6.ucm",
+             "aix-CNS11643.1986_2-4.3.6.ucm")]
+_HAS_CNS_UCM = all(p.exists() for p in _CNS_UCM)
 
 
 def spec(mappings, sid="test:x"):
@@ -87,13 +96,21 @@ class AuxTest(unittest.TestCase):
     def test_aux_tables_nonempty(self):
         aux = E.build_aux()
         for name in ("jis0208", "jis0212", "jis0213_1", "jis0213_2",
-                     "gb2312", "ksc5601", "cns11643_1", "cns11643_2"):
+                     "gb2312", "ksc5601"):
             self.assertGreater(len(aux[name]["d"]), 1000, name)
         # JIS X 0208 ku=4 ten=2 is あ U+3042.
         d = {(row[0], row[1]): row[2] for row in aux["jis0208"]["d"]}
         self.assertEqual(d[(0x2422, 2)], 0x3042)
         slots = aux["jis0201_katakana"]["slots"]
         self.assertEqual(slots[0x21], 0xFF61)
+
+    @unittest.skipUnless(_HAS_CNS_UCM,
+                         ".sources/icu-data UCM not fetched "
+                         "(run scripts/fetch_sources.py)")
+    def test_aux_cns11643_tables_nonempty(self):
+        aux = E.build_aux()
+        for name in ("cns11643_1", "cns11643_2"):
+            self.assertGreater(len(aux[name]["d"]), 1000, name)
 
 
 if __name__ == "__main__":
