@@ -259,7 +259,14 @@ def main():
     new_rows, changed = recompute(canon, rows)
     print(f"changed pairs: {len(changed)}")
     print("transitions:", dict(Counter((o, n) for _, _, o, n in changed)))
-    tot = assert_lean_totals(canon, new_rows)
+    lean = json.loads((ROOT / "lean4/summary.json").read_text())
+    if len(canon) == lean["total_canonical"] or "--lean-check" in sys.argv:
+        tot = assert_lean_totals(canon, new_rows)
+    else:
+        print(f"SKIP Lean totals: current set has {len(canon)} canonical tables; "
+              f"Lean proof covers the old {lean['total_canonical']}-table set only "
+              f"(use --lean-check to compare anyway).")
+        tot = category_totals(canon, new_rows)
     for key in sorted(tot):
         print(key, tot[key])
     offdiag = [0, 0, 0, 0]

@@ -150,7 +150,7 @@ const EXACT_DRIVERS: Record<string, CodecDriverKind> = {
 const APPROXIMATE_DRIVERS: Record<string, { kind: CodecDriverKind; note: string }> = {
   'glibc:UTF-8': {
     kind: 'utf8',
-    note: 'glibc UTF-8表（BMP＋補助面の語彙表）を厳密UTF-8ドライバで代用中',
+    note: 'glibc UTF-8表（BMPのみの語彙表）を厳密UTF-8ドライバで代用中',
   },
   'glibc:EUC-JP': {
     kind: 'euc_jp',
