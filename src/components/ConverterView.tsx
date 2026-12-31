@@ -1,5 +1,5 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
-import { ArrowRight, Link2 } from 'lucide-react';
+import { ArrowLeftRight, Link2 } from 'lucide-react';
 import type { CanonicalCharset } from '../types/charset';
 import {
   STATEFUL_DRIVERS,
@@ -316,7 +316,7 @@ export const ConverterView: React.FC<ConverterViewProps> = ({ charsets, matrixRo
             title="AとBを入れ替え"
             aria-label="AとBを入れ替え"
           >
-            <ArrowRight aria-hidden /> 入替
+            <ArrowLeftRight aria-hidden /> 入替
           </button>
           <CharsetSelect
             label="B: 誤読する文字コード"

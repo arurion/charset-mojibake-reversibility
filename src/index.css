@@ -248,13 +248,13 @@ main .border.rounded-sm:not(button):not(input):not(select):not(textarea):not([ro
   border-color: transparent;
 }
 /* 行の区切りは濃い罫線ではなく、ごく淡い目地にする */
-main .divide-neutral-100 > :not([hidden]) ~ :not([hidden]),
-main .divide-neutral-200 > :not([hidden]) ~ :not([hidden]),
-.tg-dialog-body .divide-neutral-100 > :not([hidden]) ~ :not([hidden]) {
+main .divide-neutral-100 > :not(:last-child),
+main .divide-neutral-200 > :not(:last-child),
+.tg-dialog-body .divide-neutral-100 > :not(:last-child) {
   border-color: rgb(30 58 100 / 0.08);
 }
-html.dark main .divide-neutral-100 > :not([hidden]) ~ :not([hidden]),
-html.dark main .divide-neutral-200 > :not([hidden]) ~ :not([hidden]) {
+html.dark main .divide-neutral-100 > :not(:last-child),
+html.dark main .divide-neutral-200 > :not(:last-child) {
   border-color: rgb(140 190 255 / 0.10);
 }
 main table { border-collapse: collapse; }
@@ -941,9 +941,10 @@ main .sticky button { white-space: nowrap; }
  */
 /* モバイルでもテーマボタン等ユーティリティのタップ幅44pxを確保 */
 header .site-util-btn { min-width: 44px; justify-content: center; }
-/* 360pxでもタイトルを省略しない: 字級と余白を詰めて全表示する */
+/* 360pxでもタイトルを省略しない: 字級を詰めて全表示する。左右余白は本文シートの
+   0.7remに合わせ、ブランド左端と本文左端を揃える（ui15） */
 @media (max-width: 479px) {
-  .site-header-inner { padding-inline: 0.45rem; column-gap: 0.35rem; }
+  .site-header-inner { padding-inline: 0.7rem; column-gap: 0.35rem; }
   .site-brand { overflow: visible; }
   .site-brand-name { font-size: 0.82rem; overflow: visible; text-overflow: clip; }
   .site-utilities { gap: 0.2rem; }
@@ -998,11 +999,13 @@ main button.tg-swap-btn > svg { width: 1rem; height: 1rem; flex: 0 0 auto; }
 }
 /* 検証済み表示は1文字だけ次行に落とさない */
 .tg-verified { white-space: nowrap; word-break: keep-all; }
-/* モーダル内の罫線は濃い線にせず、淡い目地にする */
-.tg-dialog-body .divide-y > :not([hidden]) ~ :not([hidden]) {
+/* モーダル内の罫線は濃い線にせず、淡い目地にする。Tailwind v4のdivide-yは
+   最終行以外の下罫線なので、対象は :not(:last-child)（旧 ~ 指定だと1行目だけ
+   divide-neutral-100の白い線が残る） */
+.tg-dialog-body .divide-y > :not(:last-child) {
   border-color: rgb(30 58 100 / 0.10);
 }
-html.dark .tg-dialog-body .divide-y > :not([hidden]) ~ :not([hidden]) {
+html.dark .tg-dialog-body .divide-y > :not(:last-child) {
   border-color: rgb(140 190 255 / 0.14);
 }
 .tg-dialog-body .border.rounded-sm { border-color: transparent; box-shadow: inset 0 0 0 1px var(--edge-soft); }
@@ -1017,4 +1020,16 @@ header.site-header {
 }
 html.glass-off header.site-header {
   background-color: color-mix(in srgb, rgb(var(--content-tint)) 75%, color-mix(in srgb, rgb(var(--glass-tint)) 54%, rgb(var(--surface-base))));
+}
+
+/*
+ * 極小仕上げ（ui15）。
+ * generator単独シェル（1段帯・非sticky）では、2段帯前提の
+ * --sticky-header-h（106/102px）ではなく実高に合わせる。
+ * 実測: 768px以上 55.19px、767px以下 53.59px（切り上げ）。
+ * 他タブへ戻ると2段帯stickyヘッダーに戻り、:has が外れて元の値に戻る。
+ */
+html:has(header.site-header:not(.sticky)) { --sticky-header-h: 56px; }
+@media (max-width: 767px) {
+  html:has(header.site-header:not(.sticky)) { --sticky-header-h: 54px; }
 }

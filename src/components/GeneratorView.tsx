@@ -1,5 +1,5 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
-import { ArrowRight, Dices, Link2, RotateCcw } from 'lucide-react';
+import { ArrowLeftRight, Dices, Link2, RotateCcw } from 'lucide-react';
 import type { CanonicalCharset } from '../types/charset';
 import {
   STATEFUL_DRIVERS, bytesToHex, cpsToText, cpsToVisible,
@@ -380,7 +380,7 @@ export const GeneratorView: React.FC<{ charsets: CanonicalCharset[]; matrixRows?
       })),
   }), [entries, lang, t]);
   const entryMeta = (entry: ConverterEntry) => (
-    <div className="text-xs text-neutral-600 dark:text-neutral-300 font-mono break-all">{entry.model_type} · {entry.kind === 'encoding' ? t.kindEncoding : entry.kind === 'charset-table' ? t.kindCharsetTable : entry.kind === 'game-font-table' ? t.kindGameFont : entry.kind === 'approx-model' ? t.kindApprox : entry.kind} · {entry.source} · {(() => { const f = FAMILIES.find((x) => x.key === familyOf(entry)); return f ? (lang === 'ja' ? f.ja : f.en) : familyOf(entry); })()}</div>
+    <div className="text-xs text-neutral-600 dark:text-neutral-300 font-mono break-words">{entry.model_type} · {entry.kind === 'encoding' ? t.kindEncoding : entry.kind === 'charset-table' ? t.kindCharsetTable : entry.kind === 'game-font-table' ? t.kindGameFont : entry.kind === 'approx-model' ? t.kindApprox : entry.kind} · {entry.source} · {(() => { const f = FAMILIES.find((x) => x.key === familyOf(entry)); return f ? (lang === 'ja' ? f.ja : f.en) : familyOf(entry); })()}</div>
   );
   const showingText = (shown: number, total: number) =>
     t.showing.replace('{total}', String(total)).replace('{shown}', String(shown));
@@ -454,7 +454,7 @@ export const GeneratorView: React.FC<{ charsets: CanonicalCharset[]; matrixRows?
             showingText={showingText} cap={100} major={majorOptions} selectedMeta={entryMeta(entryA)} />
           <button type="button" aria-label={t.swap} title={t.swap} onClick={() => { setAId(entryB.id); setBId(entryA.id); }}
             className="tg-swap-btn md:self-center border border-neutral-300 dark:border-neutral-600 rounded-sm hover:bg-neutral-50 dark:hover:bg-neutral-800 justify-self-center focus:outline-none">
-            <ArrowRight aria-hidden />{t.swapShort}
+            <ArrowLeftRight aria-hidden />{t.swapShort}
           </button>
           <CharsetSelect label={mode === 'generate' ? t.bGen : t.bRes} items={pickerItems} value={entryB.id}
             onChange={(id) => { setUrlNotice(null); setBId(id); }} searchPlaceholder={t.search}

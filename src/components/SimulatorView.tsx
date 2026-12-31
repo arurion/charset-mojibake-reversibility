@@ -1,5 +1,5 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
-import { ArrowRight, Copy, Dices, Link2, RotateCcw } from 'lucide-react';
+import { ArrowLeftRight, ArrowRight, Copy, Dices, Link2 } from 'lucide-react';
 import type { CanonicalCharset, CjkTablesMap } from '../types/charset';
 import { formatHex, resolveDriver, resolveDriverInfo, runMojibakeSimulation, controlName } from '../lib/mojibakeEngine';
 import { getCharsetPurpose } from '../lib/charsetPurpose';
@@ -357,8 +357,8 @@ export const SimulatorView: React.FC<SimulatorViewProps> = ({
               aria-label="A と B を入れ替える"
               className="tg-swap-btn w-full md:w-auto border border-neutral-300 dark:border-neutral-600 rounded-sm hover:bg-neutral-100 dark:hover:bg-neutral-700 text-neutral-700 dark:text-neutral-200"
             >
-              <RotateCcw aria-hidden />
-              <span>A ⇄ B 入替</span>
+              <ArrowLeftRight aria-hidden />
+              <span>入替</span>
             </button>
           </div>
 
