@@ -332,6 +332,14 @@ def build_profile(spec: dict) -> dict:
                     seen_cp.add(key)
                     rt_mask |= (1 << b)
 
+        # A-side output domain is primary |0 bytes only (REPORT §3):
+        # |3 decode-only bytes and non-primary duplicate |0 bytes are
+        # never emitted by the canonical encoder, so they must not
+        # enter valid_out/nonctrl masks (they previously downgraded
+        # pairs conservatively: L2->L1 and L0 false breaks).
+        valid_out_mask = rt_mask
+        nonctrl_mask &= rt_mask
+
         is_7bit = (valid_dec_mask >> 128) == 0
         ctrl_map_all = {**c0_map, **c1_map}
         self_rt_safe = (len(many_to_one_bytes) == 0) and all(
@@ -708,6 +716,21 @@ def build_mbcs_profile(spec: dict, compute_sig: bool = True) -> dict:
                 else:
                     bytes_used_nonctrl |= (1 << b)
 
+    # A-side byte-usage masks come from primary words only (REPORT §3);
+    # the loop above also derives decode-side data (ctrl_map, standalone,
+    # lead bytes) from all |0 words, which stays as is.
+    if rt_words:
+        bytes_used_nonctrl = 0
+        bytes_used_ctrl = 0
+        for bs in primary_rt_words:
+            cc = P.ctrl_class_of_cp(_cps_ctrl_arg(rt_words[bs]))
+            if cc in ("C0", "C1", "CC_OTHER"):
+                for b in bs:
+                    bytes_used_ctrl |= (1 << b)
+            else:
+                for b in bs:
+                    bytes_used_nonctrl |= (1 << b)
+
     # A 1-byte char is only truly safe as standalone in B if its byte is NOT ALSO a lead byte
     standalone_1byte_mask &= ~lead_byte_mask
     # For EBCDIC_STATEFUL, SO (0x0E) and SI (0x0F) are shift triggers!
@@ -806,8 +829,9 @@ def build_mbcs_profile(spec: dict, compute_sig: bool = True) -> dict:
         "prefix_free": not any(w in b_prefixes for w in dec_words),
         "rt_words": out_words,
         "has_multibyte_c1": any(
-            len(bs) > 1 and isinstance(cps, int) and 0x80 <= cps <= 0x9F
-            for bs, cps in out_words.items()),
+            len(bs) > 1 and isinstance(rt_words.get(bs), int)
+            and 0x80 <= rt_words[bs] <= 0x9F
+            for bs in primary_rt_words) if rt_words else False,
         "primary_rt_words": primary_rt_words,
         "dec_words": dec_words,
         "many_to_one_seqs": many_to_one_seqs,
@@ -1153,7 +1177,7 @@ def check_mbcs_to_mbcs(A: dict, B: dict) -> tuple[int, str, str]:
         # be a valid sequence of the target variant, and Cond2 must hold.
         if A.get("rt_words"):
             validate = UTF8LIKE_VALIDATORS[b_algo]
-            for bs in A["rt_words"]:
+            for bs in (A.get("primary_rt_words") or A["rt_words"]):
                 if not validate(bs):
                     hex_s = " ".join(f"{x:02X}" for x in bs)
                     code = "INVALID_UTF8_SEQ" if b_algo == "UTF-8" else f"INVALID_{b_algo.replace('-', '')}_SEQ"
@@ -1667,9 +1691,10 @@ def main():
         item["ctrl_map"] = {str(k): v for k, v in c["ctrl_map"].items()}
         item["has_multibyte_c1"] = bool(c.get("has_multibyte_c1", False))
         _rt = c.get("rt_words") or {}
-        item["has_non_utf8_out"] = any(not valid_utf8_word(w) for w in _rt)
-        item["has_non_cesu8_out"] = any(not valid_cesu8_word(w) for w in _rt)
-        item["has_non_mutf8_out"] = any(not valid_mutf8_word(w) for w in _rt)
+        _prim = c.get("primary_rt_words") or _rt
+        item["has_non_utf8_out"] = any(not valid_utf8_word(w) for w in _prim)
+        item["has_non_cesu8_out"] = any(not valid_cesu8_word(w) for w in _prim)
+        item["has_non_mutf8_out"] = any(not valid_mutf8_word(w) for w in _prim)
         item["masks"] = {
             "valid_out": hex(c["valid_out_mask"]),
             "nonctrl": hex(c.get("nonctrl_mask", c.get("bytes_used_nonctrl", 0))),

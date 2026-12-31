@@ -14,7 +14,7 @@ Verified .olean artifacts built under lean4/.lake/build/lib/MojibakeComplete/:
   - AlgoAll: 20 x 20 = 400 Algo-Algo + 20 x 853 = 17,060 Algo-SBCS + 853 x 20 = 17,060 SBCS-Algo pairs
   - MBCSDefs1..3 + MBCSAll + CrossPairs.Shard01..12 (A/B halves): 337 MBCS x (853 SBCS + 20 Algo) & reverse + 337 x 337 byte-refutation (the remaining 18,632 word-level classifications are Python results, not Lean theorems; see REPORT 6.2)
   - MBCSWords.Shard01..04 + SmallMBCSPairs: 33 complete MBCS word tables (12,992 entries) + 59 small off-diagonal passing pairs
-  - MBCSCounterexamples: 134 UTF-8 multi-byte witnesses + 27 key CJK/Mainframe witnesses
+  - MBCSCounterexamples: 134 UTF-8 multi-byte witnesses (failure proved) + 24 key CJK/Mainframe witnesses (key_mbcs_witness_count proves length = 24 only; their failure is not a Lean theorem)
   - Total .lean files in MojibakeComplete: 129 (including CompleteAudit.lean)
 
 === Executable Verification Output (mojibake_verify) ===
@@ -65,7 +65,7 @@ Verified .olean artifacts built under lean4/.lake/build/lib/MojibakeComplete/:
 'MojibakeComplete.CrossPairs.Shard01.m2s_ok' depends on axioms: [propext, Quot.sound]
 'MojibakeComplete.CrossPairs.Shard01.m2m_refute_ok' depends on axioms: [propext, Quot.sound]
 'MojibakeComplete.MBCSWords.Shard01.verify_words_5' depends on axioms: [propext]
-'MojibakeComplete.SmallMBCSPairs.small_pair_267_291' depends on axioms: [propext, Quot.sound]
+'MojibakeComplete.SmallMBCSPairs.small_pair_267_292' depends on axioms: [propext, Quot.sound]
 'MojibakeComplete.MBCSCounterexamples.all_mbcs_utf8_witnesses_fail' depends on axioms: [propext]
 'MojibakeComplete.MBCSCounterexamples.key_mbcs_witness_count' depends on axioms: [propext]
 'MojibakeComplete.CompleteAudit.total_canonical_encodings' depends on axioms: [propext]

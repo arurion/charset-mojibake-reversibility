@@ -63,7 +63,7 @@ export const AnomaliesAndLeanView: React.FC<AnomaliesAndLeanViewProps> = ({ data
                 : 'bg-white text-slate-700 border-slate-200 hover:bg-slate-50'
             }`}
           >
-            Lean 4 形式証明 ({lean_proofs.theorems.length}定理 · {lean_proofs.toolchain})
+            Lean 4 形式証明（旧1,210表限定） ({lean_proofs.theorems.length}定理 · {lean_proofs.toolchain})
           </button>
         </div>
         <div className="text-[11px] sm:text-xs font-mono text-emerald-700 inline-flex items-center gap-1.5">
@@ -445,7 +445,7 @@ export const AnomaliesAndLeanView: React.FC<AnomaliesAndLeanViewProps> = ({ data
           <div className="bg-white border border-slate-200 rounded overflow-hidden">
             <div className="p-3.5 bg-slate-50 border-b border-slate-200 flex flex-wrap items-center justify-between gap-2">
               <div className="text-xs font-semibold uppercase tracking-wider text-slate-700">
-                形式証明済み定理一覧 ({lean_proofs.theorems.length}件 · Lean 4.16.0 標準カーネル検証)
+                形式証明済み定理一覧（旧1,210表限定、{lean_proofs.theorems.length}件 · Lean 4.16.0 標準カーネル検証）
               </div>
               <span className="text-xs font-mono text-emerald-700 inline-flex items-center gap-1">
                 <CheckCircle2 className="w-3.5 h-3.5" /> すべて `lake build` & `#print axioms` 合格

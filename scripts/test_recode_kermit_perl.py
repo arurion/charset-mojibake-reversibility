@@ -15,6 +15,13 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import parse_all as P
 
+# Skip cleanly when pinned sources have not been fetched (.sources/ absent).
+_REQUIRED_SOURCES = ['recode', 'kermit', 'perl-encode', 'perl-encode-jis2k', 'perl-encode-hanextra']
+_missing = [d for d in _REQUIRED_SOURCES if not (P.SOURCES / d).exists()]
+if _missing:
+    print(f"SKIP: test_recode_kermit_perl.py: .sources/ missing {_missing} (run scripts/fetch_sources.py)")
+    sys.exit(0)
+
 RECODE = {s["id"]: s for s in P.parse_recode()}
 KERMIT = {s["id"]: s for s in P.parse_kermit()}
 PERL = {s["id"]: s for s in P.parse_perl_encode()}

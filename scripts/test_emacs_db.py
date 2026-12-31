@@ -9,6 +9,13 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import parse_all as P
 
+# Skip cleanly when pinned sources have not been fetched (.sources/ absent).
+_REQUIRED_SOURCES = ['emacs', 'mariadb', 'mysql', 'postgresql']
+_missing = [d for d in _REQUIRED_SOURCES if not (P.SOURCES / d).exists()]
+if _missing:
+    print(f"SKIP: test_emacs_db.py: .sources/ missing {_missing} (run scripts/fetch_sources.py)")
+    sys.exit(0)
+
 
 def by_id(specs):
     return {s["id"]: {m[0]: (m[1], m[2]) for m in s["mappings"]}

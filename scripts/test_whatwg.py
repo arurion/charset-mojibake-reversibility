@@ -14,6 +14,13 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import parse_all as P
 
+# Skip cleanly when pinned sources have not been fetched (.sources/ absent).
+_REQUIRED_SOURCES = ['whatwg']
+_missing = [d for d in _REQUIRED_SOURCES if not (P.SOURCES / d).exists()]
+if _missing:
+    print(f"SKIP: test_whatwg.py: .sources/ missing {_missing} (run scripts/fetch_sources.py)")
+    sys.exit(0)
+
 SPECS = {s["id"]: s for s in P.parse_whatwg()}
 
 

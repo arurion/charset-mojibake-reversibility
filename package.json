@@ -8,7 +8,10 @@
     "build": "vite build",
     "preview": "vite preview",
     "clean": "rm -rf dist",
-    "lint": "tsc --noEmit"
+    "lint": "tsc --noEmit",
+    "test:simulator": "node --import tsx scripts/test_simulator.mjs",
+    "test:converter": "node --import tsx scripts/test_converter.mjs",
+    "test:generator": "node --import tsx scripts/test_generator.mjs"
   },
   "dependencies": {
     "@tailwindcss/vite": "^4.3.3",

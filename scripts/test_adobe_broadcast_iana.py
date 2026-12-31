@@ -14,6 +14,13 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import parse_all as P
 
+# Skip cleanly when pinned sources have not been fetched (.sources/ absent).
+_REQUIRED_SOURCES = ['adobe-agl', 'pdfminer', 'pdf-reader-encodings', 'libcaption', 'zvbi', 'ghostpdl', 'iana', 'recode']
+_missing = [d for d in _REQUIRED_SOURCES if not (P.SOURCES / d).exists()]
+if _missing:
+    print(f"SKIP: test_adobe_broadcast_iana.py: .sources/ missing {_missing} (run scripts/fetch_sources.py)")
+    sys.exit(0)
+
 SPECS = {}
 for fn in (P.parse_adobe_pdf_encodings, P.parse_cea608,
            P.parse_teletext_wst, P.parse_pcl_symbol_sets,

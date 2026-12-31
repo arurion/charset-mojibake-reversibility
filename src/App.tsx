@@ -213,7 +213,7 @@ export default function App() {
       <footer className="border-t border-slate-200 bg-white py-4 px-3 sm:px-6 text-xs text-slate-500">
         <div className="max-w-7xl mx-auto flex flex-col sm:flex-row sm:items-center justify-between gap-2 font-mono">
           <span className="leading-relaxed">
-            Mojibake Reversibility Project · ICU / Unicode / glibc / libiconv / WHATWG / KreativeKorp / .NET / OpenJDK / Microsoft / Ruby / PHP / Perl / Emacs / recode / Kermit / DB各実装ほか全40系統（出典は THIRD_PARTY_NOTICES.md）
+            Mojibake Reversibility Project（現行2,249表はPython判定、Lean 4証明は旧1,210表のみ） · ICU / Unicode / glibc / libiconv / WHATWG / KreativeKorp / .NET / OpenJDK / Microsoft / Ruby / PHP / Perl / Emacs / recode / Kermit / DB各実装ほか全40系統（出典は THIRD_PARTY_NOTICES.md）
           </span>
           <a
             href={REPO_URL}
@@ -255,11 +255,11 @@ export default function App() {
                 </div>
                 <div className="px-3 py-2 flex flex-wrap justify-between gap-1">
                   <span>data/bidirectional_clusters.json</span>
-                  <span className="text-slate-500">L1(204) / L2(225) / L3(221)</span>
+                  <span className="text-slate-500">L1(207) / L2(228) / L3(224)</span>
                 </div>
                 <div className="px-3 py-2 flex flex-wrap justify-between gap-1">
                   <span>data/one_way_pairs.csv.gz</span>
-                  <span className="text-slate-500">1,371,991 片方向安全ペア</span>
+                  <span className="text-slate-500">1,372,141 片方向安全ペア</span>
                 </div>
                 <div className="px-3 py-2 flex flex-wrap justify-between gap-1">
                   <span>data/charset_reversibility.sqlite</span>
@@ -267,7 +267,7 @@ export default function App() {
                 </div>
                 <div className="px-3 py-2 flex flex-wrap justify-between gap-1">
                   <span>lean4/MojibakeProofs/*.lean</span>
-                  <span className="text-slate-500">Lean 4.16.0 形式証明群</span>
+                  <span className="text-slate-500">Lean 4.16.0 形式証明群（旧1,210表のみ）</span>
                 </div>
               </div>
               <div className="flex justify-end gap-2 pt-2">

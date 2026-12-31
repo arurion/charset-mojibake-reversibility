@@ -16,6 +16,13 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import parse_all as P
 
+# Skip cleanly when pinned sources have not been fetched (.sources/ absent).
+_REQUIRED_SOURCES = ['game-pokemon', 'game-pokemon-ja', 'game-earthbound', 'game-ff6', 'braille', 'emoji', 'x68000', 'kreativekorp-charsets']
+_missing = [d for d in _REQUIRED_SOURCES if not (P.SOURCES / d).exists()]
+if _missing:
+    print(f"SKIP: test_game_braille_emoji_x68.py: .sources/ missing {_missing} (run scripts/fetch_sources.py)")
+    sys.exit(0)
+
 GAME = {s["id"]: s for s in P.parse_game_font_tables()}
 BRAILLE = {s["id"]: s for s in P.parse_braille_ascii()}
 EMOJI = {s["id"]: s for s in P.parse_carrier_emoji_extension()}

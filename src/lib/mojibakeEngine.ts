@@ -154,7 +154,7 @@ const APPROXIMATE_DRIVERS: Record<string, { kind: CodecDriverKind; note: string 
   },
   'glibc:EUC-JP': {
     kind: 'euc_jp',
-    note: 'JIS X 0208表で代用中（JIS X 0212のSS2等は未対応）',
+    note: 'JIS X 0208表で代用中（JIS X 0212のSS3 (0x8F) 等は未対応）',
   },
   'unicode:ETSI/GSM0338': {
     kind: 'gsm0338_unpacked',

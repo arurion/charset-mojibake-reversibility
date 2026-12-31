@@ -174,6 +174,45 @@ class PairBoundaries(unittest.TestCase):
         lvl, _, _ = A.check_pair(stateful("iso-2022-jp", "ISO-2022-JP"), utf7)
         self.assertEqual(lvl, 0)
 
+    def test_sbcs_decode_only_byte_not_in_output_masks(self):
+        # |3 byte 0x02 decodes to a graphic char but is never emitted;
+        # it must not make A->B look like nonctrl->ctrl (L1).
+        a = A.build_profile(sbcs_spec("A3", [
+            ((0x41,), (0x41,), 0),
+            ((0x02,), (0x1EF4,), 3),
+        ]))
+        self.assertEqual(a["valid_out_mask"], 1 << 0x41)
+        self.assertEqual(a["nonctrl_mask"], 1 << 0x41)
+        b = A.build_profile(sbcs_spec("B3", [
+            ((0x41,), (0x41,), 0),
+            ((0x02,), (0x02,), 0),
+        ]))
+        self.assertGreaterEqual(A.check_pair(a, b)[0], 2)
+
+    def test_sbcs_duplicate_primary_only_in_output_masks(self):
+        # Duplicate |0 bytes 0x41/0x42 -> U+0041: only 0x41 is emitted,
+        # so A->B must not break just because B lacks 0x42.
+        a = A.build_profile(sbcs_spec("AD", [
+            ((0x41,), (0x41,), 0),
+            ((0x42,), (0x41,), 0),
+        ]))
+        self.assertEqual(a["valid_out_mask"], 1 << 0x41)
+        b = A.build_profile(sbcs_spec("BD", [((0x41,), (0x41,), 0)]))
+        self.assertGreaterEqual(A.check_pair(a, b)[0], 1)
+
+    def test_mbcs_primary_only_byte_masks(self):
+        # Duplicate |0 words for U+0041: primary (82 A0) only; the
+        # non-primary word's bytes (02) must not enter usage masks.
+        spec = {"id": "test:mbdup", "name": "MBDUP", "source": "test",
+                "source_file": "test", "uconv_class": "MBCS",
+                "charset_family": "ASCII", "mb_cur_min": 1, "mb_cur_max": 2,
+                "mappings": [((0x82, 0xA0), (0x41,), 0),
+                             ((0x02,), (0x41,), 0)]}
+        a = A.build_profile(spec)
+        self.assertFalse(a["bytes_used_nonctrl"] >> 0x02 & 1)
+        self.assertTrue(a["valid_out_mask"] >> 0x82 & 1)
+        self.assertFalse(a["valid_out_mask"] >> 0x02 & 1)
+
 
 if __name__ == "__main__":
     unittest.main()

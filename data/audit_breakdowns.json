@@ -77,33 +77,33 @@
       "directed_pairs": 4519876,
       "off_diagonal_pairs": 4517750,
       "level_counts_off_diagonal": {
-        "0": 2920670,
-        "1": 833815,
-        "2": 493651,
-        "3": 269614
+        "0": 2920520,
+        "1": 802682,
+        "2": 524925,
+        "3": 269623
       },
       "level_shares_off_diagonal_pct": {
         "0": 64.65,
-        "1": 18.46,
-        "2": 10.93,
+        "1": 17.77,
+        "2": 11.62,
         "3": 5.97
       },
       "diagonal": {
         "0": 546,
         "3": 1580
       },
-      "one_way_pairs": 1242508,
+      "one_way_pairs": 1242640,
       "bidir_clusters": {
         "level1": {
-          "count": 193,
+          "count": 196,
           "max_size": 570
         },
         "level2": {
-          "count": 214,
+          "count": 217,
           "max_size": 222
         },
         "level3": {
-          "count": 210,
+          "count": 213,
           "max_size": 201
         }
       }
@@ -149,33 +149,33 @@
       "directed_pairs": 5058001,
       "off_diagonal_pairs": 5055752,
       "level_counts_off_diagonal": {
-        "0": 3329139,
-        "1": 878780,
-        "2": 569792,
-        "3": 278041
+        "0": 3328971,
+        "1": 847659,
+        "2": 601072,
+        "3": 278050
       },
       "level_shares_off_diagonal_pct": {
         "0": 65.85,
-        "1": 17.38,
-        "2": 11.27,
+        "1": 16.77,
+        "2": 11.89,
         "3": 5.5
       },
       "diagonal": {
         "0": 579,
         "3": 1670
       },
-      "one_way_pairs": 1371991,
+      "one_way_pairs": 1372141,
       "bidir_clusters": {
         "level1": {
-          "count": 204,
+          "count": 207,
           "max_size": 570
         },
         "level2": {
-          "count": 225,
+          "count": 228,
           "max_size": 222
         },
         "level3": {
-          "count": 221,
+          "count": 224,
           "max_size": 201
         }
       }

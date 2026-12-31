@@ -248,15 +248,15 @@ def build_anomalies_and_proofs():
     proof_log = (LEAN / "PROOF_LOG.txt").read_text(encoding="utf-8") if (LEAN / "PROOF_LOG.txt").exists() else ""
 
     theorems = [
-        {"name": "MojibakeComplete.CompleteAudit.total_canonical_encodings", "category": "Full Census (1,205)", "summary": "全1,205正規化エンコーディング（SBCS 853＋アルゴリズム型 20＋多バイト表 332）の網羅登録をカーネル検証"},
+        {"name": "MojibakeComplete.CompleteAudit.total_canonical_encodings", "category": "Full Census (旧1,210)", "summary": "旧1,210正規化エンコーディング（SBCS 853＋アルゴリズム型 20＋多バイト表 337）の網羅登録をカーネル検証（現行2,249表は対象外）"},
         {"name": "MojibakeComplete.SBCSVerified.all_sbcs_shards_verified", "category": "Full SBCS (853)", "summary": "全853 SBCSシャードの検証定理を集約（各シャードで256バイト行列とシグネチャの整合を rfl 検証。集約定理自体の主張は自明な等式であり、実質はシャード側にある）"},
         {"name": "MojibakeComplete.CompleteAudit.sbcs_off_totals_ok", "category": "Full SBCS Pairs (727,609)", "summary": "全SBCS非対角 853×852 = 726,756 ペアの L0/L1/L2/L3 厳密集計 (375,366 / 181,313 / 85,315 / 84,762) をカーネル証明"},
         {"name": "MojibakeComplete.AlgoAll.algo_to_sbcs_all", "category": "Algo ↔ SBCS (34,120)", "summary": "全20アルゴリズム型（UTF/ISO-2022/UTF-7/HZ）と全853 SBCS間の双方向 34,120 ペアを厳密評価証明"},
-        {"name": "MojibakeComplete.CompleteAudit.m2s_totals_ok", "category": "MBCS → SBCS (283,196)", "summary": "全332多バイト表から全853 SBCSへの 283,196 ペア集計 (147,291 / 72,075 / 49,393 / 14,437) を証明（重複|0の9テーブル精密補正含む）"},
-        {"name": "MojibakeComplete.CompleteAudit.s2m_totals_ok", "category": "SBCS → MBCS (283,196)", "summary": "全853 SBCSから全332多バイト表への 283,196 ペア集計 (264,687 / 701 / 10,861 / 6,947) を証明（MUTF-8 NUL除外含む）"},
-        {"name": "MojibakeComplete.CompleteAudit.m2a_totals_ok", "category": "MBCS ↔ Algo (13,280)", "summary": "全332多バイト表と全20アルゴリズム型間の 13,280 ペアをカーネル証明（STATEFUL_7BITのESC/SO/SI境界精密化含む）"},
-        {"name": "MojibakeComplete.CompleteAudit.m2m_refute_totals_ok", "category": "MBCS ↔ MBCS (110,224)", "summary": "全332×332多バイト組の自己往復(207安全/125欠損)とバイトマスク棄却(88,487件)をカーネル検証。残り21,405件の語彙水準分類はPython判定で、33小規模完全表12,992語はLean内にある"},
-        {"name": "MojibakeComplete.MBCSCounterexamples.all_mbcs_utf8_witnesses_fail", "category": "MBCS Counterexamples", "summary": "多バイトUTF-8反例131件およびCJK/メインフレーム主要反例27件について、反例語彙が対象モデルの判定で破綻することをカーネルで証明"},
+        {"name": "MojibakeComplete.CompleteAudit.m2s_totals_ok", "category": "MBCS → SBCS (287,461)", "summary": "全337多バイト表から全853 SBCSへの 287,461 ペア集計 (149,619 / 73,261 / 50,369 / 14,212) を証明（重複|0の9テーブル精密補正含む）"},
+        {"name": "MojibakeComplete.CompleteAudit.s2m_totals_ok", "category": "SBCS → MBCS (287,461)", "summary": "全853 SBCSから全337多バイト表への 287,461 ペア集計 (268,460 / 712 / 11,508 / 6,781) を証明（MUTF-8 NUL除外含む）"},
+        {"name": "MojibakeComplete.CompleteAudit.m2a_totals_ok", "category": "MBCS ↔ Algo (13,480)", "summary": "全337多バイト表と全20アルゴリズム型間の双方向 13,480 ペア（MBCS→Algo 6,740: 6,511 / 42 / 187 / 0、Algo→MBCS 6,740: 4,296 / 1,870 / 339 / 235）をカーネル証明（STATEFUL_7BITのESC/SO/SI境界精密化含む）"},
+        {"name": "MojibakeComplete.CompleteAudit.m2m_refute_totals_ok", "category": "MBCS ↔ MBCS (113,569)", "summary": "全337×337多バイト組の自己往復(207安全/130欠損)とバイトマスク棄却(90,551件)・バイト判定通過(4,049件)をカーネル検証。残り18,632件の語彙水準分類はPython判定で、33小規模完全表12,992語はLean内にある"},
+        {"name": "MojibakeComplete.MBCSCounterexamples.all_mbcs_utf8_witnesses_fail", "category": "MBCS Counterexamples", "summary": "多バイトUTF-8反例134件について破綻自体をカーネルで証明。CJK/メインフレーム主要反例24件は key_mbcs_witness_count が件数（length = 24）のみを証明し、破綻自体はLean定理ではない"},
         {"name": "Mojibake.sbcs_cond1_lift", "category": "Lifting", "summary": "単一バイト往復可逆性を任意長の正当バイト列全体の文字化け上書き不変性(Cond 1)へ帰納リフト"},
         {"name": "Mojibake.universal_cond1_lift", "category": "Lifting", "summary": "256バイト全単射エンコーディングBは任意の文字コードAからの任意入力列を100%無欠損保存"},
         {"name": "Mojibake.BidirectionalGroups.iso1_iso2_bidir", "category": "Bidirectional (Cond 1+2+3)", "summary": "ISO-8859-1 ↔ ISO-8859-2 の双方向完全保存＋C0/C1位置・意味完全一致を256バイト網羅検証"},

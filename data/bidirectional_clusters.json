@@ -1013,6 +1013,15 @@
       "ucm:java-SJIS-1.3_P"
     ],
     [
+      "dotnet:cp875",
+      "kreative:x-IBM875-swaplfnl",
+      "libiconv:ebcdic875",
+      "microsoft:cp875",
+      "ucm:ibm-875_P100-1995",
+      "ucm:windows-875-2000",
+      "unicode:VENDORS/MICSFT/EBCDIC/CP875"
+    ],
+    [
       "glibc:IBM856",
       "kreative:x-IBM856",
       "kreative:x-IBM856-java",
@@ -1038,14 +1047,6 @@
       "ucm:ibm-424_P100-1995",
       "ucm:windows-20424-2000",
       "unicode:VENDORS/MISC/CP424"
-    ],
-    [
-      "dotnet:cp875",
-      "kreative:x-IBM875-swaplfnl",
-      "libiconv:ebcdic875",
-      "microsoft:cp875",
-      "ucm:ibm-875_P100-1995",
-      "ucm:windows-875-2000"
     ],
     [
       "glibc:WINDOWS-31J",
@@ -1519,6 +1520,10 @@
       "game:pokemon-gen3-firered-ja"
     ],
     [
+      "glibc:ARMSCII-8",
+      "ucm:glibc-ARMSCII_8-2.3.3"
+    ],
+    [
       "glibc:BIG5",
       "ucm:glibc-BIG5-2.3.3"
     ],
@@ -1541,6 +1546,10 @@
     [
       "glibc:IBM875",
       "ucm:glibc-IBM875-2.1.2"
+    ],
+    [
+      "glibc:ISIRI-3342",
+      "ucm:glibc-ISIRI_3342-2.3.3"
     ],
     [
       "glibc:ISO_8859-SUPP",
@@ -1837,6 +1846,10 @@
     [
       "ucm:glibc-MACINTOSH-2.1.2",
       "ucm:glibc-MAC_IS-2.1.2"
+    ],
+    [
+      "ucm:ibm-1006_X100-1995",
+      "unicode:VENDORS/MISC/CP1006"
     ],
     [
       "ucm:ibm-1098_P100-1995",
@@ -2852,6 +2865,15 @@
       "perl:MacTurkish"
     ],
     [
+      "dotnet:cp875",
+      "kreative:x-IBM875-swaplfnl",
+      "libiconv:ebcdic875",
+      "microsoft:cp875",
+      "ucm:ibm-875_P100-1995",
+      "ucm:windows-875-2000",
+      "unicode:VENDORS/MICSFT/EBCDIC/CP875"
+    ],
+    [
       "glibc:HP-ROMAN9",
       "kreative:x-hp-roman-8",
       "kreative:x-hp-roman-9",
@@ -2886,14 +2908,6 @@
       "ucm:ibm-424_P100-1995",
       "ucm:windows-20424-2000",
       "unicode:VENDORS/MISC/CP424"
-    ],
-    [
-      "dotnet:cp875",
-      "kreative:x-IBM875-swaplfnl",
-      "libiconv:ebcdic875",
-      "microsoft:cp875",
-      "ucm:ibm-875_P100-1995",
-      "ucm:windows-875-2000"
     ],
     [
       "glibc:WINDOWS-31J",
@@ -3408,6 +3422,10 @@
       "game:pokemon-gen3-firered-ja"
     ],
     [
+      "glibc:ARMSCII-8",
+      "ucm:glibc-ARMSCII_8-2.3.3"
+    ],
+    [
       "glibc:BIG5",
       "ucm:glibc-BIG5-2.3.3"
     ],
@@ -3430,6 +3448,10 @@
     [
       "glibc:IBM875",
       "ucm:glibc-IBM875-2.1.2"
+    ],
+    [
+      "glibc:ISIRI-3342",
+      "ucm:glibc-ISIRI_3342-2.3.3"
     ],
     [
       "glibc:ISO_8859-SUPP",
@@ -3738,6 +3760,10 @@
     [
       "ucm:glibc-MACINTOSH-2.1.2",
       "ucm:glibc-MAC_IS-2.1.2"
+    ],
+    [
+      "ucm:ibm-1006_X100-1995",
+      "unicode:VENDORS/MISC/CP1006"
     ],
     [
       "ucm:ibm-1098_P100-1995",
@@ -5234,6 +5260,10 @@
       "game:pokemon-gen3-firered-ja"
     ],
     [
+      "glibc:ARMSCII-8",
+      "ucm:glibc-ARMSCII_8-2.3.3"
+    ],
+    [
       "glibc:BIG5",
       "ucm:glibc-BIG5-2.3.3"
     ],
@@ -5434,6 +5464,10 @@
       "ucm:windows-20269-2000"
     ],
     [
+      "microsoft:cp875",
+      "unicode:VENDORS/MICSFT/EBCDIC/CP875"
+    ],
+    [
       "openjdk:ibm864",
       "unicode:VENDORS/MICSFT/PC/CP864"
     ],
@@ -5564,6 +5598,10 @@
     [
       "ucm:glibc-MACINTOSH-2.1.2",
       "ucm:glibc-MAC_IS-2.1.2"
+    ],
+    [
+      "ucm:ibm-1006_X100-1995",
+      "unicode:VENDORS/MISC/CP1006"
     ],
     [
       "ucm:ibm-1162_P100-1999",
