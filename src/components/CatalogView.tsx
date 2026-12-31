@@ -290,13 +290,13 @@ export const CatalogView: React.FC<CatalogViewProps> = ({
                 aria-label={`${c.name} を選択`}
                 onClick={() => setSelectedId(c.id)}
                 onKeyDown={(e) => handleRowKeyDown(e, c)}
-                className={`p-3.5 space-y-2 cursor-pointer ${isSelected ? 'bg-neutral-100 dark:bg-neutral-800 shadow-[inset_6px_0_0_#ffed00,inset_0_0_0_2px_#111]' : 'hover:bg-neutral-50 dark:hover:bg-neutral-800'}`}
+                className={`p-3.5 space-y-2 cursor-pointer ${isSelected ? 'bg-neutral-100 dark:bg-neutral-800 shadow-[inset_0_1px_0_rgba(255,255,255,0.9),inset_0_0_0_1px_rgba(68,148,238,0.82)]' : 'hover:bg-neutral-50 dark:hover:bg-neutral-800'}`}
               >
                 <div className="flex items-start justify-between gap-2">
                   <div className="min-w-0">
                     <div className="font-semibold text-sm text-neutral-900 dark:text-neutral-50 break-words">
                       {c.name}
-                      {isSelected && <span className="ml-2 align-middle text-[10px] font-semibold px-1.5 py-0.5 rounded-sm bg-[#ffed00] text-black">選択中</span>}
+                      {isSelected && <span className="ml-2 align-middle text-[10px] font-semibold px-1.5 py-0.5 rounded-sm bg-[#b8dcff] text-[#0f2a4d]">選択中</span>}
                     </div>
                     <div className="text-xs font-mono text-neutral-500 break-all">
                       {c.id}
@@ -370,12 +370,12 @@ export const CatalogView: React.FC<CatalogViewProps> = ({
                     aria-label={`${c.name} を選択${isSelected ? '（選択中）' : ''}`}
                     onClick={() => setSelectedId(c.id)}
                     onKeyDown={(e) => handleRowKeyDown(e, c)}
-                    className={`cursor-pointer transition-colors ${isSelected ? 'bg-neutral-100 dark:bg-neutral-800 border-l-[6px] border-l-[#ffed00]' : 'hover:bg-neutral-50/80 dark:hover:bg-neutral-800'}`}
+                    className={`cursor-pointer transition-colors ${isSelected ? 'bg-neutral-100 dark:bg-neutral-800 shadow-[inset_0_1px_0_rgba(255,255,255,0.9),inset_0_0_0_1px_rgba(68,148,238,0.82)]' : 'hover:bg-neutral-50/80 dark:hover:bg-neutral-800'}`}
                   >
                     <td className="py-2.5 px-3 align-top max-w-md min-w-[220px]">
                       <div className="font-medium text-neutral-900 dark:text-neutral-50 break-words">
                         {c.name}
-                        {isSelected && <span className="ml-2 align-middle text-[10px] font-semibold px-1.5 py-0.5 rounded-sm bg-[#ffed00] text-black">選択中</span>}
+                        {isSelected && <span className="ml-2 align-middle text-[10px] font-semibold px-1.5 py-0.5 rounded-sm bg-[#b8dcff] text-[#0f2a4d]">選択中</span>}
                       </div>
                       <div className="text-xs font-mono text-neutral-500 break-all">
                         {c.id}

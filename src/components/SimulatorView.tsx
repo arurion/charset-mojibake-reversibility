@@ -453,7 +453,7 @@ export const SimulatorView: React.FC<SimulatorViewProps> = ({
                 ) },
             ]} />
           <details className="border border-neutral-200 dark:border-neutral-700 rounded-sm">
-            <summary className="text-xs font-semibold text-neutral-600 dark:text-neutral-300 px-3 py-2.5 cursor-pointer rounded-sm focus:outline-none focus:shadow-[0_0_0_2px_#111,0_0_0_5px_#ffed00]">
+            <summary className="text-xs font-semibold text-neutral-600 dark:text-neutral-300 px-3 py-2.5 cursor-pointer rounded-sm focus:outline-none focus:shadow-[0_0_0_2px_#ffffff,0_0_0_5px_#308af2]">
               記号で書くと（詳しい説明）
             </summary>
             <p className="text-xs text-neutral-600 dark:text-neutral-300 leading-relaxed px-3 pb-3 font-mono break-words">
@@ -478,7 +478,7 @@ export const SimulatorView: React.FC<SimulatorViewProps> = ({
                   <button
                     type="button"
                     onClick={() => setByteLimit((n) => n + 120)}
-                    className="px-2.5 py-1 text-xs rounded-sm border bg-neutral-50 dark:bg-neutral-800 border-neutral-200 dark:border-neutral-700 hover:bg-neutral-100 dark:hover:bg-neutral-700 focus:outline-none focus:shadow-[0_0_0_2px_#111,0_0_0_5px_#ffed00]"
+                    className="px-2.5 py-1 text-xs rounded-sm border bg-neutral-50 dark:bg-neutral-800 border-neutral-200 dark:border-neutral-700 hover:bg-neutral-100 dark:hover:bg-neutral-700 focus:outline-none focus:shadow-[0_0_0_2px_#ffffff,0_0_0_5px_#308af2]"
                   >
                     もっと見る（残り{(sim.byteDiffs.length - byteLimit).toLocaleString()}件）
                   </button>
@@ -487,7 +487,7 @@ export const SimulatorView: React.FC<SimulatorViewProps> = ({
                   <button
                     type="button"
                     onClick={() => setByteLimit(120)}
-                    className="px-2.5 py-1 text-xs rounded-sm border bg-neutral-50 dark:bg-neutral-800 border-neutral-200 dark:border-neutral-700 hover:bg-neutral-100 dark:hover:bg-neutral-700 focus:outline-none focus:shadow-[0_0_0_2px_#111,0_0_0_5px_#ffed00]"
+                    className="px-2.5 py-1 text-xs rounded-sm border bg-neutral-50 dark:bg-neutral-800 border-neutral-200 dark:border-neutral-700 hover:bg-neutral-100 dark:hover:bg-neutral-700 focus:outline-none focus:shadow-[0_0_0_2px_#ffffff,0_0_0_5px_#308af2]"
                   >
                     折りたたむ
                   </button>
@@ -561,14 +561,14 @@ export const SimulatorView: React.FC<SimulatorViewProps> = ({
             <button
               type="button"
               onClick={() => suggestPair('safe')}
-              className="px-3 py-2 text-xs font-medium rounded-sm border bg-emerald-50 dark:bg-emerald-950 text-emerald-900 dark:text-emerald-100 border-emerald-200 dark:border-emerald-800 hover:bg-emerald-100 dark:hover:bg-emerald-900 inline-flex items-center gap-1 focus:outline-none focus:shadow-[0_0_0_2px_#111,0_0_0_5px_#ffed00]"
+              className="px-3 py-2 text-xs font-medium rounded-sm border bg-emerald-50 dark:bg-emerald-950 text-emerald-900 dark:text-emerald-100 border-emerald-200 dark:border-emerald-800 hover:bg-emerald-100 dark:hover:bg-emerald-900 inline-flex items-center gap-1 focus:outline-none focus:shadow-[0_0_0_2px_#ffffff,0_0_0_5px_#308af2]"
             >
               <Dices className="w-3.5 h-3.5" /> ランダム抽選（レベル2以上）
             </button>
             <button
               type="button"
               onClick={() => suggestPair('danger')}
-              className="px-3 py-2 text-xs font-medium rounded-sm border bg-rose-50 dark:bg-rose-950 text-rose-900 dark:text-rose-100 border-rose-200 dark:border-rose-800 hover:bg-rose-100 dark:hover:bg-rose-900 inline-flex items-center gap-1 focus:outline-none focus:shadow-[0_0_0_2px_#111,0_0_0_5px_#ffed00]"
+              className="px-3 py-2 text-xs font-medium rounded-sm border bg-rose-50 dark:bg-rose-950 text-rose-900 dark:text-rose-100 border-rose-200 dark:border-rose-800 hover:bg-rose-100 dark:hover:bg-rose-900 inline-flex items-center gap-1 focus:outline-none focus:shadow-[0_0_0_2px_#ffffff,0_0_0_5px_#308af2]"
             >
               <Dices className="w-3.5 h-3.5" /> ランダム抽選（レベル0）
             </button>
@@ -586,9 +586,9 @@ export const SimulatorView: React.FC<SimulatorViewProps> = ({
                   onClick={() => applyPreset(p)}
                   aria-label={`${p.label}：${p.note}`}
                   aria-pressed={selected}
-                  className={`w-full h-full px-2.5 py-2 break-words text-left focus:outline-none focus:shadow-[inset_0_0_0_2px_#111,inset_0_0_0_5px_#ffed00] ${
+                  className={`w-full h-full px-2.5 py-2 break-words text-left focus:outline-none focus:shadow-[inset_0_0_0_2px_#ffffff,inset_0_0_0_5px_#308af2] ${
                     selected
-                      ? 'bg-neutral-100 dark:bg-neutral-800 text-neutral-900 dark:text-neutral-50 shadow-[inset_6px_0_0_#ffed00]'
+                      ? 'bg-neutral-100 dark:bg-neutral-800 text-neutral-900 dark:text-neutral-50 shadow-[inset_0_1px_0_rgba(255,255,255,0.9),inset_0_0_0_1px_rgba(68,148,238,0.82)]'
                       : 'bg-white dark:bg-neutral-900 text-neutral-700 dark:text-neutral-200 hover:bg-neutral-50 dark:hover:bg-neutral-800'
                   }`}
                 >

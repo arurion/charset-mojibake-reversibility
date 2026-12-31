@@ -236,7 +236,7 @@ export const ConverterView: React.FC<ConverterViewProps> = ({ charsets, matrixRo
     <div className="bg-white dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-700 rounded-sm p-6 text-center space-y-3">
       <p role="status" className="text-sm">読み込みを中止しました。</p>
       <button type="button" onClick={() => setTableRetry((n) => n + 1)}
-        className="px-4 py-2 bg-black hover:bg-neutral-800 text-white border border-black dark:border-neutral-400 rounded-sm font-semibold text-sm focus:outline-none focus:shadow-[0_0_0_2px_#111,0_0_0_5px_#ffed00]">
+        className="px-4 py-2 bg-black hover:bg-neutral-800 text-white border border-black dark:border-neutral-400 rounded-sm font-semibold text-sm focus:outline-none focus:shadow-[0_0_0_2px_#ffffff,0_0_0_5px_#308af2]">
         もう一度読み込む</button>
     </div>
   ) : (
@@ -261,7 +261,7 @@ export const ConverterView: React.FC<ConverterViewProps> = ({ charsets, matrixRo
         <div className="bg-white dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-700 rounded-sm p-8 text-center space-y-3">
           <p role="status" className="text-sm">読み込みを中止しました。</p>
           <button type="button" onClick={() => setIndexRetry((n) => n + 1)}
-            className="px-4 py-2 bg-black hover:bg-neutral-800 text-white border border-black dark:border-neutral-400 rounded-sm font-semibold text-sm focus:outline-none focus:shadow-[0_0_0_2px_#111,0_0_0_5px_#ffed00]">
+            className="px-4 py-2 bg-black hover:bg-neutral-800 text-white border border-black dark:border-neutral-400 rounded-sm font-semibold text-sm focus:outline-none focus:shadow-[0_0_0_2px_#ffffff,0_0_0_5px_#308af2]">
             もう一度読み込む</button>
         </div>
       );
@@ -409,7 +409,7 @@ export const ConverterView: React.FC<ConverterViewProps> = ({ charsets, matrixRo
                 copyLabel: 'recovered', copyValue: cpsToText(result.recoveredCps) },
             ]} />
           <details className="border border-neutral-200 dark:border-neutral-700 rounded-sm">
-            <summary className="text-xs font-semibold text-neutral-600 dark:text-neutral-300 px-3 py-2.5 cursor-pointer rounded-sm focus:outline-none focus:shadow-[0_0_0_2px_#111,0_0_0_5px_#ffed00]">
+            <summary className="text-xs font-semibold text-neutral-600 dark:text-neutral-300 px-3 py-2.5 cursor-pointer rounded-sm focus:outline-none focus:shadow-[0_0_0_2px_#ffffff,0_0_0_5px_#308af2]">
               変換仕様（詳細）
             </summary>
             <p className="text-xs text-neutral-600 dark:text-neutral-300 leading-relaxed px-3 pb-3">

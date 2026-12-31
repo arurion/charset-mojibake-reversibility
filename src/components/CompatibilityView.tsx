@@ -365,9 +365,9 @@ export const CompatibilityView: React.FC<CompatibilityViewProps> = ({
             type="button"
             aria-pressed={subTab === 'lookup'}
             onClick={() => setSubTab('lookup')}
-            className={`px-3 py-2 sm:py-1.5 text-xs sm:text-sm break-words text-left focus:outline-none focus:shadow-[inset_0_0_0_2px_#111,inset_0_0_0_5px_#ffed00] ${
+            className={`px-3 py-2 sm:py-1.5 text-xs sm:text-sm break-words text-left focus:outline-none focus:shadow-[inset_0_0_0_2px_#ffffff,inset_0_0_0_5px_#308af2] ${
               subTab === 'lookup'
-                ? 'bg-neutral-100 dark:bg-neutral-800 text-neutral-900 dark:text-neutral-50 font-bold shadow-[inset_6px_0_0_#ffed00]'
+                ? 'bg-neutral-100 dark:bg-neutral-800 text-neutral-900 dark:text-neutral-50 font-bold shadow-[inset_0_1px_0_rgba(255,255,255,0.9),inset_0_0_0_1px_rgba(68,148,238,0.82)]'
                 : 'bg-white dark:bg-neutral-900 text-neutral-700 dark:text-neutral-200 font-medium hover:bg-neutral-50 dark:hover:bg-neutral-800'
             }`}
           >
@@ -377,9 +377,9 @@ export const CompatibilityView: React.FC<CompatibilityViewProps> = ({
             type="button"
             aria-pressed={subTab === 'cliques'}
             onClick={() => setSubTab('cliques')}
-            className={`px-3 py-2 sm:py-1.5 text-xs sm:text-sm break-words text-left focus:outline-none focus:shadow-[inset_0_0_0_2px_#111,inset_0_0_0_5px_#ffed00] ${
+            className={`px-3 py-2 sm:py-1.5 text-xs sm:text-sm break-words text-left focus:outline-none focus:shadow-[inset_0_0_0_2px_#ffffff,inset_0_0_0_5px_#308af2] ${
               subTab === 'cliques'
-                ? 'bg-neutral-100 dark:bg-neutral-800 text-neutral-900 dark:text-neutral-50 font-bold shadow-[inset_6px_0_0_#ffed00]'
+                ? 'bg-neutral-100 dark:bg-neutral-800 text-neutral-900 dark:text-neutral-50 font-bold shadow-[inset_0_1px_0_rgba(255,255,255,0.9),inset_0_0_0_1px_rgba(68,148,238,0.82)]'
                 : 'bg-white dark:bg-neutral-900 text-neutral-700 dark:text-neutral-200 font-medium hover:bg-neutral-50 dark:hover:bg-neutral-800'
             }`}
           >
@@ -504,9 +504,9 @@ export const CompatibilityView: React.FC<CompatibilityViewProps> = ({
                         setPartnerLimit(150);
                         setByteLimit(80);
                       }}
-                      className={`w-full h-full px-2.5 py-2 text-xs font-mono break-words text-left focus:outline-none focus:shadow-[inset_0_0_0_2px_#111,inset_0_0_0_5px_#ffed00] ${
+                      className={`w-full h-full px-2.5 py-2 text-xs font-mono break-words text-left focus:outline-none focus:shadow-[inset_0_0_0_2px_#ffffff,inset_0_0_0_5px_#308af2] ${
                         selectedId === p.id
-                          ? 'bg-neutral-100 dark:bg-neutral-800 text-neutral-900 dark:text-neutral-50 font-bold shadow-[inset_6px_0_0_#ffed00]'
+                          ? 'bg-neutral-100 dark:bg-neutral-800 text-neutral-900 dark:text-neutral-50 font-bold shadow-[inset_0_1px_0_rgba(255,255,255,0.9),inset_0_0_0_1px_rgba(68,148,238,0.82)]'
                           : 'bg-white dark:bg-neutral-900 text-neutral-700 dark:text-neutral-200 hover:bg-neutral-50 dark:hover:bg-neutral-800'
                       }`}
                     >
@@ -540,9 +540,9 @@ export const CompatibilityView: React.FC<CompatibilityViewProps> = ({
                         setFilterMode(m.k as typeof filterMode);
                         setPartnerLimit(150);
                       }}
-                      className={`px-2.5 py-2 sm:py-1.5 text-xs break-words text-left focus:outline-none focus:shadow-[inset_0_0_0_2px_#111,inset_0_0_0_5px_#ffed00] ${
+                      className={`px-2.5 py-2 sm:py-1.5 text-xs break-words text-left focus:outline-none focus:shadow-[inset_0_0_0_2px_#ffffff,inset_0_0_0_5px_#308af2] ${
                         filterMode === m.k
-                          ? 'bg-neutral-100 dark:bg-neutral-800 text-neutral-900 dark:text-neutral-50 font-bold shadow-[inset_6px_0_0_#ffed00]'
+                          ? 'bg-neutral-100 dark:bg-neutral-800 text-neutral-900 dark:text-neutral-50 font-bold shadow-[inset_0_1px_0_rgba(255,255,255,0.9),inset_0_0_0_1px_rgba(68,148,238,0.82)]'
                           : 'bg-white dark:bg-neutral-900 text-neutral-700 dark:text-neutral-200 font-medium hover:bg-neutral-50 dark:hover:bg-neutral-800'
                       }`}
                     >
@@ -588,7 +588,7 @@ export const CompatibilityView: React.FC<CompatibilityViewProps> = ({
                   const active = inspectedPartnerIdx === row.idx;
                   const bPurpose = purposeMap.get(row.charset.id);
                   return (
-                    <div key={row.charset.id} className={active ? 'bg-neutral-100 dark:bg-neutral-800 border-l-[6px] border-l-[#ffed00]' : ''}>
+                    <div key={row.charset.id} className={active ? 'bg-neutral-100 dark:bg-neutral-800 shadow-[inset_0_1px_0_rgba(255,255,255,0.9),inset_0_0_0_1px_rgba(68,148,238,0.82)]' : ''}>
                       <button
                         type="button"
                         aria-expanded={active}
@@ -601,7 +601,7 @@ export const CompatibilityView: React.FC<CompatibilityViewProps> = ({
                         <span className="min-w-0">
                           <span className="block font-medium text-neutral-900 dark:text-neutral-50 break-words">
                             {row.charset.name}
-                            {active && <span className="ml-2 align-middle text-[10px] font-semibold px-1.5 py-0.5 rounded-sm bg-[#ffed00] text-black">選択中</span>}
+                            {active && <span className="ml-2 align-middle text-[10px] font-semibold px-1.5 py-0.5 rounded-sm bg-[#b8dcff] text-[#0f2a4d]">選択中</span>}
                           </span>
                           <span className="block font-mono text-neutral-500 text-[11px] break-all">
                             {row.charset.id} · {modelLabel(row.charset.model_type)}
@@ -719,9 +719,9 @@ export const CompatibilityView: React.FC<CompatibilityViewProps> = ({
                     setCliqueLevel(t.key as typeof cliqueLevel);
                     setCliqueLimit(60);
                   }}
-                  className={`px-3 py-2 text-xs break-words text-left focus:outline-none focus:shadow-[inset_0_0_0_2px_#111,inset_0_0_0_5px_#ffed00] ${
+                  className={`px-3 py-2 text-xs break-words text-left focus:outline-none focus:shadow-[inset_0_0_0_2px_#ffffff,inset_0_0_0_5px_#308af2] ${
                     cliqueLevel === t.key
-                      ? 'bg-neutral-100 dark:bg-neutral-800 text-neutral-900 dark:text-neutral-50 font-bold shadow-[inset_6px_0_0_#ffed00]'
+                      ? 'bg-neutral-100 dark:bg-neutral-800 text-neutral-900 dark:text-neutral-50 font-bold shadow-[inset_0_1px_0_rgba(255,255,255,0.9),inset_0_0_0_1px_rgba(68,148,238,0.82)]'
                       : 'bg-white dark:bg-neutral-900 text-neutral-700 dark:text-neutral-200 font-medium hover:bg-neutral-50 dark:hover:bg-neutral-800'
                   }`}
                 >
@@ -808,7 +808,7 @@ export const CompatibilityView: React.FC<CompatibilityViewProps> = ({
                             ? `${cid}（用途: ${purposeMap.get(cid)}）を検証元Aに設定`
                             : `${cid} を検証元Aに設定`
                         }
-                        className="w-full px-2.5 py-1.5 text-left bg-white dark:bg-neutral-900 hover:bg-neutral-100 dark:hover:bg-neutral-800 focus:outline-none focus:shadow-[inset_0_0_0_2px_#111,inset_0_0_0_5px_#ffed00]"
+                        className="w-full px-2.5 py-1.5 text-left bg-white dark:bg-neutral-900 hover:bg-neutral-100 dark:hover:bg-neutral-800 focus:outline-none focus:shadow-[inset_0_0_0_2px_#ffffff,inset_0_0_0_5px_#308af2]"
                       >
                         <span className="block text-[11px] font-mono text-neutral-800 dark:text-neutral-100 break-all">{cid}</span>
                         {purposeMap.get(cid) && (

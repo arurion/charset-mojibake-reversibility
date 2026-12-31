@@ -4,8 +4,8 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="color-scheme" content="light dark" />
-    <meta name="theme-color" media="(prefers-color-scheme: light)" content="#ffffff" />
-    <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0a0a0a" />
+    <meta name="theme-color" media="(prefers-color-scheme: light)" content="#eaf5ff" />
+    <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0d1b2e" />
     <script>
       // 描画前にテーマを決めてちらつきを防ぐ（保存済み選択 > OS設定）
       (function () {
@@ -15,6 +15,9 @@
         document.documentElement.classList.toggle('dark', dark);
         document.documentElement.dataset.theme = dark ? 'dark' : 'light';
         document.documentElement.style.colorScheme = dark ? 'dark' : 'light';
+        var glass = null;
+        try { glass = window.localStorage.getItem('charset-mojibake-glass'); } catch (e) {}
+        document.documentElement.classList.toggle('glass-off', glass === 'off');
       })();
     </script>
     <title>Mojibake Reversibility — 文字コードの文字化け可逆性と形式証明</title>
@@ -24,7 +27,7 @@
     <meta property="og:type" content="website" />
     <meta name="twitter:card" content="summary_large_image" />
   </head>
-  <body class="bg-white text-neutral-900 antialiased selection:bg-[#ffed00] selection:text-black dark:bg-[#1c1c1c] dark:text-neutral-100">
+  <body class="bg-white text-neutral-900 antialiased selection:bg-[#b8dcff] selection:text-[#0f2a4d] dark:bg-[#1c1c1c] dark:text-neutral-100">
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>

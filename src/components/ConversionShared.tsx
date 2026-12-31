@@ -96,7 +96,7 @@ export function ProgressPanel({ progress, labels, cancelLabel, onCancel }: {
         </span>
         {onCancel && (
           <button type="button" onClick={onCancel}
-            className="text-sm border border-neutral-300 dark:border-neutral-600 rounded-sm px-3 py-1.5 shrink-0 hover:bg-neutral-50 dark:hover:bg-neutral-800 focus:outline-none focus:shadow-[0_0_0_2px_#111,0_0_0_5px_#ffed00]">
+            className="text-sm border border-neutral-300 dark:border-neutral-600 rounded-sm px-3 py-1.5 shrink-0 hover:bg-neutral-50 dark:hover:bg-neutral-800 focus:outline-none focus:shadow-[0_0_0_2px_#ffffff,0_0_0_5px_#308af2]">
             {cancelLabel}
           </button>
         )}
@@ -182,7 +182,7 @@ export function ConversionStages({ stages, copied, onCopy, copyLabel, copiedLabe
             </h3>
             {s.copyLabel && s.copyValue !== undefined && (
               <button type="button" aria-label={`${s.title}: ${copyLabel}`} onClick={() => onCopy(s.copyLabel!, s.copyValue!)}
-                className="text-xs border border-neutral-300 dark:border-neutral-600 rounded-sm px-2 py-1 inline-flex items-center gap-1 shrink-0 hover:bg-neutral-50 dark:hover:bg-neutral-800 focus:outline-none focus:shadow-[0_0_0_2px_#111,0_0_0_5px_#ffed00]">
+                className="text-xs border border-neutral-300 dark:border-neutral-600 rounded-sm px-2 py-1 inline-flex items-center gap-1 shrink-0 hover:bg-neutral-50 dark:hover:bg-neutral-800 focus:outline-none focus:shadow-[0_0_0_2px_#ffffff,0_0_0_5px_#308af2]">
                 <Copy className="w-3.5 h-3.5" aria-hidden />{copied === s.copyLabel ? copiedLabel : copyLabel}
               </button>
             )}
@@ -278,12 +278,12 @@ export function CharsetSelect({ label, items, value, onChange, searchPlaceholder
         <label htmlFor={searchId} className="sr-only">{`${label}: ${searchPlaceholder}`}</label>
         <input id={searchId} type="search" value={q} onChange={(ev) => setQ(ev.target.value)}
           placeholder={searchPlaceholder} aria-label={`${label}: ${searchPlaceholder}`}
-          className="w-full border border-neutral-300 dark:border-neutral-600 rounded-sm px-3 py-1.5 text-sm bg-white dark:bg-neutral-900 text-neutral-900 dark:text-neutral-50 focus:outline-none focus:shadow-[0_0_0_2px_#111,0_0_0_5px_#ffed00]" />
+          className="w-full border border-neutral-300 dark:border-neutral-600 rounded-sm px-3 py-1.5 text-sm bg-white dark:bg-neutral-900 text-neutral-900 dark:text-neutral-50 focus:outline-none focus:shadow-[0_0_0_2px_#ffffff,0_0_0_5px_#308af2]" />
       </div>
       <div>
         <label htmlFor={selectId} className="sr-only">{label}</label>
         <select id={selectId} aria-label={label} value={value} onChange={(ev) => onChange(ev.target.value)} size={1}
-          className={`w-full min-w-0 border border-neutral-300 dark:border-neutral-600 rounded-sm px-3 py-1.5 text-sm bg-white dark:bg-neutral-900 text-neutral-900 dark:text-neutral-50 focus:outline-none focus:shadow-[0_0_0_2px_#111,0_0_0_5px_#ffed00] ${selectMono ? 'font-mono' : ''}`}>
+          className={`w-full min-w-0 border border-neutral-300 dark:border-neutral-600 rounded-sm px-3 py-1.5 text-sm bg-white dark:bg-neutral-900 text-neutral-900 dark:text-neutral-50 focus:outline-none focus:shadow-[0_0_0_2px_#ffffff,0_0_0_5px_#308af2] ${selectMono ? 'font-mono' : ''}`}>
           {options.map((e) => <option key={e.id} value={e.id}>{e.label}</option>)}
         </select>
         <div className="text-xs text-neutral-500 dark:text-neutral-400 mt-1" aria-live="polite">
@@ -301,7 +301,7 @@ export function CharsetSelect({ label, items, value, onChange, searchPlaceholder
             <span className="text-xs font-semibold text-neutral-600 dark:text-neutral-300">{major.label}</span>
             {(hiddenOptionCount > 0 || majorExpanded) && (
               <button type="button" aria-expanded={majorExpanded} onClick={() => setMajorExpanded(!majorExpanded)}
-                className="px-2 py-1 text-xs rounded-sm border border-neutral-300 dark:border-neutral-600 bg-neutral-50 dark:bg-neutral-800 text-neutral-800 dark:text-neutral-200 hover:bg-neutral-100 dark:hover:bg-neutral-700 focus:outline-none focus:shadow-[0_0_0_2px_#111,0_0_0_5px_#ffed00]">
+                className="px-2 py-1 text-xs rounded-sm border border-neutral-300 dark:border-neutral-600 bg-neutral-50 dark:bg-neutral-800 text-neutral-800 dark:text-neutral-200 hover:bg-neutral-100 dark:hover:bg-neutral-700 focus:outline-none focus:shadow-[0_0_0_2px_#ffffff,0_0_0_5px_#308af2]">
                 {majorExpanded ? major.showLessLabel : `${major.showMoreLabel} (+${hiddenOptionCount})`}
               </button>
             )}
@@ -310,8 +310,8 @@ export function CharsetSelect({ label, items, value, onChange, searchPlaceholder
             {visibleOptions.map((c) => (
               <button key={c.id} type="button" onClick={() => onChange(c.id)} aria-pressed={value === c.id}
                 aria-label={c.ariaLabel}
-                className={`px-2.5 py-2 text-left break-words min-w-0 focus:outline-none focus:shadow-[inset_0_0_0_2px_#111,inset_0_0_0_5px_#ffed00] ${value === c.id
-                  ? 'bg-neutral-100 dark:bg-neutral-800 text-neutral-900 dark:text-neutral-50 shadow-[inset_6px_0_0_#ffed00]'
+                className={`px-2.5 py-2 text-left break-words min-w-0 focus:outline-none focus:shadow-[inset_0_0_0_2px_#ffffff,inset_0_0_0_5px_#308af2] ${value === c.id
+                  ? 'bg-neutral-100 dark:bg-neutral-800 text-neutral-900 dark:text-neutral-50 shadow-[inset_0_1px_0_rgba(255,255,255,0.9),inset_0_0_0_1px_rgba(68,148,238,0.82)]'
                   : 'bg-white dark:bg-neutral-900 text-neutral-800 dark:text-neutral-100 hover:bg-neutral-50 dark:hover:bg-neutral-800'}`}>
                 <span className={`block text-xs ${value === c.id ? 'font-bold' : 'font-medium'}`}>{c.label}</span>
                 {c.note && (

@@ -30,6 +30,7 @@ const TAB_ROLE_TEXT: Partial<Record<TabKey, string>> = {
 const REPO_URL = 'https://github.com/arurion/charset-mojibake-reversibility';
 
 const THEME_KEY = 'charset-mojibake-theme';
+const GLASS_KEY = 'charset-mojibake-glass';
 type Theme = 'light' | 'dark';
 
 function initialTheme(): Theme {
@@ -55,6 +56,10 @@ export default function App() {
     return (navigator.languages ?? [navigator.language]).some((l) => l.toLowerCase().startsWith('ja')) ? 'ja' : 'en';
   });
   const [theme, setTheme] = useState<Theme>(initialTheme);
+  // ガラス効果（透け）のオン/オフ。好みが分かれるので設定で変えられる形にする。
+  const [glass, setGlass] = useState<boolean>(() => {
+    try { return window.localStorage.getItem(GLASS_KEY) !== 'off'; } catch { return true; }
+  });
   // 一度開いたタブはアンマウントせず隠す。選択・絞り込み・内側スクロールが残る。
   const [visitedTabs, setVisitedTabs] = useState<TabKey[]>(() => [parseTabFromUrl()]);
   // 選択付き遷移（カタログ→相性など）では宛先を作り直して新しい選択を反映する
@@ -116,6 +121,18 @@ export default function App() {
     return () => mq.removeEventListener('change', onChange);
   }, []);
 
+  useEffect(() => {
+    document.documentElement.classList.toggle('glass-off', !glass);
+  }, [glass]);
+
+  const toggleGlass = () => {
+    setGlass((prev) => {
+      const next = !prev;
+      try { window.localStorage.setItem(GLASS_KEY, next ? 'on' : 'off'); } catch { /* noop */ }
+      return next;
+    });
+  };
+
   const toggleTheme = () => {
     setTheme((prev) => {
       const next: Theme = prev === 'dark' ? 'light' : 'dark';
@@ -126,6 +143,17 @@ export default function App() {
 
   const shellEn = isGeneratorShell(activeTab) && generatorLang === 'en';
   const themeButton = (
+    <>
+    <button
+      type="button"
+      onClick={toggleGlass}
+      aria-pressed={glass}
+      aria-label={shellEn ? 'Toggle glass effect' : 'ガラス効果を切り替える'}
+      title={shellEn ? 'Glass effect' : 'ガラス効果'}
+      className="px-2.5 py-1.5 text-xs font-medium border border-neutral-500 bg-black hover:bg-neutral-800 text-white inline-flex items-center gap-1.5 whitespace-nowrap shrink-0"
+    >
+      <span>{shellEn ? 'Glass' : 'ガラス'}{glass ? '' : (shellEn ? ' off' : 'なし')}</span>
+    </button>
     <button
       type="button"
       onClick={toggleTheme}
@@ -137,6 +165,7 @@ export default function App() {
       {theme === 'dark' ? <Sun className="w-3.5 h-3.5" /> : <Moon className="w-3.5 h-3.5" />}
       <span className="hidden sm:inline">{shellEn ? (theme === 'dark' ? 'Light' : 'Dark') : (theme === 'dark' ? 'ライト' : 'ダーク')}</span>
     </button>
+    </>
   );
 
   // タブ遷移でフォーカス先が消えた場合（単独シェル切替や行ボタンからの遷移）は main へ移す。
@@ -527,7 +556,7 @@ export default function App() {
                 onClick={() => setActiveTab(item.key)}
                 className={`px-3 py-1.5 text-sm font-medium border whitespace-nowrap shrink-0 transition-colors ${
                   activeTab === item.key
-                    ? 'bg-neutral-100 dark:bg-neutral-800 text-neutral-900 dark:text-neutral-50 font-bold border-neutral-400 dark:border-neutral-500 shadow-[inset_0_-3px_0_#ffed00]'
+                    ? 'bg-neutral-100 dark:bg-neutral-800 text-neutral-900 dark:text-neutral-50 font-bold border-neutral-400 dark:border-neutral-500 shadow-[inset_0_-3px_0_#308af2]'
                     : 'border-transparent text-neutral-600 dark:text-neutral-300 hover:text-neutral-900 dark:hover:text-white hover:bg-neutral-100 dark:hover:bg-neutral-800'
                 }`}
               >
@@ -555,7 +584,7 @@ export default function App() {
               onClick={() => setActiveTab(item.key)}
               className={`flex-1 shrink-0 py-2.5 px-3 text-xs font-medium text-center border-b-2 whitespace-nowrap transition-colors ${
                 activeTab === item.key
-                  ? 'border-transparent bg-neutral-100 dark:bg-neutral-800 text-neutral-900 dark:text-neutral-50 font-bold shadow-[inset_0_-3px_0_#ffed00]'
+                  ? 'border-transparent bg-neutral-100 dark:bg-neutral-800 text-neutral-900 dark:text-neutral-50 font-bold shadow-[inset_0_-3px_0_#308af2]'
                   : 'border-transparent text-neutral-600 dark:text-neutral-300 hover:text-neutral-900 dark:hover:text-white'
               }`}
             >

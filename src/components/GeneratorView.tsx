@@ -388,7 +388,7 @@ export const GeneratorView: React.FC<{ charsets: CanonicalCharset[]; matrixRows?
     <div className="bg-white dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-700 rounded-sm p-6 text-center space-y-3">
       <p role="status" className="text-sm">{t.loadCancelled}</p>
       <button type="button" onClick={() => setTableRetry((n) => n + 1)}
-        className="px-4 py-2 bg-black hover:bg-neutral-800 text-white border border-black dark:border-neutral-400 rounded-sm font-semibold text-sm focus:outline-none focus:shadow-[0_0_0_2px_#111,0_0_0_5px_#ffed00]">
+        className="px-4 py-2 bg-black hover:bg-neutral-800 text-white border border-black dark:border-neutral-400 rounded-sm font-semibold text-sm focus:outline-none focus:shadow-[0_0_0_2px_#ffffff,0_0_0_5px_#308af2]">
         {t.retry}</button>
     </div>
   ) : (
@@ -402,7 +402,7 @@ export const GeneratorView: React.FC<{ charsets: CanonicalCharset[]; matrixRows?
       <div className="bg-white dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-700 rounded-sm p-8 text-center space-y-3">
         <p role="status" className="text-sm">{t.loadCancelled}</p>
         <button type="button" onClick={() => setIndexRetry((n) => n + 1)}
-          className="px-4 py-2 bg-black hover:bg-neutral-800 text-white border border-black dark:border-neutral-400 rounded-sm font-semibold text-sm focus:outline-none focus:shadow-[0_0_0_2px_#111,0_0_0_5px_#ffed00]">
+          className="px-4 py-2 bg-black hover:bg-neutral-800 text-white border border-black dark:border-neutral-400 rounded-sm font-semibold text-sm focus:outline-none focus:shadow-[0_0_0_2px_#ffffff,0_0_0_5px_#308af2]">
           {t.retry}</button>
       </div>
     );
@@ -424,7 +424,7 @@ export const GeneratorView: React.FC<{ charsets: CanonicalCharset[]; matrixRows?
             <div role="group" aria-label="Language / 言語" className="flex border border-neutral-300 dark:border-neutral-600 rounded-sm overflow-hidden">
               {(['ja', 'en'] as const).map((l) => (
                 <button key={l} type="button" aria-pressed={lang === l} onClick={() => setLang(l)}
-                  className={`px-3 py-1.5 text-sm focus:outline-none focus:shadow-[0_0_0_2px_#111,0_0_0_5px_#ffed00] ${lang === l ? 'bg-neutral-100 dark:bg-neutral-800 text-neutral-900 dark:text-neutral-50 font-semibold shadow-[inset_0_-3px_0_#ffed00]' : 'bg-white dark:bg-neutral-900 hover:bg-neutral-50 dark:hover:bg-neutral-800'}`}>{l === 'ja' ? '日本語' : 'English'}</button>
+                  className={`px-3 py-1.5 text-sm focus:outline-none focus:shadow-[0_0_0_2px_#ffffff,0_0_0_5px_#308af2] ${lang === l ? 'bg-neutral-100 dark:bg-neutral-800 text-neutral-900 dark:text-neutral-50 font-semibold shadow-[inset_0_-3px_0_#308af2]' : 'bg-white dark:bg-neutral-900 hover:bg-neutral-50 dark:hover:bg-neutral-800'}`}>{l === 'ja' ? '日本語' : 'English'}</button>
               ))}
             </div>
             <label htmlFor="generator-large-text" className="text-sm inline-flex items-center gap-1.5">
@@ -436,7 +436,7 @@ export const GeneratorView: React.FC<{ charsets: CanonicalCharset[]; matrixRows?
         <div role="group" aria-label={t.title} className="grid grid-cols-2 gap-2">
           {([['generate', t.generate], ['restore', t.restore]] as const).map(([m, label]) => (
             <button key={m} aria-pressed={mode === m} type="button" onClick={() => setMode(m)}
-              className={`py-2 px-3 rounded-sm border text-sm sm:text-base font-semibold focus:outline-none focus:shadow-[0_0_0_2px_#111,0_0_0_5px_#ffed00] ${mode === m ? 'bg-neutral-100 dark:bg-neutral-800 text-neutral-900 dark:text-neutral-50 border-black dark:border-neutral-100 shadow-[inset_0_-4px_0_#ffed00]' : 'bg-white dark:bg-neutral-900 border-neutral-300 dark:border-neutral-600 hover:bg-neutral-50 dark:hover:bg-neutral-800'}`}>
+              className={`py-2 px-3 rounded-sm border text-sm sm:text-base font-semibold focus:outline-none focus:shadow-[0_0_0_2px_#ffffff,0_0_0_5px_#308af2] ${mode === m ? 'bg-neutral-100 dark:bg-neutral-800 text-neutral-900 dark:text-neutral-50 border-black dark:border-neutral-100 shadow-[inset_0_-4px_0_#308af2]' : 'bg-white dark:bg-neutral-900 border-neutral-300 dark:border-neutral-600 hover:bg-neutral-50 dark:hover:bg-neutral-800'}`}>
               {m === 'restore' ? <RotateCcw className="w-4 h-4 inline mr-1.5 -mt-0.5" aria-hidden /> : null}{label}
             </button>
           ))}
@@ -445,7 +445,7 @@ export const GeneratorView: React.FC<{ charsets: CanonicalCharset[]; matrixRows?
         <div className="space-y-1.5">
           <label htmlFor="generator-input" className="text-sm font-semibold text-neutral-800 dark:text-neutral-100">{mode === 'generate' ? t.inputGen : t.inputRes}</label>
           <textarea id="generator-input" value={text} onChange={(ev) => setText(ev.target.value)} rows={3}
-            className={`w-full border border-neutral-300 dark:border-neutral-600 rounded-sm px-3 py-2 bg-white dark:bg-neutral-900 focus:outline-none focus:shadow-[0_0_0_2px_#111,0_0_0_5px_#ffed00] ${textCls}`} />
+            className={`w-full border border-neutral-300 dark:border-neutral-600 rounded-sm px-3 py-2 bg-white dark:bg-neutral-900 focus:outline-none focus:shadow-[0_0_0_2px_#ffffff,0_0_0_5px_#308af2] ${textCls}`} />
         </div>
 
         <div className="grid md:grid-cols-[1fr_auto_1fr] gap-3 items-start">
@@ -453,7 +453,7 @@ export const GeneratorView: React.FC<{ charsets: CanonicalCharset[]; matrixRows?
             onChange={(id) => { setUrlNotice(null); setAId(id); }} searchPlaceholder={t.search}
             showingText={showingText} cap={100} major={majorOptions} selectedMeta={entryMeta(entryA)} />
           <button type="button" aria-label={t.swap} title={t.swap} onClick={() => { setAId(entryB.id); setBId(entryA.id); }}
-            className="md:self-center border border-neutral-300 dark:border-neutral-600 rounded-sm px-3 py-1.5 text-sm hover:bg-neutral-50 dark:hover:bg-neutral-800 inline-flex items-center gap-1 justify-self-center focus:outline-none focus:shadow-[0_0_0_2px_#111,0_0_0_5px_#ffed00]">
+            className="md:self-center border border-neutral-300 dark:border-neutral-600 rounded-sm px-3 py-1.5 text-sm hover:bg-neutral-50 dark:hover:bg-neutral-800 inline-flex items-center gap-1 justify-self-center focus:outline-none focus:shadow-[0_0_0_2px_#ffffff,0_0_0_5px_#308af2]">
             <ArrowRight className="w-4 h-4" aria-hidden />{t.swapShort}
           </button>
           <CharsetSelect label={mode === 'generate' ? t.bGen : t.bRes} items={pickerItems} value={entryB.id}
@@ -465,7 +465,7 @@ export const GeneratorView: React.FC<{ charsets: CanonicalCharset[]; matrixRows?
         <div className="flex flex-wrap items-center gap-2 text-sm">
           {level !== null && <span className="border border-neutral-300 dark:border-neutral-600 rounded-sm px-2.5 py-1.5 font-mono break-words">{t.levelBadge} A→B: {level}</span>}
           <button type="button" onClick={() => copyText('url', `${window.location.origin}${window.location.pathname}${buildGeneratorPageQuery({ text, aId: entryA.id, bId: entryB.id, mode, lang })}`)}
-            className="border border-neutral-300 dark:border-neutral-600 rounded-sm px-2.5 py-1.5 inline-flex items-center gap-1.5 hover:bg-neutral-50 dark:hover:bg-neutral-800 focus:outline-none focus:shadow-[0_0_0_2px_#111,0_0_0_5px_#ffed00]">
+            className="border border-neutral-300 dark:border-neutral-600 rounded-sm px-2.5 py-1.5 inline-flex items-center gap-1.5 hover:bg-neutral-50 dark:hover:bg-neutral-800 focus:outline-none focus:shadow-[0_0_0_2px_#ffffff,0_0_0_5px_#308af2]">
             <Link2 className="w-4 h-4" aria-hidden />{copied === 'url' ? t.copied : t.share}</button>
           {(entryA.kind !== 'encoding' || entryB.kind !== 'encoding') && <span className="text-amber-800 dark:text-amber-200 text-xs break-words">{t.approxNote}</span>}
         </div>
@@ -520,7 +520,7 @@ export const GeneratorView: React.FC<{ charsets: CanonicalCharset[]; matrixRows?
               </div>
             ) : (
               <button type="button" onClick={searchCandidates}
-                className="px-4 py-2.5 bg-black hover:bg-neutral-800 text-white border border-black dark:border-neutral-400 rounded-sm font-semibold text-sm focus:outline-none focus:shadow-[0_0_0_2px_#111,0_0_0_5px_#ffed00]">
+                className="px-4 py-2.5 bg-black hover:bg-neutral-800 text-white border border-black dark:border-neutral-400 rounded-sm font-semibold text-sm focus:outline-none focus:shadow-[0_0_0_2px_#ffffff,0_0_0_5px_#308af2]">
                 {t.tryRestore}</button>
             )}
             {searchNotice && (
@@ -541,9 +541,9 @@ export const GeneratorView: React.FC<{ charsets: CanonicalCharset[]; matrixRows?
                           B={c.b.name} → A={c.a.name} · {t.score} {c.score} · {t.errors} {c.errors}</div>
                       </div>
                       <div className="flex gap-1.5 shrink-0">
-                        <button type="button" aria-label={`${t.candidates} ${i + 1}: ${t.copy}`} onClick={() => copyText(`cand${i}`, c.text)} className="text-xs border border-neutral-300 dark:border-neutral-600 rounded-sm px-2 py-1.5 hover:bg-neutral-50 dark:hover:bg-neutral-800 focus:outline-none focus:shadow-[0_0_0_2px_#111,0_0_0_5px_#ffed00]">
+                        <button type="button" aria-label={`${t.candidates} ${i + 1}: ${t.copy}`} onClick={() => copyText(`cand${i}`, c.text)} className="text-xs border border-neutral-300 dark:border-neutral-600 rounded-sm px-2 py-1.5 hover:bg-neutral-50 dark:hover:bg-neutral-800 focus:outline-none focus:shadow-[0_0_0_2px_#ffffff,0_0_0_5px_#308af2]">
                           {copied === `cand${i}` ? t.copied : t.copy}</button>
-                        <button type="button" onClick={() => { setAId(c.a.id); setBId(c.b.id); }} className="text-xs border border-neutral-800 text-neutral-800 dark:text-neutral-200 rounded-sm px-2 py-1.5 hover:bg-neutral-100 dark:hover:bg-neutral-800 focus:outline-none focus:shadow-[0_0_0_2px_#111,0_0_0_5px_#ffed00]">{t.useThis}</button>
+                        <button type="button" onClick={() => { setAId(c.a.id); setBId(c.b.id); }} className="text-xs border border-neutral-800 text-neutral-800 dark:text-neutral-200 rounded-sm px-2 py-1.5 hover:bg-neutral-100 dark:hover:bg-neutral-800 focus:outline-none focus:shadow-[0_0_0_2px_#ffffff,0_0_0_5px_#308af2]">{t.useThis}</button>
                       </div>
                     </li>
                   ))}
@@ -567,8 +567,8 @@ export const GeneratorView: React.FC<{ charsets: CanonicalCharset[]; matrixRows?
               {SAMPLE_TEXTS.map((s) => (
                 <li key={s} className="min-w-0">
                   <button type="button" aria-pressed={text === s} onClick={() => setText(s)}
-                    className={`w-full h-full px-2.5 py-2 text-xs break-words text-left flex items-start gap-2 focus:outline-none focus:shadow-[inset_0_0_0_2px_#111,inset_0_0_0_5px_#ffed00] ${text === s
-                      ? 'bg-neutral-100 dark:bg-neutral-800 text-neutral-900 dark:text-neutral-50 font-semibold shadow-[inset_6px_0_0_#ffed00]'
+                    className={`w-full h-full px-2.5 py-2 text-xs break-words text-left flex items-start gap-2 focus:outline-none focus:shadow-[inset_0_0_0_2px_#ffffff,inset_0_0_0_5px_#308af2] ${text === s
+                      ? 'bg-neutral-100 dark:bg-neutral-800 text-neutral-900 dark:text-neutral-50 font-semibold shadow-[inset_0_1px_0_rgba(255,255,255,0.9),inset_0_0_0_1px_rgba(68,148,238,0.82)]'
                       : 'bg-white dark:bg-neutral-900 text-neutral-700 dark:text-neutral-200 hover:bg-neutral-50 dark:hover:bg-neutral-800'}`}>
                     <span aria-hidden className={`mt-0.5 w-3.5 h-3.5 shrink-0 rounded-full border ${text === s ? 'border-2 border-white bg-neutral-800 outline outline-1 outline-neutral-800' : 'border-neutral-400 dark:border-neutral-500'}`} />
                     <span className="min-w-0">{s}</span>
@@ -588,8 +588,8 @@ export const GeneratorView: React.FC<{ charsets: CanonicalCharset[]; matrixRows?
                 <li key={p.labelEn} className="min-w-0">
                   <button type="button" aria-pressed={selected}
                     onClick={() => { setMode('generate'); setText(p.text); setAId(p.aId); setBId(p.bId); }}
-                    className={`w-full h-full px-2.5 py-2 break-words text-left focus:outline-none focus:shadow-[inset_0_0_0_2px_#111,inset_0_0_0_5px_#ffed00] ${selected
-                      ? 'bg-neutral-100 dark:bg-neutral-800 text-neutral-900 dark:text-neutral-50 shadow-[inset_6px_0_0_#ffed00]'
+                    className={`w-full h-full px-2.5 py-2 break-words text-left focus:outline-none focus:shadow-[inset_0_0_0_2px_#ffffff,inset_0_0_0_5px_#308af2] ${selected
+                      ? 'bg-neutral-100 dark:bg-neutral-800 text-neutral-900 dark:text-neutral-50 shadow-[inset_0_1px_0_rgba(255,255,255,0.9),inset_0_0_0_1px_rgba(68,148,238,0.82)]'
                       : 'bg-white dark:bg-neutral-900 text-neutral-800 dark:text-neutral-100 hover:bg-neutral-50 dark:hover:bg-neutral-800'}`}>
                     <span className={`block text-xs sm:text-sm ${selected ? 'font-bold' : 'font-medium'}`}>{lang === 'ja' ? p.labelJa : p.labelEn}</span>
                     <span className={`block text-[11px] mt-0.5 break-all ${selected ? 'text-neutral-700' : 'text-neutral-500 dark:text-neutral-400'}`}>{p.text}</span>
@@ -601,13 +601,13 @@ export const GeneratorView: React.FC<{ charsets: CanonicalCharset[]; matrixRows?
         </div>
 
         <details className="border border-neutral-200 dark:border-neutral-700 rounded-sm">
-          <summary className="text-xs font-semibold text-neutral-600 dark:text-neutral-300 px-3 py-2.5 cursor-pointer rounded-sm focus:outline-none focus:shadow-[0_0_0_2px_#111,0_0_0_5px_#ffed00]">{t.filterByCategory} · {t.filterNote}{activeFilterCount > 0 ? `（${t.filterActive}: ${activeFilterCount}）` : ''}</summary>
+          <summary className="text-xs font-semibold text-neutral-600 dark:text-neutral-300 px-3 py-2.5 cursor-pointer rounded-sm focus:outline-none focus:shadow-[0_0_0_2px_#ffffff,0_0_0_5px_#308af2]">{t.filterByCategory} · {t.filterNote}{activeFilterCount > 0 ? `（${t.filterActive}: ${activeFilterCount}）` : ''}</summary>
           <div className="px-3 pb-3 space-y-2">
             <div className="grid grid-cols-2 lg:grid-cols-4 gap-2">
               <label htmlFor="generator-filter-level" className="text-xs font-semibold text-neutral-700 dark:text-neutral-200">{t.level}
                 <select id="generator-filter-level" aria-label={t.level} value={filter.level === null ? 'all' : String(filter.level)}
                   onChange={(ev) => setFilter({ ...filter, level: ev.target.value === 'all' ? null : Number(ev.target.value) })}
-                  className="mt-1 w-full border border-neutral-300 dark:border-neutral-600 rounded-sm px-2 py-2 text-sm bg-white dark:bg-neutral-900 focus:outline-none focus:shadow-[0_0_0_2px_#111,0_0_0_5px_#ffed00]">
+                  className="mt-1 w-full border border-neutral-300 dark:border-neutral-600 rounded-sm px-2 py-2 text-sm bg-white dark:bg-neutral-900 focus:outline-none focus:shadow-[0_0_0_2px_#ffffff,0_0_0_5px_#308af2]">
                   <option value="all">{t.all}</option>
                   <option value="0">L0 {t.l0}</option>
                   <option value="1">L1 {t.l1}</option>
@@ -617,14 +617,14 @@ export const GeneratorView: React.FC<{ charsets: CanonicalCharset[]; matrixRows?
                 </select></label>
               <label htmlFor="generator-filter-kind" className="text-xs font-semibold text-neutral-700 dark:text-neutral-200">{t.kind}
                 <select id="generator-filter-kind" aria-label={t.kind} value={filter.kind} onChange={(ev) => setFilter({ ...filter, kind: ev.target.value })}
-                  className="mt-1 w-full border border-neutral-300 dark:border-neutral-600 rounded-sm px-2 py-2 text-sm bg-white dark:bg-neutral-900 focus:outline-none focus:shadow-[0_0_0_2px_#111,0_0_0_5px_#ffed00]">
+                  className="mt-1 w-full border border-neutral-300 dark:border-neutral-600 rounded-sm px-2 py-2 text-sm bg-white dark:bg-neutral-900 focus:outline-none focus:shadow-[0_0_0_2px_#ffffff,0_0_0_5px_#308af2]">
                   <option value="all">{t.all}</option><option value="encoding">{t.kindEncoding}</option>
                   <option value="charset-table">{t.kindCharsetTable}</option><option value="game-font-table">{t.kindGameFont}</option>
                   <option value="approx-model">{t.kindApprox}</option>
                 </select></label>
               <label htmlFor="generator-filter-model" className="text-xs font-semibold text-neutral-700 dark:text-neutral-200">{t.model}
                 <select id="generator-filter-model" aria-label={t.model} value={filter.model} onChange={(ev) => setFilter({ ...filter, model: ev.target.value })}
-                  className="mt-1 w-full border border-neutral-300 dark:border-neutral-600 rounded-sm px-2 py-2 text-sm bg-white dark:bg-neutral-900 focus:outline-none focus:shadow-[0_0_0_2px_#111,0_0_0_5px_#ffed00]">
+                  className="mt-1 w-full border border-neutral-300 dark:border-neutral-600 rounded-sm px-2 py-2 text-sm bg-white dark:bg-neutral-900 focus:outline-none focus:shadow-[0_0_0_2px_#ffffff,0_0_0_5px_#308af2]">
                   <option value="all">{t.all}</option>
                   <option value="SBCS">{lang === 'ja' ? 'SBCS（1バイト文字）' : 'SBCS (single-byte)'}</option>
                   <option value="MBCS">{lang === 'ja' ? 'MBCS（多バイト文字）' : 'MBCS (multi-byte)'}</option>
@@ -633,21 +633,21 @@ export const GeneratorView: React.FC<{ charsets: CanonicalCharset[]; matrixRows?
                 </select></label>
               <label htmlFor="generator-filter-family" className="text-xs font-semibold text-neutral-700 dark:text-neutral-200">{t.family}
                 <select id="generator-filter-family" aria-label={t.family} value={filter.family} onChange={(ev) => setFilter({ ...filter, family: ev.target.value })}
-                  className="mt-1 w-full border border-neutral-300 dark:border-neutral-600 rounded-sm px-2 py-2 text-sm bg-white dark:bg-neutral-900 focus:outline-none focus:shadow-[0_0_0_2px_#111,0_0_0_5px_#ffed00]">
+                  className="mt-1 w-full border border-neutral-300 dark:border-neutral-600 rounded-sm px-2 py-2 text-sm bg-white dark:bg-neutral-900 focus:outline-none focus:shadow-[0_0_0_2px_#ffffff,0_0_0_5px_#308af2]">
                   <option value="all">{t.all}</option>
                   {FAMILIES.map((f) => <option key={f.key} value={f.key}>{lang === 'ja' ? f.ja : f.en}</option>)}
                 </select></label>
             </div>
             <div className="flex flex-wrap gap-2">
-              <button type="button" onClick={() => randomPair(filter)} className="px-3 py-2 text-sm border border-neutral-800 text-neutral-800 dark:text-neutral-200 rounded-sm inline-flex items-center gap-1.5 hover:bg-neutral-100 dark:hover:bg-neutral-800 focus:outline-none focus:shadow-[0_0_0_2px_#111,0_0_0_5px_#ffed00]">
+              <button type="button" onClick={() => randomPair(filter)} className="px-3 py-2 text-sm border border-neutral-800 text-neutral-800 dark:text-neutral-200 rounded-sm inline-flex items-center gap-1.5 hover:bg-neutral-100 dark:hover:bg-neutral-800 focus:outline-none focus:shadow-[0_0_0_2px_#ffffff,0_0_0_5px_#308af2]">
                 <Dices className="w-4 h-4" aria-hidden />{t.random}</button>
-              <button type="button" onClick={() => randomPair({ ...filter, level: 4 })} className="px-3 py-2 text-sm border border-neutral-300 dark:border-neutral-600 rounded-sm hover:bg-neutral-50 dark:hover:bg-neutral-800 focus:outline-none focus:shadow-[0_0_0_2px_#111,0_0_0_5px_#ffed00]">
+              <button type="button" onClick={() => randomPair({ ...filter, level: 4 })} className="px-3 py-2 text-sm border border-neutral-300 dark:border-neutral-600 rounded-sm hover:bg-neutral-50 dark:hover:bg-neutral-800 focus:outline-none focus:shadow-[0_0_0_2px_#ffffff,0_0_0_5px_#308af2]">
                 {t.randomSafe}</button>
-              <button type="button" onClick={() => randomPair({ ...filter, level: 0 })} className="px-3 py-2 text-sm border border-neutral-300 dark:border-neutral-600 rounded-sm hover:bg-neutral-50 dark:hover:bg-neutral-800 focus:outline-none focus:shadow-[0_0_0_2px_#111,0_0_0_5px_#ffed00]">
+              <button type="button" onClick={() => randomPair({ ...filter, level: 0 })} className="px-3 py-2 text-sm border border-neutral-300 dark:border-neutral-600 rounded-sm hover:bg-neutral-50 dark:hover:bg-neutral-800 focus:outline-none focus:shadow-[0_0_0_2px_#ffffff,0_0_0_5px_#308af2]">
                 {t.randomDanger}</button>
               {activeFilterCount > 0 && (
                 <button type="button" onClick={() => { setFilter({ ...EMPTY_FILTER }); setNotice(null); }}
-                  className="px-3 py-2 text-sm border border-neutral-300 dark:border-neutral-600 rounded-sm hover:bg-neutral-50 dark:hover:bg-neutral-800 focus:outline-none focus:shadow-[0_0_0_2px_#111,0_0_0_5px_#ffed00]">
+                  className="px-3 py-2 text-sm border border-neutral-300 dark:border-neutral-600 rounded-sm hover:bg-neutral-50 dark:hover:bg-neutral-800 focus:outline-none focus:shadow-[0_0_0_2px_#ffffff,0_0_0_5px_#308af2]">
                   {t.resetFilters}（{t.filterActive}: {activeFilterCount}）</button>
               )}
               {notice && <span role="status" className="text-sm text-rose-700 dark:text-rose-300 self-center break-words">{notice}</span>}
