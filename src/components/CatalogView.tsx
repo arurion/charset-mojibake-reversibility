@@ -205,7 +205,7 @@ export const CatalogView: React.FC<CatalogViewProps> = ({
                 setQuery(e.target.value);
                 setPage(0);
               }}
-              placeholder="文字コード名・ID・用途で検索 (例: CP1252, タイ語, EBCDIC, 点字...)"
+              placeholder="名前・ID・用途で検索（例: CP1252）"
               className="w-full pl-9 pr-3 py-2 text-sm border border-slate-300 rounded bg-white text-slate-900 focus:outline-none focus:border-sky-600"
             />
           </div>
@@ -281,7 +281,7 @@ export const CatalogView: React.FC<CatalogViewProps> = ({
       {/* 選択中1件の操作集約バー（一覧をスクロールしても逃げない） */}
       <div className="sticky top-[var(--sticky-header-h)] z-20 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded px-3 py-2.5 flex flex-wrap items-center gap-x-3 gap-y-2 shadow-sm">
         <div className="min-w-0 flex-1 basis-48">
-          <div className="text-[11px] font-medium text-slate-500 dark:text-slate-400">選択中（行をクリック／上下キーで変更）</div>
+          <div className="hidden sm:block text-[11px] font-medium text-slate-500 dark:text-slate-400">選択中（行をクリック／上下キーで変更）</div>
           {selected ? (
             <div className="truncate text-sm font-semibold text-slate-900 dark:text-slate-50" title={`${selected.name}（${selected.id}）`}>
               {selected.name}
@@ -414,7 +414,7 @@ export const CatalogView: React.FC<CatalogViewProps> = ({
                 <th className="py-2.5 px-3">情報源 / モデル</th>
                 <th className="py-2.5 px-3 text-right">定義数</th>
                 <th className="py-2.5 px-3 text-right">穴</th>
-                <th className="py-2.5 px-3 text-right">制御文字 C0 / C1</th>
+                <th className="py-2.5 px-3 text-right whitespace-nowrap">制御文字 C0 / C1</th>
                 <th className="py-2.5 px-3">往復の可否・特記事項</th>
               </tr>
             </thead>

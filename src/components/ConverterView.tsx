@@ -278,7 +278,7 @@ export const ConverterView: React.FC<ConverterViewProps> = ({ charsets, matrixRo
         <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
           <h2 className="text-base font-bold text-slate-900 dark:text-slate-50">全表相互変換</h2>
           <span className="text-xs text-slate-500 dark:text-slate-400">
-            ここは変換の過程を確認する画面です。全{index.canonical_total.toLocaleString()}表中{' '}
+            全{index.canonical_total.toLocaleString()}表中{' '}
             {index.exported.toLocaleString()}表対応
             {index.partial ? '（部分エクスポート）' : ''}
             {index.missing_count > 0 ? ` · 未対応 ${index.missing_count}表` : ''}
@@ -300,7 +300,7 @@ export const ConverterView: React.FC<ConverterViewProps> = ({ charsets, matrixRo
               setAId(entryB.id);
               setBId(entryA.id);
             }}
-            className="md:mt-7 border border-slate-300 dark:border-slate-600 rounded px-2.5 py-1.5 text-xs hover:bg-slate-50 dark:hover:bg-slate-800 inline-flex items-center gap-1 justify-self-center"
+            className="md:self-center border border-slate-300 dark:border-slate-600 rounded px-2.5 py-1.5 text-xs hover:bg-slate-50 dark:hover:bg-slate-800 inline-flex items-center gap-1 justify-self-center"
             title="AとBを入れ替え"
             aria-label="AとBを入れ替え"
           >

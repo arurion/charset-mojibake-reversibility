@@ -12,6 +12,8 @@ type TabKey = 'catalog' | 'compatibility' | 'simulator' | 'converter' | 'anomali
 
 const TAB_KEYS: TabKey[] = ['catalog', 'compatibility', 'generator', 'simulator', 'converter', 'anomalies'];
 
+function isGeneratorShell(tab: TabKey): boolean { return tab === 'generator'; }
+
 function parseTabFromUrl(): TabKey {
   if (typeof window === 'undefined') return 'catalog';
   const tab = new URLSearchParams(window.location.search).get('tab');
@@ -45,6 +47,13 @@ interface HistoryState { tab: TabKey; scrollY: number }
 
 export default function App() {
   const [activeTab, setActiveTabState] = useState<TabKey>(parseTabFromUrl);
+  // 単体ジェネレータの外枠言語（中身の言語切替に追従する）
+  const [generatorLang, setGeneratorLang] = useState<'ja' | 'en'>(() => {
+    if (typeof window === 'undefined') return 'ja';
+    const q = new URLSearchParams(window.location.search).get('lang');
+    if (q === 'ja' || q === 'en') return q;
+    return (navigator.languages ?? [navigator.language]).some((l) => l.toLowerCase().startsWith('ja')) ? 'ja' : 'en';
+  });
   const [theme, setTheme] = useState<Theme>(initialTheme);
   // 一度開いたタブはアンマウントせず隠す。選択・絞り込み・内側スクロールが残る。
   const [visitedTabs, setVisitedTabs] = useState<TabKey[]>(() => [parseTabFromUrl()]);
@@ -102,17 +111,18 @@ export default function App() {
     });
   };
 
+  const shellEn = isGeneratorShell(activeTab) && generatorLang === 'en';
   const themeButton = (
     <button
       type="button"
       onClick={toggleTheme}
       aria-pressed={theme === 'dark'}
-      aria-label={theme === 'dark' ? 'ライトモードに切り替える' : 'ダークモードに切り替える'}
-      title={theme === 'dark' ? 'ライトモード' : 'ダークモード'}
+      aria-label={shellEn ? (theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode') : (theme === 'dark' ? 'ライトモードに切り替える' : 'ダークモードに切り替える')}
+      title={shellEn ? (theme === 'dark' ? 'Light mode' : 'Dark mode') : (theme === 'dark' ? 'ライトモード' : 'ダークモード')}
       className="px-2.5 py-1.5 text-xs font-medium border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-900 hover:bg-slate-50 dark:hover:bg-slate-800 text-slate-800 dark:text-slate-100 rounded inline-flex items-center gap-1.5 whitespace-nowrap shrink-0"
     >
       {theme === 'dark' ? <Sun className="w-3.5 h-3.5" /> : <Moon className="w-3.5 h-3.5" />}
-      <span className="hidden sm:inline">{theme === 'dark' ? 'ライト' : 'ダーク'}</span>
+      <span className="hidden sm:inline">{shellEn ? (theme === 'dark' ? 'Light' : 'Dark') : (theme === 'dark' ? 'ライト' : 'ダーク')}</span>
     </button>
   );
 
@@ -396,7 +406,7 @@ export default function App() {
         case 'anomalies':
           return <AnomaliesAndLeanView data={anomaliesBundle} charsets={bundle.charsets} />;
         case 'generator':
-          return <GeneratorView charsets={bundle.charsets} matrixRows={bundle.matrix_rows} standalone active={activeTab === 'generator'} />;
+          return <GeneratorView charsets={bundle.charsets} matrixRows={bundle.matrix_rows} standalone active={activeTab === 'generator'} onLangChange={setGeneratorLang} />;
       }
     })();
     return (
@@ -419,7 +429,7 @@ export default function App() {
                 onClick={() => setActiveTab('catalog')}
                 className="text-xs text-sky-700 dark:text-sky-300 hover:underline whitespace-nowrap"
               >
-                検証ラボ全体へ / Full lab
+                {generatorLang === 'en' ? 'Full lab' : '検証ラボ全体へ'}
               </button>
             </div>
           </div>
@@ -513,7 +523,11 @@ export default function App() {
         className={`flex-1 w-full min-w-0 mx-auto px-3 sm:px-6 py-4 sm:py-6 focus:outline-none ${isGenerator ? 'max-w-5xl' : 'max-w-7xl'}`}
       >
         {TAB_ROLE_TEXT[activeTab] && (
-          <p className="text-xs text-slate-600 dark:text-slate-300 mb-3">{TAB_ROLE_TEXT[activeTab]}</p>
+          <p className="text-xs text-slate-600 dark:text-slate-300 mb-3">
+            {isGenerator && generatorLang === 'en'
+              ? 'Mojibake Generator: create and undo mojibake across all 2,249 tables.'
+              : TAB_ROLE_TEXT[activeTab]}
+          </p>
         )}
         {loadError && !bundle ? (
           <div className="bg-rose-50 dark:bg-rose-950 border border-rose-200 dark:border-rose-800 rounded p-5 text-sm text-rose-900 dark:text-rose-100 space-y-3">
@@ -523,7 +537,7 @@ export default function App() {
         ) : !bundle ? (
           <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded p-8 sm:p-12 text-center space-y-2" aria-live="polite">
             <div className="text-sm font-medium text-slate-800 dark:text-slate-100">
-              {isGenerator ? '読込中… / Loading…' : '文字コード変換テーブル・全ペア検証データを読込中...'}
+              {isGenerator ? (generatorLang === 'en' ? 'Loading…' : '読込中…') : '文字コード変換テーブル・全ペア検証データを読込中...'}
             </div>
             {!isGenerator && (
               <div className="text-xs font-mono text-slate-500 dark:text-slate-400">

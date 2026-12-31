@@ -109,7 +109,7 @@ const COMMON_MAJOR_IDS = new Set([
 
 interface Candidate { a: ConverterEntry; b: ConverterEntry; text: string; cps: number[]; score: number; errors: number }
 
-export const GeneratorView: React.FC<{ charsets: CanonicalCharset[]; matrixRows?: string[]; standalone?: boolean; active: boolean }> = ({ matrixRows, active }) => {
+export const GeneratorView: React.FC<{ charsets: CanonicalCharset[]; matrixRows?: string[]; standalone?: boolean; active: boolean; onLangChange?: (lang: 'ja' | 'en') => void }> = ({ matrixRows, active, onLangChange }) => {
   // Initial state: URL wins, then the previous session (tab switch /
   // reload), then defaults. `a`/`b` are the same parameter names the
   // URL sync writes, so catalog / compatibility links seed selection.
@@ -157,6 +157,7 @@ export const GeneratorView: React.FC<{ charsets: CanonicalCharset[]; matrixRows?
   // editing the input makes it stale, so hide it until the next search.
   useEffect(() => { setCandidatesSearched(false); setSearchNotice(null); }, [text]);
   const t = T[lang];
+  useEffect(() => { onLangChange?.(lang); }, [lang, onLangChange]);
   const progressLabels: ProgressLabels = {
     download: t.phaseDownload, expand: t.phaseExpand, parse: t.phaseParse,
     compile: t.phaseCompile, search: t.phaseSearch,
@@ -474,7 +475,7 @@ export const GeneratorView: React.FC<{ charsets: CanonicalCharset[]; matrixRows?
             onChange={(id) => { setUrlNotice(null); setAId(id); }} searchPlaceholder={t.search}
             showingText={showingText} cap={100} major={majorChips} selectedMeta={entryMeta(entryA)} />
           <button type="button" aria-label={t.swap} title={t.swap} onClick={() => { setAId(entryB.id); setBId(entryA.id); }}
-            className="md:mt-8 border border-slate-300 dark:border-slate-600 rounded px-3 py-1.5 text-sm hover:bg-slate-50 dark:hover:bg-slate-800 inline-flex items-center gap-1 justify-self-center focus:outline-none focus:ring-2 focus:ring-sky-600">
+            className="md:self-center border border-slate-300 dark:border-slate-600 rounded px-3 py-1.5 text-sm hover:bg-slate-50 dark:hover:bg-slate-800 inline-flex items-center gap-1 justify-self-center focus:outline-none focus:ring-2 focus:ring-sky-600">
             <ArrowRight className="w-4 h-4" aria-hidden />{t.swapShort}
           </button>
           <CharsetSelect label={mode === 'generate' ? t.bGen : t.bRes} items={pickerItems} value={entryB.id}

@@ -417,12 +417,19 @@ export function useHistorySync(opts: {
       if (bare) {
         // Tab-click / selection navigation entry: complete it in
         // place with this tab's query, no extra back-button stop.
+        // The in-memory (edited) state wins here.
         replaceQuery();
       } else {
-        // Entry already carries this tab's state (back/forward):
-        // never overwrite it with the in-memory state.
+        // Entry already carries this tab's state: we arrived via
+        // back/forward while this tab was hidden, so its popstate
+        // listener was not registered and never applied the URL.
+        // Apply it now, exactly like a popstate for the visible tab,
+        // and never overwrite the entry with the in-memory state.
         suppressPushUntilRef.current = Date.now() + 300;
         lastPushedRef.current = window.location.search;
+        if (window.location.search !== query) {
+          onPopRef.current(window.location.search);
+        }
       }
       return;
     }

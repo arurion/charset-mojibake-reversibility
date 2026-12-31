@@ -185,7 +185,7 @@ export const AnomaliesAndLeanView: React.FC<AnomaliesAndLeanViewProps> = ({ data
                           <span className="font-semibold text-slate-500">用途:</span> {p}
                         </div>
                       )}
-                      <div className="font-mono text-[11px] text-slate-800 pt-1 break-all">
+                      <div className="font-mono text-[11px] text-slate-800 pt-1">
 <span className="flex flex-wrap items-center gap-2 mb-1">
                           <span className="text-slate-500 dark:text-slate-400">
                             全{item.count.toLocaleString()}箇所中
@@ -200,8 +200,7 @@ export const AnomaliesAndLeanView: React.FC<AnomaliesAndLeanViewProps> = ({ data
                         </span>
                                                 {item.sample
                           .slice(0, expandedSamples.has(item.id) ? item.sample.length : 6)
-                          .map((b) => `0x${b.toString(16).toUpperCase().padStart(2, '0')}`)
-                          .join(' · ')}
+                          .map((b, i, arr) => (<span key={i} className="whitespace-nowrap">{`0x${b.toString(16).toUpperCase().padStart(2, '0')}`}{i + 1 < arr.length ? ' · ' : ''}</span>))}
                       </div>
                     </div>
                   );
@@ -213,7 +212,7 @@ export const AnomaliesAndLeanView: React.FC<AnomaliesAndLeanViewProps> = ({ data
                     <tr className="bg-slate-50 border-b border-slate-200 text-slate-600">
                       <th className="py-2 px-3">文字コード / ID / 用途</th>
                       <th className="py-2 px-3">情報源</th>
-                      <th className="py-2 px-3 text-right">C0内図形数</th>
+                      <th className="py-2 px-3 text-right whitespace-nowrap">C0内図形数</th>
                       <th className="py-2 px-3">代表的な割り当てバイト</th>
                     </tr>
                   </thead>
@@ -231,7 +230,7 @@ export const AnomaliesAndLeanView: React.FC<AnomaliesAndLeanViewProps> = ({ data
                           <td className="py-2 px-3 text-right font-semibold text-amber-700 tabular-nums">
                             {item.count}
                           </td>
-                          <td className="py-2 px-3 text-slate-800 break-all">
+                          <td className="py-2 px-3 text-slate-800">
 <span className="flex flex-wrap items-center gap-2 mb-1">
                               <span className="text-slate-500 dark:text-slate-400">
                                 全{item.count.toLocaleString()}箇所中
@@ -246,8 +245,7 @@ export const AnomaliesAndLeanView: React.FC<AnomaliesAndLeanViewProps> = ({ data
                             </span>
                                                         {item.sample
                               .slice(0, expandedSamples.has(item.id) ? item.sample.length : 6)
-                              .map((b) => `0x${b.toString(16).toUpperCase().padStart(2, '0')}`)
-                              .join(' · ')}
+                              .map((b, i, arr) => (<span key={i} className="whitespace-nowrap">{`0x${b.toString(16).toUpperCase().padStart(2, '0')}`}{i + 1 < arr.length ? ' · ' : ''}</span>))}
                           </td>
                         </tr>
                       );

@@ -544,7 +544,7 @@ export const CompatibilityView: React.FC<CompatibilityViewProps> = ({
           <div className="grid grid-cols-1 lg:grid-cols-3 gap-4 items-start">
             {/* Partner List */}
             <div className="lg:col-span-2 min-w-0 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded overflow-hidden">
-              <div className="p-3 bg-slate-50 border-b border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+              <div className="p-3 bg-slate-50 border-b border-slate-200 flex flex-col gap-2">
                 <div className="flex flex-wrap gap-1.5">
                   {[
                     { k: 'ALL_SAFE', label: '安全すべて' },
@@ -574,7 +574,7 @@ export const CompatibilityView: React.FC<CompatibilityViewProps> = ({
                 <label htmlFor="compat-partner-query" className="sr-only">
                   相手文字コードB・用途を検索
                 </label>
-                <div className="flex flex-wrap items-center gap-2 shrink-0">
+                <div className="flex flex-wrap items-center gap-2">
                   <span className="text-[11px] text-slate-500 dark:text-slate-400 font-mono tabular-nums" aria-live="polite">
                     全{filteredPartners.length.toLocaleString()}件中
                     {Math.min(partnerLimit, filteredPartners.length).toLocaleString()}件表示
@@ -598,7 +598,7 @@ export const CompatibilityView: React.FC<CompatibilityViewProps> = ({
                     setPartnerLimit(150);
                   }}
                   placeholder="相手 B・用途を検索..."
-                  className="px-2.5 py-1.5 text-xs border border-slate-300 rounded bg-white w-full sm:w-48 focus:outline-none focus:border-sky-600"
+                  className="px-2.5 py-1.5 text-xs border border-slate-300 rounded bg-white w-full sm:w-64 focus:outline-none focus:border-sky-600"
                 />
               </div>
 
