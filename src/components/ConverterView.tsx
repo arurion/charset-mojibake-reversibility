@@ -20,7 +20,7 @@ import {
   type ResolvedCharset,
 } from '../lib/converterEngine';
 import {
-  CharsetSelect, ConversionStages, ProgressPanel, VerdictBanner,
+  CharsetSelect, ConversionStages, ProgressPanel, ResultSummary, VerdictBanner,
   readSessionState, useCopyFeedback, useHistorySync,
   type CharsetOptionItem, type ProgressLabels,
 } from './ConversionShared';
@@ -292,7 +292,7 @@ export const ConverterView: React.FC<ConverterViewProps> = ({ charsets, matrixRo
             id="converter-input-text"
             value={inputText}
             onChange={(ev) => setInputText(ev.target.value)}
-            rows={3}
+            rows={2}
             className="w-full border border-neutral-300 dark:border-neutral-600 rounded-sm px-2.5 py-1.5 text-sm bg-white dark:bg-neutral-900"
           />
         </div>
@@ -379,6 +379,9 @@ export const ConverterView: React.FC<ConverterViewProps> = ({ charsets, matrixRo
         loadingPanel
       ) : (
         <>
+          <ResultSummary label="文字化け結果" text={cpsToVisible(result.mojibakeCps)} emptyLabel="（空）"
+            copied={copied} onCopy={copyText} copyId="mojibake" copyValue={cpsToText(result.mojibakeCps)}
+            copyLabel="コピー" copiedLabel="コピー済み" jumpLabel="結果へ" active={active} />
           <VerdictBanner tone={result.bytesEqual ? 'ok' : 'ng'}>
             この入力では{result.bytesEqual ? 'バイト列が完全に戻ります' : 'バイト列が変わります'}
             {result.firstDiff >= 0 ? `（最初の相違: ${result.firstDiff}バイト目）` : ''}

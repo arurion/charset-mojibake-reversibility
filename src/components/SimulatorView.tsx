@@ -5,7 +5,7 @@ import { formatHex, resolveDriver, resolveDriverInfo, runMojibakeSimulation, con
 import { getCharsetPurpose } from '../lib/charsetPurpose';
 import { buildGeneratorQuery, firstDiffIndex, parseGeneratorQuery, pickRandomPair } from '../lib/generatorState';
 import {
-  CharsetSelect, ConversionStages, VerdictBanner,
+  CharsetSelect, ConversionStages, ResultSummary, VerdictBanner,
   readSessionState, useCopyFeedback, useHistorySync,
   type CharsetOptionItem,
 } from './ConversionShared';
@@ -291,31 +291,6 @@ export const SimulatorView: React.FC<SimulatorViewProps> = ({
             className="w-full px-3 py-2 text-sm border border-neutral-300 dark:border-neutral-600 rounded-sm font-mono bg-white dark:bg-neutral-900 focus:outline-none focus:border-neutral-500"
             placeholder="文字化けさせたい文字列を入力してください..."
           />
-          <div className="flex flex-wrap gap-1.5 mt-1.5">
-            <button
-              type="button"
-              onClick={() => sim && copyText('mojibake', sim.mojibakeText)}
-              className="px-2.5 py-1 text-xs rounded-sm border bg-neutral-50 dark:bg-neutral-800 border-neutral-200 dark:border-neutral-700 hover:bg-neutral-100 dark:hover:bg-neutral-700 inline-flex items-center gap-1"
-            >
-              <Copy className="w-3.5 h-3.5" /> {copied === 'mojibake' ? 'コピー済み' : '文字化け結果をコピー'}
-            </button>
-            <button
-              type="button"
-              onClick={() => sim && copyText('hex', formatHex(sim.originalBytes))}
-              className="px-2.5 py-1 text-xs rounded-sm border bg-neutral-50 dark:bg-neutral-800 border-neutral-200 dark:border-neutral-700 hover:bg-neutral-100 dark:hover:bg-neutral-700 inline-flex items-center gap-1"
-            >
-              <Copy className="w-3.5 h-3.5" /> {copied === 'hex' ? 'コピー済み' : 'バイト列（16進数）をコピー'}
-            </button>
-            <button
-              type="button"
-              onClick={() =>
-                copyText('url', `${window.location.origin}${window.location.pathname}${buildGeneratorQuery({ text: inputText, aId, bId })}`)
-              }
-              className="px-2.5 py-1 text-xs rounded-sm border bg-neutral-50 dark:bg-neutral-800 border-neutral-200 dark:border-neutral-700 hover:bg-neutral-100 dark:hover:bg-neutral-700 inline-flex items-center gap-1"
-            >
-              <Link2 className="w-3.5 h-3.5" /> {copied === 'url' ? 'コピー済み' : '共有URLをコピー'}
-            </button>
-          </div>
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-11 gap-3 items-start">
@@ -403,6 +378,22 @@ export const SimulatorView: React.FC<SimulatorViewProps> = ({
       )}
       {sim && (
         <div className="space-y-4">
+          <ResultSummary label="文字化け結果" text={sim.mojibakeText} emptyLabel="（空）"
+            copied={copied} onCopy={copyText} copyId="mojibake" copyValue={sim.mojibakeText}
+            copyLabel="コピー" copiedLabel="コピー済み" jumpLabel="結果へ" active={active}
+            aside={(
+              <>
+                <button type="button" onClick={() => copyText('hex', formatHex(sim.originalBytes))}
+                  className="text-xs border border-neutral-300 dark:border-neutral-600 rounded-sm px-2 py-1 inline-flex items-center gap-1 hover:bg-neutral-50 dark:hover:bg-neutral-800 focus:outline-none">
+                  <Copy className="w-3.5 h-3.5" aria-hidden />{copied === 'hex' ? 'コピー済み' : 'バイト列（16進数）をコピー'}
+                </button>
+                <button type="button"
+                  onClick={() => copyText('url', `${window.location.origin}${window.location.pathname}${buildGeneratorQuery({ text: inputText, aId, bId })}`)}
+                  className="text-xs border border-neutral-300 dark:border-neutral-600 rounded-sm px-2 py-1 inline-flex items-center gap-1 hover:bg-neutral-50 dark:hover:bg-neutral-800 focus:outline-none">
+                  <Link2 className="w-3.5 h-3.5" aria-hidden />{copied === 'url' ? 'コピー済み' : '共有URLをコピー'}
+                </button>
+              </>
+            )} />
           <VerdictBanner
             tone={sim.verdictLevel >= 3 ? 'ok' : sim.verdictLevel === 2 ? 'info' : sim.verdictLevel === 1 ? 'warn' : 'ng'}
             aside={(

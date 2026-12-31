@@ -1,5 +1,6 @@
 import React, { useEffect, useId, useMemo, useRef, useState } from 'react';
-import { CheckCircle2, Copy, ShieldAlert, XCircle } from 'lucide-react';
+import { createPortal } from 'react-dom';
+import { ArrowDown, CheckCircle2, Copy, ShieldAlert, XCircle } from 'lucide-react';
 import type { LoadProgress } from '../lib/converterEngine';
 
 /**
@@ -137,6 +138,95 @@ export function VerdictBanner({ tone, children, aside }: {
   );
 }
 
+// ------------------------------------------------------------ result summary
+
+/**
+ * The main conversion result, placed immediately after input/selection
+ * so it is the first thing read after operating the controls. When it
+ * sits below the viewport (mobile: stacked A/B selectors push it off
+ * screen), a compact fixed bar at the bottom shows the same result
+ * with copy and a jump button; the bar disappears once the summary
+ * itself is reached. No auto-scroll: jumping is user-initiated only.
+ */
+export function ResultSummary({ label, text, emptyLabel, copied, onCopy, copyId, copyValue, copyLabel, copiedLabel, jumpLabel, active, large, aside }: {
+  label: string;
+  text: string;
+  emptyLabel: string;
+  copied: string | null;
+  onCopy: (label: string, value: string) => void;
+  copyId: string;
+  copyValue: string;
+  copyLabel: string;
+  copiedLabel: string;
+  jumpLabel: string;
+  active: boolean;
+  large?: boolean;
+  aside?: React.ReactNode;
+}) {
+  const ref = useRef<HTMLElement | null>(null);
+  const [belowViewport, setBelowViewport] = useState(false);
+  useEffect(() => {
+    if (!active) { setBelowViewport(false); return; }
+    const check = () => {
+      const el = ref.current;
+      if (!el) { setBelowViewport(false); return; }
+      // Only while the summary is still below the fold: once reached
+      // or scrolled past, the in-flow result/stages are the display.
+      setBelowViewport(el.getBoundingClientRect().top > window.innerHeight - 140);
+    };
+    check();
+    window.addEventListener('scroll', check, { passive: true });
+    window.addEventListener('resize', check);
+    return () => {
+      window.removeEventListener('scroll', check);
+      window.removeEventListener('resize', check);
+    };
+  }, [active, text]);
+  const jump = () => {
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    ref.current?.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'center' });
+  };
+  const copyBtn = (cls: string) => (
+    <button type="button" aria-label={`${label}: ${copyLabel}`} onClick={() => onCopy(copyId, copyValue)}
+      className={cls}>
+      <Copy className="w-3.5 h-3.5" aria-hidden />{copied === copyId ? copiedLabel : copyLabel}
+    </button>
+  );
+  return (
+    <>
+      <section ref={ref} data-result-summary aria-label={label}
+        className="bg-white dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-700 rounded-sm p-3 sm:p-4 space-y-2">
+        <div className="flex flex-wrap items-center gap-2">
+          <h3 className="text-sm font-bold text-neutral-900 dark:text-neutral-50">{label}</h3>
+          {aside}
+          <span className="ml-auto">
+            {copyBtn('text-xs border border-neutral-300 dark:border-neutral-600 rounded-sm px-2 py-1 inline-flex items-center gap-1 hover:bg-neutral-50 dark:hover:bg-neutral-800 focus:outline-none')}
+          </span>
+        </div>
+        <div className={`p-2.5 bg-neutral-50 dark:bg-neutral-800 border border-neutral-200 dark:border-neutral-700 rounded-sm font-mono ${large ? 'text-2xl' : 'text-lg'} leading-relaxed text-neutral-900 dark:text-neutral-50 break-words whitespace-pre-wrap min-h-[44px]`}>
+          {text ? text : emptyLabel}
+        </div>
+      </section>
+      {/* Portal to body: the sheet's backdrop-filter would otherwise
+          become the containing block and pin the bar to the sheet's
+          bottom instead of the viewport's. */}
+      {active && belowViewport && createPortal(
+        <div data-result-sticky role="status" aria-label={label}
+          className="tg-result-sticky fixed z-20 left-2 right-2 sm:left-4 sm:right-4 mx-auto max-w-[80rem] flex items-center gap-2 px-3 py-2">
+          <span className="text-xs font-bold shrink-0 whitespace-nowrap">{label}</span>
+          <span className="font-mono text-base leading-snug break-words line-clamp-2 min-w-0 flex-1">
+            {text ? text : emptyLabel}
+          </span>
+          {copyBtn('text-xs border border-neutral-300 dark:border-neutral-600 rounded-sm px-2 py-1 inline-flex items-center gap-1 shrink-0 hover:bg-neutral-50 dark:hover:bg-neutral-800 focus:outline-none')}
+          <button type="button" onClick={jump}
+            className="text-xs border border-neutral-300 dark:border-neutral-600 rounded-sm px-2 py-1 inline-flex items-center gap-1 shrink-0 hover:bg-neutral-50 dark:hover:bg-neutral-800 focus:outline-none">
+            <ArrowDown className="w-3.5 h-3.5" aria-hidden />{jumpLabel}
+          </button>
+        </div>, document.body)}
+    </>
+  );
+}
+
 // ------------------------------------------------------------ 4-stage display
 
 export interface StageSpec {
@@ -220,6 +310,9 @@ export interface MajorOptions {
   label: string;
   showMoreLabel: string;
   showLessLabel: string;
+  /** Toggle for the initially collapsed major grid. */
+  openLabel?: string;
+  closeLabel?: string;
   commonIds: ReadonlySet<string>;
   options: Array<{ id: string; label: string; note?: string; ariaLabel?: string }>;
 }
@@ -243,6 +336,10 @@ export function CharsetSelect({ label, items, value, onChange, searchPlaceholder
   const q = searchValue ?? internalQ;
   const setQ = onSearchChange ?? setInternalQ;
   const [majorExpanded, setMajorExpanded] = useState(false);
+  // The major grid starts collapsed: expanded, it pushes the
+  // conversion result below the fold (mobile especially). The
+  // toggle row stays in the selection area, one tap away.
+  const [majorOpen, setMajorOpen] = useState(false);
   const uid = useId().replace(/[^a-zA-Z0-9_-]/g, '');
   const searchId = `charset-search-${uid}`;
   const selectId = `charset-select-${uid}`;
@@ -294,13 +391,20 @@ export function CharsetSelect({ label, items, value, onChange, searchPlaceholder
               ruled grid of cells (name + note), not a row of pills. */}
           <div className="flex flex-wrap items-center justify-between gap-2">
             <span className="text-xs font-semibold text-neutral-600 dark:text-neutral-300">{major.label}</span>
-            {(hiddenOptionCount > 0 || majorExpanded) && (
-              <button type="button" aria-expanded={majorExpanded} onClick={() => setMajorExpanded(!majorExpanded)}
+            <span className="flex gap-1.5">
+              {majorOpen && (hiddenOptionCount > 0 || majorExpanded) && (
+                <button type="button" aria-expanded={majorExpanded} onClick={() => setMajorExpanded(!majorExpanded)}
+                  className="px-2 py-1 text-xs rounded-sm border border-neutral-300 dark:border-neutral-600 bg-neutral-50 dark:bg-neutral-800 text-neutral-800 dark:text-neutral-200 hover:bg-neutral-100 dark:hover:bg-neutral-700 focus:outline-none">
+                  {majorExpanded ? major.showLessLabel : `${major.showMoreLabel} (+${hiddenOptionCount})`}
+                </button>
+              )}
+              <button type="button" aria-expanded={majorOpen} onClick={() => setMajorOpen(!majorOpen)}
                 className="px-2 py-1 text-xs rounded-sm border border-neutral-300 dark:border-neutral-600 bg-neutral-50 dark:bg-neutral-800 text-neutral-800 dark:text-neutral-200 hover:bg-neutral-100 dark:hover:bg-neutral-700 focus:outline-none">
-                {majorExpanded ? major.showLessLabel : `${major.showMoreLabel} (+${hiddenOptionCount})`}
+                {majorOpen ? (major.closeLabel ?? major.showLessLabel) : (major.openLabel ?? major.showMoreLabel)}
               </button>
-            )}
+            </span>
           </div>
+          {majorOpen && (
           <div className="grid grid-cols-2 gap-px border border-neutral-300 dark:border-neutral-600 bg-neutral-300 dark:bg-neutral-600" role="group" aria-label={`${label}: ${major.label}`}>
             {visibleOptions.map((c) => (
               <button key={c.id} type="button" onClick={() => onChange(c.id)} aria-pressed={value === c.id}
@@ -315,6 +419,7 @@ export function CharsetSelect({ label, items, value, onChange, searchPlaceholder
               </button>
             ))}
           </div>
+          )}
         </div>
       )}
     </fieldset>

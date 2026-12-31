@@ -16,7 +16,7 @@ import {
 } from '../lib/generatorCategories';
 import { resolveGeneratorLang } from '../lib/generatorState';
 import {
-  CharsetSelect, ConversionStages, ProgressPanel, VerdictBanner,
+  CharsetSelect, ConversionStages, ProgressPanel, ResultSummary, VerdictBanner,
   readSessionState, useCopyFeedback, useHistorySync,
   type CharsetOptionItem, type ProgressLabels,
 } from './ConversionShared';
@@ -50,7 +50,7 @@ const T = {
     firstDiff: '最初の相違', byteAt: 'バイト目', recoveredSame: '復元テキストは入力と一致', recoveredDiff: '復元テキストは入力と不一致',
     approxNote: '近似モデル／文字集合表／ゲームフォント表を含むため、実機とは異なる場合があります',
     noPair: 'この区分では該当ペアがありませんでした', filterNote: '区分はランダム抽選と候補の絞り込みに使われます',
-    showMoreMajor: '主要コードをもっと見る', showLessMajor: '主要コードを閉じる', filterActive: '適用中',
+    showMoreMajor: '主要コードをもっと見る', showLessMajor: '主要コードを閉じる', majorOpen: '主要コードを表示', majorClose: '主要コードを隠す', resultGen: '文字化け結果', resultRes: '復元結果', jumpToResult: '結果へ', filterActive: '適用中',
     showing: '全{total}件中{shown}件表示（検索で絞り込み）', resetFilters: 'フィルタをすべて解除',
     filterByCategory: '規定区分で絞る', randomSafe: 'ランダム抽選（レベル2以上）', randomDanger: 'ランダム抽選（レベル0）',
     swapShort: '入替', levelBadge: 'レベル', restoreStage1: 'Bで符号化してバイト列に戻す', restoreStage2: 'Aで読み直す（復元結果）',
@@ -83,7 +83,7 @@ const T = {
     firstDiff: 'first difference at byte', byteAt: '', recoveredSame: 'restored text matches input', recoveredDiff: 'restored text differs from input',
     approxNote: 'Includes approximate / charset-table / game-font tables; may differ from real hardware',
     noPair: 'No pair in this category', filterNote: 'Categories drive random picks and candidate filtering',
-    showMoreMajor: 'Show more major charsets', showLessMajor: 'Hide major charsets', filterActive: 'active',
+    showMoreMajor: 'Show more major charsets', showLessMajor: 'Hide major charsets', majorOpen: 'Show major charsets', majorClose: 'Hide major charsets', resultGen: 'Mojibake result', resultRes: 'Restored result', jumpToResult: 'Result', filterActive: 'active',
     showing: 'Showing {shown} of {total} (search to narrow down)', resetFilters: 'Clear all filters',
     filterByCategory: 'Filter by category', randomSafe: 'Random pair (level 2+)', randomDanger: 'Random pair (level 0)',
     swapShort: 'Swap', levelBadge: 'Level', restoreStage1: 'Encode as B to recover bytes', restoreStage2: 'Decode as A (restored)',
@@ -368,7 +368,7 @@ export const GeneratorView: React.FC<{ charsets: CanonicalCharset[]; matrixRows?
       searchText: `${e.id} ${e.name} ${e.source} ${e.aliases.join(' ')}`.toLowerCase(),
     })), [entries, filter]);
   const majorOptions = useMemo(() => ({
-    label: t.major, showMoreLabel: t.showMoreMajor, showLessLabel: t.showLessMajor,
+    label: t.major, showMoreLabel: t.showMoreMajor, showLessLabel: t.showLessMajor, openLabel: t.majorOpen, closeLabel: t.majorClose,
     commonIds: COMMON_MAJOR_IDS,
     options: MAJOR_CODES
       .filter((m) => entries.some((e) => e.id === m.id))
@@ -444,7 +444,7 @@ export const GeneratorView: React.FC<{ charsets: CanonicalCharset[]; matrixRows?
 
         <div className="space-y-1.5">
           <label htmlFor="generator-input" className="text-sm font-semibold text-neutral-800 dark:text-neutral-100">{mode === 'generate' ? t.inputGen : t.inputRes}</label>
-          <textarea id="generator-input" value={text} onChange={(ev) => setText(ev.target.value)} rows={3}
+          <textarea id="generator-input" value={text} onChange={(ev) => setText(ev.target.value)} rows={2}
             className={`w-full border border-neutral-300 dark:border-neutral-600 rounded-sm px-3 py-2 bg-white dark:bg-neutral-900 focus:outline-none ${textCls}`} />
         </div>
 
@@ -477,6 +477,9 @@ export const GeneratorView: React.FC<{ charsets: CanonicalCharset[]; matrixRows?
       ) : mode === 'generate' ? (
         !result ? loadingPanel : (
           <>
+            <ResultSummary label={t.resultGen} text={cpsToVisible(result.mojibakeCps)} emptyLabel={t.empty}
+              copied={copied} onCopy={copyText} copyId="mojibake" copyValue={cpsToText(result.mojibakeCps)}
+              copyLabel={t.copy} copiedLabel={t.copied} jumpLabel={t.jumpToResult} active={active} large={large} />
             <VerdictBanner tone={result.bytesEqual ? 'ok' : 'ng'}>
               {result.bytesEqual ? t.okMsg : t.ngMsg}
               {result.firstDiff >= 0 ? (lang === 'ja' ? `（${t.firstDiff} ${result.firstDiff}${t.byteAt}）` : ` (${t.firstDiff} ${result.firstDiff})`) : ''}{lang === 'ja' ? '。' : '. '}{result.recoveredEqual ? t.recoveredSame : t.recoveredDiff}{lang === 'ja' ? '。' : '.'}
@@ -501,6 +504,10 @@ export const GeneratorView: React.FC<{ charsets: CanonicalCharset[]; matrixRows?
       ) : (
         <>
           {!restoreOne ? loadingPanel : (
+            <>
+            <ResultSummary label={t.resultRes} text={cpsToVisible(restoreOne.cps)} emptyLabel={t.empty}
+              copied={copied} onCopy={copyText} copyId="restored" copyValue={cpsToText(restoreOne.cps)}
+              copyLabel={t.copy} copiedLabel={t.copied} jumpLabel={t.jumpToResult} active={active} large={large} />
             <ConversionStages copied={copied} onCopy={copyText} copyLabel={t.copy} copiedLabel={t.copied}
               emptyLabel={t.empty} large={large} stages={[
                 { title: `${t.restoreStage1} — ${entryB.name}`, kind: 'hex', bytes: restoreOne.bytes,
@@ -510,6 +517,7 @@ export const GeneratorView: React.FC<{ charsets: CanonicalCharset[]; matrixRows?
                   note: restoreOne.errors > 0 ? errNote(`${t.decodeErr} ${restoreOne.errors}`) : undefined,
                   copyLabel: 'restored', copyValue: cpsToText(restoreOne.cps) },
               ]} />
+            </>
           )}
           <div className="bg-white dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-700 rounded-sm p-4 space-y-3">
             {searching ? (
