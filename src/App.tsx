@@ -48,11 +48,15 @@ interface HistoryState { tab: TabKey; scrollY: number }
 
 export default function App() {
   const [activeTab, setActiveTabState] = useState<TabKey>(parseTabFromUrl);
+  // 直接ジェネレータへ来た場合だけ単独シェルとして扱う（タブ遷移で言語・幅が急変しない）
+  const initialTabRef = useRef<TabKey>(activeTab);
   // 単体ジェネレータの外枠言語（中身の言語切替に追従する）
   const [generatorLang, setGeneratorLang] = useState<'ja' | 'en'>(() => {
     if (typeof window === 'undefined') return 'ja';
     const q = new URLSearchParams(window.location.search).get('lang');
     if (q === 'ja' || q === 'en') return q;
+    // サイト内遷移で来る場合は日本語のまま。単独入口のときだけブラウザ言語を見る
+    if (parseTabFromUrl() !== 'generator') return 'ja';
     return (navigator.languages ?? [navigator.language]).some((l) => l.toLowerCase().startsWith('ja')) ? 'ja' : 'en';
   });
   const [theme, setTheme] = useState<Theme>(initialTheme);
@@ -477,7 +481,7 @@ export default function App() {
         case 'anomalies':
           return <AnomaliesAndLeanView data={anomaliesBundle} charsets={bundle.charsets} />;
         case 'generator':
-          return <GeneratorView charsets={bundle.charsets} matrixRows={bundle.matrix_rows} standalone active={activeTab === 'generator'} onLangChange={setGeneratorLang} />;
+          return <GeneratorView charsets={bundle.charsets} matrixRows={bundle.matrix_rows} standalone={initialTabRef.current === 'generator'} active={activeTab === 'generator'} onLangChange={setGeneratorLang} />;
       }
     })();
     return (
@@ -671,11 +675,11 @@ export default function App() {
       </main>
 
       {isGenerator ? (
-        <footer className="tg-chrome-wide py-3 px-3 text-xs text-neutral-600 dark:text-neutral-400 text-center">
+        <footer className="tg-chrome-wide py-3 text-xs text-neutral-600 dark:text-neutral-400 text-center">
           Mojibake Reversibility Project · 2,249表 · 5,058,001組 · 更新 2026-12-31 · <a className="text-neutral-900 dark:text-neutral-100 underline underline-offset-2" href={REPO_URL} target="_blank" rel="noreferrer">GitHub</a>
         </footer>
       ) : (
-      <footer className="tg-chrome-wide py-4 px-3 sm:px-6 text-xs text-neutral-600 dark:text-neutral-400">
+      <footer className="tg-chrome-wide py-4 text-xs text-neutral-600 dark:text-neutral-400">
         <div className="site-footer-inner">
           <h2 className="text-xs font-bold text-neutral-900 dark:text-neutral-100 mb-1.5">
             更新履歴

@@ -185,17 +185,19 @@ export function ConversionStages({ stages, copied, onCopy, copyLabel, copiedLabe
             )}
           </div>
           {s.kind === 'hex' ? (
-            <div className="p-2.5 bg-neutral-900 dark:bg-neutral-900 text-neutral-100 rounded-sm font-mono text-sm break-all tabular-nums leading-relaxed">
+            <div className="tg-hex p-2.5 bg-neutral-900 dark:bg-neutral-900 text-neutral-100 rounded-sm font-mono text-sm tabular-nums leading-relaxed">
               {!s.bytes || s.bytes.length === 0 ? emptyLabel : s.bytes.map((b, j) => (
-                <span key={j} className={j === s.diffAt
-                  ? 'bg-rose-200 dark:bg-rose-800 rounded-sm px-0.5 font-bold'
-                  : ''}>
-                  {b.toString(16).toUpperCase().padStart(2, '0')}{j + 1 < s.bytes!.length ? ' ' : ''}
-                </span>
+                <React.Fragment key={j}>
+                  <span className={`tg-byte ${j === s.diffAt
+                    ? 'bg-rose-200 dark:bg-rose-800 rounded-sm px-0.5 font-bold'
+                    : ''}`}>
+                    {b.toString(16).toUpperCase().padStart(2, '0')}
+                  </span>{j + 1 < s.bytes!.length ? ' ' : ''}
+                </React.Fragment>
               ))}
             </div>
           ) : (
-            <div className={`p-2.5 bg-neutral-50 dark:bg-neutral-800 border border-neutral-200 dark:border-neutral-700 rounded-sm font-mono ${textCls} text-neutral-900 dark:text-neutral-50 break-all whitespace-pre-wrap min-h-[44px]`}>
+            <div className={`p-2.5 bg-neutral-50 dark:bg-neutral-800 border border-neutral-200 dark:border-neutral-700 rounded-sm font-mono ${textCls} text-neutral-900 dark:text-neutral-50 break-words whitespace-pre-wrap min-h-[44px]`}>
               {s.text ? s.text : emptyLabel}
             </div>
           )}

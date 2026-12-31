@@ -219,11 +219,11 @@ export const CatalogView: React.FC<CatalogViewProps> = ({
       </div>
 
       {/* 選択中1件の操作集約バー（一覧をスクロールしても逃げない） */}
-      <div className="sticky top-[var(--sticky-header-h)] z-20 bg-white dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-700 rounded-sm px-3 py-2.5 flex flex-wrap items-center gap-x-3 gap-y-2">
+      <div className="tg-selection-bar sticky top-[var(--sticky-header-h)] z-20 bg-white dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-700 rounded-sm px-3 py-2.5 flex flex-wrap items-center gap-x-3 gap-y-2">
         <div className="min-w-0 flex-1 basis-48">
           <div className="hidden sm:block text-[11px] font-medium text-neutral-500 dark:text-neutral-400">選択中（行をクリック／上下キーで変更）</div>
           {selected ? (
-            <div className="truncate text-sm font-semibold text-neutral-900 dark:text-neutral-50" title={`${selected.name}（${selected.id}）`}>
+            <div className="tg-selection-name truncate text-sm font-semibold text-neutral-900 dark:text-neutral-50" title={`${selected.name}（${selected.id}）`}>
               {selected.name}
               <span className="ml-2 text-xs font-mono font-normal text-neutral-500 dark:text-neutral-400">{selected.id}</span>
             </div>
@@ -231,7 +231,7 @@ export const CatalogView: React.FC<CatalogViewProps> = ({
             <div className="text-sm text-neutral-500 dark:text-neutral-400">該当する文字コードがありません</div>
           )}
         </div>
-        <div className="flex flex-wrap items-center gap-1.5 shrink-0">
+        <div className="tg-selection-actions flex flex-wrap items-center gap-1.5 shrink-0">
           <button type="button" disabled={!selected} onClick={() => selected && setInspected(selected)}
             className="px-2.5 py-1.5 text-xs border border-neutral-300 dark:border-neutral-600 rounded-sm bg-white dark:bg-neutral-900 hover:bg-neutral-100 dark:hover:bg-neutral-800 text-neutral-700 dark:text-neutral-100 inline-flex items-center gap-1 disabled:opacity-40">
             <Grid3X3 className="w-3.5 h-3.5" /> 詳細

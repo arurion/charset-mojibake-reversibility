@@ -88,7 +88,7 @@ export const AnomaliesAndLeanView: React.FC<AnomaliesAndLeanViewProps> = ({ data
             Lean 4 形式証明（旧1,210表限定） ({lean_proofs.theorems.length}定理 · {lean_proofs.toolchain})
           </button>
         </div>
-        <div className="text-[11px] sm:text-xs font-mono text-emerald-700 inline-flex items-center gap-1.5">
+        <div className="tg-verified text-[11px] sm:text-xs font-mono text-emerald-700 inline-flex items-center gap-1.5">
           <ShieldCheck className="w-4 h-4 shrink-0" /> 未証明の仮定なし · 標準の前提のみで検証済み
         </div>
       </div>

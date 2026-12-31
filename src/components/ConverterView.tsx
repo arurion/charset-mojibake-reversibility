@@ -312,11 +312,11 @@ export const ConverterView: React.FC<ConverterViewProps> = ({ charsets, matrixRo
               setAId(entryB.id);
               setBId(entryA.id);
             }}
-            className="md:self-center border border-neutral-300 dark:border-neutral-600 rounded-sm px-2.5 py-1.5 text-xs hover:bg-neutral-50 dark:hover:bg-neutral-800 inline-flex items-center gap-1 justify-self-center"
+            className="tg-swap-btn md:self-center border border-neutral-300 dark:border-neutral-600 rounded-sm hover:bg-neutral-50 dark:hover:bg-neutral-800 justify-self-center"
             title="AとBを入れ替え"
             aria-label="AとBを入れ替え"
           >
-            <ArrowRight className="w-3.5 h-3.5" /> 入替
+            <ArrowRight aria-hidden /> 入替
           </button>
           <CharsetSelect
             label="B: 誤読する文字コード"

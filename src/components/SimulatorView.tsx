@@ -355,10 +355,10 @@ export const SimulatorView: React.FC<SimulatorViewProps> = ({
               }}
               title="A と B を入れ替える"
               aria-label="A と B を入れ替える"
-              className="w-full md:w-auto py-1.5 px-3 md:p-2 border border-neutral-300 dark:border-neutral-600 rounded-sm hover:bg-neutral-100 dark:hover:bg-neutral-700 text-neutral-700 dark:text-neutral-200 inline-flex items-center justify-center gap-1.5 text-xs"
+              className="tg-swap-btn w-full md:w-auto border border-neutral-300 dark:border-neutral-600 rounded-sm hover:bg-neutral-100 dark:hover:bg-neutral-700 text-neutral-700 dark:text-neutral-200"
             >
-              <RotateCcw className="w-4 h-4" />
-              <span className="md:hidden">A ⇄ B 入替</span>
+              <RotateCcw aria-hidden />
+              <span>A ⇄ B 入替</span>
             </button>
           </div>
 

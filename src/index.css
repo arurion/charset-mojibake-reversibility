@@ -195,7 +195,7 @@ input[type='radio'], input[type='checkbox'] { border-radius: 9999px; }
 header nav { background: transparent; }
 /* 枠内のボタンは入れ子ガラスにせず、白系半透明＋縁で立てる（4-2） */
 header button {
-  background-color: rgb(var(--content-tint) / 0.55);
+  background-color: rgb(var(--content-tint) / 0.75);
   background-image: var(--glass-sheen);
   color: var(--text);
   border-color: var(--edge-soft);
@@ -225,19 +225,19 @@ header a { color: var(--text); text-shadow: var(--halo); }
  * 既存の bg-white border rounded-sm の箱は、本体上の「面の差」へ落とす。
  * 境界は線ではなく、淡いティント・内側ハイライト・縁の差で表す（1）。
  */
-main .bg-white.border, main section.bg-white.border,
-.tg-dialog-body .bg-white.border {
+main .bg-white.border:not(input):not(select):not(textarea):not(button):not(.sticky), main section.bg-white.border,
+.tg-dialog-body .bg-white.border:not(input):not(select):not(textarea):not(button):not(.sticky) {
   background-color: rgb(var(--glass-tint) / var(--glass-alpha-inactive));
   border-color: transparent;
   border-radius: var(--radius);
   box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.55), inset 0 0 0 1px var(--edge-soft);
 }
-html.dark main .bg-white.border, html.dark main section.bg-white.border,
-html.dark .tg-dialog-body .bg-white.border {
+html.dark main .bg-white.border:not(input):not(select):not(textarea):not(button):not(.sticky), html.dark main section.bg-white.border,
+html.dark .tg-dialog-body .bg-white.border:not(input):not(select):not(textarea):not(button):not(.sticky) {
   box-shadow: inset 0 1px 0 rgb(200 228 255 / 0.16), inset 0 0 0 1px var(--edge-soft);
 }
 /* KPI・統計の個別カードは箱をやめ、同じ文脈の並びとして読ませる */
-main .grid > .bg-white.border, .tg-dialog-body .grid > .bg-white.border {
+main .grid > .bg-white.border:not(input):not(select):not(textarea):not(button):not(.sticky), .tg-dialog-body .grid > .bg-white.border:not(input):not(select):not(textarea):not(button):not(.sticky) {
   background-color: transparent;
   border-color: transparent;
   box-shadow: none;
@@ -389,7 +389,7 @@ button.bg-black, a.bg-black {
 }
 button.bg-black:hover:not(:disabled), a.bg-black:hover { background-color: rgb(var(--glass-tint) / 0.60); }
 header button.bg-black, a.bg-black {
-  background-color: rgb(var(--content-tint) / 0.55);
+  background-color: rgb(var(--content-tint) / 0.75);
   min-height: 44px;
 }
 header button.bg-black:hover { background-color: rgb(var(--content-tint) / 0.78); }
@@ -416,13 +416,15 @@ html.dark option { background-color: #10223a; color: var(--text); }
 /* sticky操作バー: 本体の上に浮く層なので、標準の濃さ＋高さ相応の影（4-5/F） */
 main .sticky {
   --hl: var(--hl-active);
-  /* スクロール中の行の上に浮く前面層。文字が透けて競合しないよう active の濃さにする */
-  background-color: rgb(var(--glass-tint) / var(--glass-alpha-active)) !important;
-  background-image: var(--glass-sheen), var(--hl-stripes);
+  /* スクロール中の行の上に浮く前面層。ティントalphaは規定レンジ内（active）に保ち、
+     本体色の薄い被膜を重ねて裏文字の貫通だけを止める（読めること > 質感） */
+  background-color: rgb(var(--glass-tint) / var(--glass-alpha-active));
+  background-image: var(--glass-sheen), var(--hl-stripes),
+    linear-gradient(rgb(var(--content-tint) / 0.88), rgb(var(--content-tint) / 0.88));
   background-attachment: scroll, fixed;
   -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(135%) brightness(var(--mat-ambient));
   backdrop-filter: blur(var(--glass-blur)) saturate(135%) brightness(var(--mat-ambient));
-  border-color: transparent !important;
+  border-color: transparent;
   border-radius: var(--radius);
   box-shadow: var(--highlight), 0 0 0 1px var(--edge), var(--shadow-2);
   color: var(--text);
@@ -443,7 +445,7 @@ main .sticky h2, main .sticky h3 { text-shadow: var(--halo); }
 }
 .tg-dialog-head h2, .tg-dialog-head .tg-on-glass { text-shadow: var(--halo); }
 .tg-dialog-body {
-  background-color: rgb(var(--content-tint) / 0.72);
+  background-color: rgb(var(--content-tint) / 0.88);
   color: var(--text);
 }
 .tg-dialog-close {
@@ -475,7 +477,7 @@ main [role='status'].border { border-color: transparent; box-shadow: inset 0 0 0
 
 /* 進捗バー: 入力済み範囲を塗り分けで明示する（1/7） */
 [role='progressbar'] {
-  background-color: rgb(var(--content-tint) / 0.55) !important;
+  background-color: rgb(var(--content-tint) / 0.75) !important;
   border-color: var(--edge-soft) !important;
   border-radius: var(--radius-row);
 }
@@ -511,8 +513,8 @@ html.glass-off .tg-chrome, html.glass-off header {
 html.glass-off .tg-chrome-wide, html.glass-off footer {
   background-color: color-mix(in srgb, rgb(var(--glass-tint)) calc(var(--glass-alpha-wide) * 100%), rgb(var(--surface-base)));
 }
-html.glass-off main .sticky {
-  background-color: color-mix(in srgb, rgb(var(--glass-tint)) calc(var(--glass-alpha-active) * 100%), rgb(var(--surface-base)));
+html.glass-off main .sticky.sticky {
+  background-color: color-mix(in srgb, rgb(var(--content-tint)) 88%, color-mix(in srgb, rgb(var(--glass-tint)) calc(var(--glass-alpha-active) * 100%), rgb(var(--surface-base))));
 }
 html.glass-off .tg-dialog {
   background-color: color-mix(in srgb, rgb(var(--glass-tint)) calc(var(--glass-alpha-active) * 100%), rgb(var(--surface-base)));
@@ -521,9 +523,9 @@ html.glass-off .tg-content {
   background-color: color-mix(in srgb, rgb(var(--content-tint)) calc(var(--content-alpha) * 100%), rgb(var(--surface-base)));
 }
 html.glass-off .tg-dialog-body {
-  background-color: color-mix(in srgb, rgb(var(--content-tint)) 72%, rgb(var(--surface-base)));
+  background-color: color-mix(in srgb, rgb(var(--content-tint)) 88%, rgb(var(--surface-base)));
 }
-html.glass-off main .bg-white.border, html.glass-off main section.bg-white.border {
+html.glass-off main .bg-white.border:not(input):not(select):not(textarea):not(button):not(.sticky), html.glass-off main section.bg-white.border {
   background-color: color-mix(in srgb, rgb(var(--glass-tint)) calc(var(--glass-alpha-inactive) * 100%), rgb(var(--surface-base)));
 }
 @media (prefers-reduced-transparency: reduce) {
@@ -531,8 +533,11 @@ html.glass-off main .bg-white.border, html.glass-off main section.bg-white.borde
     -webkit-backdrop-filter: none;
     backdrop-filter: none;
   }
-  .tg-chrome, header, main .sticky {
+  .tg-chrome, header {
     background-color: color-mix(in srgb, rgb(var(--glass-tint)) calc(var(--glass-alpha) * 100%), rgb(var(--surface-base)));
+  }
+  main .sticky.sticky {
+    background-color: color-mix(in srgb, rgb(var(--content-tint)) 88%, color-mix(in srgb, rgb(var(--glass-tint)) calc(var(--glass-alpha-active) * 100%), rgb(var(--surface-base))));
   }
   .tg-chrome-wide, footer {
     background-color: color-mix(in srgb, rgb(var(--glass-tint)) calc(var(--glass-alpha-wide) * 100%), rgb(var(--surface-base)));
@@ -544,12 +549,15 @@ html.glass-off main .bg-white.border, html.glass-off main section.bg-white.borde
     background-color: color-mix(in srgb, rgb(var(--content-tint)) calc(var(--content-alpha) * 100%), rgb(var(--surface-base)));
   }
   .tg-dialog-body {
-    background-color: color-mix(in srgb, rgb(var(--content-tint)) 72%, rgb(var(--surface-base)));
+    background-color: color-mix(in srgb, rgb(var(--content-tint)) 88%, rgb(var(--surface-base)));
   }
 }
 @supports not (backdrop-filter: blur(1px)) {
-  .tg-chrome, header, main .sticky {
+  .tg-chrome, header {
     background-color: color-mix(in srgb, rgb(var(--glass-tint)) calc(var(--glass-alpha) * 100%), rgb(var(--surface-base)));
+  }
+  main .sticky.sticky {
+    background-color: color-mix(in srgb, rgb(var(--content-tint)) 88%, color-mix(in srgb, rgb(var(--glass-tint)) calc(var(--glass-alpha-active) * 100%), rgb(var(--surface-base))));
   }
   .tg-chrome-wide, footer {
     background-color: color-mix(in srgb, rgb(var(--glass-tint)) calc(var(--glass-alpha-wide) * 100%), rgb(var(--surface-base)));
@@ -561,7 +569,7 @@ html.glass-off main .bg-white.border, html.glass-off main section.bg-white.borde
     background-color: color-mix(in srgb, rgb(var(--content-tint)) calc(var(--content-alpha) * 100%), rgb(var(--surface-base)));
   }
   .tg-dialog-body {
-    background-color: color-mix(in srgb, rgb(var(--content-tint)) 72%, rgb(var(--surface-base)));
+    background-color: color-mix(in srgb, rgb(var(--content-tint)) 88%, rgb(var(--surface-base)));
   }
 }
 
@@ -575,11 +583,11 @@ html.dark main .bg-neutral-900 { background-color: rgb(6 18 36 / 0.92); }
 
 /* 広い常設のstickyパネル（相性サイドバー）は wide の濃さ。操作バーだけ active */
 main .sticky.p-4 {
-  background-color: rgb(var(--glass-tint) / var(--glass-alpha-wide)) !important;
+  background-color: rgb(var(--glass-tint) / var(--glass-alpha-wide));
   box-shadow: var(--highlight), 0 0 0 1px var(--edge-soft), var(--shadow-1);
 }
 html.glass-off main .sticky.p-4 {
-  background-color: color-mix(in srgb, rgb(var(--glass-tint)) calc(var(--glass-alpha-wide) * 100%), rgb(var(--surface-base)));
+  background-color: color-mix(in srgb, rgb(var(--content-tint)) 88%, color-mix(in srgb, rgb(var(--glass-tint)) calc(var(--glass-alpha-wide) * 100%), rgb(var(--surface-base))));
 }
 
 /*
@@ -655,7 +663,7 @@ header .site-util-btn {
   color: var(--text);
   cursor: pointer;
 }
-header .site-util-btn:hover { background-color: rgb(var(--content-tint) / 0.72); }
+header .site-util-btn:hover { background-color: rgb(var(--content-tint) / 0.88); }
 @media (max-width: 479px) {
   .site-header-inner { padding-inline: 0.6rem; column-gap: 0.5rem; }
   .site-brand-name { font-size: 0.95rem; }
@@ -700,7 +708,7 @@ header .site-nav-item {
   cursor: pointer;
 }
 header .site-nav-item:hover {
-  background-color: rgb(var(--content-tint) / 0.45);
+  background-color: rgb(var(--content-tint) / 0.65);
   color: var(--text);
 }
 header .site-nav-item.tg-selected { font-weight: 700; color: var(--text); }
@@ -769,15 +777,18 @@ html.dark header.site-header { background-color: rgb(var(--glass-tint) / 0.58); 
 .site-nav-wrap, .site-nav-mobile {
   background-color: rgb(var(--glass-tint) / 0.38);
 }
-main .sticky {
-  background-color: rgb(var(--glass-tint) / 0.58) !important;
+main .sticky.sticky {
+  background-color: rgb(var(--glass-tint) / 0.58);
   -webkit-backdrop-filter: blur(6px) saturate(135%) brightness(var(--mat-ambient));
   backdrop-filter: blur(6px) saturate(135%) brightness(var(--mat-ambient));
 }
-html.dark main .sticky { background-color: rgb(var(--glass-tint) / 0.60) !important; }
-main .sticky.p-4 { background-color: rgb(var(--glass-tint) / 0.54) !important; }
-html.glass-off header.site-header, html.glass-off main .sticky, html.glass-off main .sticky.p-4 {
+html.dark main .sticky.sticky { background-color: rgb(var(--glass-tint) / 0.60); }
+main .sticky.p-4 { background-color: rgb(var(--glass-tint) / 0.54); }
+html.glass-off header.site-header {
   background-color: color-mix(in srgb, rgb(var(--glass-tint)) 54%, rgb(var(--surface-base)));
+}
+html.glass-off main .sticky.sticky, html.glass-off main .sticky.p-4 {
+  background-color: color-mix(in srgb, rgb(var(--content-tint)) 88%, color-mix(in srgb, rgb(var(--glass-tint)) 54%, rgb(var(--surface-base))));
 }
 /* ヘッダー高を詰め、360pxでも上部占有を抑える（タップ44pxは維持） */
 :root { --sticky-header-h: 106px; }
@@ -829,7 +840,7 @@ main:focus, main:focus-visible { outline: none !important; }
 main input, main select, main textarea,
 .tg-dialog-body input, .tg-dialog-body select, .tg-dialog-body textarea,
 input.bg-white, select.bg-white, textarea.bg-white {
-  background-color: rgb(255 255 255 / 0.88);
+  background-color: rgb(255 255 255 / 0.92);
   color: var(--text);
 }
 html.dark main input, html.dark main select, html.dark main textarea,
@@ -895,7 +906,9 @@ html.glass-off .tg-dialog-body {
 }
 /* カタログ表: 768pxで列が潰れない配分 */
 main table.catalog-table { table-layout: fixed; width: 100%; }
-main thead th, main tbody td { overflow-wrap: anywhere; }
+/* 英単語の途中改行を避ける。長いID等は個別のbreak-all指定に任せる */
+main thead th, main tbody td { overflow-wrap: break-word; word-break: normal; }
+main table.catalog-table th { white-space: normal; }
 main table.catalog-table th:nth-child(1), main table.catalog-table td:nth-child(1) { width: 32%; }
 main table.catalog-table th:nth-child(2), main table.catalog-table td:nth-child(2) { width: 19%; }
 main table.catalog-table th:nth-child(3), main table.catalog-table td:nth-child(3) { width: 11%; }
@@ -905,26 +918,103 @@ main table.catalog-table th:nth-child(6), main table.catalog-table td:nth-child(
 main table td { min-width: 0 !important; }
 /* タップ領域44px */
 main button, footer button, .tg-dialog-body button, main summary, main label[for] { min-height: 44px; }
-main button { display: inline-flex; align-items: center; }
+/* アイコン＋文字ボタンだけ横並びにする。全ボタン一律のinline-flexは
+   候補セルのblock子要素を横に並べて崩すため使わない */
+main button:has(> svg), footer button:has(> svg), .tg-dialog-body button:has(> svg),
+header button:has(> svg) {
+  display: inline-flex; align-items: center; gap: 0.35rem;
+}
+main button > svg, footer button > svg, .tg-dialog-body button > svg, header button > svg {
+  flex: 0 0 auto;
+}
 main [role='button'] { min-height: 44px; }
 main input[type='checkbox'], main input[type='radio'] { width: 1.25rem; height: 1.25rem; min-height: 0; }
-/* ui13追加修正: 詳細度・ボタン内レイアウト・見出し折り返し */
-main input.bg-white, main select.bg-white, main textarea.bg-white,
-main input.dark\:bg-neutral-900, main select.dark\:bg-neutral-900, main textarea.dark\:bg-neutral-900 {
-  background-color: rgb(255 255 255 / 0.88);
-}
-html.dark main input.bg-white, html.dark main select.bg-white, html.dark main textarea.bg-white,
-html.dark main input.dark\:bg-neutral-900, html.dark main select.dark\:bg-neutral-900, html.dark main textarea.dark\:bg-neutral-900 {
-  background-color: rgb(10 24 44 / 0.88);
-}
-main button { display: revert; }
-main table.catalog-table th { white-space: normal !important; overflow-wrap: anywhere; }
 @media (max-width: 767px) {
   main .sticky button { padding-inline: 0.45rem; font-size: 0.72rem; }
-  main .sticky > div:first-child { flex-basis: 4.5rem; min-width: 4rem; }
-}
-main input.bg-white, main select.bg-white, main textarea.bg-white,
-main input.dark\:bg-neutral-900, main select.dark\:bg-neutral-900, main textarea.dark\:bg-neutral-900 {
-  background-color: rgb(255 255 255 / 0.96);
 }
 main .sticky button { white-space: nowrap; }
+
+/*
+ * Gemini再検証指摘の修正（ui14）。
+ * 読めること > 質感: 省略・途中改行・裏文字貫通をなくし、
+ * タップ領域44pxと左端基準を全幅で保つ。
+ */
+/* モバイルでもテーマボタン等ユーティリティのタップ幅44pxを確保 */
+header .site-util-btn { min-width: 44px; justify-content: center; }
+/* 360pxでもタイトルを省略しない: 字級と余白を詰めて全表示する */
+@media (max-width: 479px) {
+  .site-header-inner { padding-inline: 0.45rem; column-gap: 0.35rem; }
+  .site-brand { overflow: visible; }
+  .site-brand-name { font-size: 0.82rem; overflow: visible; text-overflow: clip; }
+  .site-utilities { gap: 0.2rem; }
+  header .site-util-btn { padding-inline: 0.38rem; font-size: 0.7rem; }
+}
+/* 選択中バー: 狭幅では名前を1行目に全幅、操作を2行目に並べ省略しない */
+@media (max-width: 639px) {
+  main .tg-selection-bar { flex-wrap: wrap; overflow-x: visible; }
+  main .tg-selection-bar > div:first-child { flex: 1 1 100%; min-width: 0; }
+  main .tg-selection-bar .tg-selection-actions { flex: 1 1 100%; }
+  main .tg-selection-bar .tg-selection-actions > button { flex: 1 1 0; justify-content: center; }
+  main .tg-selection-name { white-space: normal; overflow: visible; text-overflow: clip; overflow-wrap: break-word; }
+}
+/* フッター内側の左端をヘッダー・本文シートと揃える（二重余白を作らない） */
+.site-footer-inner {
+  width: min(calc(100% - 1.5rem), 80rem);
+  padding-inline: clamp(0.85rem, 2.5vw, 1.5rem);
+}
+@media (max-width: 639px) {
+  .site-footer-inner { width: calc(100% - 1rem); padding-inline: 0.7rem; }
+}
+/* ページ見出し帯はバッジ風に縮めず全幅にする */
+main h2 { box-sizing: border-box; width: 100%; }
+/* 入替ボタンは3画面で寸法・字級を統一する */
+main button.tg-swap-btn {
+  min-height: 44px;
+  padding: 0.45rem 0.75rem;
+  font-size: 0.875rem;
+  line-height: 1.25;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem;
+  white-space: nowrap;
+}
+main button.tg-swap-btn > svg { width: 1rem; height: 1rem; flex: 0 0 auto; }
+/* 単独ジェネレータでも本文シート幅を他タブと揃え、切替時の急変をなくす */
+.tg-content-narrow { --content-max: 80rem; }
+.site-header-inner-narrow { width: min(calc(100% - 1.5rem), 80rem); }
+@media (max-width: 639px) {
+  .site-header-inner-narrow { width: calc(100% - 1rem); padding-inline: 0.7rem; }
+}
+/* バイト列は1バイト単位で折り返し、バイト内では割らない */
+.tg-byte { display: inline-block; white-space: nowrap; }
+.tg-hex { overflow-wrap: normal; word-break: normal; }
+/* ラジオ風マーカーは潰れない固定寸法 */
+.tg-radio-marker {
+  flex: 0 0 0.875rem;
+  width: 0.875rem; height: 0.875rem;
+  min-width: 0.875rem; min-height: 0.875rem;
+  box-sizing: border-box;
+}
+/* 検証済み表示は1文字だけ次行に落とさない */
+.tg-verified { white-space: nowrap; word-break: keep-all; }
+/* モーダル内の罫線は濃い線にせず、淡い目地にする */
+.tg-dialog-body .divide-y > :not([hidden]) ~ :not([hidden]) {
+  border-color: rgb(30 58 100 / 0.10);
+}
+html.dark .tg-dialog-body .divide-y > :not([hidden]) ~ :not([hidden]) {
+  border-color: rgb(140 190 255 / 0.14);
+}
+.tg-dialog-body .border.rounded-sm { border-color: transparent; box-shadow: inset 0 0 0 1px var(--edge-soft); }
+
+/* ヘッダー帯・ナビ帯も裏文字が透けて競合しないよう本体色の被膜を重ねる */
+header.site-header {
+  background-image: var(--glass-sheen), var(--hl-stripes),
+    linear-gradient(rgb(var(--content-tint) / 0.75), rgb(var(--content-tint) / 0.75));
+}
+.site-nav-wrap, .site-nav-mobile {
+  background-image: linear-gradient(rgb(var(--content-tint) / 0.65), rgb(var(--content-tint) / 0.65));
+}
+html.glass-off header.site-header {
+  background-color: color-mix(in srgb, rgb(var(--content-tint)) 75%, color-mix(in srgb, rgb(var(--glass-tint)) 54%, rgb(var(--surface-base))));
+}

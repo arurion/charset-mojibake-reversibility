@@ -453,8 +453,8 @@ export const GeneratorView: React.FC<{ charsets: CanonicalCharset[]; matrixRows?
             onChange={(id) => { setUrlNotice(null); setAId(id); }} searchPlaceholder={t.search}
             showingText={showingText} cap={100} major={majorOptions} selectedMeta={entryMeta(entryA)} />
           <button type="button" aria-label={t.swap} title={t.swap} onClick={() => { setAId(entryB.id); setBId(entryA.id); }}
-            className="md:self-center border border-neutral-300 dark:border-neutral-600 rounded-sm px-3 py-1.5 text-sm hover:bg-neutral-50 dark:hover:bg-neutral-800 inline-flex items-center gap-1 justify-self-center focus:outline-none">
-            <ArrowRight className="w-4 h-4" aria-hidden />{t.swapShort}
+            className="tg-swap-btn md:self-center border border-neutral-300 dark:border-neutral-600 rounded-sm hover:bg-neutral-50 dark:hover:bg-neutral-800 justify-self-center focus:outline-none">
+            <ArrowRight aria-hidden />{t.swapShort}
           </button>
           <CharsetSelect label={mode === 'generate' ? t.bGen : t.bRes} items={pickerItems} value={entryB.id}
             onChange={(id) => { setUrlNotice(null); setBId(id); }} searchPlaceholder={t.search}
@@ -479,7 +479,7 @@ export const GeneratorView: React.FC<{ charsets: CanonicalCharset[]; matrixRows?
           <>
             <VerdictBanner tone={result.bytesEqual ? 'ok' : 'ng'}>
               {result.bytesEqual ? t.okMsg : t.ngMsg}
-              {result.firstDiff >= 0 ? `（${t.firstDiff} ${result.firstDiff}${t.byteAt}）` : ''}。{result.recoveredEqual ? t.recoveredSame : t.recoveredDiff}。
+              {result.firstDiff >= 0 ? (lang === 'ja' ? `（${t.firstDiff} ${result.firstDiff}${t.byteAt}）` : ` (${t.firstDiff} ${result.firstDiff})`) : ''}{lang === 'ja' ? '。' : '. '}{result.recoveredEqual ? t.recoveredSame : t.recoveredDiff}{lang === 'ja' ? '。' : '.'}
             </VerdictBanner>
             <ConversionStages copied={copied} onCopy={copyText} copyLabel={t.copy} copiedLabel={t.copied}
               emptyLabel={t.empty} large={large} stages={[
@@ -536,7 +536,7 @@ export const GeneratorView: React.FC<{ charsets: CanonicalCharset[]; matrixRows?
                   {candidates.map((c, i) => (
                     <li key={`${c.a.id}-${c.b.id}-${i}`} className="border border-neutral-200 dark:border-neutral-700 rounded-sm p-3 flex flex-wrap items-start gap-3">
                       <div className="min-w-0 flex-1">
-                        <div className={`${textCls} break-all whitespace-pre-wrap`}>{cpsToVisible(c.cps) || t.empty}</div>
+                        <div className={`${textCls} break-words whitespace-pre-wrap`}>{cpsToVisible(c.cps) || t.empty}</div>
                         <div className="text-xs text-neutral-600 dark:text-neutral-300 font-mono mt-1 break-all">
                           B={c.b.name} → A={c.a.name} · {t.score} {c.score} · {t.errors} {c.errors}</div>
                       </div>
@@ -570,7 +570,7 @@ export const GeneratorView: React.FC<{ charsets: CanonicalCharset[]; matrixRows?
                     className={`w-full h-full px-2.5 py-2 text-xs break-words text-left flex items-start gap-2 focus:outline-none ${text === s
                       ? 'bg-neutral-100 dark:bg-neutral-800 text-neutral-900 dark:text-neutral-50 font-semibold tg-selected'
                       : 'bg-white dark:bg-neutral-900 text-neutral-700 dark:text-neutral-200 hover:bg-neutral-50 dark:hover:bg-neutral-800'}`}>
-                    <span aria-hidden className={`mt-0.5 w-3.5 h-3.5 shrink-0 rounded-full border ${text === s ? 'border-2 border-white bg-neutral-800 outline outline-1 outline-neutral-800' : 'border-neutral-400 dark:border-neutral-500'}`} />
+                    <span aria-hidden className={`tg-radio-marker mt-0.5 rounded-full border ${text === s ? 'border-2 border-white bg-neutral-800 outline outline-1 outline-neutral-800' : 'border-neutral-400 dark:border-neutral-500'}`} />
                     <span className="min-w-0">{s}</span>
                   </button>
                 </li>
@@ -592,7 +592,7 @@ export const GeneratorView: React.FC<{ charsets: CanonicalCharset[]; matrixRows?
                       ? 'bg-neutral-100 dark:bg-neutral-800 text-neutral-900 dark:text-neutral-50 tg-selected'
                       : 'bg-white dark:bg-neutral-900 text-neutral-800 dark:text-neutral-100 hover:bg-neutral-50 dark:hover:bg-neutral-800'}`}>
                     <span className={`block text-xs sm:text-sm ${selected ? 'font-bold' : 'font-medium'}`}>{lang === 'ja' ? p.labelJa : p.labelEn}</span>
-                    <span className={`block text-[11px] mt-0.5 break-all ${selected ? 'text-neutral-700' : 'text-neutral-500 dark:text-neutral-400'}`}>{p.text}</span>
+                    <span className={`block text-[11px] mt-0.5 break-words ${selected ? 'text-neutral-700' : 'text-neutral-500 dark:text-neutral-400'}`}>{p.text}</span>
                   </button>
                 </li>
               );
