@@ -1,7 +1,7 @@
 import assert from 'node:assert';
 import fs from 'node:fs';
 import {
-  MAJOR_CODES, GENERATOR_PRESETS, familyOf, entryMatches, pickCategorizedPair,
+  MAJOR_CODES, GENERATOR_DEFAULT, GENERATOR_PRESETS, familyOf, entryMatches, pickCategorizedPair,
   scoreRestoration, parseGeneratorPageQuery, buildGeneratorPageQuery,
 } from '../src/lib/generatorCategories.ts';
 import { resolveGeneratorLang } from '../src/lib/generatorState.ts';
@@ -17,6 +17,14 @@ for (const p of GENERATOR_PRESETS) {
   assert.ok(byId.has(p.bId), `preset B missing: ${p.bId}`);
 }
 assert.ok(MAJOR_CODES.length >= 25);
+
+// initial state: UTF-8 misread as CP932 (Shift_JIS family), both major codes
+assert.equal(GENERATOR_DEFAULT.aId, 'std:utf-8');
+assert.equal(GENERATOR_DEFAULT.bId, 'unicode:VENDORS/MICSFT/WINDOWS/CP932');
+assert.ok(byId.has(GENERATOR_DEFAULT.aId) && byId.has(GENERATOR_DEFAULT.bId));
+assert.ok(MAJOR_CODES.some((m) => m.id === GENERATOR_DEFAULT.aId));
+assert.ok(MAJOR_CODES.some((m) => m.id === GENERATOR_DEFAULT.bId));
+assert.ok(GENERATOR_DEFAULT.text.length > 0);
 
 // family classification spot checks
 assert.equal(familyOf(byId.get('unicode:VENDORS/MICSFT/WINDOWS/CP932')), 'japanese');

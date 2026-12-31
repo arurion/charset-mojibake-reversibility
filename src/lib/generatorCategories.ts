@@ -40,6 +40,20 @@ export const MAJOR_CODES: MajorCode[] = [
   { id: 'glibc:EUC-TW', labelJa: 'EUC-TW', labelEn: 'EUC-TW', noteJa: '台湾Unix', noteEn: 'Taiwan Unix' },
 ];
 
+/**
+ * Initial state (URL parameters and the previous session win over this).
+ * UTF-8 misread as CP932 (Shift_JIS family): the result is the familiar
+ * Japanese-looking mojibake with no replacement or control characters.
+ * UTF-8 misread as windows-1252 / Latin-1 instead shows [U+0081]-style
+ * control notations for the same input, which reads as an error dump
+ * rather than mojibake, so it is not the default.
+ */
+export const GENERATOR_DEFAULT = {
+  text: 'こんにちは世界',
+  aId: 'std:utf-8',
+  bId: 'unicode:VENDORS/MICSFT/WINDOWS/CP932',
+} as const;
+
 export interface GeneratorPreset { labelJa: string; labelEn: string; text: string; aId: string; bId: string }
 export const GENERATOR_PRESETS: GeneratorPreset[] = [
   { labelJa: 'UTF-8 → CP932', labelEn: 'UTF-8 → CP932', text: 'こんにちは世界', aId: 'std:utf-8', bId: 'unicode:VENDORS/MICSFT/WINDOWS/CP932' },

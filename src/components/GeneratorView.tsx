@@ -10,7 +10,7 @@ import {
   type LoadProgress, type ResolvedCharset,
 } from '../lib/converterEngine';
 import {
-  EMPTY_FILTER, FAMILIES, GENERATOR_PRESETS, MAJOR_CODES, SAMPLE_TEXTS,
+  EMPTY_FILTER, FAMILIES, GENERATOR_DEFAULT, GENERATOR_PRESETS, MAJOR_CODES, SAMPLE_TEXTS,
   buildGeneratorPageQuery, entryMatches, familyOf, parseGeneratorPageQuery,
   pickCategorizedPair, scoreRestoration, type CategoryFilter,
 } from '../lib/generatorCategories';
@@ -121,9 +121,9 @@ export const GeneratorView: React.FC<{ charsets: CanonicalCharset[]; matrixRows?
   ));
   const [mode, setMode] = useState<'generate' | 'restore'>(
     url.mode ?? (session?.mode === 'restore' ? 'restore' : 'generate'));
-  const [text, setText] = useState(url.text ?? (typeof session?.text === 'string' ? session.text : 'こんにちは世界'));
-  const [aId, setAId] = useState(url.aId ?? (typeof session?.aId === 'string' ? session.aId : 'std:utf-8'));
-  const [bId, setBId] = useState(url.bId ?? (typeof session?.bId === 'string' ? session.bId : 'unicode:VENDORS/MICSFT/WINDOWS/CP932'));
+  const [text, setText] = useState(url.text ?? (typeof session?.text === 'string' ? session.text : GENERATOR_DEFAULT.text));
+  const [aId, setAId] = useState(url.aId ?? (typeof session?.aId === 'string' ? session.aId : GENERATOR_DEFAULT.aId));
+  const [bId, setBId] = useState(url.bId ?? (typeof session?.bId === 'string' ? session.bId : GENERATOR_DEFAULT.bId));
   const [filter, setFilter] = useState<CategoryFilter>(() => {
     const f = session?.filter;
     return f && typeof f.kind === 'string' && typeof f.model === 'string' && typeof f.family === 'string'
@@ -189,8 +189,8 @@ export const GeneratorView: React.FC<{ charsets: CanonicalCharset[]; matrixRows?
 
   useEffect(() => {
     if (!index || !entries.length) return;
-    if (!entries.some((e) => e.id === aId)) setAId('std:utf-8');
-    if (!entries.some((e) => e.id === bId)) setBId('unicode:VENDORS/MICSFT/WINDOWS/CP932');
+    if (!entries.some((e) => e.id === aId)) setAId(GENERATOR_DEFAULT.aId);
+    if (!entries.some((e) => e.id === bId)) setBId(GENERATOR_DEFAULT.bId);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [index]);
 
@@ -362,11 +362,19 @@ export const GeneratorView: React.FC<{ charsets: CanonicalCharset[]; matrixRows?
   // selection stays pinned by CharsetSelect even when filtered out).
   const pickerItems: CharsetOptionItem[] = useMemo(() => entries
     .filter((e) => entryMatches(e, filter))
-    .map((e) => ({
-      id: e.id,
-      label: `${e.name} (${e.id})`,
-      searchText: `${e.id} ${e.name} ${e.source} ${e.aliases.join(' ')}`.toLowerCase(),
-    })), [entries, filter]);
+    .map((e) => {
+      // Major codes show their familiar name first (e.g. the default
+      // B reads "CP932 (Windows日本語) — Shift_JIS系", not the raw
+      // internal id), so the initial pair is recognizable at a glance.
+      const major = MAJOR_CODES.find((m) => m.id === e.id);
+      return {
+        id: e.id,
+        label: major
+          ? `${lang === 'ja' ? major.labelJa : major.labelEn} — ${lang === 'ja' ? major.noteJa : major.noteEn}`
+          : `${e.name} (${e.id})`,
+        searchText: `${e.id} ${e.name} ${e.source} ${e.aliases.join(' ')} ${major ? `${major.labelJa} ${major.labelEn} ${major.noteJa} ${major.noteEn}` : ''}`.toLowerCase(),
+      };
+    }), [entries, filter, lang]);
   const majorOptions = useMemo(() => ({
     label: t.major, showMoreLabel: t.showMoreMajor, showLessLabel: t.showLessMajor, openLabel: t.majorOpen, closeLabel: t.majorClose,
     commonIds: COMMON_MAJOR_IDS,
