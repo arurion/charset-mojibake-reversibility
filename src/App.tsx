@@ -132,7 +132,7 @@ export default function App() {
       aria-pressed={theme === 'dark'}
       aria-label={shellEn ? (theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode') : (theme === 'dark' ? 'ライトモードに切り替える' : 'ダークモードに切り替える')}
       title={shellEn ? (theme === 'dark' ? 'Light mode' : 'Dark mode') : (theme === 'dark' ? 'ライトモード' : 'ダークモード')}
-      className="px-2.5 py-1.5 text-xs font-medium border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-900 hover:bg-slate-50 dark:hover:bg-slate-800 text-slate-800 dark:text-slate-100 rounded inline-flex items-center gap-1.5 whitespace-nowrap shrink-0"
+      className="px-2.5 py-1.5 text-xs font-medium border border-stone-300 dark:border-stone-600 bg-white dark:bg-stone-900 hover:bg-stone-50 dark:hover:bg-stone-800 text-stone-800 dark:text-stone-100 rounded-sm inline-flex items-center gap-1.5 whitespace-nowrap shrink-0"
     >
       {theme === 'dark' ? <Sun className="w-3.5 h-3.5" /> : <Moon className="w-3.5 h-3.5" />}
       <span className="hidden sm:inline">{shellEn ? (theme === 'dark' ? 'Light' : 'Dark') : (theme === 'dark' ? 'ライト' : 'ダーク')}</span>
@@ -459,9 +459,9 @@ export default function App() {
   };
 
   return (
-    <div className="min-h-screen flex flex-col bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100">
+    <div className="min-h-screen flex flex-col bg-stone-50 text-stone-900 dark:bg-stone-950 dark:text-stone-100">
       {isGenerator ? (
-        <header className="bg-white dark:bg-slate-900 border-b border-slate-200 dark:border-slate-700">
+        <header className="bg-white dark:bg-stone-900 border-b border-stone-200 dark:border-stone-700">
           <div className="max-w-5xl mx-auto px-3 sm:px-6 h-11 flex items-center justify-between gap-3">
             <span className="text-sm font-bold tracking-tight truncate">Mojibake Generator</span>
             <div className="flex items-center gap-2 shrink-0">
@@ -469,7 +469,7 @@ export default function App() {
               <button
                 type="button"
                 onClick={() => setActiveTab('catalog')}
-                className="text-xs text-slate-700 dark:text-slate-200 hover:underline whitespace-nowrap"
+                className="text-xs text-stone-700 dark:text-stone-200 hover:underline whitespace-nowrap"
               >
                 {generatorLang === 'en' ? 'All tools' : '検証機能一覧へ'}
               </button>
@@ -477,14 +477,14 @@ export default function App() {
           </div>
         </header>
       ) : (
-      <header className="sticky top-0 z-30 bg-white dark:bg-slate-900 border-b border-slate-200 dark:border-slate-700">
+      <header className="sticky top-0 z-30 bg-white dark:bg-stone-900 border-b border-stone-200 dark:border-stone-700">
         <div className="max-w-7xl mx-auto px-3 sm:px-6">
           <div className="h-12 sm:h-14 flex items-center justify-between gap-3 min-w-0">
             <div className="flex items-baseline gap-2.5 min-w-0">
-              <span className="text-sm sm:text-base font-bold tracking-tight text-slate-900 dark:text-slate-50 whitespace-nowrap">
+              <span className="text-sm sm:text-base font-bold tracking-tight text-stone-900 dark:text-stone-50 whitespace-nowrap">
                 Mojibake Reversibility
               </span>
-              <span className="hidden lg:inline text-xs font-mono text-slate-500 dark:text-slate-400 whitespace-nowrap">
+              <span className="hidden lg:inline text-xs font-mono text-stone-500 dark:text-stone-400 whitespace-nowrap">
                 2,249規格 · 5,058,001ペア検証（現行はPython判定）
               </span>
             </div>
@@ -493,9 +493,9 @@ export default function App() {
               <button
                 type="button"
                 onClick={() => setShowDataModal(true)}
-                className="px-2.5 sm:px-3 py-1.5 text-xs font-medium border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-900 hover:bg-slate-50 dark:hover:bg-slate-800 text-slate-800 dark:text-slate-100 rounded inline-flex items-center gap-1.5 whitespace-nowrap shrink-0"
+                className="px-2.5 sm:px-3 py-1.5 text-xs font-medium border border-stone-300 dark:border-stone-600 bg-white dark:bg-stone-900 hover:bg-stone-50 dark:hover:bg-stone-800 text-stone-800 dark:text-stone-100 rounded-sm inline-flex items-center gap-1.5 whitespace-nowrap shrink-0"
               >
-                <Database className="w-3.5 h-3.5 text-slate-700 dark:text-slate-200" />
+                <Database className="w-3.5 h-3.5 text-stone-700 dark:text-stone-200" />
                 <span className="hidden sm:inline">公開データ / GitHub</span>
                 <span className="sm:hidden">データ</span>
               </button>
@@ -518,10 +518,10 @@ export default function App() {
                 tabIndex={activeTab === item.key ? 0 : -1}
                 onKeyDown={(e) => handleTabKeyDown(e, index)}
                 onClick={() => setActiveTab(item.key)}
-                className={`px-3 py-1.5 text-sm font-medium rounded whitespace-nowrap shrink-0 transition-colors ${
+                className={`px-3 py-1.5 text-sm font-medium rounded-sm whitespace-nowrap shrink-0 transition-colors ${
                   activeTab === item.key
-                    ? 'bg-slate-800 text-white'
-                    : 'text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800'
+                    ? 'bg-stone-800 text-white'
+                    : 'text-stone-600 dark:text-stone-300 hover:text-stone-900 dark:hover:text-white hover:bg-stone-100 dark:hover:bg-stone-800'
                 }`}
               >
                 {item.label}
@@ -534,7 +534,7 @@ export default function App() {
           ref={mobileNavRef}
           role="tablist"
           aria-label="メインメニュー"
-          className="md:hidden border-t border-slate-100 dark:border-slate-800 flex overflow-x-auto bg-slate-50/90 dark:bg-slate-900"
+          className="md:hidden border-t border-stone-100 dark:border-stone-800 flex overflow-x-auto bg-stone-50/90 dark:bg-stone-900"
         >
           {navItems.map((item, index) => (
             <button
@@ -548,8 +548,8 @@ export default function App() {
               onClick={() => setActiveTab(item.key)}
               className={`flex-1 shrink-0 py-2.5 px-3 text-xs font-medium text-center border-b-2 whitespace-nowrap transition-colors ${
                 activeTab === item.key
-                  ? 'border-slate-800 text-slate-800 dark:text-slate-200 bg-white dark:bg-slate-800 font-semibold'
-                  : 'border-transparent text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white'
+                  ? 'border-stone-800 text-stone-800 dark:text-stone-200 bg-white dark:bg-stone-800 font-semibold'
+                  : 'border-transparent text-stone-600 dark:text-stone-300 hover:text-stone-900 dark:hover:text-white'
               }`}
             >
               {item.shortLabel}
@@ -565,23 +565,23 @@ export default function App() {
         className={`flex-1 w-full min-w-0 mx-auto px-3 sm:px-6 py-4 sm:py-6 focus:outline-none ${isGenerator ? 'max-w-5xl' : 'max-w-7xl'}`}
       >
         {loadError && !bundle ? (
-          <div className="bg-rose-50 dark:bg-rose-950 border border-rose-200 dark:border-rose-800 rounded p-5 text-sm text-rose-900 dark:text-rose-100 space-y-3">
+          <div className="bg-rose-50 dark:bg-rose-950 border border-rose-200 dark:border-rose-800 rounded-sm p-5 text-sm text-rose-900 dark:text-rose-100 space-y-3">
             <div>{loadError}</div>
-            <button type="button" onClick={() => setLoadAttempt((n) => n + 1)} className="px-3 py-1.5 bg-slate-800 hover:bg-slate-700 text-white rounded text-xs font-medium">もう一度読み込む</button>
+            <button type="button" onClick={() => setLoadAttempt((n) => n + 1)} className="px-3 py-1.5 bg-stone-800 hover:bg-stone-700 text-white rounded-sm text-xs font-medium">もう一度読み込む</button>
           </div>
         ) : !bundle ? (
-          <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded p-8 sm:p-12 text-center space-y-2" aria-live="polite">
-            <div className="text-sm font-medium text-slate-800 dark:text-slate-100">
+          <div className="bg-white dark:bg-stone-900 border border-stone-200 dark:border-stone-700 rounded-sm p-8 sm:p-12 text-center space-y-2" aria-live="polite">
+            <div className="text-sm font-medium text-stone-800 dark:text-stone-100">
               {isGenerator ? (generatorLang === 'en' ? 'Loading…' : '読み込み中…') : '文字コード変換テーブル・全ペア検証データを読み込み中...'}
             </div>
             {!isGenerator && (
-              <div className="text-xs font-mono text-slate-500 dark:text-slate-400">
+              <div className="text-xs font-mono text-stone-500 dark:text-stone-400">
                 3,961規格 → 2,249正規化エンコーディング / 5,058,001ペア行列
               </div>
             )}
             {loadProgress && (
               <div className="max-w-md mx-auto space-y-2 pt-2">
-                <div className="text-xs text-slate-600 dark:text-slate-300 space-y-1" aria-live="polite">
+                <div className="text-xs text-stone-600 dark:text-stone-300 space-y-1" aria-live="polite">
                   {(() => {
                     const mb = (n: number) => (n / 1048576).toFixed(1);
                     const p = loadProgress;
@@ -598,7 +598,7 @@ export default function App() {
                                   : `${p.subject}をダウンロードしています：${mb(p.loaded)} MB`}
                           </div>
                           {p.expanded !== null && (
-                            <div className="text-slate-500 dark:text-slate-400">
+                            <div className="text-stone-500 dark:text-stone-400">
                               ブラウザ内で展開中：{mb(p.expanded)} MB まで展開済み（この分は通信していません）
                             </div>
                           )}
@@ -610,7 +610,7 @@ export default function App() {
                         <>
                           <div>{p.subject}を展開しています：{mb(p.loaded)} MB / {mb(p.loaded)} MB（100%）</div>
                           {p.wireTotal && (
-                            <div className="text-slate-500 dark:text-slate-400">通信量は約{mb(p.wireTotal)} MBでした</div>
+                            <div className="text-stone-500 dark:text-stone-400">通信量は約{mb(p.wireTotal)} MBでした</div>
                           )}
                         </>
                       );
@@ -619,7 +619,7 @@ export default function App() {
                       <>
                         <div>{p.subject}を読み取っています…</div>
                         {p.expanded !== null && p.wireTotal && (
-                          <div className="text-slate-500 dark:text-slate-400">
+                          <div className="text-stone-500 dark:text-stone-400">
                             展開後 {mb(p.expanded)} MB（通信量は約{mb(p.wireTotal)} MB）
                           </div>
                         )}
@@ -627,10 +627,10 @@ export default function App() {
                     );
                   })()}
                 </div>
-                <div className="h-2 bg-slate-200 dark:bg-slate-700 rounded overflow-hidden" role="progressbar" aria-valuemin={0} aria-valuemax={100} aria-valuenow={loadProgress.total ? Math.min(100, Math.round(loadProgress.loaded/loadProgress.total*100)) : undefined}>
-                  <div className={`h-full bg-slate-600 dark:bg-slate-300 transition-[width] duration-150 ${loadProgress.total ? '' : 'w-1/3 progress-indeterminate'}`} style={loadProgress.total ? {width: `${Math.min(100, loadProgress.loaded/loadProgress.total*100)}%`} : undefined} />
+                <div className="h-2 bg-stone-200 dark:bg-stone-700 rounded-sm overflow-hidden" role="progressbar" aria-valuemin={0} aria-valuemax={100} aria-valuenow={loadProgress.total ? Math.min(100, Math.round(loadProgress.loaded/loadProgress.total*100)) : undefined}>
+                  <div className={`h-full bg-stone-600 dark:bg-stone-300 transition-[width] duration-150 ${loadProgress.total ? '' : 'w-1/3 progress-indeterminate'}`} style={loadProgress.total ? {width: `${Math.min(100, loadProgress.loaded/loadProgress.total*100)}%`} : undefined} />
                 </div>
-                <button type="button" onClick={() => loadAbortRef.current?.abort()} className="px-3 py-1.5 border border-slate-300 dark:border-slate-600 rounded text-xs hover:bg-slate-50 dark:hover:bg-slate-800">読み込みを中止</button>
+                <button type="button" onClick={() => loadAbortRef.current?.abort()} className="px-3 py-1.5 border border-stone-300 dark:border-stone-600 rounded-sm text-xs hover:bg-stone-50 dark:hover:bg-stone-800">読み込みを中止</button>
               </div>
             )}
           </div>
@@ -638,7 +638,7 @@ export default function App() {
           TAB_KEYS.map((tab) => renderPanel(tab))
         )}
         {bundle && TAB_ROLE_TEXT[activeTab] && (
-          <p className="text-xs text-slate-600 dark:text-slate-300 mt-4">
+          <p className="text-xs text-stone-600 dark:text-stone-300 mt-4">
             {isGenerator && generatorLang === 'en'
               ? 'Mojibake Generator: create and undo mojibake across all 2,249 tables.'
               : TAB_ROLE_TEXT[activeTab]}
@@ -647,11 +647,11 @@ export default function App() {
       </main>
 
       {isGenerator ? (
-        <footer className="border-t border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 py-3 px-3 text-xs text-slate-500 dark:text-slate-400 text-center">
-          Mojibake Reversibility Project · <a className="text-slate-700 dark:text-slate-200 hover:underline" href={REPO_URL} target="_blank" rel="noreferrer">GitHub</a>
+        <footer className="border-t border-stone-200 dark:border-stone-700 bg-white dark:bg-stone-900 py-3 px-3 text-xs text-stone-500 dark:text-stone-400 text-center">
+          Mojibake Reversibility Project · <a className="text-stone-700 dark:text-stone-200 hover:underline" href={REPO_URL} target="_blank" rel="noreferrer">GitHub</a>
         </footer>
       ) : (
-      <footer className="border-t border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 py-4 px-3 sm:px-6 text-xs text-slate-500 dark:text-slate-400">
+      <footer className="border-t border-stone-200 dark:border-stone-700 bg-white dark:bg-stone-900 py-4 px-3 sm:px-6 text-xs text-stone-500 dark:text-stone-400">
         <div className="max-w-7xl mx-auto flex flex-col sm:flex-row sm:items-center justify-between gap-2 font-mono">
           <span className="leading-relaxed min-w-0 break-words">
             Mojibake Reversibility Project（現行2,249表はPython判定、Lean 4証明は旧1,210表のみ） · ICU / Unicode / glibc / libiconv / WHATWG / KreativeKorp / .NET / OpenJDK / Microsoft / Ruby / PHP / Perl / Emacs / recode / Kermit / DB各実装ほか全40系統（出典は THIRD_PARTY_NOTICES.md）
@@ -660,7 +660,7 @@ export default function App() {
             href={REPO_URL}
             target="_blank"
             rel="noreferrer"
-            className="text-slate-700 dark:text-slate-200 hover:underline inline-flex items-center gap-1 shrink-0"
+            className="text-stone-700 dark:text-stone-200 hover:underline inline-flex items-center gap-1 shrink-0"
           >
             GitHub Repository <ExternalLink className="w-3 h-3" />
           </a>
@@ -671,7 +671,7 @@ export default function App() {
       {/* Data & Repo Modal */}
       {showDataModal && (
         <div
-          className="fixed inset-0 z-50 bg-slate-900/50 flex items-center justify-center p-3 sm:p-4"
+          className="fixed inset-0 z-50 bg-stone-900/50 flex items-center justify-center p-3 sm:p-4"
           onClick={() => setShowDataModal(false)}
         >
           <div
@@ -679,48 +679,48 @@ export default function App() {
             aria-modal="true"
             aria-labelledby="data-modal-title"
             onClick={(e) => e.stopPropagation()}
-            className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded shadow-xl max-w-xl w-full max-h-[90vh] flex flex-col overflow-hidden"
+            className="bg-white dark:bg-stone-900 border border-stone-200 dark:border-stone-700 rounded-sm max-w-xl w-full max-h-[90vh] flex flex-col overflow-hidden"
           >
-            <div className="px-4 sm:px-5 py-3.5 border-b border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 flex items-center justify-between">
-              <div id="data-modal-title" className="font-semibold text-sm text-slate-900">データセット ＆ リポジトリ情報</div>
+            <div className="px-4 sm:px-5 py-3.5 border-b border-stone-200 dark:border-stone-700 bg-stone-50 dark:bg-stone-800 flex items-center justify-between">
+              <div id="data-modal-title" className="font-semibold text-sm text-stone-900">データセット ＆ リポジトリ情報</div>
               <button
                 ref={modalCloseRef}
                 type="button"
                 aria-label="閉じる"
                 onClick={() => setShowDataModal(false)}
-                className="p-1.5 rounded hover:bg-slate-200 text-slate-600"
+                className="p-1.5 rounded-sm hover:bg-stone-200 text-stone-600"
               >
                 <X className="w-4 h-4" />
               </button>
             </div>
-            <div className="p-4 sm:p-5 overflow-y-auto space-y-4 text-xs text-slate-700 leading-relaxed">
+            <div className="p-4 sm:p-5 overflow-y-auto space-y-4 text-xs text-stone-700 leading-relaxed">
               <p>
                 全検証スクリプト、機械可読データセット（JSON / CSV / SQLite）、詳細な日本語分析レポート（<code className="font-mono">REPORT.md</code>）、および Lean 4 形式証明プロジェクトは下記 GitHub リポジトリにすべて格納されています。
               </p>
-              <div className="border border-slate-200 rounded divide-y divide-slate-100 font-mono text-[11px]">
+              <div className="border border-stone-200 rounded-sm divide-y divide-stone-100 font-mono text-[11px]">
                 <div className="px-3 py-2 flex flex-wrap justify-between gap-1">
                   <span>data/charsets_canonical.csv · .json</span>
-                  <span className="text-slate-500">2,249 正規化定義</span>
+                  <span className="text-stone-500">2,249 正規化定義</span>
                 </div>
                 <div className="px-3 py-2 flex flex-wrap justify-between gap-1">
                   <span>data/equivalence_groups.json</span>
-                  <span className="text-slate-500">589 実体同一統合群</span>
+                  <span className="text-stone-500">589 実体同一統合群</span>
                 </div>
                 <div className="px-3 py-2 flex flex-wrap justify-between gap-1">
                   <span>data/bidirectional_clusters.json</span>
-                  <span className="text-slate-500">L1(207) / L2(228) / L3(224)</span>
+                  <span className="text-stone-500">L1(207) / L2(228) / L3(224)</span>
                 </div>
                 <div className="px-3 py-2 flex flex-wrap justify-between gap-1">
                   <span>data/one_way_pairs.csv.gz</span>
-                  <span className="text-slate-500">1,372,141 片方向のみ可逆ペア</span>
+                  <span className="text-stone-500">1,372,141 片方向のみ可逆ペア</span>
                 </div>
                 <div className="px-3 py-2 flex flex-wrap justify-between gap-1">
                   <span>data/charset_reversibility.sqlite</span>
-                  <span className="text-slate-500">全5,058,001ペア行列DB</span>
+                  <span className="text-stone-500">全5,058,001ペア行列DB</span>
                 </div>
                 <div className="px-3 py-2 flex flex-wrap justify-between gap-1">
                   <span>lean4/MojibakeProofs/*.lean</span>
-                  <span className="text-slate-500">Lean 4.16.0 形式証明群（旧1,210表のみ）</span>
+                  <span className="text-stone-500">Lean 4.16.0 形式証明群（旧1,210表のみ）</span>
                 </div>
               </div>
               <div className="flex justify-end gap-2 pt-2">
@@ -728,7 +728,7 @@ export default function App() {
                   href={REPO_URL}
                   target="_blank"
                   rel="noreferrer"
-                  className="px-4 py-2 bg-slate-800 hover:bg-slate-700 text-white font-medium rounded inline-flex items-center gap-1.5"
+                  className="px-4 py-2 bg-stone-800 hover:bg-stone-700 text-white font-medium rounded-sm inline-flex items-center gap-1.5"
                 >
                   GitHub を開く <ExternalLink className="w-3.5 h-3.5" />
                 </a>

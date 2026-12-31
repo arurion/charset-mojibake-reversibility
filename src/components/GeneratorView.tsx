@@ -380,15 +380,15 @@ export const GeneratorView: React.FC<{ charsets: CanonicalCharset[]; matrixRows?
       })),
   }), [entries, lang, t]);
   const entryMeta = (entry: ConverterEntry) => (
-    <div className="text-xs text-slate-600 dark:text-slate-300 font-mono break-all">{entry.model_type} · {entry.kind === 'encoding' ? t.kindEncoding : entry.kind === 'charset-table' ? t.kindCharsetTable : entry.kind === 'game-font-table' ? t.kindGameFont : entry.kind === 'approx-model' ? t.kindApprox : entry.kind} · {entry.source} · {(() => { const f = FAMILIES.find((x) => x.key === familyOf(entry)); return f ? (lang === 'ja' ? f.ja : f.en) : familyOf(entry); })()}</div>
+    <div className="text-xs text-stone-600 dark:text-stone-300 font-mono break-all">{entry.model_type} · {entry.kind === 'encoding' ? t.kindEncoding : entry.kind === 'charset-table' ? t.kindCharsetTable : entry.kind === 'game-font-table' ? t.kindGameFont : entry.kind === 'approx-model' ? t.kindApprox : entry.kind} · {entry.source} · {(() => { const f = FAMILIES.find((x) => x.key === familyOf(entry)); return f ? (lang === 'ja' ? f.ja : f.en) : familyOf(entry); })()}</div>
   );
   const showingText = (shown: number, total: number) =>
     t.showing.replace('{total}', String(total)).replace('{shown}', String(shown));
   const loadingPanel = tableCancelled ? (
-    <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded p-6 text-center space-y-3">
+    <div className="bg-white dark:bg-stone-900 border border-stone-200 dark:border-stone-700 rounded-sm p-6 text-center space-y-3">
       <p role="status" className="text-sm">{t.loadCancelled}</p>
       <button type="button" onClick={() => setTableRetry((n) => n + 1)}
-        className="px-4 py-2 bg-slate-800 text-white rounded font-semibold text-sm focus:outline-none focus:ring-2 focus:ring-slate-500">
+        className="px-4 py-2 bg-stone-800 text-white rounded-sm font-semibold text-sm focus:outline-none focus:ring-2 focus:ring-stone-500">
         {t.retry}</button>
     </div>
   ) : (
@@ -396,13 +396,13 @@ export const GeneratorView: React.FC<{ charsets: CanonicalCharset[]; matrixRows?
       onCancel={() => tableAbortRef.current?.abort()} />
   );
 
-  if (indexError) return <div role="alert" className="bg-rose-50 dark:bg-rose-950 border border-rose-200 dark:border-rose-800 rounded p-5 text-sm text-rose-900 dark:text-rose-100">converter/index.json: {indexError}</div>;
+  if (indexError) return <div role="alert" className="bg-rose-50 dark:bg-rose-950 border border-rose-200 dark:border-rose-800 rounded-sm p-5 text-sm text-rose-900 dark:text-rose-100">converter/index.json: {indexError}</div>;
   if (!index || !entryA || !entryB) {
     if (indexCancelled) return (
-      <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded p-8 text-center space-y-3">
+      <div className="bg-white dark:bg-stone-900 border border-stone-200 dark:border-stone-700 rounded-sm p-8 text-center space-y-3">
         <p role="status" className="text-sm">{t.loadCancelled}</p>
         <button type="button" onClick={() => setIndexRetry((n) => n + 1)}
-          className="px-4 py-2 bg-slate-800 text-white rounded font-semibold text-sm focus:outline-none focus:ring-2 focus:ring-slate-500">
+          className="px-4 py-2 bg-stone-800 text-white rounded-sm font-semibold text-sm focus:outline-none focus:ring-2 focus:ring-stone-500">
           {t.retry}</button>
       </div>
     );
@@ -415,16 +415,16 @@ export const GeneratorView: React.FC<{ charsets: CanonicalCharset[]; matrixRows?
 
   return (
     <div className="space-y-4" lang={lang}>
-      <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded p-3 sm:p-5 space-y-3">
+      <div className="bg-white dark:bg-stone-900 border border-stone-200 dark:border-stone-700 rounded-sm p-3 sm:p-5 space-y-3">
         <div className="flex flex-wrap items-start justify-between gap-3">
           <div className="min-w-0">
-            <h1 className="text-xl sm:text-2xl font-bold text-slate-900 dark:text-slate-50 break-words">{t.title}</h1>
+            <h1 className="text-xl sm:text-2xl font-bold text-stone-900 dark:text-stone-50 break-words">{t.title}</h1>
           </div>
           <div className="flex items-center gap-2 shrink-0">
-            <div role="group" aria-label="Language / 言語" className="flex border border-slate-300 dark:border-slate-600 rounded overflow-hidden">
+            <div role="group" aria-label="Language / 言語" className="flex border border-stone-300 dark:border-stone-600 rounded-sm overflow-hidden">
               {(['ja', 'en'] as const).map((l) => (
                 <button key={l} type="button" aria-pressed={lang === l} onClick={() => setLang(l)}
-                  className={`px-3 py-1.5 text-sm focus:outline-none focus:ring-2 focus:ring-slate-500 ${lang === l ? 'bg-slate-800 text-white font-semibold' : 'bg-white dark:bg-slate-900 hover:bg-slate-50 dark:hover:bg-slate-800'}`}>{l === 'ja' ? '日本語' : 'English'}</button>
+                  className={`px-3 py-1.5 text-sm focus:outline-none focus:ring-2 focus:ring-stone-500 ${lang === l ? 'bg-stone-800 text-white font-semibold' : 'bg-white dark:bg-stone-900 hover:bg-stone-50 dark:hover:bg-stone-800'}`}>{l === 'ja' ? '日本語' : 'English'}</button>
               ))}
             </div>
             <label htmlFor="generator-large-text" className="text-sm inline-flex items-center gap-1.5">
@@ -436,16 +436,16 @@ export const GeneratorView: React.FC<{ charsets: CanonicalCharset[]; matrixRows?
         <div role="group" aria-label={t.title} className="grid grid-cols-2 gap-2">
           {([['generate', t.generate], ['restore', t.restore]] as const).map(([m, label]) => (
             <button key={m} aria-pressed={mode === m} type="button" onClick={() => setMode(m)}
-              className={`py-2 px-3 rounded border text-sm sm:text-base font-semibold focus:outline-none focus:ring-2 focus:ring-slate-500 ${mode === m ? 'bg-slate-800 text-white border-slate-800' : 'bg-white dark:bg-slate-900 border-slate-300 dark:border-slate-600 hover:bg-slate-50 dark:hover:bg-slate-800'}`}>
+              className={`py-2 px-3 rounded-sm border text-sm sm:text-base font-semibold focus:outline-none focus:ring-2 focus:ring-stone-500 ${mode === m ? 'bg-stone-800 text-white border-stone-800' : 'bg-white dark:bg-stone-900 border-stone-300 dark:border-stone-600 hover:bg-stone-50 dark:hover:bg-stone-800'}`}>
               {m === 'restore' ? <RotateCcw className="w-4 h-4 inline mr-1.5 -mt-0.5" aria-hidden /> : null}{label}
             </button>
           ))}
         </div>
 
         <div className="space-y-1.5">
-          <label htmlFor="generator-input" className="text-sm font-semibold text-slate-800 dark:text-slate-100">{mode === 'generate' ? t.inputGen : t.inputRes}</label>
+          <label htmlFor="generator-input" className="text-sm font-semibold text-stone-800 dark:text-stone-100">{mode === 'generate' ? t.inputGen : t.inputRes}</label>
           <textarea id="generator-input" value={text} onChange={(ev) => setText(ev.target.value)} rows={3}
-            className={`w-full border border-slate-300 dark:border-slate-600 rounded px-3 py-2 bg-white dark:bg-slate-900 focus:outline-none focus:ring-2 focus:ring-slate-500 ${textCls}`} />
+            className={`w-full border border-stone-300 dark:border-stone-600 rounded-sm px-3 py-2 bg-white dark:bg-stone-900 focus:outline-none focus:ring-2 focus:ring-stone-500 ${textCls}`} />
         </div>
 
         <div className="grid md:grid-cols-[1fr_auto_1fr] gap-3 items-start">
@@ -453,7 +453,7 @@ export const GeneratorView: React.FC<{ charsets: CanonicalCharset[]; matrixRows?
             onChange={(id) => { setUrlNotice(null); setAId(id); }} searchPlaceholder={t.search}
             showingText={showingText} cap={100} major={majorOptions} selectedMeta={entryMeta(entryA)} />
           <button type="button" aria-label={t.swap} title={t.swap} onClick={() => { setAId(entryB.id); setBId(entryA.id); }}
-            className="md:self-center border border-slate-300 dark:border-slate-600 rounded px-3 py-1.5 text-sm hover:bg-slate-50 dark:hover:bg-slate-800 inline-flex items-center gap-1 justify-self-center focus:outline-none focus:ring-2 focus:ring-slate-500">
+            className="md:self-center border border-stone-300 dark:border-stone-600 rounded-sm px-3 py-1.5 text-sm hover:bg-stone-50 dark:hover:bg-stone-800 inline-flex items-center gap-1 justify-self-center focus:outline-none focus:ring-2 focus:ring-stone-500">
             <ArrowRight className="w-4 h-4" aria-hidden />{t.swapShort}
           </button>
           <CharsetSelect label={mode === 'generate' ? t.bGen : t.bRes} items={pickerItems} value={entryB.id}
@@ -463,9 +463,9 @@ export const GeneratorView: React.FC<{ charsets: CanonicalCharset[]; matrixRows?
 
         {urlNotice && <div className="text-xs text-amber-700 dark:text-amber-300 break-words" role="status">{urlNotice}</div>}
         <div className="flex flex-wrap items-center gap-2 text-sm">
-          {level !== null && <span className="border border-slate-300 dark:border-slate-600 rounded px-2.5 py-1.5 font-mono break-words">{t.levelBadge} A→B: {level}</span>}
+          {level !== null && <span className="border border-stone-300 dark:border-stone-600 rounded-sm px-2.5 py-1.5 font-mono break-words">{t.levelBadge} A→B: {level}</span>}
           <button type="button" onClick={() => copyText('url', `${window.location.origin}${window.location.pathname}${buildGeneratorPageQuery({ text, aId: entryA.id, bId: entryB.id, mode, lang })}`)}
-            className="border border-slate-300 dark:border-slate-600 rounded px-2.5 py-1.5 inline-flex items-center gap-1.5 hover:bg-slate-50 dark:hover:bg-slate-800 focus:outline-none focus:ring-2 focus:ring-slate-500">
+            className="border border-stone-300 dark:border-stone-600 rounded-sm px-2.5 py-1.5 inline-flex items-center gap-1.5 hover:bg-stone-50 dark:hover:bg-stone-800 focus:outline-none focus:ring-2 focus:ring-stone-500">
             <Link2 className="w-4 h-4" aria-hidden />{copied === 'url' ? t.copied : t.share}</button>
           {(entryA.kind !== 'encoding' || entryB.kind !== 'encoding') && <span className="text-amber-800 dark:text-amber-200 text-xs break-words">{t.approxNote}</span>}
         </div>
@@ -473,7 +473,7 @@ export const GeneratorView: React.FC<{ charsets: CanonicalCharset[]; matrixRows?
       </div>
 
       {loadError ? (
-        <div role="alert" className="bg-rose-50 dark:bg-rose-950 border border-rose-200 dark:border-rose-800 rounded p-4 text-sm text-rose-900 dark:text-rose-100">{loadError}</div>
+        <div role="alert" className="bg-rose-50 dark:bg-rose-950 border border-rose-200 dark:border-rose-800 rounded-sm p-4 text-sm text-rose-900 dark:text-rose-100">{loadError}</div>
       ) : mode === 'generate' ? (
         !result ? loadingPanel : (
           <>
@@ -511,39 +511,39 @@ export const GeneratorView: React.FC<{ charsets: CanonicalCharset[]; matrixRows?
                   copyLabel: 'restored', copyValue: cpsToText(restoreOne.cps) },
               ]} />
           )}
-          <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded p-4 space-y-3">
+          <div className="bg-white dark:bg-stone-900 border border-stone-200 dark:border-stone-700 rounded-sm p-4 space-y-3">
             {searching ? (
               <div aria-busy="true">
-                <p className="text-sm font-semibold text-slate-800 dark:text-slate-100 mb-2">{t.searching}</p>
+                <p className="text-sm font-semibold text-stone-800 dark:text-stone-100 mb-2">{t.searching}</p>
                 <ProgressPanel progress={searchProgress} labels={progressLabels} cancelLabel={t.cancel}
                   onCancel={() => searchAbortRef.current?.abort()} />
               </div>
             ) : (
               <button type="button" onClick={searchCandidates}
-                className="px-4 py-2.5 bg-slate-800 text-white rounded font-semibold text-sm focus:outline-none focus:ring-2 focus:ring-slate-500">
+                className="px-4 py-2.5 bg-stone-800 text-white rounded-sm font-semibold text-sm focus:outline-none focus:ring-2 focus:ring-stone-500">
                 {t.tryRestore}</button>
             )}
             {searchNotice && (
-              <p role="status" className="text-sm text-amber-800 dark:text-amber-200 bg-amber-50 dark:bg-amber-950 border border-amber-200 dark:border-amber-800 rounded p-3 break-words">{searchNotice}</p>
+              <p role="status" className="text-sm text-amber-800 dark:text-amber-200 bg-amber-50 dark:bg-amber-950 border border-amber-200 dark:border-amber-800 rounded-sm p-3 break-words">{searchNotice}</p>
             )}
             {!searching && candidatesSearched && candidates.length === 0 && (
-              <p role="status" className="text-sm text-slate-700 dark:text-slate-200 bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded p-3 break-words">{t.noCandidates}</p>
+              <p role="status" className="text-sm text-stone-700 dark:text-stone-200 bg-stone-50 dark:bg-stone-800 border border-stone-200 dark:border-stone-700 rounded-sm p-3 break-words">{t.noCandidates}</p>
             )}
             {candidates.length > 0 && (
               <div className="space-y-2">
-                <h2 className="text-sm font-bold text-slate-900 dark:text-slate-50 break-words">{t.candidates}</h2>
+                <h2 className="text-sm font-bold text-stone-900 dark:text-stone-50 break-words">{t.candidates}</h2>
                 <ol className="space-y-2">
                   {candidates.map((c, i) => (
-                    <li key={`${c.a.id}-${c.b.id}-${i}`} className="border border-slate-200 dark:border-slate-700 rounded p-3 flex flex-wrap items-start gap-3">
+                    <li key={`${c.a.id}-${c.b.id}-${i}`} className="border border-stone-200 dark:border-stone-700 rounded-sm p-3 flex flex-wrap items-start gap-3">
                       <div className="min-w-0 flex-1">
                         <div className={`${textCls} break-all whitespace-pre-wrap`}>{cpsToVisible(c.cps) || t.empty}</div>
-                        <div className="text-xs text-slate-600 dark:text-slate-300 font-mono mt-1 break-all">
+                        <div className="text-xs text-stone-600 dark:text-stone-300 font-mono mt-1 break-all">
                           B={c.b.name} → A={c.a.name} · {t.score} {c.score} · {t.errors} {c.errors}</div>
                       </div>
                       <div className="flex gap-1.5 shrink-0">
-                        <button type="button" aria-label={`${t.candidates} ${i + 1}: ${t.copy}`} onClick={() => copyText(`cand${i}`, c.text)} className="text-xs border border-slate-300 dark:border-slate-600 rounded px-2 py-1.5 hover:bg-slate-50 dark:hover:bg-slate-800 focus:outline-none focus:ring-2 focus:ring-slate-500">
+                        <button type="button" aria-label={`${t.candidates} ${i + 1}: ${t.copy}`} onClick={() => copyText(`cand${i}`, c.text)} className="text-xs border border-stone-300 dark:border-stone-600 rounded-sm px-2 py-1.5 hover:bg-stone-50 dark:hover:bg-stone-800 focus:outline-none focus:ring-2 focus:ring-stone-500">
                           {copied === `cand${i}` ? t.copied : t.copy}</button>
-                        <button type="button" onClick={() => { setAId(c.a.id); setBId(c.b.id); }} className="text-xs border border-slate-800 text-slate-800 dark:text-slate-200 rounded px-2 py-1.5 hover:bg-slate-100 dark:hover:bg-slate-800 focus:outline-none focus:ring-2 focus:ring-slate-500">{t.useThis}</button>
+                        <button type="button" onClick={() => { setAId(c.a.id); setBId(c.b.id); }} className="text-xs border border-stone-800 text-stone-800 dark:text-stone-200 rounded-sm px-2 py-1.5 hover:bg-stone-100 dark:hover:bg-stone-800 focus:outline-none focus:ring-2 focus:ring-stone-500">{t.useThis}</button>
                       </div>
                     </li>
                   ))}
@@ -555,22 +555,22 @@ export const GeneratorView: React.FC<{ charsets: CanonicalCharset[]; matrixRows?
       )}
       {/* Candidates and details come after input, selection and result:
           the executable path stays at the top of the screen. */}
-      <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded p-3 sm:p-5 space-y-4">
-        <p className="text-sm text-slate-700 dark:text-slate-200 max-w-3xl break-words">{t.sub}</p>
-        {mode === 'restore' && <p className="text-sm text-slate-700 dark:text-slate-200 bg-amber-50 dark:bg-amber-950 border border-amber-200 dark:border-amber-800 rounded p-3 leading-relaxed">{t.restoreHelp}</p>}
+      <div className="bg-white dark:bg-stone-900 border border-stone-200 dark:border-stone-700 rounded-sm p-3 sm:p-5 space-y-4">
+        <p className="text-sm text-stone-700 dark:text-stone-200 max-w-3xl break-words">{t.sub}</p>
+        {mode === 'restore' && <p className="text-sm text-stone-700 dark:text-stone-200 bg-amber-50 dark:bg-amber-950 border border-amber-200 dark:border-amber-800 rounded-sm p-3 leading-relaxed">{t.restoreHelp}</p>}
 
           {/* Input examples are a candidate list: ruled rows in a grid,
               each with a radio-style marker, not a wrap of pills. */}
           <div>
-            <div className="text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1.5">{t.samples}</div>
-            <ul className="grid sm:grid-cols-2 lg:grid-cols-4 gap-px border border-slate-300 dark:border-slate-600 bg-slate-300 dark:bg-slate-600" aria-label={t.samples}>
+            <div className="text-xs font-semibold text-stone-600 dark:text-stone-300 mb-1.5">{t.samples}</div>
+            <ul className="grid sm:grid-cols-2 lg:grid-cols-4 gap-px border border-stone-300 dark:border-stone-600 bg-stone-300 dark:bg-stone-600" aria-label={t.samples}>
               {SAMPLE_TEXTS.map((s) => (
                 <li key={s} className="min-w-0">
                   <button type="button" aria-pressed={text === s} onClick={() => setText(s)}
-                    className={`w-full h-full px-2.5 py-2 text-xs break-words text-left flex items-start gap-2 focus:outline-none focus:ring-2 focus:ring-inset focus:ring-slate-500 ${text === s
-                      ? 'bg-slate-100 dark:bg-slate-800 text-slate-900 dark:text-slate-300 font-semibold shadow-[inset_3px_0_0_#475569]'
-                      : 'bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800'}`}>
-                    <span aria-hidden className={`mt-0.5 w-3.5 h-3.5 shrink-0 rounded-full border ${text === s ? 'border-slate-800 bg-slate-800 shadow-[inset_0_0_0_2px_#fff]' : 'border-slate-400 dark:border-slate-500'}`} />
+                    className={`w-full h-full px-2.5 py-2 text-xs break-words text-left flex items-start gap-2 focus:outline-none focus:ring-2 focus:ring-inset focus:ring-stone-500 ${text === s
+                      ? 'bg-stone-100 dark:bg-stone-800 text-stone-900 dark:text-stone-300 font-semibold border-l-[3px] border-l-stone-600'
+                      : 'bg-white dark:bg-stone-900 text-stone-700 dark:text-stone-200 hover:bg-stone-50 dark:hover:bg-stone-800'}`}>
+                    <span aria-hidden className={`mt-0.5 w-3.5 h-3.5 shrink-0 rounded-full border ${text === s ? 'border-2 border-white bg-stone-800 outline outline-1 outline-stone-800' : 'border-stone-400 dark:border-stone-500'}`} />
                     <span className="min-w-0">{s}</span>
                   </button>
                 </li>
@@ -578,21 +578,21 @@ export const GeneratorView: React.FC<{ charsets: CanonicalCharset[]; matrixRows?
             </ul>
           </div>
         <div aria-label={t.presets}>
-          <div className="text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1.5">{t.presets}</div>
+          <div className="text-xs font-semibold text-stone-600 dark:text-stone-300 mb-1.5">{t.presets}</div>
           {/* Common combinations: ruled grid cells showing the pair and
               its sample text, so candidates can be compared in place. */}
-          <ul className="grid sm:grid-cols-2 lg:grid-cols-4 gap-px border border-slate-300 dark:border-slate-600 bg-slate-300 dark:bg-slate-600">
+          <ul className="grid sm:grid-cols-2 lg:grid-cols-4 gap-px border border-stone-300 dark:border-stone-600 bg-stone-300 dark:bg-stone-600">
             {GENERATOR_PRESETS.map((p) => {
               const selected = mode === 'generate' && text === p.text && entryA.id === p.aId && entryB.id === p.bId;
               return (
                 <li key={p.labelEn} className="min-w-0">
                   <button type="button" aria-pressed={selected}
                     onClick={() => { setMode('generate'); setText(p.text); setAId(p.aId); setBId(p.bId); }}
-                    className={`w-full h-full px-2.5 py-2 break-words text-left focus:outline-none focus:ring-2 focus:ring-inset focus:ring-slate-500 ${selected
-                      ? 'bg-slate-800 text-white shadow-[inset_3px_0_0_#1e293b]'
-                      : 'bg-white dark:bg-slate-900 text-slate-800 dark:text-slate-100 hover:bg-slate-50 dark:hover:bg-slate-800'}`}>
+                    className={`w-full h-full px-2.5 py-2 break-words text-left focus:outline-none focus:ring-2 focus:ring-inset focus:ring-stone-500 ${selected
+                      ? 'bg-stone-800 text-white border-l-[3px] border-l-stone-500'
+                      : 'bg-white dark:bg-stone-900 text-stone-800 dark:text-stone-100 hover:bg-stone-50 dark:hover:bg-stone-800'}`}>
                     <span className={`block text-xs sm:text-sm ${selected ? 'font-bold' : 'font-medium'}`}>{lang === 'ja' ? p.labelJa : p.labelEn}</span>
-                    <span className={`block text-[11px] mt-0.5 break-all ${selected ? 'text-slate-300' : 'text-slate-500 dark:text-slate-400'}`}>{p.text}</span>
+                    <span className={`block text-[11px] mt-0.5 break-all ${selected ? 'text-stone-300' : 'text-stone-500 dark:text-stone-400'}`}>{p.text}</span>
                   </button>
                 </li>
               );
@@ -600,14 +600,14 @@ export const GeneratorView: React.FC<{ charsets: CanonicalCharset[]; matrixRows?
           </ul>
         </div>
 
-        <details className="border border-slate-200 dark:border-slate-700 rounded">
-          <summary className="text-xs font-semibold text-slate-600 dark:text-slate-300 px-3 py-2.5 cursor-pointer rounded focus:outline-none focus:ring-2 focus:ring-slate-500">{t.filterByCategory} · {t.filterNote}{activeFilterCount > 0 ? `（${t.filterActive}: ${activeFilterCount}）` : ''}</summary>
+        <details className="border border-stone-200 dark:border-stone-700 rounded-sm">
+          <summary className="text-xs font-semibold text-stone-600 dark:text-stone-300 px-3 py-2.5 cursor-pointer rounded-sm focus:outline-none focus:ring-2 focus:ring-stone-500">{t.filterByCategory} · {t.filterNote}{activeFilterCount > 0 ? `（${t.filterActive}: ${activeFilterCount}）` : ''}</summary>
           <div className="px-3 pb-3 space-y-2">
             <div className="grid grid-cols-2 lg:grid-cols-4 gap-2">
-              <label htmlFor="generator-filter-level" className="text-xs font-semibold text-slate-700 dark:text-slate-200">{t.level}
+              <label htmlFor="generator-filter-level" className="text-xs font-semibold text-stone-700 dark:text-stone-200">{t.level}
                 <select id="generator-filter-level" aria-label={t.level} value={filter.level === null ? 'all' : String(filter.level)}
                   onChange={(ev) => setFilter({ ...filter, level: ev.target.value === 'all' ? null : Number(ev.target.value) })}
-                  className="mt-1 w-full border border-slate-300 dark:border-slate-600 rounded px-2 py-2 text-sm bg-white dark:bg-slate-900 focus:outline-none focus:ring-2 focus:ring-slate-500">
+                  className="mt-1 w-full border border-stone-300 dark:border-stone-600 rounded-sm px-2 py-2 text-sm bg-white dark:bg-stone-900 focus:outline-none focus:ring-2 focus:ring-stone-500">
                   <option value="all">{t.all}</option>
                   <option value="0">L0 {t.l0}</option>
                   <option value="1">L1 {t.l1}</option>
@@ -615,44 +615,44 @@ export const GeneratorView: React.FC<{ charsets: CanonicalCharset[]; matrixRows?
                   <option value="3">L3 {t.l3}</option>
                   <option value="4">L2+ {t.l4}</option>
                 </select></label>
-              <label htmlFor="generator-filter-kind" className="text-xs font-semibold text-slate-700 dark:text-slate-200">{t.kind}
+              <label htmlFor="generator-filter-kind" className="text-xs font-semibold text-stone-700 dark:text-stone-200">{t.kind}
                 <select id="generator-filter-kind" aria-label={t.kind} value={filter.kind} onChange={(ev) => setFilter({ ...filter, kind: ev.target.value })}
-                  className="mt-1 w-full border border-slate-300 dark:border-slate-600 rounded px-2 py-2 text-sm bg-white dark:bg-slate-900 focus:outline-none focus:ring-2 focus:ring-slate-500">
+                  className="mt-1 w-full border border-stone-300 dark:border-stone-600 rounded-sm px-2 py-2 text-sm bg-white dark:bg-stone-900 focus:outline-none focus:ring-2 focus:ring-stone-500">
                   <option value="all">{t.all}</option><option value="encoding">{t.kindEncoding}</option>
                   <option value="charset-table">{t.kindCharsetTable}</option><option value="game-font-table">{t.kindGameFont}</option>
                   <option value="approx-model">{t.kindApprox}</option>
                 </select></label>
-              <label htmlFor="generator-filter-model" className="text-xs font-semibold text-slate-700 dark:text-slate-200">{t.model}
+              <label htmlFor="generator-filter-model" className="text-xs font-semibold text-stone-700 dark:text-stone-200">{t.model}
                 <select id="generator-filter-model" aria-label={t.model} value={filter.model} onChange={(ev) => setFilter({ ...filter, model: ev.target.value })}
-                  className="mt-1 w-full border border-slate-300 dark:border-slate-600 rounded px-2 py-2 text-sm bg-white dark:bg-slate-900 focus:outline-none focus:ring-2 focus:ring-slate-500">
+                  className="mt-1 w-full border border-stone-300 dark:border-stone-600 rounded-sm px-2 py-2 text-sm bg-white dark:bg-stone-900 focus:outline-none focus:ring-2 focus:ring-stone-500">
                   <option value="all">{t.all}</option>
                   <option value="SBCS">{lang === 'ja' ? 'SBCS（1バイト文字）' : 'SBCS (single-byte)'}</option>
                   <option value="MBCS">{lang === 'ja' ? 'MBCS（多バイト文字）' : 'MBCS (multi-byte)'}</option>
                   <option value="EBCDIC">EBCDIC</option><option value="UTF">UTF</option>
                   <option value="STATEFUL">{t.modelStateful}</option>
                 </select></label>
-              <label htmlFor="generator-filter-family" className="text-xs font-semibold text-slate-700 dark:text-slate-200">{t.family}
+              <label htmlFor="generator-filter-family" className="text-xs font-semibold text-stone-700 dark:text-stone-200">{t.family}
                 <select id="generator-filter-family" aria-label={t.family} value={filter.family} onChange={(ev) => setFilter({ ...filter, family: ev.target.value })}
-                  className="mt-1 w-full border border-slate-300 dark:border-slate-600 rounded px-2 py-2 text-sm bg-white dark:bg-slate-900 focus:outline-none focus:ring-2 focus:ring-slate-500">
+                  className="mt-1 w-full border border-stone-300 dark:border-stone-600 rounded-sm px-2 py-2 text-sm bg-white dark:bg-stone-900 focus:outline-none focus:ring-2 focus:ring-stone-500">
                   <option value="all">{t.all}</option>
                   {FAMILIES.map((f) => <option key={f.key} value={f.key}>{lang === 'ja' ? f.ja : f.en}</option>)}
                 </select></label>
             </div>
             <div className="flex flex-wrap gap-2">
-              <button type="button" onClick={() => randomPair(filter)} className="px-3 py-2 text-sm border border-slate-800 text-slate-800 dark:text-slate-200 rounded inline-flex items-center gap-1.5 hover:bg-slate-100 dark:hover:bg-slate-800 focus:outline-none focus:ring-2 focus:ring-slate-500">
+              <button type="button" onClick={() => randomPair(filter)} className="px-3 py-2 text-sm border border-stone-800 text-stone-800 dark:text-stone-200 rounded-sm inline-flex items-center gap-1.5 hover:bg-stone-100 dark:hover:bg-stone-800 focus:outline-none focus:ring-2 focus:ring-stone-500">
                 <Dices className="w-4 h-4" aria-hidden />{t.random}</button>
-              <button type="button" onClick={() => randomPair({ ...filter, level: 4 })} className="px-3 py-2 text-sm border border-slate-300 dark:border-slate-600 rounded hover:bg-slate-50 dark:hover:bg-slate-800 focus:outline-none focus:ring-2 focus:ring-slate-500">
+              <button type="button" onClick={() => randomPair({ ...filter, level: 4 })} className="px-3 py-2 text-sm border border-stone-300 dark:border-stone-600 rounded-sm hover:bg-stone-50 dark:hover:bg-stone-800 focus:outline-none focus:ring-2 focus:ring-stone-500">
                 {t.randomSafe}</button>
-              <button type="button" onClick={() => randomPair({ ...filter, level: 0 })} className="px-3 py-2 text-sm border border-slate-300 dark:border-slate-600 rounded hover:bg-slate-50 dark:hover:bg-slate-800 focus:outline-none focus:ring-2 focus:ring-slate-500">
+              <button type="button" onClick={() => randomPair({ ...filter, level: 0 })} className="px-3 py-2 text-sm border border-stone-300 dark:border-stone-600 rounded-sm hover:bg-stone-50 dark:hover:bg-stone-800 focus:outline-none focus:ring-2 focus:ring-stone-500">
                 {t.randomDanger}</button>
               {activeFilterCount > 0 && (
                 <button type="button" onClick={() => { setFilter({ ...EMPTY_FILTER }); setNotice(null); }}
-                  className="px-3 py-2 text-sm border border-slate-300 dark:border-slate-600 rounded hover:bg-slate-50 dark:hover:bg-slate-800 focus:outline-none focus:ring-2 focus:ring-slate-500">
+                  className="px-3 py-2 text-sm border border-stone-300 dark:border-stone-600 rounded-sm hover:bg-stone-50 dark:hover:bg-stone-800 focus:outline-none focus:ring-2 focus:ring-stone-500">
                   {t.resetFilters}（{t.filterActive}: {activeFilterCount}）</button>
               )}
               {notice && <span role="status" className="text-sm text-rose-700 dark:text-rose-300 self-center break-words">{notice}</span>}
             </div>
-            <p className="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">{t.levelHelp}</p>
+            <p className="text-xs text-stone-600 dark:text-stone-300 leading-relaxed">{t.levelHelp}</p>
           </div>
         </details>
       </div>

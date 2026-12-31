@@ -220,7 +220,7 @@ export const ConverterView: React.FC<ConverterViewProps> = ({ charsets, matrixRo
     searchText: `${e.id} ${e.name} ${e.source} ${e.aliases.join(' ')}`.toLowerCase(),
   })), [entries]);
   const entryMeta = (entry: ConverterEntry) => (
-    <div className="text-[11px] text-slate-500 dark:text-slate-400 font-mono break-all">
+    <div className="text-[11px] text-stone-500 dark:text-stone-400 font-mono break-all">
       {entry.model_type} · {entry.source} · 定義 {entry.defined_count.toLocaleString()}
       {entry.driver ? ` · 専用方式 ${entry.driver}` : ''}
       {entry.kind !== 'encoding' ? ` · ${entry.kind === 'charset-table' ? '文字集合表' : entry.kind === 'game-font-table' ? 'ゲームフォント表' : entry.kind === 'approx-model' ? '近似モデル' : entry.kind}` : ''}
@@ -233,10 +233,10 @@ export const ConverterView: React.FC<ConverterViewProps> = ({ charsets, matrixRo
     + (forced ? '（選択中の1件を含む）' : '')
     + (total === 0 ? '。該当する文字コードがありません' : '');
   const loadingPanel = tableCancelled ? (
-    <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded p-6 text-center space-y-3">
+    <div className="bg-white dark:bg-stone-900 border border-stone-200 dark:border-stone-700 rounded-sm p-6 text-center space-y-3">
       <p role="status" className="text-sm">読み込みを中止しました。</p>
       <button type="button" onClick={() => setTableRetry((n) => n + 1)}
-        className="px-4 py-2 bg-slate-800 text-white rounded font-semibold text-sm focus:outline-none focus:ring-2 focus:ring-slate-500">
+        className="px-4 py-2 bg-stone-800 text-white rounded-sm font-semibold text-sm focus:outline-none focus:ring-2 focus:ring-stone-500">
         もう一度読み込む</button>
     </div>
   ) : (
@@ -246,7 +246,7 @@ export const ConverterView: React.FC<ConverterViewProps> = ({ charsets, matrixRo
 
   if (indexError) {
     return (
-      <div className="bg-rose-50 dark:bg-rose-950 border border-rose-200 dark:border-rose-800 rounded p-5 text-sm text-rose-900 dark:text-rose-100 space-y-1">
+      <div className="bg-rose-50 dark:bg-rose-950 border border-rose-200 dark:border-rose-800 rounded-sm p-5 text-sm text-rose-900 dark:text-rose-100 space-y-1">
         <div>変換表インデックスを読めませんでした: {indexError}</div>
         <div className="text-xs">
           データ生成後に <code className="font-mono">python3 scripts/export_converter_data.py</code>{' '}
@@ -258,10 +258,10 @@ export const ConverterView: React.FC<ConverterViewProps> = ({ charsets, matrixRo
   if (!index || !entryA || !entryB) {
     if (indexCancelled) {
       return (
-        <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded p-8 text-center space-y-3">
+        <div className="bg-white dark:bg-stone-900 border border-stone-200 dark:border-stone-700 rounded-sm p-8 text-center space-y-3">
           <p role="status" className="text-sm">読み込みを中止しました。</p>
           <button type="button" onClick={() => setIndexRetry((n) => n + 1)}
-            className="px-4 py-2 bg-slate-800 text-white rounded font-semibold text-sm focus:outline-none focus:ring-2 focus:ring-slate-500">
+            className="px-4 py-2 bg-stone-800 text-white rounded-sm font-semibold text-sm focus:outline-none focus:ring-2 focus:ring-stone-500">
             もう一度読み込む</button>
         </div>
       );
@@ -274,10 +274,10 @@ export const ConverterView: React.FC<ConverterViewProps> = ({ charsets, matrixRo
 
   return (
     <div className="space-y-4">
-      <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded p-4 space-y-3">
+      <div className="bg-white dark:bg-stone-900 border border-stone-200 dark:border-stone-700 rounded-sm p-4 space-y-3">
         <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
-          <h2 className="text-base font-bold text-slate-900 dark:text-slate-50">全表相互変換</h2>
-          <span className="text-xs text-slate-500 dark:text-slate-400">
+          <h2 className="text-base font-bold text-stone-900 dark:text-stone-50">全表相互変換</h2>
+          <span className="text-xs text-stone-500 dark:text-stone-400">
             全{index.canonical_total.toLocaleString()}表中{' '}
             {index.exported.toLocaleString()}表対応
             {index.partial ? '（部分エクスポート）' : ''}
@@ -285,7 +285,7 @@ export const ConverterView: React.FC<ConverterViewProps> = ({ charsets, matrixRo
           </span>
         </div>
         <div className="space-y-1.5">
-          <label htmlFor="converter-input-text" className="text-xs font-semibold text-slate-700 dark:text-slate-200">
+          <label htmlFor="converter-input-text" className="text-xs font-semibold text-stone-700 dark:text-stone-200">
             入力テキスト（Aで書かれたつもり）
           </label>
           <textarea
@@ -293,7 +293,7 @@ export const ConverterView: React.FC<ConverterViewProps> = ({ charsets, matrixRo
             value={inputText}
             onChange={(ev) => setInputText(ev.target.value)}
             rows={3}
-            className="w-full border border-slate-300 dark:border-slate-600 rounded px-2.5 py-1.5 text-sm bg-white dark:bg-slate-900"
+            className="w-full border border-stone-300 dark:border-stone-600 rounded-sm px-2.5 py-1.5 text-sm bg-white dark:bg-stone-900"
           />
         </div>
         <div className="grid md:grid-cols-[1fr_auto_1fr] gap-3 items-start">
@@ -312,7 +312,7 @@ export const ConverterView: React.FC<ConverterViewProps> = ({ charsets, matrixRo
               setAId(entryB.id);
               setBId(entryA.id);
             }}
-            className="md:self-center border border-slate-300 dark:border-slate-600 rounded px-2.5 py-1.5 text-xs hover:bg-slate-50 dark:hover:bg-slate-800 inline-flex items-center gap-1 justify-self-center"
+            className="md:self-center border border-stone-300 dark:border-stone-600 rounded-sm px-2.5 py-1.5 text-xs hover:bg-stone-50 dark:hover:bg-stone-800 inline-flex items-center gap-1 justify-self-center"
             title="AとBを入れ替え"
             aria-label="AとBを入れ替え"
           >
@@ -335,7 +335,7 @@ export const ConverterView: React.FC<ConverterViewProps> = ({ charsets, matrixRo
         )}
         <div className="flex flex-wrap items-center gap-2 text-xs">
           {level !== null && (
-            <span className="border border-slate-300 dark:border-slate-600 rounded px-2 py-1 font-mono">
+            <span className="border border-stone-300 dark:border-stone-600 rounded-sm px-2 py-1 font-mono">
               可逆性レベル A→B: {level}
               {level === 0
                 ? '（壊れる入力が存在）'
@@ -358,7 +358,7 @@ export const ConverterView: React.FC<ConverterViewProps> = ({ charsets, matrixRo
                 })}`,
               )
             }
-            className="border border-slate-300 dark:border-slate-600 rounded px-2 py-1 inline-flex items-center gap-1 hover:bg-slate-50 dark:hover:bg-slate-800"
+            className="border border-stone-300 dark:border-stone-600 rounded-sm px-2 py-1 inline-flex items-center gap-1 hover:bg-stone-50 dark:hover:bg-stone-800"
           >
             <Link2 className="w-3 h-3" />
             {copied === 'url' ? 'コピー済み' : '共有URLをコピー'}
@@ -372,7 +372,7 @@ export const ConverterView: React.FC<ConverterViewProps> = ({ charsets, matrixRo
       </div>
 
       {loadError ? (
-        <div className="bg-rose-50 dark:bg-rose-950 border border-rose-200 dark:border-rose-800 rounded p-4 text-sm text-rose-900 dark:text-rose-100">
+        <div className="bg-rose-50 dark:bg-rose-950 border border-rose-200 dark:border-rose-800 rounded-sm p-4 text-sm text-rose-900 dark:text-rose-100">
           変換表の読み込みエラー: {loadError}
         </div>
       ) : !result ? (
@@ -408,11 +408,11 @@ export const ConverterView: React.FC<ConverterViewProps> = ({ charsets, matrixRo
                 note: result.recoverErrors > 0 ? errNote(`Aで読めないバイト ${result.recoverErrors}件を置換文字（U+FFFD）に置換`) : undefined,
                 copyLabel: 'recovered', copyValue: cpsToText(result.recoveredCps) },
             ]} />
-          <details className="border border-slate-200 dark:border-slate-700 rounded">
-            <summary className="text-xs font-semibold text-slate-600 dark:text-slate-300 px-3 py-2.5 cursor-pointer rounded focus:outline-none focus:ring-2 focus:ring-slate-500">
+          <details className="border border-stone-200 dark:border-stone-700 rounded-sm">
+            <summary className="text-xs font-semibold text-stone-600 dark:text-stone-300 px-3 py-2.5 cursor-pointer rounded-sm focus:outline-none focus:ring-2 focus:ring-stone-500">
               変換仕様（詳細）
             </summary>
-            <p className="text-xs text-slate-600 dark:text-slate-300 leading-relaxed px-3 pb-3">
+            <p className="text-xs text-stone-600 dark:text-stone-300 leading-relaxed px-3 pb-3">
               表に無い文字は '?' に、読めないバイトは置換文字（U+FFFD）に置き換えて数えます。
               この画面の変換仕様では、符号化には往復語彙（|0）と符号化専用（|1/|4）の対応だけを使い、
               復号は最長一致です。状態遷移系（ISO-2022等）は専用ドライバで処理し、

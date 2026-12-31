@@ -6,14 +6,14 @@
 @layer base {
   :root {
     color-scheme: light;
-    --app-bg: #f8fafc;
+    --app-bg: #faf9f7;
     --app-surface: #ffffff;
-    --app-surface-muted: #f1f5f9;
-    --app-text: #0f172a;
-    --app-text-muted: #475569;
-    --app-border: #e2e8f0;
-    --app-border-strong: #cbd5e1;
-    --app-accent: #475569;
+    --app-surface-muted: #f5f4f1;
+    --app-text: #1c1917;
+    --app-text-muted: #57534e;
+    --app-border: #e7e2dc;
+    --app-border-strong: #d6d0c8;
+    --app-accent: #57534e;
     /* 実測したstickyヘッダー高。配下のstickyバーはこの直下に付ける */
     --sticky-header-h: 88px;
   }
@@ -28,24 +28,24 @@
 
   html.dark {
     color-scheme: dark;
-    --app-bg: #020617;
-    --app-surface: #0f172a;
-    --app-surface-muted: #1e293b;
-    --app-text: #f1f5f9;
-    --app-text-muted: #cbd5e1;
-    --app-border: #334155;
-    --app-border-strong: #475569;
-    --app-accent: #94a3b8;
+    --app-bg: #171412;
+    --app-surface: #201d1a;
+    --app-surface-muted: #292524;
+    --app-text: #f5f5f4;
+    --app-text-muted: #d6d3d1;
+    --app-border: #3a3532;
+    --app-border-strong: #57534e;
+    --app-accent: #a8a29e;
   }
 
   body {
-    font-family: 'IBM Plex Sans', 'Noto Sans JP', -apple-system, BlinkMacSystemFont, sans-serif;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Hiragino Kaku Gothic ProN', 'Hiragino Sans', 'Yu Gothic UI', 'Yu Gothic', Meiryo, sans-serif;
     background-color: var(--app-bg);
     color: var(--app-text);
   }
 
   code, pre, .font-mono {
-    font-family: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'DejaVu Sans Mono', monospace;
   }
 
   :focus-visible {
@@ -71,20 +71,20 @@ html.dark body {
 
 /* 面 */
 html.dark .bg-white { background-color: var(--app-surface); }
-html.dark .bg-slate-50,
-html.dark .bg-slate-50\/90 { background-color: var(--app-surface-muted); }
-html.dark .bg-slate-100 { background-color: #334155; }
-html.dark .bg-slate-200 { background-color: #475569; }
-html.dark .hover\:bg-slate-50:hover,
-html.dark .hover\:bg-slate-50\/80:hover { background-color: #1e293b; }
-html.dark .hover\:bg-slate-100:hover { background-color: #334155; }
-html.dark .hover\:bg-slate-200:hover { background-color: #475569; }
+html.dark .bg-stone-50,
+html.dark .bg-stone-50\/90 { background-color: var(--app-surface-muted); }
+html.dark .bg-stone-100 { background-color: #44403c; }
+html.dark .bg-stone-200 { background-color: #57534e; }
+html.dark .hover\:bg-stone-50:hover,
+html.dark .hover\:bg-stone-50\/80:hover { background-color: #292524; }
+html.dark .hover\:bg-stone-100:hover { background-color: #44403c; }
+html.dark .hover\:bg-stone-200:hover { background-color: #57534e; }
 
 /* 状態色の淡い面は、暗い面＋明るい文字の組み合わせへ */
-html.dark .bg-sky-50,
-html.dark .bg-sky-50\/70 { background-color: #082f49; }
-html.dark .hover\:bg-sky-50:hover,
-html.dark .hover\:bg-sky-100:hover { background-color: #0c4a6e; }
+html.dark .bg-teal-50,
+html.dark .bg-teal-50\/70 { background-color: #042f2e; }
+html.dark .hover\:bg-teal-50:hover,
+html.dark .hover\:bg-teal-100:hover { background-color: #134e4a; }
 html.dark .bg-emerald-50 { background-color: #022c22; }
 html.dark .hover\:bg-emerald-100:hover { background-color: #064e3b; }
 html.dark .bg-amber-50,
@@ -95,39 +95,39 @@ html.dark .hover\:bg-rose-100:hover { background-color: #881337; }
 html.dark .bg-rose-200 { background-color: #881337; }
 
 /* 文字（明色前提の濃い文字を明るく。text-white はそのまま） */
-html.dark .text-slate-900,
-html.dark .text-slate-800 { color: #f1f5f9; }
-html.dark .text-slate-700 { color: #e2e8f0; }
-html.dark .text-slate-600 { color: #cbd5e1; }
-html.dark .text-slate-500 { color: #a8b8cc; }
-html.dark .text-slate-400 { color: #94a3b8; }
-html.dark .hover\:text-slate-900:hover { color: #ffffff; }
-html.dark .text-sky-700,
-html.dark .text-sky-800,
-html.dark .text-sky-900,
-html.dark .text-sky-950 { color: #7dd3fc; }
+html.dark .text-stone-900,
+html.dark .text-stone-800 { color: #f5f5f4; }
+html.dark .text-stone-700 { color: #e7e5e4; }
+html.dark .text-stone-600 { color: #d6d3d1; }
+html.dark .text-stone-500 { color: #b8b2ab; }
+html.dark .text-stone-400 { color: #a8a29e; }
+html.dark .hover\:text-stone-900:hover { color: #ffffff; }
+html.dark .text-teal-700,
+html.dark .text-teal-800,
+html.dark .text-teal-900,
+html.dark .text-teal-950 { color: #8fd0c5; }
 html.dark .text-emerald-700,
 html.dark .text-emerald-800,
 html.dark .text-emerald-900,
-html.dark .text-emerald-950 { color: #6ee7b7; }
+html.dark .text-emerald-950 { color: #7fc8a9; }
 html.dark .text-amber-700,
 html.dark .text-amber-800,
 html.dark .text-amber-900,
-html.dark .text-amber-950 { color: #fcd34d; }
+html.dark .text-amber-950 { color: #e8c476; }
 html.dark .text-rose-700,
 html.dark .text-rose-800,
 html.dark .text-rose-900,
-html.dark .text-rose-950 { color: #fda4af; }
+html.dark .text-rose-950 { color: #e8a2ae; }
 
 /* 枠線・区切り */
-html.dark .border-slate-100,
-html.dark .border-slate-200 { border-color: var(--app-border); }
-html.dark .border-slate-300 { border-color: var(--app-border-strong); }
-html.dark .divide-slate-100 > :not([hidden]) ~ :not([hidden]),
-html.dark .divide-slate-200 > :not([hidden]) ~ :not([hidden]) { border-color: var(--app-border); }
-html.dark .border-sky-200,
-html.dark .border-sky-300 { border-color: #075985; }
-html.dark .hover\:border-sky-300:hover { border-color: #0284c7; }
+html.dark .border-stone-100,
+html.dark .border-stone-200 { border-color: var(--app-border); }
+html.dark .border-stone-300 { border-color: var(--app-border-strong); }
+html.dark .divide-stone-100 > :not([hidden]) ~ :not([hidden]),
+html.dark .divide-stone-200 > :not([hidden]) ~ :not([hidden]) { border-color: var(--app-border); }
+html.dark .border-teal-200,
+html.dark .border-teal-300 { border-color: #115e59; }
+html.dark .hover\:border-teal-300:hover { border-color: #0f766e; }
 html.dark .border-emerald-200,
 html.dark .border-emerald-300 { border-color: #065f46; }
 html.dark .border-amber-200,
@@ -144,10 +144,10 @@ html.dark textarea {
   border-color: var(--app-border-strong);
 }
 html.dark input::placeholder,
-html.dark textarea::placeholder { color: #94a3b8; }
+html.dark textarea::placeholder { color: #a8a29e; }
 html.dark option { background-color: var(--app-surface); color: var(--app-text); }
 
-html.dark ::selection { background-color: #334155; color: #f1f5f9; }
+html.dark ::selection { background-color: #44403c; color: #f5f5f4; }
 
 /*
  * 不定形の進捗バー。animate-pulse は不透明度しか変わらず「動いていない」
