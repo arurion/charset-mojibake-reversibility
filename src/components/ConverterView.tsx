@@ -84,7 +84,7 @@ export const ConverterView: React.FC<ConverterViewProps> = ({ charsets, matrixRo
       .catch((err) => {
         if (ignore) return;
         if (isAbortError(err)) setIndexCancelled(true);
-        else setIndexError(err instanceof Error ? err.message : '変換表インデックスの読込に失敗しました');
+        else setIndexError(err instanceof Error ? err.message : '変換表インデックスの読み込みに失敗しました');
       });
     // Do not abort on unmount: the shared cache keeps the load for the
     // next visit. Only the cancel button aborts.
@@ -177,7 +177,7 @@ export const ConverterView: React.FC<ConverterViewProps> = ({ charsets, matrixRo
     })().catch((err) => {
       if (ignore) return;
       if (isAbortError(err)) setTableCancelled(true);
-      else setLoadError(err instanceof Error ? err.message : '変換表の読込に失敗しました');
+      else setLoadError(err instanceof Error ? err.message : '変換表の読み込みに失敗しました');
     });
     return () => { ignore = true; };
     // resolved/aux are outputs of this effect; entry ids + retry drive it.
@@ -236,7 +236,7 @@ export const ConverterView: React.FC<ConverterViewProps> = ({ charsets, matrixRo
     <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded p-6 text-center space-y-3">
       <p role="status" className="text-sm">読み込みを中止しました。</p>
       <button type="button" onClick={() => setTableRetry((n) => n + 1)}
-        className="px-4 py-2 bg-sky-700 text-white rounded font-semibold text-sm focus:outline-none focus:ring-2 focus:ring-sky-600">
+        className="px-4 py-2 bg-slate-800 text-white rounded font-semibold text-sm focus:outline-none focus:ring-2 focus:ring-slate-500">
         もう一度読み込む</button>
     </div>
   ) : (
@@ -261,7 +261,7 @@ export const ConverterView: React.FC<ConverterViewProps> = ({ charsets, matrixRo
         <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded p-8 text-center space-y-3">
           <p role="status" className="text-sm">読み込みを中止しました。</p>
           <button type="button" onClick={() => setIndexRetry((n) => n + 1)}
-            className="px-4 py-2 bg-sky-700 text-white rounded font-semibold text-sm focus:outline-none focus:ring-2 focus:ring-sky-600">
+            className="px-4 py-2 bg-slate-800 text-white rounded font-semibold text-sm focus:outline-none focus:ring-2 focus:ring-slate-500">
             もう一度読み込む</button>
         </div>
       );
@@ -283,6 +283,18 @@ export const ConverterView: React.FC<ConverterViewProps> = ({ charsets, matrixRo
             {index.partial ? '（部分エクスポート）' : ''}
             {index.missing_count > 0 ? ` · 未対応 ${index.missing_count}表` : ''}
           </span>
+        </div>
+        <div className="space-y-1.5">
+          <label htmlFor="converter-input-text" className="text-xs font-semibold text-slate-700 dark:text-slate-200">
+            入力テキスト（Aで書かれたつもり）
+          </label>
+          <textarea
+            id="converter-input-text"
+            value={inputText}
+            onChange={(ev) => setInputText(ev.target.value)}
+            rows={3}
+            className="w-full border border-slate-300 dark:border-slate-600 rounded px-2.5 py-1.5 text-sm bg-white dark:bg-slate-900"
+          />
         </div>
         <div className="grid md:grid-cols-[1fr_auto_1fr] gap-3 items-start">
           <CharsetSelect
@@ -321,22 +333,10 @@ export const ConverterView: React.FC<ConverterViewProps> = ({ charsets, matrixRo
             {urlNotice}
           </div>
         )}
-        <div className="space-y-1.5">
-          <label htmlFor="converter-input-text" className="text-xs font-semibold text-slate-700 dark:text-slate-200">
-            入力テキスト（Aで書かれたつもり）
-          </label>
-          <textarea
-            id="converter-input-text"
-            value={inputText}
-            onChange={(ev) => setInputText(ev.target.value)}
-            rows={3}
-            className="w-full border border-slate-300 dark:border-slate-600 rounded px-2.5 py-1.5 text-sm bg-white dark:bg-slate-900"
-          />
-        </div>
         <div className="flex flex-wrap items-center gap-2 text-xs">
           {level !== null && (
             <span className="border border-slate-300 dark:border-slate-600 rounded px-2 py-1 font-mono">
-              安全性レベル A→B: {level}
+              可逆性レベル A→B: {level}
               {level === 0
                 ? '（壊れる入力が存在）'
                 : level === 1
@@ -373,7 +373,7 @@ export const ConverterView: React.FC<ConverterViewProps> = ({ charsets, matrixRo
 
       {loadError ? (
         <div className="bg-rose-50 dark:bg-rose-950 border border-rose-200 dark:border-rose-800 rounded p-4 text-sm text-rose-900 dark:text-rose-100">
-          変換表の読込エラー: {loadError}
+          変換表の読み込みエラー: {loadError}
         </div>
       ) : !result ? (
         loadingPanel
@@ -409,12 +409,12 @@ export const ConverterView: React.FC<ConverterViewProps> = ({ charsets, matrixRo
                 copyLabel: 'recovered', copyValue: cpsToText(result.recoveredCps) },
             ]} />
           <details className="border border-slate-200 dark:border-slate-700 rounded">
-            <summary className="text-xs font-semibold text-slate-600 dark:text-slate-300 px-3 py-2.5 cursor-pointer rounded focus:outline-none focus:ring-2 focus:ring-sky-600">
-              変換の約束事（詳しい説明）
+            <summary className="text-xs font-semibold text-slate-600 dark:text-slate-300 px-3 py-2.5 cursor-pointer rounded focus:outline-none focus:ring-2 focus:ring-slate-500">
+              変換仕様（詳細）
             </summary>
             <p className="text-xs text-slate-600 dark:text-slate-300 leading-relaxed px-3 pb-3">
               表に無い文字は '?' に、読めないバイトは置換文字（U+FFFD）に置き換えて数えます。
-              内部の規約では、符号化には往復語彙（|0）と符号化専用（|1/|4）の対応だけを使い、
+              この画面の変換仕様では、符号化には往復語彙（|0）と符号化専用（|1/|4）の対応だけを使い、
               復号は最長一致です。状態遷移系（ISO-2022等）は専用ドライバで処理し、
               補助表は Python codecs 等から生成しています。
             </p>

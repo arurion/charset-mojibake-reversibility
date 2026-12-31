@@ -17,17 +17,17 @@
         document.documentElement.style.colorScheme = dark ? 'dark' : 'light';
       })();
     </script>
-    <title>Mojibake Reversibility Lab — 文字コード文字化け可逆性・形式証明エクスプローラー</title>
-    <meta name="description" content="40系統・3,961規格（統合後2,249表）の変換テーブルを収集し、5,058,001ペアの文字化け可逆性・制御文字安全性をPython判定で検証する研究データビューア。Lean 4形式証明は旧1,210表が対象。" />
-    <meta property="og:title" content="Mojibake Reversibility Lab — 文字コード文字化け可逆性・形式証明" />
-    <meta property="og:description" content="2,249表・5,058,001ペアの文字化け上書き可逆性（3段階判定、Python判定）と、旧1,210表に対するLean 4形式証明をブラウザで検証。" />
+    <title>Mojibake Reversibility — 文字コードの文字化け可逆性と形式証明</title>
+    <meta name="description" content="40系統・3,961規格（統合後2,249表）の変換テーブルを収集し、5,058,001ペアの文字化け可逆性をPythonで判定した結果を表示する。Lean 4形式証明は旧1,210表が対象。" />
+    <meta property="og:title" content="Mojibake Reversibility — 文字コードの文字化け可逆性と形式証明" />
+    <meta property="og:description" content="2,249表・5,058,001ペアの文字化け上書き可逆性（レベル0〜3、Python判定）と、旧1,210表に対するLean 4形式証明をブラウザで確認できる。" />
     <meta property="og:type" content="website" />
     <meta name="twitter:card" content="summary_large_image" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&family=Noto+Sans+JP:wght@400;500;600;700&display=swap" rel="stylesheet" />
   </head>
-  <body class="bg-slate-50 text-slate-900 antialiased selection:bg-sky-100 selection:text-sky-900 dark:bg-slate-950 dark:text-slate-100 dark:selection:bg-sky-900 dark:selection:text-sky-50">
+  <body class="bg-slate-50 text-slate-900 antialiased selection:bg-slate-200 selection:text-slate-900 dark:bg-slate-950 dark:text-slate-100 dark:selection:bg-slate-700 dark:selection:text-sky-50">
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>

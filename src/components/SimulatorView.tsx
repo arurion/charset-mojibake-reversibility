@@ -67,7 +67,7 @@ export const SIM_PRESETS: SimPreset[] = [
     note: 'WHATWG windows-1252は256バイト全単射のため、文字化けしても再保存で完全に戻る（行列L1: 制御位置の扱いが異なる）',
   },
   {
-    label: 'UTF-8 → MacRoman [安全復元]',
+    label: 'UTF-8 → MacRoman [無欠損で復元]',
     text: '日本語の文字化け復元テスト Café € 100%',
     aId: 'std:utf-8',
     bId: 'whatwg:macintosh',
@@ -273,65 +273,7 @@ export const SimulatorView: React.FC<SimulatorViewProps> = ({
     <div className="space-y-4 sm:space-y-5">
       <div>
         <h2 className="text-base font-bold text-slate-900 dark:text-slate-50">シミュレータ</h2>
-        <p className="text-xs text-slate-600 dark:text-slate-300 mt-0.5">
-          ここは詳しく模擬する画面です。バイト列や、どこで壊れるかまで1バイトずつ確認できます。
-        </p>
       </div>
-      {/* Experiment Presets */}
-      <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded p-3.5 sm:p-4 space-y-2.5">
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-1">
-          <div className="text-xs font-semibold uppercase tracking-wider text-slate-600 dark:text-slate-300">
-            代表的な実験シナリオ（クリックで読み込み）
-          </div>
-          <div className="text-[11px] sm:text-xs text-slate-500 dark:text-slate-400 font-mono">
-            対応 {supportedCharsets.length} 規格 / 未対応 {charsets.length - supportedCharsets.length} 規格は選択不可
-          </div>
-        </div>
-        {matrixRows && (
-          <div className="flex flex-wrap gap-2">
-            <button
-              type="button"
-              onClick={() => suggestPair('safe')}
-              className="px-3 py-2 text-xs font-medium rounded border bg-emerald-50 dark:bg-emerald-950 text-emerald-900 dark:text-emerald-100 border-emerald-200 dark:border-emerald-800 hover:bg-emerald-100 dark:hover:bg-emerald-900 inline-flex items-center gap-1 focus:outline-none focus:ring-2 focus:ring-sky-600"
-            >
-              <Dices className="w-3.5 h-3.5" /> ランダムな安全ペア
-            </button>
-            <button
-              type="button"
-              onClick={() => suggestPair('danger')}
-              className="px-3 py-2 text-xs font-medium rounded border bg-rose-50 dark:bg-rose-950 text-rose-900 dark:text-rose-100 border-rose-200 dark:border-rose-800 hover:bg-rose-100 dark:hover:bg-rose-900 inline-flex items-center gap-1 focus:outline-none focus:ring-2 focus:ring-sky-600"
-            >
-              <Dices className="w-3.5 h-3.5" /> ランダムな危険ペア
-            </button>
-          </div>
-        )}
-        {/* Scenarios are a candidate list: ruled grid cells with the
-            explanation visible, not a wrap of pills with title-only notes. */}
-        <ul className="grid sm:grid-cols-2 lg:grid-cols-3 gap-px border border-slate-300 dark:border-slate-600 bg-slate-300 dark:bg-slate-600" aria-label="代表的な実験シナリオ">
-          {SIM_PRESETS.map((p) => {
-            const selected = aId === p.aId && bId === p.bId && inputText === p.text;
-            return (
-              <li key={p.label} className="min-w-0">
-                <button
-                  type="button"
-                  onClick={() => applyPreset(p)}
-                  aria-label={`${p.label}：${p.note}`}
-                  aria-pressed={selected}
-                  className={`w-full h-full px-2.5 py-2 break-words text-left focus:outline-none focus:ring-2 focus:ring-inset focus:ring-sky-600 ${
-                    selected
-                      ? 'bg-sky-700 text-white shadow-[inset_3px_0_0_#0c4a6e]'
-                      : 'bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800'
-                  }`}
-                >
-                  <span className={`block text-xs ${selected ? 'font-bold' : 'font-medium'}`}>{p.label}</span>
-                  <span className={`block text-[11px] leading-snug mt-0.5 ${selected ? 'text-sky-100' : 'text-slate-500 dark:text-slate-400'}`}>{p.note}</span>
-                </button>
-              </li>
-            );
-          })}
-        </ul>
-      </div>
-
       {/* Controls */}
       <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded p-3.5 sm:p-4 space-y-4">
         <div>
@@ -346,7 +288,7 @@ export const SimulatorView: React.FC<SimulatorViewProps> = ({
             value={inputText}
             onChange={(e) => setInputText(e.target.value)}
             rows={2}
-            className="w-full px-3 py-2 text-sm border border-slate-300 dark:border-slate-600 rounded font-mono bg-white dark:bg-slate-900 focus:outline-none focus:border-sky-600"
+            className="w-full px-3 py-2 text-sm border border-slate-300 dark:border-slate-600 rounded font-mono bg-white dark:bg-slate-900 focus:outline-none focus:border-slate-500"
             placeholder="文字化けさせたい文字列を入力してください..."
           />
           <div className="flex flex-wrap gap-1.5 mt-1.5">
@@ -476,11 +418,11 @@ export const SimulatorView: React.FC<SimulatorViewProps> = ({
             <div className="text-xs mt-1 leading-relaxed">{sim.verdictDetail}</div>
             {matrixLevel !== null && (
               <div className="text-xs mt-1 leading-relaxed">
-                あらゆる入力に対する保証（安全性レベル）：{matrixLevel}
+                全入力に対する可逆性レベル：{matrixLevel}
                 {sim.verdictLevel !== matrixLevel &&
                   (sim.verdictLevel > matrixLevel
                     ? ' — この入力には、レベルを下げる壊れ方が含まれていません。'
-                    : ' — この入力での結果が保証より低くなっています。近い表での代用や、約束事の違いが原因の可能性があります。')}
+                    : ' — この入力での結果が可逆性レベルより低くなっています。近い表での代用や、変換仕様の違いが原因の可能性があります。')}
               </div>
             )}
             {!sim.bytesEqual && (
@@ -511,7 +453,7 @@ export const SimulatorView: React.FC<SimulatorViewProps> = ({
                 ) },
             ]} />
           <details className="border border-slate-200 dark:border-slate-700 rounded">
-            <summary className="text-xs font-semibold text-slate-600 dark:text-slate-300 px-3 py-2.5 cursor-pointer rounded focus:outline-none focus:ring-2 focus:ring-sky-600">
+            <summary className="text-xs font-semibold text-slate-600 dark:text-slate-300 px-3 py-2.5 cursor-pointer rounded focus:outline-none focus:ring-2 focus:ring-slate-500">
               記号で書くと（詳しい説明）
             </summary>
             <p className="text-xs text-slate-600 dark:text-slate-300 leading-relaxed px-3 pb-3 font-mono break-words">
@@ -536,7 +478,7 @@ export const SimulatorView: React.FC<SimulatorViewProps> = ({
                   <button
                     type="button"
                     onClick={() => setByteLimit((n) => n + 120)}
-                    className="px-2.5 py-1 text-xs rounded border bg-slate-50 dark:bg-slate-800 border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-700 focus:outline-none focus:ring-2 focus:ring-sky-600"
+                    className="px-2.5 py-1 text-xs rounded border bg-slate-50 dark:bg-slate-800 border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-700 focus:outline-none focus:ring-2 focus:ring-slate-500"
                   >
                     もっと見る（残り{(sim.byteDiffs.length - byteLimit).toLocaleString()}件）
                   </button>
@@ -545,7 +487,7 @@ export const SimulatorView: React.FC<SimulatorViewProps> = ({
                   <button
                     type="button"
                     onClick={() => setByteLimit(120)}
-                    className="px-2.5 py-1 text-xs rounded border bg-slate-50 dark:bg-slate-800 border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-700 focus:outline-none focus:ring-2 focus:ring-sky-600"
+                    className="px-2.5 py-1 text-xs rounded border bg-slate-50 dark:bg-slate-800 border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-700 focus:outline-none focus:ring-2 focus:ring-slate-500"
                   >
                     折りたたむ
                   </button>
@@ -601,6 +543,64 @@ export const SimulatorView: React.FC<SimulatorViewProps> = ({
           </div>
         </div>
       )}
+        <p className="text-xs text-slate-600 dark:text-slate-300 mt-0.5">
+          バイト列と、どこで壊れるかを1バイトずつ確認する画面です。
+        </p>
+      {/* Experiment Presets */}
+      <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded p-3.5 sm:p-4 space-y-2.5">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-1">
+          <div className="text-xs font-semibold uppercase tracking-wider text-slate-600 dark:text-slate-300">
+            代表的な実験シナリオ（クリックで読み込み）
+          </div>
+          <div className="text-[11px] sm:text-xs text-slate-500 dark:text-slate-400 font-mono">
+            対応 {supportedCharsets.length} 規格 / 未対応 {charsets.length - supportedCharsets.length} 規格は選択不可
+          </div>
+        </div>
+        {matrixRows && (
+          <div className="flex flex-wrap gap-2">
+            <button
+              type="button"
+              onClick={() => suggestPair('safe')}
+              className="px-3 py-2 text-xs font-medium rounded border bg-emerald-50 dark:bg-emerald-950 text-emerald-900 dark:text-emerald-100 border-emerald-200 dark:border-emerald-800 hover:bg-emerald-100 dark:hover:bg-emerald-900 inline-flex items-center gap-1 focus:outline-none focus:ring-2 focus:ring-slate-500"
+            >
+              <Dices className="w-3.5 h-3.5" /> ランダム抽選（レベル2以上）
+            </button>
+            <button
+              type="button"
+              onClick={() => suggestPair('danger')}
+              className="px-3 py-2 text-xs font-medium rounded border bg-rose-50 dark:bg-rose-950 text-rose-900 dark:text-rose-100 border-rose-200 dark:border-rose-800 hover:bg-rose-100 dark:hover:bg-rose-900 inline-flex items-center gap-1 focus:outline-none focus:ring-2 focus:ring-slate-500"
+            >
+              <Dices className="w-3.5 h-3.5" /> ランダム抽選（レベル0）
+            </button>
+          </div>
+        )}
+        {/* Scenarios are a candidate list: ruled grid cells with the
+            explanation visible, not a wrap of pills with title-only notes. */}
+        <ul className="grid sm:grid-cols-2 lg:grid-cols-3 gap-px border border-slate-300 dark:border-slate-600 bg-slate-300 dark:bg-slate-600" aria-label="代表的な実験シナリオ">
+          {SIM_PRESETS.map((p) => {
+            const selected = aId === p.aId && bId === p.bId && inputText === p.text;
+            return (
+              <li key={p.label} className="min-w-0">
+                <button
+                  type="button"
+                  onClick={() => applyPreset(p)}
+                  aria-label={`${p.label}：${p.note}`}
+                  aria-pressed={selected}
+                  className={`w-full h-full px-2.5 py-2 break-words text-left focus:outline-none focus:ring-2 focus:ring-inset focus:ring-slate-500 ${
+                    selected
+                      ? 'bg-slate-800 text-white shadow-[inset_3px_0_0_#1e293b]'
+                      : 'bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800'
+                  }`}
+                >
+                  <span className={`block text-xs ${selected ? 'font-bold' : 'font-medium'}`}>{p.label}</span>
+                  <span className={`block text-[11px] leading-snug mt-0.5 ${selected ? 'text-slate-300' : 'text-slate-500 dark:text-slate-400'}`}>{p.note}</span>
+                </button>
+              </li>
+            );
+          })}
+        </ul>
+      </div>
+
     </div>
   );
 };

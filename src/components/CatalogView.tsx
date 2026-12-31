@@ -142,56 +142,6 @@ export const CatalogView: React.FC<CatalogViewProps> = ({
 
   return (
     <div className="space-y-4 sm:space-y-6 min-w-0">
-      {/* KPI Telemetry Strip */}
-      <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2.5 sm:gap-3">
-        <div className="bg-white border border-slate-200 rounded p-3 sm:p-3.5 min-w-0">
-          <div className="text-[11px] font-medium text-slate-500 uppercase tracking-wider">収集生テーブル数</div>
-          <div className="mt-1 text-xl sm:text-2xl font-semibold text-slate-900 font-mono tabular-nums">
-            {stats.raw_total.toLocaleString()}
-          </div>
-          <div className="mt-0.5 text-[11px] sm:text-xs text-slate-500">{sources.length}系統から抽出</div>
-        </div>
-        <div className="bg-white border border-slate-200 rounded p-3 sm:p-3.5 min-w-0">
-          <div className="text-[11px] font-medium text-slate-500 uppercase tracking-wider">正規化コード数</div>
-          <div className="mt-1 text-xl sm:text-2xl font-semibold text-sky-700 font-mono tabular-nums">
-            {stats.canonical_total.toLocaleString()}
-          </div>
-          <div className="mt-0.5 text-[11px] sm:text-xs text-slate-500">実体同一群: {stats.exact_merged_groups}</div>
-        </div>
-        <div className="bg-white border border-slate-200 rounded p-3 sm:p-3.5 min-w-0">
-          <div className="text-[11px] font-medium text-slate-500 uppercase tracking-wider">総検証ペア数</div>
-          <div className="mt-1 text-xl sm:text-2xl font-semibold text-slate-900 font-mono tabular-nums">
-            {(stats.canonical_total * stats.canonical_total).toLocaleString()}
-          </div>
-          <div className="mt-0.5 text-[11px] sm:text-xs text-slate-500">A × B 有向マトリクス</div>
-        </div>
-        <div className="bg-white border border-slate-200 rounded p-3 sm:p-3.5 min-w-0">
-          <div className="text-[11px] font-medium text-slate-500 uppercase tracking-wider">L3 制御含め完全一致</div>
-          <div className="mt-1 text-xl sm:text-2xl font-semibold text-emerald-700 font-mono tabular-nums">
-            {(stats.pair_counts_directed['3'] ?? 0).toLocaleString()}
-          </div>
-          <div className="mt-0.5 text-[11px] sm:text-xs text-slate-500">双方向クラスタ: {stats.bidir_cliques.level3}個</div>
-        </div>
-        <div className="bg-white border border-slate-200 rounded p-3 sm:p-3.5 min-w-0">
-          <div className="text-[11px] font-medium text-slate-500 uppercase tracking-wider">L1+L2+L3 可逆保存合計</div>
-          <div className="mt-1 text-xl sm:text-2xl font-semibold text-sky-700 font-mono tabular-nums">
-            {(
-              (stats.pair_counts_directed['1'] ?? 0) +
-              (stats.pair_counts_directed['2'] ?? 0) +
-              (stats.pair_counts_directed['3'] ?? 0)
-            ).toLocaleString()}
-          </div>
-          <div className="mt-0.5 text-[11px] sm:text-xs text-slate-500">片方向のみ安全: {stats.one_way_count.toLocaleString()}</div>
-        </div>
-        <div className="bg-white border border-slate-200 rounded p-3 sm:p-3.5 min-w-0">
-          <div className="text-[11px] font-medium text-slate-500 uppercase tracking-wider">L0 欠損・破壊ペア</div>
-          <div className="mt-1 text-xl sm:text-2xl font-semibold text-rose-700 font-mono tabular-nums">
-            {(stats.pair_counts_directed['0'] ?? 0).toLocaleString()}
-          </div>
-          <div className="mt-0.5 text-[11px] sm:text-xs text-slate-500">全体の{l0Percent}%が非可逆</div>
-        </div>
-      </div>
-
       {/* Filter Bar */}
       <div className="bg-white border border-slate-200 rounded p-3 sm:p-4 space-y-3">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-2.5 sm:gap-3">
@@ -206,7 +156,7 @@ export const CatalogView: React.FC<CatalogViewProps> = ({
                 setPage(0);
               }}
               placeholder="名前・ID・用途で検索（例: CP1252）"
-              className="w-full pl-9 pr-3 py-2 text-sm border border-slate-300 rounded bg-white text-slate-900 focus:outline-none focus:border-sky-600"
+              className="w-full pl-9 pr-3 py-2 text-sm border border-slate-300 rounded bg-white text-slate-900 focus:outline-none focus:border-slate-500"
             />
           </div>
           <select
@@ -216,7 +166,7 @@ export const CatalogView: React.FC<CatalogViewProps> = ({
               setSourceFilter(e.target.value);
               setPage(0);
             }}
-            className="w-full min-w-0 px-3 py-2 text-sm border border-slate-300 rounded bg-white text-slate-800 focus:outline-none focus:border-sky-600"
+            className="w-full min-w-0 px-3 py-2 text-sm border border-slate-300 rounded bg-white text-slate-800 focus:outline-none focus:border-slate-500"
           >
             <option value="ALL">すべての情報源 ({sources.length})</option>
             {sources.map((s) => (
@@ -232,7 +182,7 @@ export const CatalogView: React.FC<CatalogViewProps> = ({
               setModelFilter(e.target.value);
               setPage(0);
             }}
-            className="w-full min-w-0 px-3 py-2 text-sm border border-slate-300 rounded bg-white text-slate-800 focus:outline-none focus:border-sky-600"
+            className="w-full min-w-0 px-3 py-2 text-sm border border-slate-300 rounded bg-white text-slate-800 focus:outline-none focus:border-slate-500"
           >
             <option value="ALL">すべての文字の仕組み</option>
             {models.map((m) => (
@@ -250,7 +200,7 @@ export const CatalogView: React.FC<CatalogViewProps> = ({
               setAnomalyFilter(e.target.value);
               setPage(0);
             }}
-            className="w-full min-w-0 px-3 py-2 text-sm border border-slate-300 rounded bg-white text-slate-800 focus:outline-none focus:border-sky-600"
+            className="w-full min-w-0 px-3 py-2 text-sm border border-slate-300 rounded bg-white text-slate-800 focus:outline-none focus:border-slate-500"
           >
             <option value="ALL">すべての特性</option>
             <option value="HOLES">未定義穴あり</option>
@@ -287,9 +237,9 @@ export const CatalogView: React.FC<CatalogViewProps> = ({
             <Grid3X3 className="w-3.5 h-3.5" /> 詳細
           </button>
           <button type="button" disabled={!selected} onClick={() => selected && onSelectForCheck(selected.id)}
-            title="相性チェッカーで開く"
-            className="px-2.5 py-1.5 text-xs border border-sky-200 dark:border-sky-800 bg-sky-50 dark:bg-sky-950 hover:bg-sky-100 dark:hover:bg-sky-900 text-sky-800 dark:text-sky-200 rounded disabled:opacity-40">
-            相性
+            title="可逆性判定で開く"
+            className="px-2.5 py-1.5 text-xs border border-slate-300 dark:border-slate-600 bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-800 dark:text-slate-200 rounded disabled:opacity-40">
+            判定
           </button>
           <button type="button" disabled={!selected} onClick={() => selected && onSelectForGenerator(selected.id)}
             title="この文字コードをAとしてジェネレータで開く"
@@ -299,7 +249,7 @@ export const CatalogView: React.FC<CatalogViewProps> = ({
           <button type="button" disabled={!selected} onClick={() => selected && onSelectForSim(selected.id)}
             title="シミュレータで開く"
             className="px-2.5 py-1.5 text-xs border border-slate-200 dark:border-slate-600 bg-slate-50 dark:bg-slate-800 hover:bg-slate-100 dark:hover:bg-slate-700 text-slate-800 dark:text-slate-100 rounded disabled:opacity-40">
-            実験
+            模擬
           </button>
           <button type="button" disabled={!selected} onClick={() => selected && onSelectForConverter(selected.id)}
             title="この文字コードをAとして全表相互変換で開く"
@@ -319,7 +269,7 @@ export const CatalogView: React.FC<CatalogViewProps> = ({
             <button
               type="button"
               onClick={resetFilters}
-              className="px-3 py-1.5 text-xs border border-sky-200 bg-sky-50 hover:bg-sky-100 text-sky-800 rounded"
+              className="px-3 py-1.5 text-xs border border-slate-300 bg-slate-100 hover:bg-slate-200 text-slate-800 rounded"
             >
               検索条件をリセット
             </button>
@@ -340,18 +290,18 @@ export const CatalogView: React.FC<CatalogViewProps> = ({
                 aria-label={`${c.name} を選択`}
                 onClick={() => setSelectedId(c.id)}
                 onKeyDown={(e) => handleRowKeyDown(e, c)}
-                className={`p-3.5 space-y-2 cursor-pointer ${isSelected ? 'bg-sky-50 dark:bg-sky-950 ring-2 ring-inset ring-sky-600' : 'hover:bg-slate-50 dark:hover:bg-slate-800'}`}
+                className={`p-3.5 space-y-2 cursor-pointer ${isSelected ? 'bg-slate-100 dark:bg-slate-800 ring-2 ring-inset ring-slate-500' : 'hover:bg-slate-50 dark:hover:bg-slate-800'}`}
               >
                 <div className="flex items-start justify-between gap-2">
                   <div className="min-w-0">
                     <div className="font-semibold text-sm text-slate-900 dark:text-slate-50 break-words">
                       {c.name}
-                      {isSelected && <span className="ml-2 align-middle text-[10px] font-semibold px-1.5 py-0.5 rounded bg-sky-700 text-white">選択中</span>}
+                      {isSelected && <span className="ml-2 align-middle text-[10px] font-semibold px-1.5 py-0.5 rounded bg-slate-800 text-white">選択中</span>}
                     </div>
                     <div className="text-xs font-mono text-slate-500 break-all">
                       {c.id}
                       {c.alias_count > 1 && (
-                        <span className="ml-1.5 text-sky-700">· 同じ表の別名 {c.alias_count}件</span>
+                        <span className="ml-1.5 text-slate-700">· 同じ表の別名 {c.alias_count}件</span>
                       )}
                     </div>
                     {purpose && (
@@ -384,7 +334,7 @@ export const CatalogView: React.FC<CatalogViewProps> = ({
                       <span className="text-amber-700">· 制御領域に図形文字({c.c0_hijacked.length})</span>
                     )}
                     {c.c1_graphic.length > 0 && c.c1_count > 0 && (
-                      <span className="text-sky-700">· C1領域に混在({c.c1_graphic.length})</span>
+                      <span className="text-slate-700">· C1領域に混在({c.c1_graphic.length})</span>
                     )}
                     {c.ctrl_zero && <span className="text-slate-600">· 制御文字なし</span>}
                   </div>
@@ -420,17 +370,17 @@ export const CatalogView: React.FC<CatalogViewProps> = ({
                     aria-label={`${c.name} を選択${isSelected ? '（選択中）' : ''}`}
                     onClick={() => setSelectedId(c.id)}
                     onKeyDown={(e) => handleRowKeyDown(e, c)}
-                    className={`cursor-pointer transition-colors ${isSelected ? 'bg-sky-50 dark:bg-sky-950 shadow-[inset_3px_0_0_#0369a1]' : 'hover:bg-slate-50/80 dark:hover:bg-slate-800'}`}
+                    className={`cursor-pointer transition-colors ${isSelected ? 'bg-slate-100 dark:bg-slate-800 shadow-[inset_3px_0_0_#475569]' : 'hover:bg-slate-50/80 dark:hover:bg-slate-800'}`}
                   >
                     <td className="py-2.5 px-3 align-top max-w-md min-w-[220px]">
                       <div className="font-medium text-slate-900 dark:text-slate-50 break-words">
                         {c.name}
-                        {isSelected && <span className="ml-2 align-middle text-[10px] font-semibold px-1.5 py-0.5 rounded bg-sky-700 text-white">選択中</span>}
+                        {isSelected && <span className="ml-2 align-middle text-[10px] font-semibold px-1.5 py-0.5 rounded bg-slate-800 text-white">選択中</span>}
                       </div>
                       <div className="text-xs font-mono text-slate-500 break-all">
                         {c.id}
                         {c.alias_count > 1 && (
-                          <span className="ml-2 text-sky-700">· 同じ表の別名 {c.alias_count}件</span>
+                          <span className="ml-2 text-slate-700">· 同じ表の別名 {c.alias_count}件</span>
                         )}
                       </div>
                       {purpose && (
@@ -473,7 +423,7 @@ export const CatalogView: React.FC<CatalogViewProps> = ({
                           <span className="text-amber-700">· 制御領域に図形文字({c.c0_hijacked.length})</span>
                         )}
                         {c.c1_graphic.length > 0 && c.c1_count > 0 && (
-                          <span className="text-sky-700">· C1領域に混在({c.c1_graphic.length})</span>
+                          <span className="text-slate-700">· C1領域に混在({c.c1_graphic.length})</span>
                         )}
                         {c.ctrl_zero && <span className="text-slate-600">· 制御文字なし</span>}
                       </div>
@@ -511,6 +461,57 @@ export const CatalogView: React.FC<CatalogViewProps> = ({
           </div>
         </div>
         )}
+      </div>
+
+      {/* 統計は一覧の後。まず検索・選択・一覧が使える順序にする */}
+      {/* KPI Telemetry Strip */}
+      <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2.5 sm:gap-3">
+        <div className="bg-white border border-slate-200 rounded p-3 sm:p-3.5 min-w-0">
+          <div className="text-[11px] font-medium text-slate-500 uppercase tracking-wider">収集生テーブル数</div>
+          <div className="mt-1 text-xl sm:text-2xl font-semibold text-slate-900 font-mono tabular-nums">
+            {stats.raw_total.toLocaleString()}
+          </div>
+          <div className="mt-0.5 text-[11px] sm:text-xs text-slate-500">{sources.length}系統から抽出</div>
+        </div>
+        <div className="bg-white border border-slate-200 rounded p-3 sm:p-3.5 min-w-0">
+          <div className="text-[11px] font-medium text-slate-500 uppercase tracking-wider">正規化コード数</div>
+          <div className="mt-1 text-xl sm:text-2xl font-semibold text-slate-900 font-mono tabular-nums">
+            {stats.canonical_total.toLocaleString()}
+          </div>
+          <div className="mt-0.5 text-[11px] sm:text-xs text-slate-500">実体同一群: {stats.exact_merged_groups}</div>
+        </div>
+        <div className="bg-white border border-slate-200 rounded p-3 sm:p-3.5 min-w-0">
+          <div className="text-[11px] font-medium text-slate-500 uppercase tracking-wider">総検証ペア数</div>
+          <div className="mt-1 text-xl sm:text-2xl font-semibold text-slate-900 font-mono tabular-nums">
+            {(stats.canonical_total * stats.canonical_total).toLocaleString()}
+          </div>
+          <div className="mt-0.5 text-[11px] sm:text-xs text-slate-500">A × B 有向マトリクス</div>
+        </div>
+        <div className="bg-white border border-slate-200 rounded p-3 sm:p-3.5 min-w-0">
+          <div className="text-[11px] font-medium text-slate-500 uppercase tracking-wider">L3 制御含め完全一致</div>
+          <div className="mt-1 text-xl sm:text-2xl font-semibold text-slate-900 font-mono tabular-nums">
+            {(stats.pair_counts_directed['3'] ?? 0).toLocaleString()}
+          </div>
+          <div className="mt-0.5 text-[11px] sm:text-xs text-slate-500">双方向クラスタ: {stats.bidir_cliques.level3}個</div>
+        </div>
+        <div className="bg-white border border-slate-200 rounded p-3 sm:p-3.5 min-w-0">
+          <div className="text-[11px] font-medium text-slate-500 uppercase tracking-wider">L1+L2+L3 可逆保存合計</div>
+          <div className="mt-1 text-xl sm:text-2xl font-semibold text-slate-900 font-mono tabular-nums">
+            {(
+              (stats.pair_counts_directed['1'] ?? 0) +
+              (stats.pair_counts_directed['2'] ?? 0) +
+              (stats.pair_counts_directed['3'] ?? 0)
+            ).toLocaleString()}
+          </div>
+          <div className="mt-0.5 text-[11px] sm:text-xs text-slate-500">片方向のみ可逆: {stats.one_way_count.toLocaleString()}</div>
+        </div>
+        <div className="bg-white border border-slate-200 rounded p-3 sm:p-3.5 min-w-0">
+          <div className="text-[11px] font-medium text-slate-500 uppercase tracking-wider">L0 欠損・破壊ペア</div>
+          <div className="mt-1 text-xl sm:text-2xl font-semibold text-slate-900 font-mono tabular-nums">
+            {(stats.pair_counts_directed['0'] ?? 0).toLocaleString()}
+          </div>
+          <div className="mt-0.5 text-[11px] sm:text-xs text-slate-500">全体の{l0Percent}%が非可逆</div>
+        </div>
       </div>
 
       {/* Inspector Modal for 256-byte grid & Aliases */}
@@ -626,7 +627,7 @@ export const CatalogView: React.FC<CatalogViewProps> = ({
                       let cellCls = 'bg-white text-slate-900 border-slate-200';
                       if (isHole) cellCls = 'bg-amber-100 text-amber-800 border-amber-300';
                       else if (isFallback) cellCls = 'bg-rose-100 text-rose-800 border-rose-300';
-                      else if (isCtrl) cellCls = 'bg-sky-50 text-sky-800 border-sky-200';
+                      else if (isCtrl) cellCls = 'bg-slate-100 text-slate-800 border-slate-300';
                       const hex = byteVal.toString(16).toUpperCase().padStart(2, '0');
                       const uStr = isHole ? 'UNMAPPED' : seq.map((c) => `U+${c.toString(16).toUpperCase().padStart(4, '0')}`).join(' ');
                       const cellLabel = `Byte 0x${hex} → ${uStr} (${isCtrl ? controlName(cp) : cpDisplay(cp)})`;

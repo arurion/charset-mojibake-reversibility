@@ -250,7 +250,7 @@ function encodeWithDriver(
       unmapped: [],
       cps: [],
       supported: false,
-      reason: `${charset.name} (${charset.model_type}) のフルマルチバイトエンコーダは軽量ブラウザバンドル対象外です。`,
+      reason: `${charset.name} (${charset.model_type}) はこの画面の符号化に対応していません。`,
     };
   }
 
@@ -349,12 +349,12 @@ function encodeWithDriver(
   }
 
   if (!cjk) {
-    return { bytes: [], unmapped: [], cps: [], supported: false, reason: 'CJK変換テーブル読込中です...' };
+    return { bytes: [], unmapped: [], cps: [], supported: false, reason: 'CJK変換テーブルを読み込み中です...' };
   }
 
   if (driver === 'cp932' || driver === 'sjis_2004') {
     const tbl = getCompiledCjk(driver === 'cp932' ? 'cp932' : 'sjis_2004', cjk);
-    if (!tbl) return { bytes: [], unmapped: [], cps: [], supported: false, reason: 'SJISテーブル未読込' };
+    if (!tbl) return { bytes: [], unmapped: [], cps: [], supported: false, reason: 'SJISテーブル未読み込み' };
     for (const ch of chars) {
       const cp = ch.codePointAt(0)!;
       if (cp <= 0x7f) {
@@ -378,7 +378,7 @@ function encodeWithDriver(
   if (driver === 'euc_jp' || driver === 'euc_jis_2004') {
     const key = driver === 'euc_jp' ? 'jis0208' : 'euc_jis_2004';
     const tbl = getCompiledCjk(key, cjk);
-    if (!tbl) return { bytes: [], unmapped: [], cps: [], supported: false, reason: 'EUC-JPテーブル未読込' };
+    if (!tbl) return { bytes: [], unmapped: [], cps: [], supported: false, reason: 'EUC-JPテーブル未読み込み' };
     for (const ch of chars) {
       const cp = ch.codePointAt(0)!;
       if (cp <= 0x7f) {
@@ -407,7 +407,7 @@ function encodeWithDriver(
     driver === 'cp50222'
   ) {
     const tbl = getCompiledCjk('jis0208', cjk);
-    if (!tbl) return { bytes: [], unmapped: [], cps: [], supported: false, reason: 'JIS0208テーブル未読込' };
+    if (!tbl) return { bytes: [], unmapped: [], cps: [], supported: false, reason: 'JIS0208テーブル未読み込み' };
     type State = 'ascii' | 'jis' | 'katakana';
     let state: State = 'ascii';
     const toAscii = () => {
@@ -456,7 +456,7 @@ function encodeWithDriver(
 
   if (driver === 'gbk' || driver === 'big5' || driver === 'cp949') {
     const tbl = getCompiledCjk(driver, cjk);
-    if (!tbl) return { bytes: [], unmapped: [], cps: [], supported: false, reason: `${driver}テーブル未読込` };
+    if (!tbl) return { bytes: [], unmapped: [], cps: [], supported: false, reason: `${driver}テーブル未読み込み` };
     for (const ch of chars) {
       const cp = ch.codePointAt(0)!;
       if (cp <= 0x7f) {
@@ -661,11 +661,11 @@ function decodeWithDriver(
     return { tokens, supported: true };
   }
 
-  if (!cjk) return { tokens: [], supported: false, reason: 'CJKテーブル未読込' };
+  if (!cjk) return { tokens: [], supported: false, reason: 'CJKテーブル未読み込み' };
 
   if (driver === 'cp932' || driver === 'sjis_2004') {
     const tbl = getCompiledCjk(driver === 'cp932' ? 'cp932' : 'sjis_2004', cjk);
-    if (!tbl) return { tokens: [], supported: false, reason: 'SJISテーブル未読込' };
+    if (!tbl) return { tokens: [], supported: false, reason: 'SJISテーブル未読み込み' };
     let i = 0;
     while (i < bytes.length) {
       const b1 = bytes[i];
@@ -695,7 +695,7 @@ function decodeWithDriver(
 
   if (driver === 'euc_jp' || driver === 'euc_jis_2004') {
     const tbl = getCompiledCjk(driver === 'euc_jp' ? 'jis0208' : 'euc_jis_2004', cjk);
-    if (!tbl) return { tokens: [], supported: false, reason: 'EUC-JPテーブル未読込' };
+    if (!tbl) return { tokens: [], supported: false, reason: 'EUC-JPテーブル未読み込み' };
     let i = 0;
     while (i < bytes.length) {
       const b1 = bytes[i];
@@ -736,7 +736,7 @@ function decodeWithDriver(
     driver === 'cp50222'
   ) {
     const tbl = getCompiledCjk('jis0208', cjk);
-    if (!tbl) return { tokens: [], supported: false, reason: 'JIS0208テーブル未読込' };
+    if (!tbl) return { tokens: [], supported: false, reason: 'JIS0208テーブル未読み込み' };
     type State = 'ascii' | 'jis' | 'katakana';
     let state: State = 'ascii';
     let i = 0;
@@ -778,7 +778,7 @@ function decodeWithDriver(
 
   if (driver === 'gbk' || driver === 'big5' || driver === 'cp949') {
     const tbl = getCompiledCjk(driver, cjk);
-    if (!tbl) return { tokens: [], supported: false, reason: `${driver}テーブル未読込` };
+    if (!tbl) return { tokens: [], supported: false, reason: `${driver}テーブル未読み込み` };
     const trailOk = (b1: number, b2: number): boolean => {
       if (driver === 'gbk') return b1 >= 0x81 && b1 <= 0xfe && b2 >= 0x40 && b2 <= 0xfe && b2 !== 0x7f;
       if (driver === 'big5')
@@ -987,7 +987,7 @@ export function runMojibakeSimulation(
       verdictDetail = '完全に戻り、普通の文字が制御文字に化けることもありません。ただし、もともとの制御文字の意味までは一致しません。';
     } else {
       verdictLevel = 3;
-      verdictLabel = '完全に安全に戻ります（レベル3）';
+      verdictLabel = '欠けずに戻り、制御文字の位置と意味も一致します（レベル3）';
       verdictDetail = `全${origBytes.length}バイトが欠けずに保存され、制御文字の位置と意味も一致して、元の文字列へ復元できます。`;
     }
   }

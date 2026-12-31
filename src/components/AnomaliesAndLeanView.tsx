@@ -47,7 +47,7 @@ export const AnomaliesAndLeanView: React.FC<AnomaliesAndLeanViewProps> = ({ data
   if (!data) {
     return (
       <div className="bg-white border border-slate-200 rounded p-8 text-center text-sm text-slate-500">
-        特異ケース＆Lean 4証明データを読込中です...
+        特異ケース＆Lean 4証明データを読み込み中です...
       </div>
     );
   }
@@ -67,21 +67,21 @@ export const AnomaliesAndLeanView: React.FC<AnomaliesAndLeanViewProps> = ({ data
             type="button"
             onClick={() => setSubTab('anomalies')}
             aria-pressed={subTab === 'anomalies'}
-            className={`px-3 py-2 sm:py-1.5 text-xs sm:text-sm break-words text-left focus:outline-none focus:ring-2 focus:ring-inset focus:ring-sky-600 ${
+            className={`px-3 py-2 sm:py-1.5 text-xs sm:text-sm break-words text-left focus:outline-none focus:ring-2 focus:ring-inset focus:ring-slate-500 ${
               subTab === 'anomalies'
-                ? 'bg-sky-700 text-white font-bold shadow-[inset_3px_0_0_#0c4a6e]'
+                ? 'bg-slate-800 text-white font-bold shadow-[inset_3px_0_0_#1e293b]'
                 : 'bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-200 font-medium hover:bg-slate-50 dark:hover:bg-slate-800'
             }`}
           >
-            特異ケース（珍種文字コード）実測一覧
+            特異ケースの実測一覧
           </button>
           <button
             type="button"
             onClick={() => setSubTab('lean')}
             aria-pressed={subTab === 'lean'}
-            className={`px-3 py-2 sm:py-1.5 text-xs sm:text-sm break-words text-left focus:outline-none focus:ring-2 focus:ring-inset focus:ring-sky-600 ${
+            className={`px-3 py-2 sm:py-1.5 text-xs sm:text-sm break-words text-left focus:outline-none focus:ring-2 focus:ring-inset focus:ring-slate-500 ${
               subTab === 'lean'
-                ? 'bg-sky-700 text-white font-bold shadow-[inset_3px_0_0_#0c4a6e]'
+                ? 'bg-slate-800 text-white font-bold shadow-[inset_3px_0_0_#1e293b]'
                 : 'bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-200 font-medium hover:bg-slate-50 dark:hover:bg-slate-800'
             }`}
           >
@@ -134,15 +134,15 @@ export const AnomaliesAndLeanView: React.FC<AnomaliesAndLeanViewProps> = ({ data
                 type="button"
                 onClick={() => setAnomalySection(card.key as typeof anomalySection)}
                 aria-pressed={anomalySection === card.key}
-                className={`text-left border rounded p-3 transition-colors focus:outline-none focus:ring-2 focus:ring-sky-600 ${
+                className={`text-left border rounded p-3 transition-colors focus:outline-none focus:ring-2 focus:ring-slate-500 ${
                   anomalySection === card.key
-                    ? 'bg-sky-50 dark:bg-sky-950 border-sky-600 shadow-[inset_3px_0_0_#0369a1]'
+                    ? 'bg-slate-100 dark:bg-slate-800 border-slate-500 shadow-[inset_3px_0_0_#475569]'
                     : 'bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800'
                 }`}
               >
                 <div className="text-xs font-medium text-slate-600 dark:text-slate-300 break-words">
                   {card.title}
-                  {anomalySection === card.key && <span className="ml-2 font-bold text-sky-800 dark:text-sky-200">選択中</span>}
+                  {anomalySection === card.key && <span className="ml-2 font-bold text-slate-800 dark:text-slate-200">選択中</span>}
                 </div>
                 <div className="mt-1 text-xl font-semibold font-mono tabular-nums text-slate-900">
                   {card.count}
@@ -355,7 +355,7 @@ export const AnomaliesAndLeanView: React.FC<AnomaliesAndLeanViewProps> = ({ data
                       </div>
                       {p && <div className="text-slate-700 break-words">用途: {p}</div>}
                       <div className="font-mono text-[11px] tabular-nums flex gap-3 pt-0.5">
-                        <span className="text-sky-700">C1制御 {item.c1_count}</span>
+                        <span className="text-slate-700">C1制御 {item.c1_count}</span>
                         <span className="text-emerald-700">C1図形 {item.c1_graphic_count}</span>
                         <span className="text-amber-700">穴 {item.hole_count}</span>
                       </div>
@@ -385,7 +385,7 @@ export const AnomaliesAndLeanView: React.FC<AnomaliesAndLeanViewProps> = ({ data
                             {p && <div className="font-sans text-slate-700 mt-0.5 break-words">用途: {p}</div>}
                           </td>
                           <td className="py-2 px-3 text-slate-600 break-words">{item.source}</td>
-                          <td className="py-2 px-3 text-right tabular-nums text-sky-700">{item.c1_count}</td>
+                          <td className="py-2 px-3 text-right tabular-nums text-slate-700">{item.c1_count}</td>
                           <td className="py-2 px-3 text-right tabular-nums text-emerald-700">
                             {item.c1_graphic_count}
                           </td>
@@ -485,34 +485,34 @@ export const AnomaliesAndLeanView: React.FC<AnomaliesAndLeanViewProps> = ({ data
                 <div className="border border-slate-200 rounded p-3.5 space-y-1.5">
                   <div className="font-semibold text-slate-900 font-mono">1. Windows-1252 (CP1252) の 3〜4分裂</div>
                   <p>
-                    ・<code className="text-sky-800 break-all">unicode:VENDORS/MICSFT/WINDOWS/CP1252</code>: 厳格Microsoft版。0x81, 0x8D, 0x8F, 0x90, 0x9D の <strong>5穴</strong> があり、C1制御は0個。
+                    ・<code className="text-slate-800 break-all">unicode:VENDORS/MICSFT/WINDOWS/CP1252</code>: 厳格Microsoft版。0x81, 0x8D, 0x8F, 0x90, 0x9D の <strong>5穴</strong> があり、C1制御は0個。
                   </p>
                   <p>
-                    ・<code className="text-sky-800 break-all">whatwg:windows-1252</code>: ブラウザ標準。上記5穴をC1制御U+0081..U+009Dとして透過するため <strong>未定義0個・C1領域に混在</strong>。
+                    ・<code className="text-slate-800 break-all">whatwg:windows-1252</code>: ブラウザ標準。上記5穴をC1制御U+0081..U+009Dとして透過するため <strong>未定義0個・C1領域に混在</strong>。
                   </p>
                   <p>
-                    ・<code className="text-sky-800 break-all">ucm:ibm-1252_P100-2000</code>: 0x80〜0x9Fに <strong>8個のC1制御文字</strong> を持つIBM独自定義。
+                    ・<code className="text-slate-800 break-all">ucm:ibm-1252_P100-2000</code>: 0x80〜0x9Fに <strong>8個のC1制御文字</strong> を持つIBM独自定義。
                   </p>
                 </div>
                 <div className="border border-slate-200 rounded p-3.5 space-y-1.5">
                   <div className="font-semibold text-slate-900 font-mono">2. MacRoman の歴史的欠損修正</div>
                   <p>
-                    ・<code className="text-sky-800 break-all">ucm:glibc-MACINTOSH-2.1.2</code>: 古いglibc実装では <strong>0xF6 (ˆ), 0xF7 (˜) に2つの穴</strong> が存在し完全単射ではない。
+                    ・<code className="text-slate-800 break-all">ucm:glibc-MACINTOSH-2.1.2</code>: 古いglibc実装では <strong>0xF6 (ˆ), 0xF7 (˜) に2つの穴</strong> が存在し完全単射ではない。
                   </p>
                   <p>
-                    ・<code className="text-sky-800 break-all">whatwg:macintosh</code> / <code className="text-sky-800 break-all">glibc-MACINTOSH-2.3.3</code>: 256バイト全単射に修正され、UTF-8→MacRoman 100%可逆性の基盤となった。
+                    ・<code className="text-slate-800 break-all">whatwg:macintosh</code> / <code className="text-slate-800 break-all">glibc-MACINTOSH-2.3.3</code>: 256バイト全単射に修正され、UTF-8→MacRoman 100%可逆性の基盤となった。
                   </p>
                 </div>
                 <div className="border border-slate-200 rounded p-3.5 space-y-1.5">
                   <div className="font-semibold text-slate-900 font-mono">3. EBCDIC 改行コード NL(0x15) ⇄ LF(0x25) の揺れ</div>
                   <p>
-                    ・<code className="text-sky-800 break-all">unicode:VENDORS/MICSFT/EBCDIC/CP037</code> は 0x15→U+0085(NEL), 0x25→U+000A(LF) だが、AIX/OpenEdition系 (<code className="text-sky-800">IBM-1047</code> のUnix変種) では 0x15 と 0x25 をスワップするテーブルが存在し、条件3の制御意味一致判定で明確に別クラスタへ分離される。
+                    ・<code className="text-slate-800 break-all">unicode:VENDORS/MICSFT/EBCDIC/CP037</code> は 0x15→U+0085(NEL), 0x25→U+000A(LF) だが、AIX/OpenEdition系 (<code className="text-slate-800">IBM-1047</code> のUnix変種) では 0x15 と 0x25 をスワップするテーブルが存在し、条件3の制御意味一致判定で明確に別クラスタへ分離される。
                   </p>
                 </div>
                 <div className="border border-slate-200 rounded p-3.5 space-y-1.5">
                   <div className="font-semibold text-slate-900 font-mono">4. BestFit テーブルのフォールバック罠</div>
                   <p>
-                    ・Unicode Consortium <code className="text-sky-800 break-all">WindowsBestFit/bestfit*.txt</code> は「˜→~」「ā→a」等の大量の代替置換を含むため、元の規格テーブルと名前が似ていても自己往復で文字が化ける。
+                    ・Unicode Consortium <code className="text-slate-800 break-all">WindowsBestFit/bestfit*.txt</code> は「˜→~」「ā→a」等の大量の代替置換を含むため、元の規格テーブルと名前が似ていても自己往復で文字が化ける。
                   </p>
                 </div>
               </div>
@@ -522,36 +522,6 @@ export const AnomaliesAndLeanView: React.FC<AnomaliesAndLeanViewProps> = ({ data
       ) : (
         /* Lean 4 Formal Proof Viewer */
         <div className="space-y-4">
-          {/* Theorem Inventory */}
-          <div className="bg-white border border-slate-200 rounded overflow-hidden">
-            <div className="p-3.5 bg-slate-50 border-b border-slate-200 flex flex-wrap items-center justify-between gap-2">
-              <div className="text-xs font-semibold uppercase tracking-wider text-slate-700">
-                形式証明済み定理一覧（旧1,210表限定、{lean_proofs.theorems.length}件 · Lean 4.16.0 標準カーネル検証）
-              </div>
-              <span className="text-xs font-mono text-emerald-700 inline-flex items-center gap-1">
-                <CheckCircle2 className="w-3.5 h-3.5" /> すべて `lake build` & `#print axioms` 合格
-              </span>
-            </div>
-            <div className="divide-y divide-slate-100 text-xs">
-              {lean_proofs.theorems.length === 0 && (
-                <div className="px-3.5 sm:px-4 py-3 text-sm text-slate-600">
-                  該当する定理がありません。
-                </div>
-              )}
-              {lean_proofs.theorems.map((t) => (
-                <div key={t.name} className="px-3.5 sm:px-4 py-2.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-                  <div className="min-w-0">
-                    <div className="font-mono font-semibold text-sky-900 break-all">{t.name}</div>
-                    <div className="text-slate-600 mt-0.5 leading-relaxed break-words">{t.summary}</div>
-                  </div>
-                  <span className="px-2 py-0.5 border border-slate-200 bg-slate-50 rounded font-mono text-[11px] text-slate-700 self-start sm:self-center break-words max-w-full">
-                    {t.category}
-                  </span>
-                </div>
-              ))}
-            </div>
-          </div>
-
           {/* Lean Source Viewer + Execution Log */}
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
             <div className="bg-white border border-slate-200 rounded overflow-hidden flex flex-col">
@@ -560,7 +530,7 @@ export const AnomaliesAndLeanView: React.FC<AnomaliesAndLeanViewProps> = ({ data
                   htmlFor="lean-file-select"
                   className="text-xs font-semibold text-slate-700 inline-flex items-center gap-1.5"
                 >
-                  <FileCode2 className="w-4 h-4 text-sky-700" /> Lean 4 証明コード
+                  <FileCode2 className="w-4 h-4 text-slate-700" /> Lean 4 証明コード
                 </label>
                 <select
                   id="lean-file-select"
@@ -583,7 +553,7 @@ export const AnomaliesAndLeanView: React.FC<AnomaliesAndLeanViewProps> = ({ data
             <div className="bg-white border border-slate-200 rounded overflow-hidden flex flex-col">
               <div className="p-3 bg-slate-50 border-b border-slate-200 flex items-center justify-between">
                 <span className="text-xs font-semibold text-slate-700 inline-flex items-center gap-1.5">
-                  <Terminal className="w-4 h-4 text-emerald-700" /> 実機コンパイル＆公理監査ログ
+                  <Terminal className="w-4 h-4 text-emerald-700" /> コンパイルと公理監査のログ
                 </span>
                 <span className="text-[11px] font-mono text-slate-500">0 sorry</span>
               </div>
@@ -593,11 +563,41 @@ export const AnomaliesAndLeanView: React.FC<AnomaliesAndLeanViewProps> = ({ data
             </div>
           </div>
 
+          {/* Theorem Inventory */}
+          <div className="bg-white border border-slate-200 rounded overflow-hidden">
+            <div className="p-3.5 bg-slate-50 border-b border-slate-200 flex flex-wrap items-center justify-between gap-2">
+              <div className="text-xs font-semibold uppercase tracking-wider text-slate-700">
+                形式証明済み定理一覧（旧1,210表限定、{lean_proofs.theorems.length}件 · Lean 4.16.0 標準カーネル検証）
+              </div>
+              <span className="text-xs font-mono text-emerald-700 inline-flex items-center gap-1">
+                <CheckCircle2 className="w-3.5 h-3.5" /> すべて `lake build` & `#print axioms` 合格
+              </span>
+            </div>
+            <div className="divide-y divide-slate-100 text-xs">
+              {lean_proofs.theorems.length === 0 && (
+                <div className="px-3.5 sm:px-4 py-3 text-sm text-slate-600">
+                  該当する定理がありません。
+                </div>
+              )}
+              {lean_proofs.theorems.map((t) => (
+                <div key={t.name} className="px-3.5 sm:px-4 py-2.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                  <div className="min-w-0">
+                    <div className="font-mono font-semibold text-slate-900 break-all">{t.name}</div>
+                    <div className="text-slate-600 mt-0.5 leading-relaxed break-words">{t.summary}</div>
+                  </div>
+                  <span className="px-2 py-0.5 border border-slate-200 bg-slate-50 rounded font-mono text-[11px] text-slate-700 self-start sm:self-center break-words max-w-full">
+                    {t.category}
+                  </span>
+                </div>
+              ))}
+            </div>
+          </div>
+
           <div className="p-3.5 bg-emerald-50 dark:bg-emerald-950 border border-emerald-200 dark:border-emerald-800 rounded text-xs text-emerald-950 dark:text-emerald-50 flex items-start gap-2 leading-relaxed">
             <CheckCircle2 className="w-4 h-4 shrink-0 mt-0.5 text-emerald-700 dark:text-emerald-300" />
             <div className="space-y-1.5 min-w-0">
               <div>
-                <strong>証明のやり方:</strong> 「証明したことにする」抜け道は使わず、Lean 4 の標準の検証だけで確かめています。
+                <strong>証明の方法:</strong> 未証明の仮定（sorry等）を使わず、Lean 4 の標準カーネルで検証しています。
               </div>
               <div>
                 <strong>証明の範囲（旧1,210表・1,464,100ペア）:</strong> Lean証明は全表拡張前の1,210表に対するものです。現在の2,249表・5,058,001ペアはPython判定であり、Lean証明の対象外です。旧集合でも一部はPython判定に依ります（詳細はREPORT 6.2節）。

@@ -13,7 +13,7 @@
     --app-text-muted: #475569;
     --app-border: #e2e8f0;
     --app-border-strong: #cbd5e1;
-    --app-accent: #0369a1;
+    --app-accent: #475569;
     /* 実測したstickyヘッダー高。配下のstickyバーはこの直下に付ける */
     --sticky-header-h: 88px;
   }
@@ -35,7 +35,7 @@
     --app-text-muted: #cbd5e1;
     --app-border: #334155;
     --app-border-strong: #475569;
-    --app-accent: #38bdf8;
+    --app-accent: #94a3b8;
   }
 
   body {
@@ -147,4 +147,19 @@ html.dark input::placeholder,
 html.dark textarea::placeholder { color: #94a3b8; }
 html.dark option { background-color: var(--app-surface); color: var(--app-text); }
 
-html.dark ::selection { background-color: #075985; color: #f0f9ff; }
+html.dark ::selection { background-color: #334155; color: #f1f5f9; }
+
+/*
+ * 不定形の進捗バー。animate-pulse は不透明度しか変わらず「動いていない」
+ * ように見えるため、帯そのものが横へ流れる形にする。
+ */
+@keyframes progress-slide {
+  0% { transform: translateX(-110%); }
+  100% { transform: translateX(320%); }
+}
+.progress-indeterminate {
+  animation: progress-slide 1.15s ease-in-out infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .progress-indeterminate { animation-duration: 2.6s; }
+}

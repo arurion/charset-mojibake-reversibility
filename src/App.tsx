@@ -275,11 +275,11 @@ export default function App() {
 
   const navItems: Array<{ key: TabKey; label: string; shortLabel: string }> = [
     { key: 'catalog', label: 'カタログ＆検索', shortLabel: 'カタログ' },
-    { key: 'compatibility', label: '相性チェッカー', shortLabel: '相性判定' },
+    { key: 'compatibility', label: '可逆性判定', shortLabel: '可逆性判定' },
     { key: 'generator', label: '文字化けジェネレータ', shortLabel: '生成' },
     { key: 'simulator', label: 'シミュレータ', shortLabel: '模擬' },
     { key: 'converter', label: '全表相互変換', shortLabel: '相互変換' },
-    { key: 'anomalies', label: '特異ケースとLean 4', shortLabel: '珍種·Lean4' },
+    { key: 'anomalies', label: '特異ケースとLean 4', shortLabel: '特異·Lean4' },
   ];
 
   // タブの左右/Home/Endキー移動（移動先をそのまま選択する自動アクティベーション）
@@ -318,6 +318,15 @@ export default function App() {
     const controller = new AbortController();
     loadAbortRef.current = controller;
     let cancelled = false;
+    // 圧縮転送では展開後総量がヘッダから分からず、バーが固定幅になって
+    // 「動いていない」ように見えた。バー用にだけ既知の展開後サイズ
+    // （public/data の実ファイルサイズ。データ再生成時に更新）を使い、
+    // 展開済み量の割合で幅を変える。数値表示は実測のまま分ける。
+    const EXPECTED_EXPANDED: Record<string, number> = {
+      './data/explorer_bundle.json': 18253609,
+      './data/simulator_cjk_tables.json': 1382825,
+      './data/anomalies_and_proofs.json': 191528,
+    };
     async function fetchJsonWithProgress<T>(url: string, subject: string): Promise<T> {
       const res = await fetch(url, { signal: controller.signal });
       if (!res.ok) throw new Error(`${url} HTTP ${res.status}`);
@@ -332,7 +341,7 @@ export default function App() {
       const totalHeader = Number(res.headers.get('content-length'));
       const headerBytes = Number.isFinite(totalHeader) && totalHeader > 0 ? totalHeader : null;
       const wireTotal = wireCompressed ? headerBytes : null;
-      const total = wireCompressed ? null : headerBytes;
+      const total = wireCompressed ? (EXPECTED_EXPANDED[url] ?? null) : headerBytes;
       if (!res.body) {
         setLoadProgress({ subject, stage: 'download', loaded: 0, total, wireTotal, expanded: wireCompressed ? 0 : null });
         return await res.json() as T;
@@ -348,7 +357,7 @@ export default function App() {
         // 表示上の分子は分母を超えさせない（ヘッダが実サイズと食い違う場合の保険）
         setLoadProgress({
           subject, stage: 'download',
-          loaded: total ? Math.min(loaded, total) : loaded,
+          loaded: total ? Math.min(loaded, wireCompressed ? Math.floor(total * 0.99) : total) : loaded,
           total, wireTotal, expanded: wireCompressed ? loaded : null,
         });
         // 大きな読込でも画面が固まらないよう定期的に描画へ譲る
@@ -384,9 +393,9 @@ export default function App() {
       } catch (err) {
         if (cancelled) return;
         if (err instanceof DOMException && err.name === 'AbortError') {
-          setLoadError('読み込みを中止しました。もう一度読み込む場合は下のボタンを押してください。');
+          setLoadError('読み込みを中止しました。再試行するには下のボタンを押してください。');
         } else {
-          setLoadError(err instanceof Error ? err.message : 'データ読込に失敗しました');
+          setLoadError(err instanceof Error ? err.message : 'データの読み込みに失敗しました');
         }
         setLoadProgress(null);
       }
@@ -460,9 +469,9 @@ export default function App() {
               <button
                 type="button"
                 onClick={() => setActiveTab('catalog')}
-                className="text-xs text-sky-700 dark:text-sky-300 hover:underline whitespace-nowrap"
+                className="text-xs text-slate-700 dark:text-slate-200 hover:underline whitespace-nowrap"
               >
-                {generatorLang === 'en' ? 'Full lab' : '検証ラボ全体へ'}
+                {generatorLang === 'en' ? 'All tools' : '検証機能一覧へ'}
               </button>
             </div>
           </div>
@@ -473,7 +482,7 @@ export default function App() {
           <div className="h-12 sm:h-14 flex items-center justify-between gap-3 min-w-0">
             <div className="flex items-baseline gap-2.5 min-w-0">
               <span className="text-sm sm:text-base font-bold tracking-tight text-slate-900 dark:text-slate-50 whitespace-nowrap">
-                Mojibake Reversibility Lab
+                Mojibake Reversibility
               </span>
               <span className="hidden lg:inline text-xs font-mono text-slate-500 dark:text-slate-400 whitespace-nowrap">
                 2,249規格 · 5,058,001ペア検証（現行はPython判定）
@@ -486,7 +495,7 @@ export default function App() {
                 onClick={() => setShowDataModal(true)}
                 className="px-2.5 sm:px-3 py-1.5 text-xs font-medium border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-900 hover:bg-slate-50 dark:hover:bg-slate-800 text-slate-800 dark:text-slate-100 rounded inline-flex items-center gap-1.5 whitespace-nowrap shrink-0"
               >
-                <Database className="w-3.5 h-3.5 text-sky-700 dark:text-sky-300" />
+                <Database className="w-3.5 h-3.5 text-slate-700 dark:text-slate-200" />
                 <span className="hidden sm:inline">公開データ / GitHub</span>
                 <span className="sm:hidden">データ</span>
               </button>
@@ -511,7 +520,7 @@ export default function App() {
                 onClick={() => setActiveTab(item.key)}
                 className={`px-3 py-1.5 text-sm font-medium rounded whitespace-nowrap shrink-0 transition-colors ${
                   activeTab === item.key
-                    ? 'bg-sky-700 text-white'
+                    ? 'bg-slate-800 text-white'
                     : 'text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800'
                 }`}
               >
@@ -539,7 +548,7 @@ export default function App() {
               onClick={() => setActiveTab(item.key)}
               className={`flex-1 shrink-0 py-2.5 px-3 text-xs font-medium text-center border-b-2 whitespace-nowrap transition-colors ${
                 activeTab === item.key
-                  ? 'border-sky-700 text-sky-800 dark:text-sky-300 bg-white dark:bg-slate-800 font-semibold'
+                  ? 'border-slate-800 text-slate-800 dark:text-slate-200 bg-white dark:bg-slate-800 font-semibold'
                   : 'border-transparent text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white'
               }`}
             >
@@ -555,22 +564,15 @@ export default function App() {
         tabIndex={-1}
         className={`flex-1 w-full min-w-0 mx-auto px-3 sm:px-6 py-4 sm:py-6 focus:outline-none ${isGenerator ? 'max-w-5xl' : 'max-w-7xl'}`}
       >
-        {TAB_ROLE_TEXT[activeTab] && (
-          <p className="text-xs text-slate-600 dark:text-slate-300 mb-3">
-            {isGenerator && generatorLang === 'en'
-              ? 'Mojibake Generator: create and undo mojibake across all 2,249 tables.'
-              : TAB_ROLE_TEXT[activeTab]}
-          </p>
-        )}
         {loadError && !bundle ? (
           <div className="bg-rose-50 dark:bg-rose-950 border border-rose-200 dark:border-rose-800 rounded p-5 text-sm text-rose-900 dark:text-rose-100 space-y-3">
             <div>{loadError}</div>
-            <button type="button" onClick={() => setLoadAttempt((n) => n + 1)} className="px-3 py-1.5 bg-sky-700 hover:bg-sky-800 text-white rounded text-xs font-medium">もう一度読み込む</button>
+            <button type="button" onClick={() => setLoadAttempt((n) => n + 1)} className="px-3 py-1.5 bg-slate-800 hover:bg-slate-700 text-white rounded text-xs font-medium">もう一度読み込む</button>
           </div>
         ) : !bundle ? (
           <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded p-8 sm:p-12 text-center space-y-2" aria-live="polite">
             <div className="text-sm font-medium text-slate-800 dark:text-slate-100">
-              {isGenerator ? (generatorLang === 'en' ? 'Loading…' : '読込中…') : '文字コード変換テーブル・全ペア検証データを読込中...'}
+              {isGenerator ? (generatorLang === 'en' ? 'Loading…' : '読み込み中…') : '文字コード変換テーブル・全ペア検証データを読み込み中...'}
             </div>
             {!isGenerator && (
               <div className="text-xs font-mono text-slate-500 dark:text-slate-400">
@@ -626,7 +628,7 @@ export default function App() {
                   })()}
                 </div>
                 <div className="h-2 bg-slate-200 dark:bg-slate-700 rounded overflow-hidden" role="progressbar" aria-valuemin={0} aria-valuemax={100} aria-valuenow={loadProgress.total ? Math.min(100, Math.round(loadProgress.loaded/loadProgress.total*100)) : undefined}>
-                  <div className={`h-full bg-sky-600 transition-[width] ${loadProgress.total ? '' : 'animate-pulse'}`} style={{width: loadProgress.total ? `${Math.min(100, loadProgress.loaded/loadProgress.total*100)}%` : '30%'}} />
+                  <div className={`h-full bg-slate-600 dark:bg-slate-300 transition-[width] duration-150 ${loadProgress.total ? '' : 'w-1/3 progress-indeterminate'}`} style={loadProgress.total ? {width: `${Math.min(100, loadProgress.loaded/loadProgress.total*100)}%`} : undefined} />
                 </div>
                 <button type="button" onClick={() => loadAbortRef.current?.abort()} className="px-3 py-1.5 border border-slate-300 dark:border-slate-600 rounded text-xs hover:bg-slate-50 dark:hover:bg-slate-800">読み込みを中止</button>
               </div>
@@ -635,11 +637,18 @@ export default function App() {
         ) : (
           TAB_KEYS.map((tab) => renderPanel(tab))
         )}
+        {bundle && TAB_ROLE_TEXT[activeTab] && (
+          <p className="text-xs text-slate-600 dark:text-slate-300 mt-4">
+            {isGenerator && generatorLang === 'en'
+              ? 'Mojibake Generator: create and undo mojibake across all 2,249 tables.'
+              : TAB_ROLE_TEXT[activeTab]}
+          </p>
+        )}
       </main>
 
       {isGenerator ? (
         <footer className="border-t border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 py-3 px-3 text-xs text-slate-500 dark:text-slate-400 text-center">
-          Mojibake Reversibility Project · <a className="text-sky-700 dark:text-sky-300 hover:underline" href={REPO_URL} target="_blank" rel="noreferrer">GitHub</a>
+          Mojibake Reversibility Project · <a className="text-slate-700 dark:text-slate-200 hover:underline" href={REPO_URL} target="_blank" rel="noreferrer">GitHub</a>
         </footer>
       ) : (
       <footer className="border-t border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 py-4 px-3 sm:px-6 text-xs text-slate-500 dark:text-slate-400">
@@ -651,7 +660,7 @@ export default function App() {
             href={REPO_URL}
             target="_blank"
             rel="noreferrer"
-            className="text-sky-700 dark:text-sky-300 hover:underline inline-flex items-center gap-1 shrink-0"
+            className="text-slate-700 dark:text-slate-200 hover:underline inline-flex items-center gap-1 shrink-0"
           >
             GitHub Repository <ExternalLink className="w-3 h-3" />
           </a>
@@ -703,7 +712,7 @@ export default function App() {
                 </div>
                 <div className="px-3 py-2 flex flex-wrap justify-between gap-1">
                   <span>data/one_way_pairs.csv.gz</span>
-                  <span className="text-slate-500">1,372,141 片方向安全ペア</span>
+                  <span className="text-slate-500">1,372,141 片方向のみ可逆ペア</span>
                 </div>
                 <div className="px-3 py-2 flex flex-wrap justify-between gap-1">
                   <span>data/charset_reversibility.sqlite</span>
@@ -719,7 +728,7 @@ export default function App() {
                   href={REPO_URL}
                   target="_blank"
                   rel="noreferrer"
-                  className="px-4 py-2 bg-sky-700 hover:bg-sky-800 text-white font-medium rounded inline-flex items-center gap-1.5"
+                  className="px-4 py-2 bg-slate-800 hover:bg-slate-700 text-white font-medium rounded inline-flex items-center gap-1.5"
                 >
                   GitHub を開く <ExternalLink className="w-3.5 h-3.5" />
                 </a>
