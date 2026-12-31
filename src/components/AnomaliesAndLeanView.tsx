@@ -67,9 +67,9 @@ export const AnomaliesAndLeanView: React.FC<AnomaliesAndLeanViewProps> = ({ data
             type="button"
             onClick={() => setSubTab('anomalies')}
             aria-pressed={subTab === 'anomalies'}
-            className={`px-3 py-2 sm:py-1.5 text-xs sm:text-sm break-words text-left focus:outline-none focus:shadow-[inset_0_0_0_2px_#ffffff,inset_0_0_0_5px_#308af2] ${
+            className={`px-3 py-2 sm:py-1.5 text-xs sm:text-sm break-words text-left focus:outline-none ${
               subTab === 'anomalies'
-                ? 'bg-neutral-100 dark:bg-neutral-800 text-neutral-900 dark:text-neutral-50 font-bold shadow-[inset_0_1px_0_rgba(255,255,255,0.9),inset_0_0_0_1px_rgba(68,148,238,0.82)]'
+                ? 'bg-neutral-100 dark:bg-neutral-800 text-neutral-900 dark:text-neutral-50 font-bold tg-selected'
                 : 'bg-white dark:bg-neutral-900 text-neutral-700 dark:text-neutral-200 font-medium hover:bg-neutral-50 dark:hover:bg-neutral-800'
             }`}
           >
@@ -79,9 +79,9 @@ export const AnomaliesAndLeanView: React.FC<AnomaliesAndLeanViewProps> = ({ data
             type="button"
             onClick={() => setSubTab('lean')}
             aria-pressed={subTab === 'lean'}
-            className={`px-3 py-2 sm:py-1.5 text-xs sm:text-sm break-words text-left focus:outline-none focus:shadow-[inset_0_0_0_2px_#ffffff,inset_0_0_0_5px_#308af2] ${
+            className={`px-3 py-2 sm:py-1.5 text-xs sm:text-sm break-words text-left focus:outline-none ${
               subTab === 'lean'
-                ? 'bg-neutral-100 dark:bg-neutral-800 text-neutral-900 dark:text-neutral-50 font-bold shadow-[inset_0_1px_0_rgba(255,255,255,0.9),inset_0_0_0_1px_rgba(68,148,238,0.82)]'
+                ? 'bg-neutral-100 dark:bg-neutral-800 text-neutral-900 dark:text-neutral-50 font-bold tg-selected'
                 : 'bg-white dark:bg-neutral-900 text-neutral-700 dark:text-neutral-200 font-medium hover:bg-neutral-50 dark:hover:bg-neutral-800'
             }`}
           >
@@ -134,9 +134,9 @@ export const AnomaliesAndLeanView: React.FC<AnomaliesAndLeanViewProps> = ({ data
                 type="button"
                 onClick={() => setAnomalySection(card.key as typeof anomalySection)}
                 aria-pressed={anomalySection === card.key}
-                className={`text-left border rounded-sm p-3 transition-colors focus:outline-none focus:shadow-[0_0_0_2px_#ffffff,0_0_0_5px_#308af2] ${
+                className={`text-left border rounded-sm p-3 transition-colors focus:outline-none ${
                   anomalySection === card.key
-                    ? 'bg-neutral-100 dark:bg-neutral-800 border-neutral-500 shadow-[inset_0_1px_0_rgba(255,255,255,0.9),inset_0_0_0_1px_rgba(68,148,238,0.82)]'
+                    ? 'bg-neutral-100 dark:bg-neutral-800 border-neutral-500 tg-selected'
                     : 'bg-white dark:bg-neutral-900 border-neutral-200 dark:border-neutral-700 hover:bg-neutral-50 dark:hover:bg-neutral-800'
                 }`}
               >

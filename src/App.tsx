@@ -488,13 +488,13 @@ export default function App() {
   };
 
   return (
-    <div className="min-h-screen flex flex-col bg-white text-neutral-900 dark:bg-[#1c1c1c] dark:text-neutral-100">
+    <div className="tg-app min-h-screen flex flex-col text-neutral-900 dark:text-neutral-100">
       {isGenerator ? (
-        <header className="bg-black text-white border-b border-neutral-700">
+        <header className="tg-chrome">
           <div className="max-w-5xl mx-auto px-3 sm:px-6 h-11 flex items-center justify-between gap-3">
             <span className="text-sm font-bold tracking-tight truncate min-w-0">
               Mojibake Generator
-              <span className="hidden md:inline ml-3 text-[11px] font-mono font-normal text-neutral-300">2,249表 · 5,058,001組 · 更新 2026-12-31</span>
+              <span className="hidden md:inline ml-3 text-[11px] font-normal text-neutral-600 dark:text-neutral-300">2,249表 · 5,058,001組 · 更新 2026-12-31</span>
             </span>
             <div className="flex items-center gap-2 shrink-0">
               {themeButton}
@@ -509,17 +509,17 @@ export default function App() {
           </div>
         </header>
       ) : (
-      <header className="sticky top-0 z-30 bg-white dark:bg-[#1c1c1c] border-b-2 border-black dark:border-neutral-100">
-        <div className="bg-black text-white">
+      <header className="tg-chrome sticky top-0 z-30">
+        <div>
           <div className="max-w-7xl mx-auto px-3 sm:px-6 h-12 sm:h-14 flex items-center justify-between gap-3 min-w-0">
             <div className="flex items-baseline gap-2.5 min-w-0">
               <span className="text-sm sm:text-base font-bold tracking-tight whitespace-nowrap">
                 Mojibake Reversibility
               </span>
-              <span className="hidden md:inline text-[11px] lg:text-xs font-mono text-neutral-300 whitespace-nowrap">
+              <span className="hidden md:inline text-[11px] lg:text-xs text-neutral-600 dark:text-neutral-300 whitespace-nowrap">
                 2,249表 · 5,058,001組 · 更新 2026-12-31
               </span>
-              <span className="hidden xl:inline text-xs font-mono text-neutral-400 whitespace-nowrap">
+              <span className="hidden xl:inline text-xs text-neutral-600 dark:text-neutral-300 whitespace-nowrap">
                 （現行はPython判定）
               </span>
             </div>
@@ -556,11 +556,11 @@ export default function App() {
                 onClick={() => setActiveTab(item.key)}
                 className={`px-3 py-1.5 text-sm font-medium border whitespace-nowrap shrink-0 transition-colors ${
                   activeTab === item.key
-                    ? 'bg-neutral-100 dark:bg-neutral-800 text-neutral-900 dark:text-neutral-50 font-bold border-neutral-400 dark:border-neutral-500 shadow-[inset_0_-3px_0_#308af2]'
+                    ? 'bg-neutral-100 dark:bg-neutral-800 text-neutral-900 dark:text-neutral-50 font-bold border-neutral-400 dark:border-neutral-500 tg-selected'
                     : 'border-transparent text-neutral-600 dark:text-neutral-300 hover:text-neutral-900 dark:hover:text-white hover:bg-neutral-100 dark:hover:bg-neutral-800'
                 }`}
               >
-                <span aria-hidden className="font-mono text-[11px] mr-1.5">{String(index + 1).padStart(2, '0')}</span>{item.label}
+                {item.label}
               </button>
             ))}
           </nav>
@@ -570,7 +570,7 @@ export default function App() {
           ref={mobileNavRef}
           role="tablist"
           aria-label="メインメニュー"
-          className="md:hidden flex overflow-x-auto no-scrollbar bg-white dark:bg-[#1c1c1c]"
+          className="md:hidden flex overflow-x-auto no-scrollbar bg-white dark:bg-neutral-900"
         >
           {navItems.map((item, index) => (
             <button
@@ -584,7 +584,7 @@ export default function App() {
               onClick={() => setActiveTab(item.key)}
               className={`flex-1 shrink-0 py-2.5 px-3 text-xs font-medium text-center border-b-2 whitespace-nowrap transition-colors ${
                 activeTab === item.key
-                  ? 'border-transparent bg-neutral-100 dark:bg-neutral-800 text-neutral-900 dark:text-neutral-50 font-bold shadow-[inset_0_-3px_0_#308af2]'
+                  ? 'border-transparent bg-neutral-100 dark:bg-neutral-800 text-neutral-900 dark:text-neutral-50 font-bold tg-selected'
                   : 'border-transparent text-neutral-600 dark:text-neutral-300 hover:text-neutral-900 dark:hover:text-white'
               }`}
             >
@@ -598,7 +598,7 @@ export default function App() {
       <main
         ref={mainRef}
         tabIndex={-1}
-        className={`flex-1 w-full min-w-0 mx-auto px-3 sm:px-6 py-4 sm:py-6 focus:outline-none ${isGenerator ? 'max-w-5xl' : 'max-w-7xl'}`}
+        className={`tg-content flex-1 w-full min-w-0 px-3 sm:px-6 py-4 sm:py-6 focus:outline-none ${isGenerator ? 'tg-content-narrow' : ''}`}
       >
         {loadError && !bundle ? (
           <div className="bg-rose-50 dark:bg-rose-950 border border-rose-200 dark:border-rose-800 rounded-sm p-5 text-sm text-rose-900 dark:text-rose-100 space-y-3">
@@ -683,25 +683,25 @@ export default function App() {
       </main>
 
       {isGenerator ? (
-        <footer className="border-t-2 border-black dark:border-neutral-100 bg-white dark:bg-[#1c1c1c] py-3 px-3 text-xs text-neutral-600 dark:text-neutral-400 text-center font-mono">
+        <footer className="tg-chrome-wide py-3 px-3 text-xs text-neutral-600 dark:text-neutral-400 text-center">
           Mojibake Reversibility Project · 2,249表 · 5,058,001組 · 更新 2026-12-31 · <a className="text-neutral-900 dark:text-neutral-100 underline underline-offset-2" href={REPO_URL} target="_blank" rel="noreferrer">GitHub</a>
         </footer>
       ) : (
-      <footer className="border-t-2 border-black dark:border-neutral-100 bg-white dark:bg-[#1c1c1c] py-4 px-3 sm:px-6 text-xs text-neutral-600 dark:text-neutral-400">
-        <div className="max-w-7xl mx-auto font-mono">
+      <footer className="tg-chrome-wide py-4 px-3 sm:px-6 text-xs text-neutral-600 dark:text-neutral-400">
+        <div className="max-w-7xl mx-auto">
           <h2 className="text-xs font-bold text-neutral-900 dark:text-neutral-100 mb-1.5">
             更新履歴
             <span className="ml-3 text-neutral-500 dark:text-neutral-400">2,249表 · 5,058,001組 · 最終更新 2026-12-31</span>
           </h2>
           <ul className="space-y-0.5 leading-relaxed mb-3">
-            <li>2026-12-31 配色を変更（白黒＋蛍光黄）。候補列挙は格子のまま</li>
+            <li>2026-12-31 配色をtinted-glass（サックスブルーの色付きガラス）に変更</li>
             <li>2026-12-31 UI整理：作業順の並べ替え、ダークモード、読込進捗の分離表示</li>
             <li>2026-12-31 判定マスクを修正し、全5,058,001組を再計算</li>
             <li>2026-12-31 全40系統・2,249表へ拡張。全表相互変換と単独ジェネレータを公開</li>
             <li>2026-12-28 検証開始（旧1,210表。Lean 4証明はこの範囲）</li>
           </ul>
         </div>
-        <div className="max-w-7xl mx-auto flex flex-col sm:flex-row sm:items-center justify-between gap-2 font-mono">
+        <div className="max-w-7xl mx-auto flex flex-col sm:flex-row sm:items-center justify-between gap-2">
           <span className="leading-relaxed min-w-0 break-words">
             Mojibake Reversibility Project（現行2,249表はPython判定、Lean 4証明は旧1,210表のみ） · ICU / Unicode / glibc / libiconv / WHATWG / KreativeKorp / .NET / OpenJDK / Microsoft / Ruby / PHP / Perl / Emacs / recode / Kermit / DB各実装ほか全40系統（出典は THIRD_PARTY_NOTICES.md）
           </span>
@@ -720,7 +720,7 @@ export default function App() {
       {/* Data & Repo Modal */}
       {showDataModal && (
         <div
-          className="fixed inset-0 z-50 bg-black/60 flex items-center justify-center p-3 sm:p-4"
+          className="tg-scrim fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4"
           onClick={() => setShowDataModal(false)}
         >
           <div
@@ -728,21 +728,21 @@ export default function App() {
             aria-modal="true"
             aria-labelledby="data-modal-title"
             onClick={(e) => e.stopPropagation()}
-            className="bg-white dark:bg-neutral-900 border-2 border-black dark:border-neutral-100 max-w-xl w-full max-h-[90vh] flex flex-col overflow-hidden"
+            className="tg-dialog max-w-xl w-full max-h-[90vh] flex flex-col overflow-hidden"
           >
-            <div className="px-4 sm:px-5 py-3.5 border-b border-neutral-700 bg-black text-white flex items-center justify-between">
-              <div id="data-modal-title" className="font-semibold text-sm text-white">データセット ＆ リポジトリ情報</div>
+            <div className="tg-dialog-head px-4 sm:px-5 flex items-center justify-between">
+              <div id="data-modal-title" className="tg-on-glass font-semibold text-sm">データセット ＆ リポジトリ情報</div>
               <button
                 ref={modalCloseRef}
                 type="button"
                 aria-label="閉じる"
                 onClick={() => setShowDataModal(false)}
-                className="p-1.5 hover:bg-neutral-800 text-white"
+                className="tg-dialog-close"
               >
                 <X className="w-4 h-4" />
               </button>
             </div>
-            <div className="p-4 sm:p-5 overflow-y-auto space-y-4 text-xs text-neutral-700 leading-relaxed">
+            <div className="tg-dialog-body p-4 sm:p-5 overflow-y-auto space-y-4 text-xs text-neutral-700 leading-relaxed">
               <p>
                 全検証スクリプト、機械可読データセット（JSON / CSV / SQLite）、詳細な日本語分析レポート（<code className="font-mono">REPORT.md</code>）、および Lean 4 形式証明プロジェクトは下記 GitHub リポジトリにすべて格納されています。
               </p>

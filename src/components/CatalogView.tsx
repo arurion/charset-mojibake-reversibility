@@ -290,13 +290,13 @@ export const CatalogView: React.FC<CatalogViewProps> = ({
                 aria-label={`${c.name} を選択`}
                 onClick={() => setSelectedId(c.id)}
                 onKeyDown={(e) => handleRowKeyDown(e, c)}
-                className={`p-3.5 space-y-2 cursor-pointer ${isSelected ? 'bg-neutral-100 dark:bg-neutral-800 shadow-[inset_0_1px_0_rgba(255,255,255,0.9),inset_0_0_0_1px_rgba(68,148,238,0.82)]' : 'hover:bg-neutral-50 dark:hover:bg-neutral-800'}`}
+                className={`p-3.5 space-y-2 cursor-pointer ${isSelected ? 'bg-neutral-100 dark:bg-neutral-800 tg-selected' : 'hover:bg-neutral-50 dark:hover:bg-neutral-800'}`}
               >
                 <div className="flex items-start justify-between gap-2">
                   <div className="min-w-0">
                     <div className="font-semibold text-sm text-neutral-900 dark:text-neutral-50 break-words">
                       {c.name}
-                      {isSelected && <span className="ml-2 align-middle text-[10px] font-semibold px-1.5 py-0.5 rounded-sm bg-[#b8dcff] text-[#0f2a4d]">選択中</span>}
+                      {isSelected && <span className="ml-2 align-middle text-[10px] font-semibold px-1.5 py-0.5 rounded-sm tg-badge">選択中</span>}
                     </div>
                     <div className="text-xs font-mono text-neutral-500 break-all">
                       {c.id}
@@ -370,12 +370,12 @@ export const CatalogView: React.FC<CatalogViewProps> = ({
                     aria-label={`${c.name} を選択${isSelected ? '（選択中）' : ''}`}
                     onClick={() => setSelectedId(c.id)}
                     onKeyDown={(e) => handleRowKeyDown(e, c)}
-                    className={`cursor-pointer transition-colors ${isSelected ? 'bg-neutral-100 dark:bg-neutral-800 shadow-[inset_0_1px_0_rgba(255,255,255,0.9),inset_0_0_0_1px_rgba(68,148,238,0.82)]' : 'hover:bg-neutral-50/80 dark:hover:bg-neutral-800'}`}
+                    className={`cursor-pointer transition-colors ${isSelected ? 'bg-neutral-100 dark:bg-neutral-800 tg-selected' : 'hover:bg-neutral-50/80 dark:hover:bg-neutral-800'}`}
                   >
                     <td className="py-2.5 px-3 align-top max-w-md min-w-[220px]">
                       <div className="font-medium text-neutral-900 dark:text-neutral-50 break-words">
                         {c.name}
-                        {isSelected && <span className="ml-2 align-middle text-[10px] font-semibold px-1.5 py-0.5 rounded-sm bg-[#b8dcff] text-[#0f2a4d]">選択中</span>}
+                        {isSelected && <span className="ml-2 align-middle text-[10px] font-semibold px-1.5 py-0.5 rounded-sm tg-badge">選択中</span>}
                       </div>
                       <div className="text-xs font-mono text-neutral-500 break-all">
                         {c.id}
@@ -517,7 +517,7 @@ export const CatalogView: React.FC<CatalogViewProps> = ({
       {/* Inspector Modal for 256-byte grid & Aliases */}
       {inspected && (
         <div
-          className="fixed inset-0 z-50 bg-neutral-900/50 flex items-center justify-center p-2.5 sm:p-4"
+          className="tg-scrim fixed inset-0 z-50 flex items-center justify-center p-2.5 sm:p-4"
           onClick={() => setInspected(null)}
         >
           <div
@@ -525,9 +525,9 @@ export const CatalogView: React.FC<CatalogViewProps> = ({
             aria-modal="true"
             aria-label={`${inspected.name} の詳細`}
             onClick={(e) => e.stopPropagation()}
-            className="bg-white dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-700 rounded-sm max-w-4xl w-full max-h-[92vh] flex flex-col overflow-hidden"
+            className="tg-dialog max-w-4xl w-full max-h-[92vh] flex flex-col overflow-hidden"
           >
-            <div className="px-4 sm:px-5 py-3.5 border-b border-neutral-200 flex items-start justify-between gap-3 bg-neutral-50 dark:bg-neutral-800">
+            <div className="tg-dialog-head px-4 sm:px-5 flex items-start justify-between gap-3">
               <div className="min-w-0">
                 <div className="text-base font-semibold text-neutral-900 break-words">{inspected.name}</div>
                 <div className="text-xs font-mono text-neutral-500 dark:text-neutral-400 break-all">
@@ -550,13 +550,13 @@ export const CatalogView: React.FC<CatalogViewProps> = ({
                 type="button"
                 aria-label="閉じる"
                 onClick={() => setInspected(null)}
-                className="p-1.5 rounded-sm hover:bg-neutral-200 text-neutral-600 shrink-0"
+                className="tg-dialog-close shrink-0"
               >
                 <X className="w-4 h-4" />
               </button>
             </div>
 
-            <div className="p-4 sm:p-5 overflow-y-auto space-y-5">
+            <div className="tg-dialog-body p-4 sm:p-5 overflow-y-auto space-y-5">
               {/* Summary properties */}
               <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5 sm:gap-3 text-xs">
                 <div className="p-2.5 border border-neutral-200 rounded-sm bg-neutral-50">

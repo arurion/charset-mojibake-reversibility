@@ -4,439 +4,580 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 /*
- * tinted-glass（ユーザーの好み）: サックスブルーの色付きガラスを枠に使い、
- * 本体は白く抜けた半透明。透け感と屈折寄りで、反射・グローは控えめ。
- * 文字視認性を優先し、意味色（緑/琥珀/赤）は判定表示に限定する。
- * 既存の neutral 系ユーティリティは下の読み替えでこの配色へ寄せる。
+ * tinted-glass-ui-philosophy（latest/SKILL.md 全文＋references/patent-implementations.md）準拠。
+ *
+ * 固定トークン: 光源（左上1つ）、blur 4px（上限6px）＋saturate の型、影の段、角丸4px、縮退条件。
+ * 上書き可トークン: ティント色相、alpha（0.12〜0.60 のレンジ内で階層差0.20以上）。
+ * 優先順位: 使えること > 読めること > 構造の最小化 > 質感。
+ * 屈折・霜粒・ポインタ反射・時刻変化は任意項目のため入れない
+ * （屈折は references B のとおり最も不安定で、最初に削る候補）。
  */
-@layer base {
-  :root {
-    color-scheme: light;
-    /* ティントとalphaは別トークン。枠の全パーツはここから派生する */
-    --glass-tint: 104 180 255; /* #68B4FF ≒ HSV(210°, 59%, 100%) */
-    --glass-alpha-inactive: 0.14;
-    --glass-alpha-wide: 0.20;
-    --glass-alpha: 0.34;
-    --glass-alpha-active: 0.54;
-    --glass-blur: 4px;
-    --surface-base: 234 245 255; /* サックスホワイト #EAF5FF */
-    --surface-bg:
-      radial-gradient(720px 480px at 16% 12%, rgb(255 255 255 / 0.85), transparent 65%),
-      radial-gradient(880px 580px at 78% 22%, rgb(165 210 255 / 0.52), transparent 60%),
-      radial-gradient(820px 560px at 82% 86%, rgb(198 220 255 / 0.50), transparent 62%),
-      linear-gradient(155deg, #f6faff 0%, #e6f2ff 52%, #e9f1ff 100%);
-    --content-tint: 255 255 255;
-    --content-alpha: 0.64;
-    --text: #0f172a;
-    --text-muted: #3d5578;
-    --edge: rgb(30 58 100 / 0.44);
-    --edge-soft: rgb(30 58 100 / 0.20);
-    --highlight: inset 0 1px 0 rgb(255 255 255 / 0.78), inset 0 0 0 1px rgb(255 255 255 / 0.24);
-    --glass-sheen: linear-gradient(
-      180deg,
-      rgb(255 255 255 / 0.34) 0%,
-      rgb(255 255 255 / 0.10) 46%,
-      rgb(255 255 255 / 0.00) 50%,
-      rgb(255 255 255 / 0.08) 100%
-    );
-    --shadow-1: 2px 6px 14px rgb(15 40 80 / 0.16);
-    --shadow-2: 4px 12px 28px rgb(15 40 80 / 0.22);
-    --accent: #308af2;
-    --halo: 0 0 10px rgb(255 255 255 / 0.90), 0 1px 2px rgb(255 255 255 / 0.65);
-    /* 実測したstickyヘッダー高。配下のstickyバーはこの直下に付ける */
-    --sticky-header-h: 86px;
-  }
+@property --drop { syntax: "*"; inherits: false; }
+@property --highlight-self { syntax: "*"; inherits: false; }
+@property --hl { syntax: "<number>"; inherits: true; initial-value: 1; }
 
-  @media (min-width: 640px) {
-    :root { --sticky-header-h: 94px; }
-  }
-
-  @media (min-width: 768px) {
-    :root { --sticky-header-h: 107px; }
-  }
-
-  /* ダークは同系統で別調整: 色味のある深い紺、地は暗く、縁のハイライトを立てる */
-  html.dark {
-    color-scheme: dark;
-    --glass-tint: 70 140 230;
-    --glass-alpha-inactive: 0.16;
-    --glass-alpha-wide: 0.24;
-    --glass-alpha: 0.38;
-    --glass-alpha-active: 0.58;
-    --surface-base: 13 27 46;
-    --surface-bg:
-      radial-gradient(720px 480px at 16% 12%, rgb(70 130 210 / 0.28), transparent 65%),
-      radial-gradient(880px 580px at 78% 22%, rgb(40 90 170 / 0.34), transparent 60%),
-      radial-gradient(820px 560px at 82% 86%, rgb(30 70 140 / 0.30), transparent 62%),
-      linear-gradient(155deg, #10233d 0%, #0d1b2e 52%, #0a1626 100%);
-    --content-tint: 16 34 58;
-    --content-alpha: 0.72;
-    --text: #eaf5ff;
-    --text-muted: #b8cfe8;
-    --edge: rgb(140 190 255 / 0.48);
-    --edge-soft: rgb(140 190 255 / 0.26);
-    --highlight: inset 0 1px 0 rgb(200 228 255 / 0.42), inset 0 0 0 1px rgb(200 228 255 / 0.14);
-    --glass-sheen: linear-gradient(
-      180deg,
-      rgb(190 222 255 / 0.20) 0%,
-      rgb(190 222 255 / 0.06) 46%,
-      rgb(190 222 255 / 0.00) 50%,
-      rgb(190 222 255 / 0.05) 100%
-    );
-    --shadow-1: 2px 6px 14px rgb(0 8 24 / 0.42);
-    --shadow-2: 4px 12px 28px rgb(0 8 24 / 0.52);
-    --accent: #6db3ff;
-    --halo: 0 0 10px rgb(4 16 36 / 0.85), 0 1px 2px rgb(4 16 36 / 0.70);
-  }
-
-  body {
-    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Hiragino Kaku Gothic ProN', 'Hiragino Sans', 'Yu Gothic UI', 'Yu Gothic', Meiryo, sans-serif;
-    background: var(--surface-bg);
-    background-attachment: fixed;
-    color: var(--text);
-  }
-
-  code, pre, .font-mono {
-    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'DejaVu Sans Mono', monospace;
-  }
-
-  :focus-visible {
-    outline: 2px solid var(--accent);
-    outline-offset: 1px;
-  }
-
-  /* 角丸は固定pxで控えめに。Pillは使わない */
-  button, input, select, textarea, summary {
-    border-radius: 3px;
-  }
-  input[type='radio'], input[type='checkbox'] {
-    border-radius: 9999px;
-  }
-
-  h2::before {
-    content: '■ ';
-    color: var(--accent);
-  }
-
-  ::selection {
-    background-color: #b8dcff;
-    color: #0f2a4d;
-  }
-  html.dark ::selection {
-    background-color: #2c5f9e;
-    color: #eaf5ff;
-  }
+:root {
+  color-scheme: light;
+  /* ティントとalphaは別トークン（4-2）。枠の全パーツはここから派生する */
+  --glass-tint: 104 180 255; /* #68B4FF ≒ HSV(210°, 59%, 100%)。合成後はサックスブルー */
+  --glass-alpha-inactive: 0.14; /* 奥・非操作・補助 */
+  --glass-alpha-wide: 0.20;     /* 広い常設枠（フッター等） */
+  --glass-alpha: 0.34;          /* 標準の枠（ヘッダー）。非操作との差0.20 */
+  --glass-alpha-active: 0.54;   /* 操作中・前面（ダイアログ）。標準との差0.20 */
+  --glass-blur: 4px;
+  --surface-base: 234 245 255;  /* サックスホワイト #EAF5FF。縮退時の合成先 */
+  /* 最奥の背景: 大きなスケールの穏やかな環境光（4-3）。単色ベタ塗りにしない */
+  --surface-bg:
+    radial-gradient(720px 480px at 16% 12%, rgb(255 255 255 / 0.85), transparent 65%),
+    radial-gradient(880px 580px at 78% 22%, rgb(165 210 255 / 0.52), transparent 60%),
+    radial-gradient(820px 560px at 82% 86%, rgb(198 205 255 / 0.50), transparent 62%),
+    linear-gradient(155deg, #f6faff 0%, #e6f2ff 52%, #ecefff 100%);
+  /* 本体は背景と同色にせず、白系半透明で明るく抜く（4-3）。不透明化しない */
+  --content-tint: 255 255 255;
+  --content-alpha: 0.64;
+  --text: #0f172a;              /* 深いネイビー。純黒にしない（4-4） */
+  --text-muted: #3d5578;
+  --text-faint: #4a6488;
+  /* 状態色（付録）。現在地とホバーを1秒で判別できる差にする */
+  --accent-active: 48 138 242;
+  --accent-hover: 96 184 255;
+  --accent: rgb(var(--accent-active));
+  /* 光: 面を薄くした分、縁とハイライトをくっきり立てる（4-5）。ギラつく真っ白にしない */
+  --edge: rgb(30 58 100 / 0.44);
+  --edge-soft: rgb(30 58 100 / 0.20);
+  --highlight: inset 0 1px 0 rgb(255 255 255 / 0.78), inset 0 0 0 1px rgb(255 255 255 / 0.24);
+  --halo: 0 0 10px rgb(255 255 255 / 0.90), 0 1px 2px rgb(255 255 255 / 0.65);
+  /* 繊細な上下光沢（4-2）。色相が変わる極端なグラデーションにしない */
+  --glass-sheen: linear-gradient(
+    180deg,
+    rgb(255 255 255 / 0.34) 0%,
+    rgb(255 255 255 / 0.10) 46%,
+    rgb(255 255 255 / 0.00) 50%,
+    rgb(255 255 255 / 0.08) 100%
+  );
+  /* 材質（references A）: 光源は画面全体で1組、枠の全パーツで共有。本体には与えない */
+  --mat-ambient: 1.02;          /* brightness() 1.00〜1.04 */
+  --mat-specular: 1;
+  /* 反射ハイライト（references D）: 画面基準の1枚の光の層。枠だけに載せる */
+  --hl-angle: 118deg;
+  --hl-active: 1;
+  --hl-inactive: 0.35;
+  --hl-period: 960px;
+  --hl-shift: 0px;
+  --hl-stripes: repeating-linear-gradient(var(--hl-angle),
+    transparent calc(var(--hl-shift) + 0px),
+    transparent calc(var(--hl-shift) + 200px),
+    rgb(255 255 255 / calc(0.07 * var(--hl) * var(--mat-specular))) calc(var(--hl-shift) + 216px),
+    rgb(255 255 255 / calc(0.07 * var(--hl) * var(--mat-specular))) calc(var(--hl-shift) + 228px),
+    transparent calc(var(--hl-shift) + 244px),
+    transparent calc(var(--hl-shift) + 266px),
+    rgb(255 255 255 / calc(0.035 * var(--hl) * var(--mat-specular))) calc(var(--hl-shift) + 286px),
+    rgb(255 255 255 / calc(0.035 * var(--hl) * var(--mat-specular))) calc(var(--hl-shift) + 330px),
+    transparent calc(var(--hl-shift) + 365px),
+    transparent calc(var(--hl-shift) + var(--hl-period)));
+  /* 影（4-5 / references F）: 第1軸は一定、第2軸とぼかしは高さの差に比例。
+     実際に浮いている層だけに付ける。行や通常ボタン全部には付けない */
+  --sh-rgb: 15 40 80;
+  --shadow-1: 2px 6px 14px rgb(var(--sh-rgb) / 0.16);   /* ドッキング枠 */
+  --shadow-2: 4px 12px 28px rgb(var(--sh-rgb) / 0.22);  /* 浮遊バー */
+  --shadow-3: 6px 18px 42px rgb(var(--sh-rgb) / 0.28);  /* ダイアログ */
+  --radius: 4px;                /* 固定px。サイズに比例させない（3） */
+  --radius-row: 3px;
+  /* 実測したstickyヘッダー高。配下のstickyバーはこの直下に付ける */
+  --sticky-header-h: 92px;
+  /* 意味色（判定表示に限定）。ダーク側は下で別調整する */
+  --sem-ok-bg: #ecfdf5; --sem-ok-edge: #a7f3d0; --sem-ok-text: #064e3b;
+  --sem-warn-bg: #fffbeb; --sem-warn-edge: #fde68a; --sem-warn-text: #78350f;
+  --sem-bad-bg: #fff1f2; --sem-bad-edge: #fecdd3; --sem-bad-text: #881337;
+  --sem-info-bg: #f0fdfa; --sem-info-edge: #99f6e4; --sem-info-text: #134e4a;
 }
-
-/* タブ列の横スクロールバーでヘッダー高が変わらないようにする（スクロール自体は可能） */
-.no-scrollbar { scrollbar-width: none; }
-.no-scrollbar::-webkit-scrollbar { display: none; }
-
-.tabular-nums {
-  font-variant-numeric: tabular-nums;
-}
-
-/* ---- 枠（ヘッダー）: サックスブルーのティントガラス ---- */
-header {
-  background-color: rgb(var(--glass-tint) / var(--glass-alpha)) !important;
-  background-image: var(--glass-sheen);
-  -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(135%);
-  backdrop-filter: blur(var(--glass-blur)) saturate(135%);
-  box-shadow: var(--highlight), 0 1px 0 var(--edge), var(--shadow-1);
-  border-bottom: none !important;
-  color: var(--text);
-}
-header .bg-black {
-  background-color: transparent !important;
-  background-image: none;
-  color: var(--text);
-}
-header .text-white,
-header .text-neutral-300,
-header .text-neutral-400 {
-  color: var(--text);
-  text-shadow: var(--halo);
-}
-header nav {
-  background-color: transparent !important;
-}
-/* 枠内のボタンは入れ子ガラスにせず、白系半透明＋縁で立てる */
-header button.bg-black {
-  background-color: rgb(255 255 255 / 0.55) !important;
-  background-image: var(--glass-sheen);
-  color: var(--text) !important;
-  border-color: var(--edge) !important;
-  box-shadow: var(--highlight);
-  text-shadow: none;
-}
-header button.bg-black:hover {
-  background-color: rgb(255 255 255 / 0.78) !important;
-}
-html.dark header button.bg-black {
-  background-color: rgb(16 34 58 / 0.62) !important;
-}
-html.dark header button.bg-black:hover {
-  background-color: rgb(24 48 80 / 0.78) !important;
-}
-header a, header button.underline {
-  color: var(--text) !important;
-}
-
-/* ---- 本体: 白く抜けた半透明。neutral系ユーティリティを読み替える ---- */
-.bg-white {
-  background-color: rgb(var(--content-tint) / var(--content-alpha));
-}
-.bg-neutral-50,
-.bg-neutral-50\/90 {
-  background-color: rgb(var(--content-tint) / 0.42);
-}
-.bg-neutral-100 {
-  background-color: rgb(var(--glass-tint) / 0.30);
-}
-.bg-neutral-200 {
-  background-color: rgb(var(--glass-tint) / 0.42);
-}
-.hover\:bg-neutral-50:hover,
-.hover\:bg-neutral-50\/80:hover {
-  background-color: rgb(255 255 255 / 0.72);
-}
-.hover\:bg-neutral-100:hover {
-  background-color: rgb(var(--glass-tint) / 0.34);
-}
-.hover\:bg-neutral-200:hover {
-  background-color: rgb(var(--glass-tint) / 0.46);
-}
-
-/* 主要ボタン（bg-black）: ティントガラス＋光沢、文字は深いネイビー */
-button.bg-black {
-  background-color: rgb(var(--glass-tint) / var(--glass-alpha-active));
-  background-image: var(--glass-sheen);
-  color: #0f2a4d;
-  border-color: var(--edge) !important;
-  box-shadow: var(--highlight), var(--shadow-1);
-}
-button.bg-black:hover,
-.hover\:bg-neutral-800:hover {
-  background-color: rgb(var(--glass-tint) / 0.66);
-}
-html.dark button.bg-black {
-  color: #eaf5ff;
-}
-html.dark button.bg-black:hover,
-html.dark .hover\:bg-neutral-800:hover {
-  background-color: rgb(var(--glass-tint) / 0.72);
-}
-
-/* 文字 */
-.text-neutral-900,
-.text-neutral-800 { color: var(--text); }
-.text-neutral-700 { color: #24344d; }
-.text-neutral-600 { color: var(--text-muted); }
-.text-neutral-500 { color: #4a6488; }
-.text-neutral-400 { color: #5d7699; }
-.hover\:text-neutral-900:hover { color: var(--text); }
-html.dark .text-neutral-700 { color: #d6e7fa; }
-html.dark .text-neutral-500 { color: #a9c2de; }
-html.dark .text-neutral-400 { color: #93aecf; }
-
-/* 枠線・区切り: 線は控えめに、縁の色で統一 */
-.border-neutral-100,
-.border-neutral-200,
-.border-neutral-300 { border-color: var(--edge-soft); }
-.border-neutral-400,
-.border-neutral-500 { border-color: var(--edge); }
-.border-black { border-color: var(--edge); }
-.divide-neutral-100 > :not([hidden]) ~ :not([hidden]),
-.divide-neutral-200 > :not([hidden]) ~ :not([hidden]) { border-color: var(--edge-soft); }
-
-/* 入力欄: 白く抜けて文字がくっきり読める面 */
-input, select, textarea {
-  background-color: rgb(255 255 255 / 0.82);
-  color: var(--text);
-}
-html.dark input,
-html.dark select,
-html.dark textarea {
-  background-color: rgb(10 24 44 / 0.82);
-  color: var(--text);
-  border-color: var(--edge);
-}
-html.dark input::placeholder,
-html.dark textarea::placeholder { color: #93aecf; }
-html.dark option { background-color: #10223a; color: var(--text); }
-
-/* フッターは枠側として薄いティントに */
-footer {
-  background-color: rgb(var(--glass-tint) / var(--glass-alpha-wide)) !important;
-  background-image: var(--glass-sheen);
-  border-top: 1px solid var(--edge-soft) !important;
-  color: var(--text-muted);
-}
-
-/* モーダル: 前面の層は濃いめのガラス＋高さに比例した影 */
-[role='dialog'] {
-  background-color: rgb(var(--content-tint) / 0.88) !important;
-  -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(130%);
-  backdrop-filter: blur(var(--glass-blur)) saturate(130%);
-  border-color: var(--edge) !important;
-  box-shadow: var(--highlight), 0 0 0 1px var(--edge), var(--shadow-2);
-  color: var(--text);
-}
-[role='dialog'] .bg-black {
-  background-color: rgb(var(--glass-tint) / var(--glass-alpha-active)) !important;
-  background-image: var(--glass-sheen);
-  color: var(--text);
-}
-[role='dialog'] .text-white { color: var(--text); }
-
-/* 進捗バー: 入力済み範囲をティントで塗り分ける */
-[role='progressbar'] {
-  background-color: rgb(255 255 255 / 0.55) !important;
-  border-color: var(--edge) !important;
-}
-[role='progressbar'] > div {
-  background-color: rgb(var(--glass-tint) / 0.85) !important;
-  background-image: var(--glass-sheen);
-}
-html.dark [role='progressbar'] {
-  background-color: rgb(10 24 44 / 0.70) !important;
-}
+@media (min-width: 640px) { :root { --sticky-header-h: 100px; } }
+@media (min-width: 768px) { :root { --sticky-header-h: 116px; } }
 
 /*
- * ダーク時の読み替え。dark: ユーティリティと明色ユーティリティの両方を
- * 深い紺＋サックスブルーの系統へ寄せる（意味色は判定表示に限定して維持）。
+ * ダークは同系統で別調整（4-2: 白で濁った灰色にせず、色味のある深い色＋
+ * エッジのハイライトをシャープに）。本ツールは以前にダーク対応を明示依頼
+ * されているため、切替とOS追従を残す。文字は明色、グローは暗色へ反転（4-6）。
  */
-html.dark body {
+html.dark {
+  color-scheme: dark;
+  --glass-tint: 70 140 230;
+  --glass-alpha-inactive: 0.16;
+  --glass-alpha-wide: 0.24;
+  --glass-alpha: 0.38;
+  --glass-alpha-active: 0.58;
+  --surface-base: 13 27 46;
+  --surface-bg:
+    radial-gradient(720px 480px at 16% 12%, rgb(70 130 210 / 0.28), transparent 65%),
+    radial-gradient(880px 580px at 78% 22%, rgb(40 90 170 / 0.34), transparent 60%),
+    radial-gradient(820px 560px at 82% 86%, rgb(30 70 140 / 0.30), transparent 62%),
+    linear-gradient(155deg, #10233d 0%, #0d1b2e 52%, #0a1626 100%);
+  --content-tint: 16 34 58;
+  --content-alpha: 0.72;
+  --text: #eaf5ff;
+  --text-muted: #b8cfe8;
+  --text-faint: #93aecf;
+  --accent-active: 109 179 255;
+  --accent-hover: 150 200 255;
+  --edge: rgb(140 190 255 / 0.48);
+  --edge-soft: rgb(140 190 255 / 0.26);
+  --highlight: inset 0 1px 0 rgb(200 228 255 / 0.42), inset 0 0 0 1px rgb(200 228 255 / 0.14);
+  --halo: 0 0 10px rgb(4 16 36 / 0.85), 0 1px 2px rgb(4 16 36 / 0.70);
+  --glass-sheen: linear-gradient(
+    180deg,
+    rgb(190 222 255 / 0.20) 0%,
+    rgb(190 222 255 / 0.06) 46%,
+    rgb(190 222 255 / 0.00) 50%,
+    rgb(190 222 255 / 0.05) 100%
+  );
+  --sh-rgb: 0 8 24;
+  --shadow-1: 2px 6px 14px rgb(var(--sh-rgb) / 0.42);
+  --shadow-2: 4px 12px 28px rgb(var(--sh-rgb) / 0.52);
+  --shadow-3: 6px 18px 42px rgb(var(--sh-rgb) / 0.60);
+  --sem-ok-bg: #022c22; --sem-ok-edge: #065f46; --sem-ok-text: #7fc8a9;
+  --sem-warn-bg: #451a03; --sem-warn-edge: #92400e; --sem-warn-text: #e8c476;
+  --sem-bad-bg: #4c0519; --sem-bad-edge: #9f1239; --sem-bad-text: #e8a2ae;
+  --sem-info-bg: #042f2e; --sem-info-edge: #115e59; --sem-info-text: #8fd0c5;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Hiragino Kaku Gothic ProN', 'Hiragino Sans', 'Yu Gothic UI', 'Yu Gothic', Meiryo, sans-serif;
   background: var(--surface-bg);
   background-attachment: fixed;
   color: var(--text);
+  margin: 0;
 }
-html.dark .bg-white { background-color: rgb(var(--content-tint) / var(--content-alpha)); }
-html.dark .bg-neutral-50,
-html.dark .bg-neutral-50\/90 { background-color: rgb(var(--content-tint) / 0.50); }
-html.dark .bg-neutral-100 { background-color: rgb(var(--glass-tint) / 0.34); }
-html.dark .bg-neutral-200 { background-color: rgb(var(--glass-tint) / 0.44); }
-html.dark .hover\:bg-neutral-50:hover,
-html.dark .hover\:bg-neutral-50\/80:hover { background-color: rgb(var(--glass-tint) / 0.24); }
-html.dark .hover\:bg-neutral-100:hover { background-color: rgb(var(--glass-tint) / 0.38); }
-html.dark .hover\:bg-neutral-200:hover { background-color: rgb(var(--glass-tint) / 0.48); }
-html.dark .dark\:bg-\[\#1c1c1c\] { background-color: transparent; }
-html.dark .dark\:bg-neutral-900 { background-color: rgb(var(--content-tint) / 0.78); }
-html.dark .dark\:bg-neutral-800 { background-color: rgb(var(--glass-tint) / 0.34); }
-html.dark .dark\:hover\:bg-neutral-800:hover { background-color: rgb(var(--glass-tint) / 0.42); }
-html.dark .dark\:hover\:bg-neutral-700:hover { background-color: rgb(var(--glass-tint) / 0.50); }
-html.dark .dark\:text-neutral-100,
-html.dark .dark\:text-neutral-50 { color: var(--text); }
-html.dark .dark\:text-neutral-300,
-html.dark .dark\:text-neutral-400 { color: var(--text-muted); }
-html.dark .dark\:border-neutral-100,
-html.dark .dark\:border-neutral-400,
-html.dark .dark\:border-neutral-500,
-html.dark .dark\:border-neutral-600,
-html.dark .dark\:border-neutral-700 { border-color: var(--edge-soft); }
-html.dark .text-neutral-900,
-html.dark .text-neutral-800 { color: var(--text); }
-html.dark .text-neutral-600 { color: var(--text-muted); }
-html.dark .hover\:text-neutral-900:hover { color: #ffffff; }
-html.dark .border-neutral-100,
-html.dark .border-neutral-200,
-html.dark .border-neutral-300 { border-color: var(--edge-soft); }
-html.dark .divide-neutral-100 > :not([hidden]) ~ :not([hidden]),
-html.dark .divide-neutral-200 > :not([hidden]) ~ :not([hidden]) { border-color: var(--edge-soft); }
+code, pre, .font-mono {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'DejaVu Sans Mono', monospace;
+}
+/* ルートはビューポートいっぱいの1つのウィンドウ。外枠・余白・影で浮かせない（3） */
+.tg-app { background: transparent; color: var(--text); min-width: 0; }
+.tg-app > *, main > * { min-width: 0; }
 
-/* 状態色の淡い面は、暗い面＋明るい文字の組み合わせへ（意味色は維持） */
-html.dark .bg-teal-50,
-html.dark .bg-teal-50\/70 { background-color: #042f2e; }
-html.dark .hover\:bg-teal-50:hover,
-html.dark .hover\:bg-teal-100:hover { background-color: #134e4a; }
-html.dark .bg-emerald-50 { background-color: #022c22; }
-html.dark .hover\:bg-emerald-100:hover { background-color: #064e3b; }
-html.dark .bg-amber-50,
-html.dark .bg-amber-100 { background-color: #451a03; }
-html.dark .bg-rose-50,
-html.dark .bg-rose-100 { background-color: #4c0519; }
-html.dark .hover\:bg-rose-100:hover { background-color: #881337; }
-html.dark .bg-rose-200 { background-color: #881337; }
-html.dark .text-teal-700,
-html.dark .text-teal-800,
-html.dark .text-teal-900,
-html.dark .text-teal-950 { color: #8fd0c5; }
-html.dark .text-emerald-700,
-html.dark .text-emerald-800,
-html.dark .text-emerald-900,
-html.dark .text-emerald-950 { color: #7fc8a9; }
-html.dark .text-amber-700,
-html.dark .text-amber-800,
-html.dark .text-amber-900,
-html.dark .text-amber-950 { color: #e8c476; }
-html.dark .text-rose-700,
-html.dark .text-rose-800,
-html.dark .text-rose-900,
-html.dark .text-rose-950 { color: #e8a2ae; }
-html.dark .border-teal-200,
-html.dark .border-teal-300 { border-color: #115e59; }
-html.dark .hover\:border-teal-300:hover { border-color: #0f766e; }
-html.dark .border-emerald-200,
-html.dark .border-emerald-300 { border-color: #065f46; }
-html.dark .border-amber-200,
-html.dark .border-amber-300 { border-color: #92400e; }
-html.dark .border-rose-200,
-html.dark .border-rose-300 { border-color: #9f1239; }
+/* フォーカスは実際の状態にだけ光を付ける（1）。常時ハローにしない */
+:focus-visible {
+  outline: 2px solid rgb(var(--accent-active) / 0.9) !important;
+  outline-offset: 1px;
+}
+/* 角丸は控えめな固定値（2〜6px）。Pillは使わない */
+button, input, select, textarea, summary { border-radius: var(--radius-row); }
+input[type='radio'], input[type='checkbox'] { border-radius: 9999px; }
+::selection { background-color: rgb(var(--glass-tint) / 0.45); color: var(--text); }
 
-/*
- * 縮退: ガラス効果オフ設定・透明効果低減・backdrop-filter非対応では
- * 「透け」だけをやめ、光の線・影・色の格差は等価な不透明色で保つ。
- */
-html.glass-off header,
-html.glass-off footer,
-html.glass-off [role='dialog'] {
-  -webkit-backdrop-filter: none;
-  backdrop-filter: none;
+/* タブ列の横スクロールバーでヘッダー高が変わらないようにする */
+.no-scrollbar { scrollbar-width: none; }
+.no-scrollbar::-webkit-scrollbar { display: none; }
+.tabular-nums { font-variant-numeric: tabular-nums; }
+
+/* ---- 枠（chrome）: alpha付き色 + 小さめblur + saturate の3点セット（4-2） ---- */
+.tg-chrome, .tg-chrome-wide, .tg-dialog, header, footer {
+  --hl: var(--hl-active);
+  background-image: var(--glass-sheen), var(--hl-stripes);
+  /* 縞だけ画面基準で固定し、size/position/repeatは指定しない（references D） */
+  background-attachment: scroll, fixed;
+  -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(135%) brightness(var(--mat-ambient));
+  backdrop-filter: blur(var(--glass-blur)) saturate(135%) brightness(var(--mat-ambient));
+  /* box-shadowは丸ごと再指定せず、ハイライト+縁+落ち影を合成する（4-5） */
+  box-shadow: var(--highlight-self, var(--highlight)), 0 0 0 1px var(--edge), var(--drop, 0 0 0 0 transparent);
+  color: var(--text);
 }
-html.glass-off header {
-  background-color: color-mix(in srgb, rgb(var(--glass-tint)) calc(var(--glass-alpha) * 100%), rgb(var(--surface-base))) !important;
+.tg-chrome, header {
+  background-color: rgb(var(--glass-tint) / var(--glass-alpha));
+  --drop: var(--shadow-1);
 }
-html.glass-off footer {
-  background-color: color-mix(in srgb, rgb(var(--glass-tint)) calc(var(--glass-alpha-wide) * 100%), rgb(var(--surface-base))) !important;
+.tg-chrome-wide, footer {
+  background-color: rgb(var(--glass-tint) / var(--glass-alpha-wide));
+  --hl: var(--hl-inactive);
+  --drop: 0 0 0 0 transparent;
 }
-html.glass-off [role='dialog'] {
-  background-color: color-mix(in srgb, rgb(var(--content-tint)) 88%, rgb(var(--surface-base))) !important;
+/* ガラス上の短い文字だけにキャプション文字のグロー（4-6）。本文・データ行には付けない */
+.tg-on-glass, header h1, header [role='tab'], footer h2 { text-shadow: var(--halo); }
+header nav { background: transparent; }
+/* 枠内のボタンは入れ子ガラスにせず、白系半透明＋縁で立てる（4-2） */
+header button {
+  background-color: rgb(var(--content-tint) / 0.55);
+  background-image: var(--glass-sheen);
+  color: var(--text);
+  border-color: var(--edge-soft);
+  box-shadow: var(--highlight);
+  text-shadow: var(--halo);
+  min-height: 44px;
 }
-html.glass-off .bg-white {
-  background-color: color-mix(in srgb, rgb(var(--content-tint)) calc(var(--content-alpha) * 100%), rgb(var(--surface-base)));
+header button:hover { background-color: rgb(var(--content-tint) / 0.78); }
+header a { color: var(--text); text-shadow: var(--halo); }
+
+/* ---- 本体: 白く抜けた半透明。画面端までドッキングし、内側だけ最大幅で組む（3/4-3） ---- */
+.tg-content {
+  --content-max: 80rem;
+  background-color: rgb(var(--content-tint) / var(--content-alpha));
+  -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(120%);
+  backdrop-filter: blur(var(--glass-blur)) saturate(120%);
+  color: var(--text);
+  padding-inline: max(0.75rem, calc((100% - var(--content-max)) / 2 + 1.5rem));
 }
-@media (prefers-reduced-transparency: reduce) {
-  header, footer, [role='dialog'] {
-    -webkit-backdrop-filter: none;
-    backdrop-filter: none;
-  }
-  header {
-    background-color: color-mix(in srgb, rgb(var(--glass-tint)) calc(var(--glass-alpha) * 100%), rgb(var(--surface-base))) !important;
-  }
-  footer {
-    background-color: color-mix(in srgb, rgb(var(--glass-tint)) calc(var(--glass-alpha-wide) * 100%), rgb(var(--surface-base))) !important;
-  }
-}
-@supports not (backdrop-filter: blur(1px)) {
-  header {
-    background-color: color-mix(in srgb, rgb(var(--glass-tint)) calc(var(--glass-alpha) * 100%), rgb(var(--surface-base))) !important;
-  }
-  footer {
-    background-color: color-mix(in srgb, rgb(var(--glass-tint)) calc(var(--glass-alpha-wide) * 100%), rgb(var(--surface-base))) !important;
-  }
+.tg-content-narrow { --content-max: 64rem; }
+@media (max-width: 639px) {
+  .tg-content { padding-inline: 0.75rem; }
 }
 
 /*
- * 不定形の進捗バー。animate-pulse は不透明度しか変わらず「動いていない」
- * ように見えるため、帯そのものが横へ流れる形にする。
+ * 脱Bento化（2）: 似た情報はカードに分けず文脈と行でまとめる。
+ * 既存の bg-white border rounded-sm の箱は、本体上の「面の差」へ落とす。
+ * 境界は線ではなく、淡いティント・内側ハイライト・縁の差で表す（1）。
  */
+main .bg-white.border, main section.bg-white.border,
+.tg-dialog-body .bg-white.border {
+  background-color: rgb(var(--glass-tint) / var(--glass-alpha-inactive));
+  border-color: transparent;
+  border-radius: var(--radius);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.55), inset 0 0 0 1px var(--edge-soft);
+}
+html.dark main .bg-white.border, html.dark main section.bg-white.border,
+html.dark .tg-dialog-body .bg-white.border {
+  box-shadow: inset 0 1px 0 rgb(200 228 255 / 0.16), inset 0 0 0 1px var(--edge-soft);
+}
+/* KPI・統計の個別カードは箱をやめ、同じ文脈の並びとして読ませる */
+main .grid > .bg-white.border, .tg-dialog-body .grid > .bg-white.border {
+  background-color: transparent;
+  border-color: transparent;
+  box-shadow: none;
+}
+/* 入れ子の箱（説明カード等）も線で囲わず、面の差だけにする */
+main .border.rounded-sm:not(button):not(input):not(select):not(textarea):not([role='status']),
+.tg-dialog-body .border.rounded-sm:not(button) {
+  border-color: transparent;
+}
+/* 行の区切りは濃い罫線ではなく、ごく淡い目地にする */
+main .divide-neutral-100 > :not([hidden]) ~ :not([hidden]),
+main .divide-neutral-200 > :not([hidden]) ~ :not([hidden]),
+.tg-dialog-body .divide-neutral-100 > :not([hidden]) ~ :not([hidden]) {
+  border-color: rgb(30 58 100 / 0.08);
+}
+html.dark main .divide-neutral-100 > :not([hidden]) ~ :not([hidden]),
+html.dark main .divide-neutral-200 > :not([hidden]) ~ :not([hidden]) {
+  border-color: rgb(140 190 255 / 0.10);
+}
+main table { border-collapse: collapse; }
+main thead th {
+  background-color: rgb(var(--glass-tint) / var(--glass-alpha-wide));
+  border-bottom: 1px solid var(--edge-soft);
+}
+main tbody td { border-bottom: 1px solid rgb(30 58 100 / 0.07); }
+html.dark main tbody td { border-bottom-color: rgb(140 190 255 / 0.09); }
+
+/* 補助面は役割別alphaへ寄せる（任意値の面を作らない） */
+.bg-neutral-50, .bg-neutral-50\/90 { background-color: rgb(var(--glass-tint) / var(--glass-alpha-inactive)); }
+.bg-neutral-100 { background-color: rgb(var(--glass-tint) / var(--glass-alpha-wide)); }
+.bg-neutral-200 { background-color: rgb(var(--glass-tint) / var(--glass-alpha)); }
+.bg-white { background-color: rgb(var(--content-tint) / 0.58); }
+html.dark .bg-neutral-50, html.dark .bg-neutral-50\/90 { background-color: rgb(var(--glass-tint) / var(--glass-alpha-inactive)); }
+html.dark .bg-neutral-100 { background-color: rgb(var(--glass-tint) / var(--glass-alpha-wide)); }
+html.dark .bg-neutral-200 { background-color: rgb(var(--glass-tint) / var(--glass-alpha)); }
+html.dark .bg-white { background-color: rgb(var(--content-tint) / 0.58); }
+html.dark .dark\:bg-neutral-900 { background-color: rgb(var(--content-tint) / 0.58); }
+html.dark .dark\:bg-neutral-800 { background-color: rgb(var(--glass-tint) / var(--glass-alpha-wide)); }
+
+/* 文字 */
+.text-neutral-900, .text-neutral-800 { color: var(--text); }
+.text-neutral-700 { color: var(--text); }
+.text-neutral-600 { color: var(--text-muted); }
+.text-neutral-500, .text-neutral-400 { color: var(--text-faint); }
+.hover\:text-neutral-900:hover { color: var(--text); }
+html.dark .dark\:text-neutral-100, html.dark .dark\:text-neutral-50 { color: var(--text); }
+html.dark .dark\:text-neutral-300, html.dark .dark\:text-neutral-400 { color: var(--text-muted); }
+html.dark .dark\:text-neutral-200 { color: var(--text); }
+
+/* 線は控えめに。迷ってはいけない箇所だけ縁を立てる（1） */
+.border-neutral-100, .border-neutral-200, .border-neutral-300 { border-color: var(--edge-soft); }
+.border-neutral-400, .border-neutral-500, .border-black { border-color: var(--edge); }
+html.dark .dark\:border-neutral-600, html.dark .dark\:border-neutral-700 { border-color: var(--edge-soft); }
+html.dark .dark\:border-neutral-400, html.dark .dark\:border-neutral-500 { border-color: var(--edge); }
+
+/*
+ * 現在地・ホバー・非選択（5）: 左縦棒・下線棒・濃いベタ塗り・ネオン発光にせず、
+ * 現在地は淡い光沢グラデーション＋内側白1px＋外側水色1px枠、ホバーは軽い光沢枠、
+ * 非選択は余計な塗りのない透明な行にする。
+ */
+.tg-selected {
+  background: linear-gradient(
+    180deg,
+    rgb(240 248 255 / 0.80) 0%,
+    rgb(202 229 255 / 0.66) 49%,
+    rgb(180 218 255 / 0.74) 51%,
+    rgb(198 228 255 / 0.78) 100%
+  ) !important;
+  box-shadow:
+    inset 0 0 0 1px rgb(255 255 255 / 0.90),
+    0 0 0 1px rgb(var(--accent-active) / 0.82),
+    0 1px 3px rgb(var(--sh-rgb) / 0.10) !important;
+  color: var(--text);
+}
+html.dark .tg-selected {
+  background: linear-gradient(
+    180deg,
+    rgb(70 140 230 / 0.42) 0%,
+    rgb(50 110 200 / 0.36) 49%,
+    rgb(40 95 180 / 0.40) 51%,
+    rgb(55 120 215 / 0.42) 100%
+  ) !important;
+  box-shadow:
+    inset 0 0 0 1px rgb(200 228 255 / 0.45),
+    0 0 0 1px rgb(var(--accent-active) / 0.85),
+    0 1px 3px rgb(var(--sh-rgb) / 0.30) !important;
+}
+.tg-badge {
+  background-color: rgb(var(--glass-tint) / var(--glass-alpha-active));
+  color: var(--text);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.75), inset 0 0 0 1px var(--edge-soft);
+}
+/* 候補格子・セグメント: マス目の線で仕切らず、行の光沢差で選ばせる */
+main [role='group'].grid, main ul.grid.gap-px {
+  background: transparent !important;
+  border-color: transparent !important;
+  gap: 2px;
+}
+main [role='group'].grid > button, main ul.grid.gap-px > li > button {
+  background-color: transparent;
+  border-radius: var(--radius-row);
+  transition: background 0.10s ease, box-shadow 0.10s ease;
+  min-height: 44px;
+}
+main [role='group'].grid > button:hover, main ul.grid.gap-px > li > button:hover {
+  background: linear-gradient(
+    180deg,
+    rgb(255 255 255 / 0.56) 0%,
+    rgb(225 242 255 / 0.42) 52%,
+    rgb(206 232 255 / 0.48) 100%
+  );
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.85), 0 0 0 1px rgb(var(--accent-hover) / 0.72);
+}
+html.dark main [role='group'].grid > button:hover,
+html.dark main ul.grid.gap-px > li > button:hover {
+  background: linear-gradient(180deg, rgb(70 140 230 / 0.30), rgb(50 110 200 / 0.24));
+  box-shadow: inset 0 0 0 1px rgb(200 228 255 / 0.35), 0 0 0 1px rgb(var(--accent-hover) / 0.65);
+}
+main ul.grid.gap-px > li { background: transparent; min-width: 0; }
+/* 表・一覧の行ホバーは淡い発光ハイライト（2） */
+main tbody tr:hover, main .cursor-pointer:hover {
+  background: linear-gradient(180deg, rgb(255 255 255 / 0.45), rgb(225 242 255 / 0.35));
+}
+html.dark main tbody tr:hover, html.dark main .cursor-pointer:hover {
+  background: linear-gradient(180deg, rgb(70 140 230 / 0.22), rgb(50 110 200 / 0.16));
+}
+
+/* コントロール: 小さな要素を巨大な箱に引き伸ばさず、端正な寸法に留める（2） */
+main button, .tg-dialog-body button { transition: background 0.10s ease, box-shadow 0.10s ease; }
+main button:not(.tg-selected), .tg-dialog-body button:not(.tg-selected) {
+  border-color: var(--edge-soft);
+}
+main button.bg-white, main button.bg-neutral-50, .tg-dialog-body button.bg-white {
+  background-color: rgb(var(--content-tint) / 0.58);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.65);
+}
+main button:hover:not(:disabled):not(.tg-selected),
+.tg-dialog-body button:hover:not(:disabled):not(.tg-selected) {
+  background-color: rgb(var(--glass-tint) / var(--glass-alpha-wide));
+}
+/* 主要ボタン: 前面の濃さ（active）＋光沢。影は付けない（浮いていない） */
+button.bg-black, a.bg-black {
+  background-color: rgb(var(--glass-tint) / var(--glass-alpha-active));
+  background-image: var(--glass-sheen);
+  color: var(--text);
+  border-color: var(--edge) !important;
+  box-shadow: var(--highlight), 0 0 0 1px var(--edge-soft);
+  min-height: 44px;
+}
+button.bg-black:hover:not(:disabled), a.bg-black:hover { background-color: rgb(var(--glass-tint) / 0.60); }
+header button.bg-black, a.bg-black {
+  background-color: rgb(var(--content-tint) / 0.55);
+  min-height: 44px;
+}
+header button.bg-black:hover { background-color: rgb(var(--content-tint) / 0.78); }
+/* タップ領域44px（3）: 主要操作と入力に確保する。密なデータセルは除く */
+main input, main select, main summary, .tg-dialog-body input, .tg-dialog-body select {
+  min-height: 44px;
+}
+main button.px-4, main button.px-3, main button.px-2\.5 { min-height: 44px; }
+
+/* 入力欄: 白く抜けて文字がくっきり読める面。本文領域に光沢は載せない（4-5） */
+input, select, textarea {
+  background-color: rgb(255 255 255 / 0.82);
+  color: var(--text);
+  border-color: var(--edge-soft);
+}
+html.dark input, html.dark select, html.dark textarea {
+  background-color: rgb(10 24 44 / 0.82);
+  color: var(--text);
+  border-color: var(--edge-soft);
+}
+html.dark input::placeholder, html.dark textarea::placeholder { color: var(--text-faint); }
+html.dark option { background-color: #10223a; color: var(--text); }
+
+/* sticky操作バー: 本体の上に浮く層なので、標準の濃さ＋高さ相応の影（4-5/F） */
+main .sticky {
+  --hl: var(--hl-active);
+  /* スクロール中の行の上に浮く前面層。文字が透けて競合しないよう active の濃さにする */
+  background-color: rgb(var(--glass-tint) / var(--glass-alpha-active)) !important;
+  background-image: var(--glass-sheen), var(--hl-stripes);
+  background-attachment: scroll, fixed;
+  -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(135%) brightness(var(--mat-ambient));
+  backdrop-filter: blur(var(--glass-blur)) saturate(135%) brightness(var(--mat-ambient));
+  border-color: transparent !important;
+  border-radius: var(--radius);
+  box-shadow: var(--highlight), 0 0 0 1px var(--edge), var(--shadow-2);
+  color: var(--text);
+}
+main .sticky h2, main .sticky h3 { text-shadow: var(--halo); }
+
+/* ダイアログ: 前面の層は active の濃さ、本文は白く抜く。閉じる操作は角に一体化（4-5） */
+.tg-scrim { background: rgb(15 40 80 / 0.24); }
+.tg-dialog {
+  background-color: rgb(var(--glass-tint) / var(--glass-alpha-active));
+  border-radius: var(--radius);
+  --drop: var(--shadow-3);
+}
+.tg-dialog-head {
+  min-height: 44px;
+  padding-right: 0;
+  background: transparent;
+}
+.tg-dialog-head h2, .tg-dialog-head .tg-on-glass { text-shadow: var(--halo); }
+.tg-dialog-body {
+  background-color: rgb(var(--content-tint) / 0.72);
+  color: var(--text);
+}
+.tg-dialog-close {
+  width: 48px; height: 44px; min-height: 44px;
+  border: 0; padding: 0; background: transparent; color: var(--text);
+  display: inline-flex; align-items: center; justify-content: center; cursor: pointer;
+  align-self: stretch;
+}
+.tg-dialog-close:hover {
+  background: linear-gradient(180deg, rgb(248 113 113 / 0.90) 0%, rgb(220 38 38 / 0.88) 100%);
+  color: #ffffff;
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.50);
+}
+
+/* 意味色は判定・警告表示に限定し、トークンで持つ */
+.bg-emerald-50 { background-color: var(--sem-ok-bg); }
+.border-emerald-200, .border-emerald-300 { border-color: var(--sem-ok-edge); }
+.text-emerald-800, .text-emerald-900, .text-emerald-950 { color: var(--sem-ok-text); }
+.bg-amber-50, .bg-amber-100 { background-color: var(--sem-warn-bg); }
+.border-amber-200, .border-amber-300 { border-color: var(--sem-warn-edge); }
+.text-amber-800, .text-amber-900, .text-amber-950 { color: var(--sem-warn-text); }
+.bg-rose-50, .bg-rose-100 { background-color: var(--sem-bad-bg); }
+.border-rose-200, .border-rose-300 { border-color: var(--sem-bad-edge); }
+.text-rose-800, .text-rose-900, .text-rose-950 { color: var(--sem-bad-text); }
+.bg-teal-50, .bg-teal-50\/70 { background-color: var(--sem-info-bg); }
+.border-teal-200, .border-teal-300 { border-color: var(--sem-info-edge); }
+.text-teal-800, .text-teal-900, .text-teal-950 { color: var(--sem-info-text); }
+main [role='status'].border { border-color: transparent; box-shadow: inset 0 0 0 1px var(--edge-soft); }
+
+/* 進捗バー: 入力済み範囲を塗り分けで明示する（1/7） */
+[role='progressbar'] {
+  background-color: rgb(var(--content-tint) / 0.55) !important;
+  border-color: var(--edge-soft) !important;
+  border-radius: var(--radius-row);
+}
+[role='progressbar'] > div {
+  background-color: rgb(var(--accent-active) / 0.85) !important;
+  background-image: var(--glass-sheen);
+}
 @keyframes progress-slide {
   0% { transform: translateX(-110%); }
   100% { transform: translateX(320%); }
 }
-.progress-indeterminate {
-  animation: progress-slide 1.15s ease-in-out infinite;
-}
+.progress-indeterminate { animation: progress-slide 1.15s ease-in-out infinite; }
 @media (prefers-reduced-motion: reduce) {
   .progress-indeterminate { animation-duration: 2.6s; }
+  * { transition-duration: 0.01ms !important; }
+}
+
+/*
+ * 縮退（4-7 / references H）: 消すのは「透け」だけ。
+ * 光の線（光沢・反射縞・ハイライト・縁）・影・色の格差は変えず、
+ * 色は alpha を上げるのではなく基準面へ合成した等価な不透明色にする。
+ * 条件: ガラス効果オフ設定 / prefers-reduced-transparency / backdrop-filter非対応。
+ */
+html.glass-off .tg-chrome, html.glass-off .tg-chrome-wide, html.glass-off .tg-dialog,
+html.glass-off header, html.glass-off footer, html.glass-off .tg-content,
+html.glass-off main .sticky {
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+html.glass-off .tg-chrome, html.glass-off header {
+  background-color: color-mix(in srgb, rgb(var(--glass-tint)) calc(var(--glass-alpha) * 100%), rgb(var(--surface-base)));
+}
+html.glass-off .tg-chrome-wide, html.glass-off footer {
+  background-color: color-mix(in srgb, rgb(var(--glass-tint)) calc(var(--glass-alpha-wide) * 100%), rgb(var(--surface-base)));
+}
+html.glass-off main .sticky {
+  background-color: color-mix(in srgb, rgb(var(--glass-tint)) calc(var(--glass-alpha-active) * 100%), rgb(var(--surface-base)));
+}
+html.glass-off .tg-dialog {
+  background-color: color-mix(in srgb, rgb(var(--glass-tint)) calc(var(--glass-alpha-active) * 100%), rgb(var(--surface-base)));
+}
+html.glass-off .tg-content {
+  background-color: color-mix(in srgb, rgb(var(--content-tint)) calc(var(--content-alpha) * 100%), rgb(var(--surface-base)));
+}
+html.glass-off .tg-dialog-body {
+  background-color: color-mix(in srgb, rgb(var(--content-tint)) 72%, rgb(var(--surface-base)));
+}
+html.glass-off main .bg-white.border, html.glass-off main section.bg-white.border {
+  background-color: color-mix(in srgb, rgb(var(--glass-tint)) calc(var(--glass-alpha-inactive) * 100%), rgb(var(--surface-base)));
+}
+@media (prefers-reduced-transparency: reduce) {
+  .tg-chrome, .tg-chrome-wide, .tg-dialog, header, footer, .tg-content, main .sticky {
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+  .tg-chrome, header, main .sticky {
+    background-color: color-mix(in srgb, rgb(var(--glass-tint)) calc(var(--glass-alpha) * 100%), rgb(var(--surface-base)));
+  }
+  .tg-chrome-wide, footer {
+    background-color: color-mix(in srgb, rgb(var(--glass-tint)) calc(var(--glass-alpha-wide) * 100%), rgb(var(--surface-base)));
+  }
+  .tg-dialog {
+    background-color: color-mix(in srgb, rgb(var(--glass-tint)) calc(var(--glass-alpha-active) * 100%), rgb(var(--surface-base)));
+  }
+  .tg-content {
+    background-color: color-mix(in srgb, rgb(var(--content-tint)) calc(var(--content-alpha) * 100%), rgb(var(--surface-base)));
+  }
+  .tg-dialog-body {
+    background-color: color-mix(in srgb, rgb(var(--content-tint)) 72%, rgb(var(--surface-base)));
+  }
+}
+@supports not (backdrop-filter: blur(1px)) {
+  .tg-chrome, header, main .sticky {
+    background-color: color-mix(in srgb, rgb(var(--glass-tint)) calc(var(--glass-alpha) * 100%), rgb(var(--surface-base)));
+  }
+  .tg-chrome-wide, footer {
+    background-color: color-mix(in srgb, rgb(var(--glass-tint)) calc(var(--glass-alpha-wide) * 100%), rgb(var(--surface-base)));
+  }
+  .tg-dialog {
+    background-color: color-mix(in srgb, rgb(var(--glass-tint)) calc(var(--glass-alpha-active) * 100%), rgb(var(--surface-base)));
+  }
+  .tg-content {
+    background-color: color-mix(in srgb, rgb(var(--content-tint)) calc(var(--content-alpha) * 100%), rgb(var(--surface-base)));
+  }
+  .tg-dialog-body {
+    background-color: color-mix(in srgb, rgb(var(--content-tint)) 72%, rgb(var(--surface-base)));
+  }
+}
+
+/* バイト列の帯: 純黒の帯にせず、ティント同系統の深い紺にする */
+main .bg-neutral-900 {
+  background-color: rgb(15 40 80 / 0.92);
+  color: #eaf5ff;
+  box-shadow: inset 0 1px 0 rgb(200 228 255 / 0.25), inset 0 0 0 1px var(--edge-soft);
+}
+html.dark main .bg-neutral-900 { background-color: rgb(6 18 36 / 0.92); }
+
+/* 広い常設のstickyパネル（相性サイドバー）は wide の濃さ。操作バーだけ active */
+main .sticky.p-4 {
+  background-color: rgb(var(--glass-tint) / var(--glass-alpha-wide)) !important;
+  box-shadow: var(--highlight), 0 0 0 1px var(--edge-soft), var(--shadow-1);
+}
+html.glass-off main .sticky.p-4 {
+  background-color: color-mix(in srgb, rgb(var(--glass-tint)) calc(var(--glass-alpha-wide) * 100%), rgb(var(--surface-base)));
 }
